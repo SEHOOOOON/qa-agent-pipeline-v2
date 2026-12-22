@@ -1,0 +1,200 @@
+{
+  "request_id": "REP-20261010-TEMPERATURE",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-TEMP-001",
+  "change_summary": "에너지 절약 정책으로 냉방(COOL) 모드의 설정 온도 허용 범위를 16~30°C에서 20~30°C로 바꾸고, 난방(HEAT) 모드는 기존 16~30°C를 유지합니다. 냉방 20°C에서 추가 감소가 차단되는지와 난방 16°C가 그대로 적용되는지를 확인하는 변경입니다.",
+  "before_condition": "섭씨 설정 범위는 16~30°C여야 합니다.",
+  "after_condition": "에너지 절약 정책으로 냉방(COOL) 모드의 설정 온도 허용 범위를 20~30°C로 변경합니다. 냉방에서 20°C를 적용한 상태로 감소 버튼을 눌러도 제어 패널의 설정 온도는 20°C를 유지하며, 적용 후 장비 카드와 내부 setTemp도 20°C여야 합니다. 난방(HEAT) 모드의 허용 범위는 기존 16~30°C를 유지합니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "냉방(COOL) 모드의 설정 온도 허용 범위는 20~30°C입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL) 모드의 설정 온도 허용 범위를 20~30°C로 변경합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00에서 냉방 20°C를 적용한 상태로 감소 버튼을 누르면, 조작 직후 제어 패널의 설정 온도 입력 표시는 20°C를 유지합니다. 새로운 알림 문구·색상이나 버튼 비활성화는 요구하지 않습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "냉방에서 20°C를 적용한 상태로 감소 버튼을 눌러도 제어 패널의 설정 온도는 20°C를 유지하며, 적용 후 장비 카드와 내부 setTemp도 20°C여야 합니다. | 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다. | 냉방 20°C 적용 후 감소 조작 직후의 입력 표시와, 적용 후 카드·내부 setTemp를 구분하여 확인합니다. | 감소 시 값 유지를 요구합니다. 새로운 알림 문구·색상이나 버튼 비활성화를 요구하지 않습니다. | 냉방의 새 하한에서 추가 감소가 차단되는지 확인하고",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00의 냉방 20°C 시험에서, 적용 후 장비 카드의 설정 온도와 내부 setTemp는 20°C입니다. 이 확인은 감소 조작 직후의 제어 패널 입력 표시 확인과 구분합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "냉방에서 20°C를 적용한 상태로 감소 버튼을 눌러도 제어 패널의 설정 온도는 20°C를 유지하며, 적용 후 장비 카드와 내부 setTemp도 20°C여야 합니다. | 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다. | 냉방 20°C 적용 후 감소 조작 직후의 입력 표시와, 적용 후 카드·내부 setTemp를 구분하여 확인합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-CONTROL-001",
+        "REQ-MONITOR-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "난방(HEAT) 모드의 설정 온도 허용 범위는 기존 16~30°C를 유지합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "난방(HEAT) 모드의 허용 범위는 기존 16~30°C를 유지합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 난방 모드에서 설정 온도 16°C로 맞춰 적용하면 제어 패널·카드·내부 setTemp가 모두 16°C입니다. 냉방의 새 하한 20°C는 난방에 적용되지 않습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "난방 모드에서 설정 온도를 16°C로 맞춰 적용하면 제어 패널·카드·내부 setTemp가 16°C여야 합니다(냉방의 새 하한 20°C가 난방에 적용되지 않았는지 확인). | 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다. | 난방에서는 기존 하한 16°C가 그대로 적용되는지(냉방 변경이 난방에 번지지 않았는지) 확인합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-CONTROL-001",
+        "REQ-MONITOR-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "이번 변경은 냉방 하한 변경과 난방 기존 범위 유지로 한정하며, 그 외의 SRS 기준은 변경하지 않습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "냉방 하한 변경과 난방 기존 범위 유지 외의 SRS 기준은 변경하지 않습니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "설정 온도의 범위 안 요청은 반영되고 범위 밖 요청은 차단되며, 차단 시 화면·내부 설정 온도는 기존 값을 유지합니다.",
+      "source_type": "SRS",
+      "source_text": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하며, 적용 처리 후는 처리 중이 끝난 뒤를 뜻합니다.",
+      "source_type": "SRS",
+      "source_text": "적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. | '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001).",
+      "requirement_ids": [
+        "REQ-CONTROL-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-TEMP-001",
+      "relation": "MODIFIED",
+      "reason": "모드 구분 없이 16~30°C인 현재 설정 범위 중 냉방의 허용 범위를 20~30°C로 바꾸는 정책 변경입니다. 난방의 16~30°C는 유지되므로 모드별 범위를 구분하는 개정이 필요합니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-001",
+          "COND-002",
+          "COND-003",
+          "COND-004",
+          "COND-005",
+          "COND-006"
+        ],
+        "srs_source_text": "섭씨 설정 범위는 16~30°C여야 합니다. | 범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "VERIFY",
+      "reason": "요청은 냉방 20°C와 난방 16°C를 적용한 뒤의 장비 반영값을 확인하도록 합니다. 패널에서 적용한 값이 장비에 반영되고 패널에 실제 상태가 다시 표시된다는 기존 기준을 해당 두 값의 확인 근거로 연결합니다. 이 기준의 다른 항목까지 시험 범위를 넓히는 연결은 아닙니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-003",
+          "COND-005"
+        ],
+        "srs_source_text": "적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-MONITOR-001",
+      "relation": "VERIFY",
+      "reason": "요청은 적용 후 카드 설정 온도와 내부 setTemp가 냉방 20°C, 난방 16°C인지 확인하도록 합니다. 카드 설정 온도와 내부 setTemp가 같아야 한다는 기존 기준을 해당 확인의 근거로 연결합니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-003",
+          "COND-005"
+        ],
+        "srs_source_text": "설정 온도는 온도 활성 모드에서 내부 setTemp와 같습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-STATE-001",
+      "relation": "NO_IMPACT",
+      "reason": "화면과 내부 상태의 일치 기준 자체는 바뀌지 않습니다. 이번에 요청된 설정 온도의 카드·내부값 비교는 REQ-MONITOR-001 연결로 전달하며, 나머지 공통 값으로 범위를 넓힐 요청 근거는 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-MODE-001",
+      "relation": "NO_IMPACT",
+      "reason": "냉방·난방은 설정 온도를 시험할 모드 상태로 쓰이며, 모드 선택 기능의 기준은 이번 요청으로 바뀌지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-TEMP-002",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 섭씨 허용 범위만 다루며 표시 단위 전환 기준의 변경이나 확인을 요구하지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-NOTIFY-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 감소 시 값 유지만 요구하고 새로운 알림 문구·색상을 요구하지 않아 안내 기준에 변경이 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 예약 입력을 다루지 않고 그 외 SRS 기준을 변경하지 않는다고 하므로 이번 실행에는 연결하지 않습니다. 다만 냉방 예약에 새 하한을 적용한다면 화면 단위 입력 범위(61~86°F)도 검토가 필요하여 확인 질문으로 남깁니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-002",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 예약을 다루지 않아 이번 실행에는 연결하지 않습니다. 다만 거부 기준이 16~30 정수 밖으로 적혀 있어, 냉방 예약에 새 하한을 적용하기로 확정되면 개정이 필요할 수 있으므로 확인 질문으로 남깁니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-API-002",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 API 요청의 결과를 다루지 않아 이번 실행에는 연결하지 않습니다. 화면과 같은 규칙을 따르는 기준에 따라 냉방 20°C 미만 API 요청도 거부할지는 확인 질문으로 남깁니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "다중 장비 제어 및 실제 장비 통신",
+    "요청과 무관한 전체 회귀",
+    "새 냉방 범위 밖 온도를 가진 장비의 냉방 모드 진입 시 자동 보정 정책",
+    "냉방의 새 하한 20°C를 예약의 설정 온도와 API 요청에도 적용할지가 불명확합니다. REQ-TEMP-001 인수 기준은 '예약의 설정 온도와 API 요청도 같은 범위입니다(v2).'라고 하지만, REQ-SCH-002는 설정 온도 거부 기준을 16~30 정수 밖으로 정하고 있고, 요청은 냉방 하한 변경과 난방 기존 범위 유지 외의 SRS 기준을 변경하지 않는다고 합니다."
+  ],
+  "information_gaps": [
+    "냉방의 새 하한 20°C를 예약의 설정 온도와 API 요청에도 적용할지가 불명확합니다. REQ-TEMP-001 인수 기준은 '예약의 설정 온도와 API 요청도 같은 범위입니다(v2).'라고 하지만, REQ-SCH-002는 설정 온도 거부 기준을 16~30 정수 밖으로 정하고 있고, 요청은 냉방 하한 변경과 난방 기존 범위 유지 외의 SRS 기준을 변경하지 않는다고 합니다."
+  ],
+  "excluded_information_gaps": [
+    "냉방의 새 하한 20°C를 예약의 설정 온도와 API 요청에도 적용할지가 불명확합니다. REQ-TEMP-001 인수 기준은 '예약의 설정 온도와 API 요청도 같은 범위입니다(v2).'라고 하지만, REQ-SCH-002는 설정 온도 거부 기준을 16~30 정수 밖으로 정하고 있고, 요청은 냉방 하한 변경과 난방 기존 범위 유지 외의 SRS 기준을 변경하지 않는다고 합니다."
+  ],
+  "user_questions": [
+    "냉방의 새 하한 20°C를 예약의 설정 온도와 API 요청에도 똑같이 적용해야 합니까? 적용한다면 REQ-SCH-001·REQ-SCH-002의 예약 온도 범위 문장도 함께 개정해야 합니까?"
+  ],
+  "procedure_notes": [
+    "각 시험의 준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+  ],
+  "decision": "PARTIAL_PROCEED"
+}

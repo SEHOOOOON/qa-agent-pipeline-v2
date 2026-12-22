@@ -796,5 +796,6 @@ main td{font-size:13px!important}
 <tr><th scope="row">자동화가 늦은 변화를 놓침<br><small>'바뀌지 않아야 함' 검사가 0.003초 만에 통과했습니다. 1초 뒤 몰래 바뀌는 화면도 통과였습니다.</small></th><td>1.7초 동안 계속 맞는지 보도록 바꿨습니다. 같은 고장을 넣은 화면을 이제 '제품 불일치 후보'로 보고합니다.</td></tr>
 </tbody></table></div>
 <p class="fine"><strong>결과:</strong> 새 시험 168개 중 29개가 고치기 전 화면에서 실패했습니다. 원인 16가지를 고친 뒤 기존 시험 8개를 포함해 176개가 통과했습니다.</p>
-<p class="fine"><strong>범위:</strong> 분석·시험 작성·수정은 Claude Code로 했고, P1의 Agent가 찾은 결함이 아닙니다. 크로미움 한 종류와 가상 화면에서 확인했습니다.</p></div></section>
+<p class="fine"><strong>P1 실행:</strong> P1의 AI 역할을 Claude에 맡겨 두 요청을 분석부터 보고까지 돌렸습니다. 전원 끄기는 통과했습니다. 냉방 하한을 20°C로 올리는 요청에서는 아직 바뀌지 않은 화면이 19°C를 받아들인 것을 잡았고, 예약과 API에도 새 하한을 적용할지 질문을 남겼습니다. 각 한 번씩의 결과입니다.</p>
+<p class="fine"><strong>범위:</strong> 위 표의 세 문제는 Claude Code로 작업하며 찾았고, P1의 Agent가 찾은 결함이 아닙니다. 크로미움 한 종류와 가상 화면에서 확인했습니다.</p></div></section>
 </body></html>
