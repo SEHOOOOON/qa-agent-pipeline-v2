@@ -5423,7 +5423,7 @@
       const cs = cols();
       const cnt = (key, f) => targetsOf(key).map(dev).filter(f).length;
       const row = (label, color, f, st) => `<tr><td><span class="dot" style="background:${color}"></span>${label}</td>` + cs.map(([k]) => { const n = cnt(k, f); return `<td><button class="v2-cnt" data-cell="${esc(k)}:${st}" title="이 장비들 선택" ${n ? '' : 'disabled'} onclick="v2PickState(${jsq(k)}, '${st}')">${n}</button></td>`; }).join('') + '</tr>';
-      a.innerHTML = '<div class="v2-scroll"><table><thead><tr><th></th>' + cs.map(([, l]) => `<th>${l}</th>`).join('') + '</tr></thead><tbody>' +
+      a.innerHTML = '<div class="v2-scroll"><table><thead><tr><th></th>' + cs.map(([, l]) => `<th>${esc(l)}</th>`).join('') + '</tr></thead><tbody>' +
         row('운전', '#22c55e', STATE.run, 'run') + row('정지', '#94a3b8', STATE.stop, 'stop') +
         row('통신 불가', '#64748b', STATE.off, 'off') +
         row('에러', '#ef4444', STATE.err, 'err') +
@@ -5435,7 +5435,7 @@
         `<div><div>${toUnit(Math.max(...ts))}${u}</div><div class="sub">최고</div><div>${toUnit(Math.min(...ts))}${u}</div><div class="sub">최저</div></div>`;
       const today = V2.schedules.filter(s => s.days.includes(V2.day)).sort((x, y) => x.minute - y.minute);
       document.getElementById('v2-today').innerHTML = today.map(s => `<li class="${s.minute <= V2.clock ? 'done' : ''}">${hhmm(s.minute)} ${esc(s.name || '예약 ' + s.no)}` +
-        ` — ${setText(s.set, true)} · ${targetLabel(s.target)}${s.enabled ? '' : ' (꺼 둠)'}</li>`).join('') ||
+        ` — ${setText(s.set, true)} · ${esc(targetLabel(s.target))}${s.enabled ? '' : ' (꺼 둠)'}</li>`).join('') ||
         '<li style="opacity:.6">오늘 예약 없음</li>';
       const c = document.getElementById('v2-clock'); if (c) c.textContent = `시험 시계 ${clockText()}`;
       const sel = (isMultiSelectMode ? selectedUnitIds : [selectedUnitId]).filter(x => x != null);
@@ -5445,7 +5445,7 @@
         const on = !!V2.stateFilter;
         const what = V2.stateFilter ? `'${FILTER_NAME[V2.stateFilter]}'` : '';
         const n = devices.filter(d => shown(d.id)).length;
-        fn.hidden = !on; fn.innerHTML = on ? `<span>${what} 장비만 보는 중(${n}대)</span><button onclick="v2ClearFilters()">모두 보기</button>` : '';
+        fn.hidden = !on; fn.innerHTML = on ? `<span>${what} 장비만 보는 중(${n}대)${hidden ? ` · 선택 중 안 보이는 장비 ${hidden}대` : ''}</span><button onclick="v2ClearFilters()">모두 보기</button>` : '';
       }
       const si = document.getElementById('v2-selinfo'); if (si) si.textContent = `선택 ${sel.length}대` + (hidden ? ` (화면에 안 보이는 ${hidden}대 포함)` : '');
       const pn = document.getElementById('v2-panel-note');
@@ -5494,7 +5494,7 @@
     window.v2RenderGroupDevs = function () {
       const b = document.getElementById('v2-group-devs'); if (!b) return;
       const keep = new Set(checked('v2-group-devs'));
-      b.innerHTML = devices.map(d => { const g = groupOf(d.id); return `<label class="${g ? 'in-other' : ''}" title="${g ? '그룹 ' + g : '그룹 없음'}"><input type="checkbox" value="${d.id}" ${keep.has(d.id) ? 'checked' : ''}> ${d.name}${g ? ' · ' + g : ''}</label>`; }).join('');
+      b.innerHTML = devices.map(d => { const g = groupOf(d.id); return `<label class="${g ? 'in-other' : ''}" title="${g ? '그룹 ' + esc(g) : '그룹 없음'}"><input type="checkbox" value="${d.id}" ${keep.has(d.id) ? 'checked' : ''}> ${d.name}${g ? ' · ' + esc(g) : ''}</label>`; }).join('');
     };
     window.v2CheckGroupDevs = function (ids) {
       document.querySelectorAll('#v2-group-devs input').forEach(x => { x.checked = ids.includes(Number(x.value)); });
@@ -5551,6 +5551,7 @@
       V2.groups = V2.groups.filter(g => g.name !== nm);
       V2.schedules.forEach(s => { if (s.target === key) s.target = 'X:' + nm; });   // 지운 그룹을 가리키던 예약은 같은 이름 새 그룹에 묶이지 않게
       save(); v2RenderSchedules(); v2RenderGroups(); refresh();
+      log('제어', null, `그룹 '${nm}' 삭제`);
       showToast(`그룹 '${nm}'${josaObj(nm)} 삭제했습니다.`);
     };
     window.v2PickGroup = function (keyArg, quiet) {
@@ -5578,6 +5579,7 @@
       if (key === 'ALL' && !on) return v2BuildingOff();
       const ids = v2PickGroup(key, true);
       if (!ids || !ids.length) return;
+      syncPanelFromSelectedDevice();   // 이미 같은 장비를 고른 상태면 적용하지 않은 대기값이 남아 함께 나가므로, 전원만 보내게 비움
       setPanelPower(on ? 'OPERATION' : 'STOP');
       applyPanelCommands();
     };
@@ -5617,6 +5619,7 @@
       if (pw) set.status = pw;
       if (md) set.mode = md;
       const isF = typeof currentTempUnit !== 'undefined' && currentTempUnit === 'F';
+      if (document.getElementById('v2-sch-temp').validity.badInput) return { error: `설정 온도는 ${isF ? '61~86 사이 정수(°F)' : '16~30 사이 정수(°C)'}입니다.` };   // 숫자가 아닌 글은 값이 빈칸으로 읽혀 '그대로'가 되므로 따로 막음
       if (tp !== '') {   // 3차 답 8: 화면 단위로 입력. °F는 61~86 정수 → 가장 가까운 정수 °C로 저장
         const n = Number(tp);
         if (isF && !(Number.isInteger(n) && n >= 61 && n <= 86)) return { error: '설정 온도는 61~86 사이 정수(°F)입니다.' };
@@ -5673,7 +5676,7 @@
       const tb = document.getElementById('v2-sch-list'); if (!tb) return;
       tb.innerHTML = V2.schedules.map(s => `<tr><td>${s.no}</td><td>${esc(s.name || '-')}</td><td>${s.days.map(d => DAYS[d]).join('')}</td>` +
         `<td>${String(Math.floor(s.minute / 60)).padStart(2, '0')}:${String(s.minute % 60).padStart(2, '0')}</td>` +
-        `<td>${setText(s.set, true)}</td><td>${targetLabel(s.target)}</td>` +
+        `<td>${setText(s.set, true)}</td><td>${esc(targetLabel(s.target))}</td>` +
         `<td><input type="checkbox" ${s.enabled ? 'checked' : ''} onchange="v2ToggleSchedule(${s.no})"></td>` +
         `<td><button onclick="v2DeleteSchedule(${s.no})">삭제</button></td></tr>`).join('') || '<tr><td colspan="8" style="opacity:.6">예약 없음</td></tr>';
     };
@@ -5829,6 +5832,24 @@
       if (localBlocked(id, d, '전원 조작')) return;
       const was = d.status, ed = editingNow();
       d.status = on ? 'OPERATION' : 'STOP'; afterLocal(id, `현장 리모컨으로 ${on ? '켜기' : '끄기'}`, d.status !== was, ed);
+    };
+    // 시험 패널의 벽면 리모컨 단추(v1)도 같은 길로 보냄: 값·이력·편집 값 다시 불러오기·재부팅 중 무시가 v2 현장 조작과 같아짐.
+    // 막히는 경우(잠김·오류·통신 끊김·송풍/제습·범위 밖)의 안내와 로그는 v1 함수가 그대로 냄(그때는 값을 바꾸지 않음)
+    const wallPower = window.simulateLocalPower, wallTemp = window.simulateLocalTemp;
+    const wallBlocked = d => d.locked || d.status === 'ERROR' || d.status === 'OFFLINE';
+    window.simulateLocalPower = function () {
+      const d = dev(selectedUnitId); if (!d) return;
+      const on = d.status !== 'OPERATION';
+      if (wallBlocked(d)) wallPower();
+      else if (!V2.rebooting.has(d.id)) appendQALog('LOCAL', `[현장 물리 조작] ${d.name} 전원 작동 상태 변경: ${d.status} -> ${on ? 'OPERATION' : 'STOP'}`, 'info');
+      window.v2LocalPower(on, d.id);
+    };
+    window.simulateLocalTemp = function (val) {
+      const d = dev(selectedUnitId); if (!d) return;
+      const t = d.setTemp + val, noTemp = d.mode === 'FAN' || d.mode === 'DRY' || t < 16 || t > 30;
+      if (wallBlocked(d) || noTemp) wallTemp(val);
+      else if (!V2.rebooting.has(d.id)) appendQALog('LOCAL', `[현장 물리 조작] ${d.name} 온도 변경: ${d.setTemp}°C -> ${t}°C`, 'info');
+      if (wallBlocked(d) || !noTemp) window.v2LocalTemp(val, d.id);
     };
     window.v2RoomTemp = function (delta, idArg) {
       const id = idArg || localId(), d = dev(id), ed = editingNow();
@@ -6062,7 +6083,11 @@
       const after = {}, ignored = [];
       I().CONTROL.forEach(k => { after[k] = d[k]; });
       if (d.locked) { after.locked = false; Object.keys(set).filter(k => k !== 'locked').forEach(k => ignored.push(k)); }
-      else Object.assign(after, set);
+      else {
+        const use = { ...set };
+        if ('setTemp' in use && ['FAN', 'DRY'].includes(use.mode || d.mode)) { delete use.setTemp; ignored.push('setTemp'); }   // 화면·예약과 같은 규칙(REQ-MODE-002)
+        Object.assign(after, use);
+      }
       return { job: { id: d.id, after }, ignored };
     }
     function startCommand(jobs, kind, rejectedN) {   // rejectedN: 처음에 거부된 장비 수(3차 답 5: 있으면 PARTIAL)
@@ -6159,7 +6184,7 @@
       if (res0 === 'status' && method === 'GET') {
         const all = devices.map(d => d.id), temps = devices.map(d => d.currentTemp);
         return res(200, { counts: counts(all), byGroup: Object.fromEntries(S().groups.map(g => [g.name, counts(g.ids)])), ungrouped: counts(I().targetsOf('NG')),
-                          avgCurrentTemp: (a => unit === 'F' ? toF(a, true) : a)(Math.round(temps.reduce((a, b) => a + b, 0) / temps.length * 10) / 10), unit });
+                          avgCurrentTemp: (a => unit === 'F' ? toF(a, true) : Math.round(a * 10) / 10)(temps.reduce((a, b) => a + b, 0) / temps.length), unit });
       }
       if (res0 === 'groups') {
         if (method === 'GET' && !id0) return res(200, { items: S().groups });
@@ -6202,9 +6227,9 @@
         if (id0 && (method === 'PATCH' || method === 'DELETE')) {   
           const sc = S().schedules.find(x => String(x.no) === id0);
           if (!sc) return err(404, 'NOT_FOUND', `예약 ${id0} 없음`);
-          if (method === 'DELETE') { S().schedules = S().schedules.filter(x => x !== sc); I().save(); window.v2RenderSchedules(); I().refresh(); I().log('예약', null, `예약 ${id0}번 삭제`); return res(200, { deleted: sc.no }); }
+          if (method === 'DELETE') { S().schedules = S().schedules.filter(x => x !== sc); I().save(); window.v2RenderSchedules(); window.v2RenderGroups(); I().refresh(); I().log('예약', null, `(API) 예약 ${id0}번 삭제`); return res(200, { deleted: sc.no }); }
           if (typeof (body || {}).enabled !== 'boolean') return err(400, 'BAD_REQUEST', 'enabled는 true 또는 false');
-          sc.enabled = body.enabled; I().save(); window.v2RenderSchedules(); I().refresh();
+          sc.enabled = body.enabled; I().save(); window.v2RenderSchedules(); window.v2RenderGroups(); I().refresh();
           I().log('예약', null, `(API) 예약 ${sc.no}번 ${sc.enabled ? '켬' : '끔'}`);
           return res(200, sc);
         }
@@ -6235,6 +6260,7 @@
         const items = S().history.filter(h => (!t || h.type === t) && (!dv || h.device === dv)).slice(-lim).reverse();
         return res(200, { count: items.length, items });
       }
+      if (['health', 'status', 'history'].includes(res0) && !id0) return err(405, 'METHOD_NOT_ALLOWED', '이 경로는 GET만 됩니다');
       return err(404, 'NOT_FOUND', `없는 경로: ${method} ${path}`);
     }
 
@@ -6251,7 +6277,11 @@
       const role = (h['x-role'] || currentUserRole || 'ADMIN').toUpperCase();
       const t0 = performance.now();
       let r;
-      if (init.body != null && typeof init.body !== 'string') r = err(400, 'BAD_JSON', '본문은 JSON 문자열이어야 합니다');
+      if (method !== 'GET' && role === 'VIEWER') {   // 권한은 본문·경로·다른 오류보다 먼저 봄(13절)
+        const d = I().dev(Number((/^\/api\/devices\/(\d+)\/?$/.exec(m[1]) || [])[1]));
+        if (d) I().log('제어', d.id, '(API) 거부 403 FORBIDDEN');
+        r = err(403, 'FORBIDDEN', '보기 전용 권한은 제어하거나 바꿀 수 없습니다');
+      } else if (init.body != null && typeof init.body !== 'string') r = err(400, 'BAD_JSON', '본문은 JSON 문자열이어야 합니다');
       else {
         let body = null, badJson = false;
         if (init.body) { try { body = JSON.parse(init.body); } catch (e) { badJson = true; } }

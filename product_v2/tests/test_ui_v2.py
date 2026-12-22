@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """화면 갱신(REQ-UI-001). 기대는 SRS_v2.md 14절에서만 정했다. 판정은 1초, 실제 시간은 요구 0.2초와 견줘 적는다."""
+from statistics import median
+
 from v2_support import screen  # noqa: F401
 
 JUDGE_MS = 1000
@@ -21,10 +23,13 @@ def test_ui_001_refresh_after_change(screen, record_property):
             if (Object.keys(waits).length === ids.length || performance.now() > 1e6) { clearInterval(iv); done({waits, pendingSeen}); }
         }, 2); })""", ids)
     slowest = max(got["waits"].values())
+    middle = median(got["waits"].values())
     record_property("slowest_ms", round(slowest))
-    print(f"가장 늦은 화면 갱신 {slowest:.0f}ms (요구 200ms, 판정 {JUDGE_MS}ms)")
+    print(f"화면 갱신: 가운데 값 {middle:.0f}ms(요구 200ms), 가장 늦은 값 {slowest:.0f}ms(판정 {JUDGE_MS}ms)")
     assert got["pendingSeen"], "갱신을 기다리는 동안의 표시가 없음"
     assert slowest <= JUDGE_MS
+    # 다른 장비가 끝날 때 함께 그려지면 늦은 갱신이 1초 안으로 가려지므로, 가운데 값은 요구 0.2초로 본다.
+    assert middle <= 200, f"화면 갱신 가운데 값 {middle:.0f}ms"
     screen.settle()
     for i in ids:
         screen.expect_device(i, mode="HEAT")
