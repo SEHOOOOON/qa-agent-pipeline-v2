@@ -4,3 +4,6 @@ approved_assets/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,c
 examples/results/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 evidence/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 product_baseline/** text eol=lf whitespace=-trailing-space
+product_v2/** text eol=lf whitespace=-trailing-space
+# 화면 사진은 글자 파일이 아니므로 줄 끝을 바꾸지 않습니다.
+product_v2/**/*.png -text

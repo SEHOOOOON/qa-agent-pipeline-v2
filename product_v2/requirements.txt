@@ -1,0 +1,7 @@
+# product_v2 시험에 필요한 도구: pip install -r product_v2/requirements.txt && python -m playwright install chromium
+pytest>=8,<9
+pytest-playwright>=0.5,<1
+playwright>=1.45,<2
+pytest-html>=4,<5
+pytest-json-report>=1.5,<2
+pydantic>=2.8,<3

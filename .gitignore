@@ -12,3 +12,4 @@ debug.log
 runs/*
 !runs/.gitkeep
 product_baseline/reports/
+product_v2/reports/
