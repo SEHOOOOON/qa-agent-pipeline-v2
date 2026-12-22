@@ -2758,6 +2758,21 @@ def _state_restoration_plan_errors(test_case: ProductTestCaseCandidate, plan: Ag
     return errors
 
 
+# Generated candidates wait for a delayed command before the next read or write,
+# then keep watching: a value that must stay unchanged already matches at 0 s.
+_COMMAND_SETTLE_SECONDS = 1.7
+
+
+def _with_command_settle(lines: list[str]) -> list[str]:
+    """Single place that follows every apply click: preparation, test and restore."""
+    output: list[str] = []
+    for line in lines:
+        output.append(line)
+        if line.strip() == "page.locator('.btn-apply-cmd').click()":
+            output.append(line[: len(line) - len(line.lstrip())] + "_settle_commands(page)")
+    return output
+
+
 def _py_literal(value: Any) -> str:
     return repr(value)
 
@@ -2936,6 +2951,23 @@ def compile_automation_candidate(
             "        errors = observe()",
             "        if not errors or monotonic() >= deadline:",
             "            return errors",
+            "        page.wait_for_timeout(50)",
+            "",
+            "def _hold_observations(page, observe):",
+            f"    deadline = monotonic() + {_COMMAND_SETTLE_SECONDS}",
+            "    while True:",
+            "        page.wait_for_timeout(50)",
+            "        errors = observe()",
+            "        if errors or monotonic() >= deadline:",
+            "            return errors",
+            "",
+            "def _settle_commands(page):",
+            "    # Pages that apply immediately expose no pending work and return at once.",
+            "    deadline = monotonic() + 2.0",
+            "    while page.evaluate('() => !!window.__v2 && (window.__v2.processing.size > 0 || window.__v2.renderPending)'):",
+            "        if monotonic() >= deadline:",
+            "            print('COMMAND_SETTLE_TIMEOUT')",
+            "            return",
             "        page.wait_for_timeout(50)",
             "",
         ]
@@ -3263,7 +3295,19 @@ def compile_automation_candidate(
         assertion_blocks.append((assertion.after_action_id, lines[block_start:]))
         del lines[block_start:]
 
-    def append_observation_group(blocks: list[list[str]], prefix: str, errors: str) -> None:
+    changes_state = any(a.phase == AutomationPhase.TEST and a.action_type != AutomationActionType.SELECT_DEVICE
+                        for a in plan.actions)
+    transient_ids = {a.result_id for a in plan.assertions
+                     if a.observation_layer == ObservationLayer.NOTIFICATION or a.selector == "#global-toast"}
+
+    def append_assertion_groups(anchor: str | None) -> None:
+        # A notification disappears by itself: seeing it once is enough.
+        pairs = [(a.result_id, block) for a, (after, block) in zip(plan.assertions, assertion_blocks) if after == anchor]
+        append_observation_group([b for rid, b in pairs if rid in transient_ids], indent, "mismatches")
+        append_observation_group([b for rid, b in pairs if rid not in transient_ids], indent, "mismatches",
+                                 hold=changes_state)
+
+    def append_observation_group(blocks: list[list[str]], prefix: str, errors: str, *, hold: bool = False) -> None:
         if not blocks:
             return
         lines.append(f"{prefix}observations = {{}}")
@@ -3275,7 +3319,10 @@ def compile_automation_candidate(
         lines.append(f"{prefix}    return {errors}")
         lines.extend([
             f"{prefix}try:",
-            f"{prefix}    {errors}.extend(_wait_for_observations(page, observe))",
+            f"{prefix}    group_errors = _wait_for_observations(page, observe)",
+            *([f"{prefix}    if not group_errors:",
+               f"{prefix}        group_errors = _hold_observations(page, observe)"] if hold else []),
+            f"{prefix}    {errors}.extend(group_errors)",
             f"{prefix}finally:",
             f"{prefix}    for observation in observations.values():",
             f"{prefix}        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))",
@@ -3346,14 +3393,10 @@ def compile_automation_candidate(
             flag = "preparation_started" if action.phase == AutomationPhase.PRECONDITION else "test_state_started"
             lines.append(f"{indent}{flag} = True")
         lines.extend(block)
-        append_observation_group(
-            [block for after, block in assertion_blocks if after == action_id], indent, "mismatches"
-        )
+        append_assertion_groups(action_id)
     if state_policy and not preconditions_checked and plan.precondition_checks:
         append_precondition_checks()
-    append_observation_group(
-        [block for after, block in assertion_blocks if after is None], indent, "mismatches"
-    )
+    append_assertion_groups(None)
 
     lines.extend(
         [
@@ -3410,6 +3453,7 @@ def compile_automation_candidate(
                 f"                page.locator({_py_literal(action.selector)}).uncheck()"
             )
         elif action.action_type == AutomationActionType.RESTORE_OBSERVED_CONTROLLER:
+            lines.append("                _settle_commands(page)")
             lines.append(f'                _restore_controller(page, {plan.target_device_id}, controller_original)')
         elif action.action_type == AutomationActionType.RESTORE_OBSERVED_HVAC:
             lines.extend(
@@ -3606,7 +3650,7 @@ def compile_automation_candidate(
             prefix + "    try:", "        " + close_lines[1],
             prefix + "    finally:", "        " + close_lines[2],
         ]
-    return "\n".join(lines)
+    return "\n".join(_with_command_settle(lines))
 
 
 _FORBIDDEN_AGENT3_AST_CALLS = {"eval", "exec", "compile", "open", "system", "remove", "unlink", "rmtree"}
