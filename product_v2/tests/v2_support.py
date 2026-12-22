@@ -47,6 +47,7 @@ class Screen:
     # ---- 고르기·적용 ----
     def select(self, *ids):
         """카드를 눌러 정확히 이 장비들만 고른다. 마지막에 누른 장비가 패널의 기준이다."""
+        self.close_all()
         multi = self.page.locator("#chk-multi-select")
         if len(ids) == 1:
             if multi.is_checked():
@@ -186,7 +187,15 @@ class Screen:
         self.page.evaluate("([on, i]) => v2LocalPower(on, i)", [on, i])
 
     # ---- 창·API ----
+    def close_all(self):
+        """열린 창이 있으면 닫는다(창이 열려 있으면 뒤쪽 메뉴와 카드를 누를 수 없다)."""
+        for button in self.page.locator(".v2-modal:not([hidden]) button:text-is('닫기')").all():
+            button.click()
+
     def open(self, name):
+        if self.page.locator(f"#v2-{name}-modal").is_visible():
+            return
+        self.close_all()
         self.page.click(f"#v2-tab-{name}")
         self.page.wait_for_selector(f"#v2-{name}-modal:not([hidden])")
 
