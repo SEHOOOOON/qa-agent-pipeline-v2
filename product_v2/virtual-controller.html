@@ -3120,7 +3120,7 @@
       pendingState.status = 'STOP'; 
       
       renderGrid();
-      selectUnit(selectedUnitId);
+      syncPanelFromSelectedDevice();
       saveStateToLocalStorage();
     }
 
@@ -3141,7 +3141,7 @@
       
       pendingState.status = 'STOP';
       renderGrid();
-      selectUnit(selectedUnitId);
+      syncPanelFromSelectedDevice();
       saveStateToLocalStorage();
     }
 
@@ -5895,7 +5895,7 @@
       const m = document.getElementById(id);
       m.hidden = false;
       m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', (m.querySelector('h3') || {}).textContent || '');
-      const f = m.querySelector('button, select, input'); if (f) setTimeout(() => f.focus(), 0);
+      setTimeout(() => { const f = m.querySelector('button:enabled, select:enabled, input:enabled'); if (f && !m.hidden) f.focus(); }, 0);   // 아래 refresh가 현황판 단추를 새로 그리므로 그 뒤에 고름
       const t = document.getElementById(TAB_OF[id]); if (t) t.classList.add('v2-open');
       v2RenderGroups(); v2RenderSchedules(); v2RenderHistory(); refresh();   
     };
@@ -5998,8 +5998,15 @@
       wrapLog('setGatewayState', '통신', (on) => `게이트웨이 ${on ? '연결' : '끊김'}`);
       { const gw = window.setGatewayState;   // 끊기·복구 시각만 남김(시험 관찰용)
         if (typeof gw === 'function') window.setGatewayState = function (on, ...rest) { V2.gwLog.push({ on: !!on, at: performance.now() }); return gw.call(this, on, ...rest); }; }
-      wrapLog('injectSelectedError', '알람', () => '오류 넣음(시험)', () => selectedUnitId);
-      wrapLog('clearSelectedError', '알람', () => '오류 해제', () => selectedUnitId);
+      [['injectSelectedError', '오류 넣음(시험)'], ['clearSelectedError', '오류 해제']].forEach(([fname, text]) => {   // 오류 코드가 실제로 바뀐 때만, 바뀐 장비 이름으로 남김
+        const orig = window[fname];
+        window[fname] = function (...args) {
+          const id = selectedUnitId, was = (dev(id) || {}).errorCode;
+          const r = orig.apply(this, args);
+          if ((dev(id) || {}).errorCode !== was) log('알람', id, text);
+          return r;
+        };
+      });
       wrapLog('switchUserRole', '접속', (r) => `권한 ${r === 'VIEWER' ? '보기 전용으로' : '관리자로'} 바꿈`);
       // 초기화 버튼은 v2 상태도 지움
       const origReset = window.resetSimulatorState;
@@ -6116,6 +6123,7 @@
       return null;
     }
     
+    const groupName = t => { try { return decodeURIComponent(t); } catch (e) { return t; } };   // 깨진 주소면 글자 그대로 찾음(없으면 404)
     const validTarget = t => t === 'ALL' || (typeof t === 'string' && /^D:\d+(,\d+)*$/.test(t) && t.slice(2).split(',').every(x => I().dev(Number(x)))) || (typeof t === 'string' && t.startsWith('G:') && S().groups.some(g => 'G:' + g.name === t));
     const inOther = (ids, nm) => [...new Set(ids)].filter(x => I().groupOf(x) && I().groupOf(x) !== nm).map(x => `${I().name(x)}(${I().groupOf(x)})`);
 
@@ -6133,7 +6141,7 @@
           if (method !== 'GET') return err(405, 'METHOD_NOT_ALLOWED', '장비 목록은 GET만 됩니다');
           let items = devices.map(d => view(d, unit));
           if (q.get('group') != null) { const gn = q.get('group'); if (gn !== '-' && !S().groups.some(g => g.name === gn)) return err(400, 'BAD_QUERY', `없는 그룹: ${gn} (그룹 밖 장비는 group=-)`); items = items.filter(x => x.group === (gn === '-' ? null : gn)); }
-          if (q.get('state')) { const st = q.get('state'); if (!I().STATE[st]) return err(400, 'BAD_QUERY', 'state는 run·stop·off·err'); items = items.filter(x => I().STATE[st](I().dev(x.id))); }
+          if (q.get('state')) { const st = q.get('state'); if (!Object.hasOwn(I().STATE, st)) return err(400, 'BAD_QUERY', 'state는 run·stop·off·err'); items = items.filter(x => I().STATE[st](I().dev(x.id))); }
           return res(200, { count: items.length, items });
         }
         const d = I().dev(Number(id0));
@@ -6202,7 +6210,7 @@
           return res(201, g);
         }
         if (method === 'PUT' && id0) {   
-          const nm = decodeURIComponent(id0), g = S().groups.find(x => x.name === nm);
+          const nm = groupName(id0), g = S().groups.find(x => x.name === nm);
           if (!g) return err(404, 'NOT_FOUND', `그룹 ${nm} 없음`);
           const ids = body && body.deviceIds;
           if (!Array.isArray(ids) || !ids.length || ids.some(x => !Number.isInteger(x) || !I().dev(x))) return err(400, 'BAD_REQUEST', 'deviceIds는 있는 장비 번호 목록이어야 합니다');
@@ -6212,7 +6220,7 @@
           return res(200, g);
         }
         if (method === 'DELETE' && id0) {
-          const nm = decodeURIComponent(id0);
+          const nm = groupName(id0);
           if (!S().groups.some(g => g.name === nm)) return err(404, 'NOT_FOUND', `그룹 ${nm} 없음`);
           if (S().schedules.some(x => x.enabled && x.target === 'G:' + nm)) return err(409, 'IN_USE', `켜진 예약 운전에 쓰이는 그룹이라 삭제할 수 없습니다: ${nm}`);
           S().groups = S().groups.filter(g => g.name !== nm); S().schedules.forEach(x => { if (x.target === 'G:' + nm) x.target = 'X:' + nm; }); I().save(); window.v2RenderSchedules(); window.v2RenderGroups(); I().refresh();

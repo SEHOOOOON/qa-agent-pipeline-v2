@@ -137,3 +137,27 @@ def test_hist_004_screen_not_marked(screen):
     screen.advance(1)
     rows = screen.history(since, type="예약", device="IDU-05")
     assert len(rows) == 1 and "실행" in rows[0]["detail"] and "(API)" not in rows[0]["detail"]
+
+
+def test_hist_001_alarm_names_right_device(screen):
+    """[TC-HIST-001-D] 여러 대를 고른 채 오류가 나도 이력에는 오류가 난 장비가 남고 선택은 그대로다"""
+    screen.select(1, 2)
+    for tool in ("injectSelectedError('CH05')", "clearSelectedError()"):
+        since = screen.last_no()
+        before = [screen.device(i)["errorCode"] for i in (1, 2)]
+        screen.page.evaluate(f"() => {tool}")
+        changed = [screen.name(i) for i, was in zip((1, 2), before) if screen.device(i)["errorCode"] != was]
+        assert len(changed) == 1
+        assert [h["device"] for h in screen.history(since, type="알람")] == changed
+        assert screen.selected() == [1, 2]
+
+
+def test_hist_001_no_alarm_without_error(screen):
+    """[TC-HIST-001-E] 통신이 끊겨 오류가 생기지 않았으면 알람 이력도 없다"""
+    screen.select(1)
+    screen.gateway(False)
+    screen.page.evaluate("() => injectSelectedError('CH05')")
+    screen.gateway(True)
+    screen.page.evaluate("() => clearSelectedError()")
+    screen.expect_device(1)
+    assert screen.history(type="알람") == []

@@ -117,6 +117,14 @@ def test_api_002_viewer_first_bad_json(screen):
     assert error(raw) == (403, "FORBIDDEN")
 
 
+@pytest.mark.parametrize("method, path, want", [
+    ("DELETE", "/api/groups/%", (404, "NOT_FOUND")), ("GET", "/api/devices?state=constructor", (400, "BAD_QUERY")),
+], ids=["broken_group_name", "state_not_in_list"])
+def test_api_002_odd_address(screen, method, path, want):
+    """[TC-API-002-H] 깨진 이름이나 없는 상태를 보내도 오류 이름표에 있는 답을 한다"""
+    assert error(screen.api(method, path)) == want
+
+
 def test_api_002_viewer_can_read(screen):
     """[TC-API-002-D] 보기 전용도 조회는 된다"""
     for path in ("/api/health", "/api/devices", "/api/devices/1", "/api/status", "/api/groups", "/api/schedules", "/api/history"):
