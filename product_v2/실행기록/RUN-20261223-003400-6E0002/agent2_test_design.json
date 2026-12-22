@@ -1,0 +1,963 @@
+{
+  "request_id": "DRAFT-V2-GRP",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "회의실 그룹 일괄 켜기는 전원만 바꾸고 적용하지 않은 난방·26°C는 장비에 반영하지 않음",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-CONTROL-001",
+        "REQ-POWER-001",
+        "REQ-CMD-001",
+        "REQ-BATCH-001",
+        "REQ-BATCH-002"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007",
+        "COND-008"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 게이트웨이 통신이 이어져 있다.",
+        "시험 대상은 1번 장비(IDU-00)와 2번 장비(IDU-01) 두 대이며, 두 대 모두 잠김과 오류가 없다.",
+        "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다.",
+        "'회의실' 그룹이 목록에 보이고, 그룹에 든 장비는 1번 장비와 2번 장비이다.",
+        "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다.",
+        "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다.",
+        "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+        "두 대를 고른 상태에서 제어 패널의 난방을 누르고 설정 온도를 26°C로 맞춘다. 적용 버튼은 누르지 않는다.",
+        "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다."
+      ],
+      "steps": [
+        "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "일괄 켜기를 누른 뒤 1.7초 안에 1번 장비(IDU-00) 카드의 전원 표시가 운전으로 바뀐다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "일괄 켜기를 누른 뒤 1.7초 안에 1번 장비(IDU-00)의 내부 status가 OPERATION으로 바뀐다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 status"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "일괄 켜기를 누른 뒤 1.7초 안에 2번 장비(IDU-01) 카드의 전원 표시가 운전으로 바뀐다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "2번 장비(IDU-01) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "일괄 켜기를 누른 뒤 1.7초 안에 2번 장비(IDU-01)의 내부 status가 OPERATION으로 바뀐다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "2번 장비(IDU-01)의 내부 status"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "일괄 켜기 처리가 끝난 뒤 제어 패널의 전원 표시는 고른 두 대의 실제 상태인 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "제어 패널의 전원 표시"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00) 카드의 모드 표시는 냉방으로 남아 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 모드 표시"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00)의 내부 mode는 COOL로 남아 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 mode"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C로 남아 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00)의 내부 setTemp는 24로 남아 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01) 카드의 모드 표시는 냉방으로 남아 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "2번 장비(IDU-01) 카드의 모드 표시"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01)의 내부 mode는 COOL로 남아 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "2번 장비(IDU-01)의 내부 mode"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C로 남아 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "2번 장비(IDU-01) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-013",
+          "statement": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01)의 내부 setTemp는 24로 남아 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "2번 장비(IDU-01)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-014",
+          "statement": "1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시는 일괄 켜기를 누르기 직전과 같다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시"
+        },
+        {
+          "result_id": "ER-015",
+          "statement": "1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태는 일괄 켜기를 누르기 직전과 같다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+          "observation_target": "1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "TARGET_DEVICE_ACCURACY",
+        "MULTI_DEVICE_CONTROL",
+        "NON_TARGET_STATE_PRESERVATION",
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-GRP-005"
+      ],
+      "independent_execution": true,
+      "independence_reason": "그룹, 두 대의 시작 상태, 적용하지 않은 패널 값을 이 시험 안에서 직접 만들고 확인하며, 끝나면 준비 전 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "전원 변경과 모드·설정 온도 유지, 다른 14대의 유지를 같은 조작 뒤 화면과 내부값에서 각각 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 1번 장비(IDU-00) 카드의 전원 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비(IDU-00)의 내부 status를 준비 전 기록값과 비교한다.",
+        "복원 후 2번 장비(IDU-01) 카드의 전원 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 2번 장비(IDU-01)의 내부 status를 준비 전 기록값과 비교한다.",
+        "복원 후 제어 패널의 전원 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비(IDU-00) 카드의 모드 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비(IDU-00)의 내부 mode를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비(IDU-00)의 내부 setTemp를 준비 전 기록값과 비교한다.",
+        "복원 후 2번 장비(IDU-01) 카드의 모드 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 2번 장비(IDU-01)의 내부 mode를 준비 전 기록값과 비교한다.",
+        "복원 후 2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 2번 장비(IDU-01)의 내부 setTemp를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시를 준비 전 기록값과 비교한다.",
+        "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태를 준비 전 기록값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 1번 장비(IDU-00) 카드의 전원 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 1번 장비(IDU-00) 카드의 전원 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비(IDU-00)의 내부 status를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 1번 장비(IDU-00)의 내부 status를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 2번 장비(IDU-01) 카드의 전원 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 2번 장비(IDU-01) 카드의 전원 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 2번 장비(IDU-01)의 내부 status를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 2번 장비(IDU-01)의 내부 status를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 전원 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 제어 패널의 전원 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비(IDU-00) 카드의 모드 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 1번 장비(IDU-00) 카드의 모드 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비(IDU-00)의 내부 mode를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 1번 장비(IDU-00)의 내부 mode를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비(IDU-00)의 내부 setTemp를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 1번 장비(IDU-00)의 내부 setTemp를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 2번 장비(IDU-01) 카드의 모드 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 2번 장비(IDU-01) 카드의 모드 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 2번 장비(IDU-01)의 내부 mode를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 2번 장비(IDU-01)의 내부 mode를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 2번 장비(IDU-01)의 내부 setTemp를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-013"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-013",
+                "source_excerpt": "복원 후 2번 장비(IDU-01)의 내부 setTemp를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-014"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-014",
+                "source_excerpt": "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태를 준비 전 기록값과 비교한다.",
+            "result_ids": [
+              "ER-015"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-015",
+                "source_excerpt": "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태를 준비 전 기록값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "그룹 만들기, 장비 고르기, 패널 조작, 일괄 켜기와 필요한 화면·내부값 관찰이 모두 새 기능 연결표에 있다. 단, 1.7초 안에 바뀌었는지의 시간 측정은 연결표에 없어 최종 확인 사항으로 남긴다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다.",
+            "target": "group.member.check:1"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다.",
+            "target": "group.member.check:2"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "회의실",
+            "source_text": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다.",
+            "target": "group.name"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다.",
+            "target": "group.save"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다.",
+            "target": "selection.multiple"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다.",
+            "target": "selection.include:1"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다.",
+            "target": "selection.include:2"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "HEAT",
+            "source_text": "두 대를 고른 상태에서 제어 패널의 난방을 누르고 설정 온도를 26°C로 맞춘다. 적용 버튼은 누르지 않는다.",
+            "target": "mode.heat"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 26,
+            "source_text": "두 대를 고른 상태에서 제어 패널의 난방을 누르고 설정 온도를 26°C로 맞춘다. 적용 버튼은 누르지 않는다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다.",
+            "target": "bulk.on:G:회의실"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "card.status:1"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "device.status:1"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "card.status:2"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "device.status:2"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "panel.status"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "COOL",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "card.mode:1"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "COOL",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "device.mode:1"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "COOL",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "card.mode:2"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "COOL",
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "device.mode:2"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "card.setTemp:2"
+          },
+          {
+            "result_id": "ER-013",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "device.setTemp:2"
+          },
+          {
+            "result_id": "ER-014",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "cards.unchanged_except:1,2"
+          },
+          {
+            "result_id": "ER-015",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-016",
+            "target": "devices.unchanged_except:1,2"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "시험 대상은 1번 장비(IDU-00)와 2번 장비(IDU-01) 두 대이며, 두 대 모두 잠김과 오류가 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 대상은 1번 장비(IDU-00)와 2번 장비(IDU-01) 두 대이며, 두 대 모두 잠김과 오류가 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "시험 대상은 1번 장비(IDU-00)와 2번 장비(IDU-01) 두 대이며, 두 대 모두 잠김과 오류가 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:2"
+          },
+          {
+            "source_text": "시험 대상은 1번 장비(IDU-00)와 2번 장비(IDU-01) 두 대이며, 두 대 모두 잠김과 오류가 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "'회의실' 그룹이 목록에 보이고, 그룹에 든 장비는 1번 장비와 2번 장비이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": true,
+            "observation_target": "group.listed:회의실"
+          },
+          {
+            "source_text": "'회의실' 그룹이 목록에 보이고, 그룹에 든 장비는 1번 장비와 2번 장비이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "1,2",
+            "observation_target": "group.members:회의실"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:1"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "card.mode:1"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:2"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "card.mode:2"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:2"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:2"
+          },
+          {
+            "source_text": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:2"
+          },
+          {
+            "source_text": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "HEAT",
+            "observation_target": "panel.mode"
+          },
+          {
+            "source_text": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 26,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": true,
+            "observation_target": "card.selected:1"
+          },
+          {
+            "source_text": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:2"
+          },
+          {
+            "source_text": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": true,
+            "observation_target": "card.selected:2"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "후보 1건으로, 난방·26°C를 눌러만 둔 상태에서 '회의실' 일괄 켜기를 눌렀을 때 두 대의 전원이 운전으로 바뀌고 냉방·24°C는 남으며 다른 14대는 바뀌지 않는지를 화면과 내부값에서 확인합니다. 1.7초 안에 바뀌었는지의 시간 측정은 자동 확인에 들어 있지 않습니다.",
+  "coverage_notes": [
+    "요청이 장비 번호를 정하지 않아 1번 장비(IDU-00)와 2번 장비(IDU-01)를 골랐습니다. 두 대가 시작할 때 잠김·오류이거나 이미 다른 그룹에 들어 있으면 준비 확인에서 멈추므로 다른 두 대로 바꿔야 합니다.",
+    "모드와 온도를 보내지 않는다는 조건은 장비의 카드 표시와 내부값이 바뀌지 않는 것으로 확인합니다. 전송 내용 자체를 읽는 관찰 수단은 연결표에 없습니다.",
+    "COND-005는 배경으로만 참고했습니다. 권한·잠금·오류·처리 중·일부 실패 규칙은 이 후보에서 시험하지 않습니다.",
+    "COND-008 가운데 '처리 중' 표시가 나타났다 사라지는 부분은 잠깐 보이는 상태라 확인하지 않고, 처리 뒤의 값만 확인합니다.",
+    "두 대의 풍량과 잠금은 요청이 눌러 둔 값이나 확인할 값으로 적지 않아 기대 결과에 넣지 않았습니다.",
+    "기존 TC는 선택하지 않았습니다. TC-MODE-001은 단일 장비에 난방을 실제로 적용하는 시험이고, TC-V2-001과 TC-V2-002는 단일 장비 풍량 시험입니다. TC-MODE-002, TC-MODE-003, TC-TEMP-001은 패널 입력만 다루며, TC-LOCK-001과 TC-ERR-001은 제외 범위인 잠김·오류 장비를 다룹니다. 그룹 일괄 켜기를 확인하는 기존 TC는 없습니다."
+  ],
+  "제외_범위": [
+    "그룹 만들기와 지우기",
+    "서버 모드",
+    "잠긴 장비와 오류 장비",
+    "그룹 일괄 끄기의 전송 항목(요청은 일괄 켜기만 변경 대상으로 명시함)"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "두 대가 1.7초 안에 운전으로 바뀌었는지는 사람이 실행 기록의 시각으로 확인해야 합니다. 자동 확인은 명령이 끝난 뒤의 값과 그 값이 1.7초 동안 유지되는지를 보며, 바뀌는 데 걸린 시간은 따로 재지 않습니다.",
+    "일괄 켜기 뒤 제어 패널에 눌러 둔 난방, 26°C가 남아야 하는지, 장비의 실제 값인 냉방, 24°C로 돌아와야 하는지는 요청에 없습니다. 이 후보는 패널의 모드와 온도를 판정하지 않으니 원하는 동작을 확인해 주세요."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-GRP-005",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-005"
+      ],
+      "current_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다.",
+      "proposed_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다.",
+      "reason": "현재 인수 기준에는 일괄 켜기가 무엇을 보내는지가 없습니다. 기존 규칙은 그대로 두고 요청한 전송 항목 기준을 더합니다. 일괄 끄기의 전송 항목은 요청에 없어 정하지 않았습니다."
+    }
+  ]
+}

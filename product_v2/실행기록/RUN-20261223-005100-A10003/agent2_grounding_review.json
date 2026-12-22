@@ -1,0 +1,496 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "29cfc464f70f81767ad032be4b44926ad686d6c64fad54b8e8c9d64b9dc74dea",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-AUTH-001/acceptance",
+          "SRS/REQ-GRP-008/acceptance",
+          "PRODUCT_INTERFACE/0/timing",
+          "PRODUCT_INTERFACE/0/unchanged_reference"
+        ],
+        "reason": "세 조건의 권한·방법·경로·본문이 요청과 같다. ACT-006~010은 VIEWER로 장비 1에 PATCH setTemp 99, ACT-011~015는 장비 99에 같은 요청, ACT-016~020은 GET 조회이다. 응답은 각 보내기 직후 403·FORBIDDEN(ER-001·002, ER-008·009)과 200(ER-012)으로 판정하고, 장비 1의 값 유지는 같은 조작 뒤 패널·카드·내부값(ER-003~005)으로 확인한다. ER-006·007·010·011은 '장비 값은 바뀌지 않습니다'를 넓게 본 추가 관찰이라 반려 사유가 아니다. 참고: ER-006·010은 카드 표시 전체를 비교하는데 SRS는 현재 온도가 바뀔 수 있다고 하므로, 이 두 결과만 실패하면 현재 온도 변화 때문인지 먼저 가려야 한다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "요약한 범위가 TC-CAND-001의 실제 설계와 맞는다. 장비 1 쓰기는 ER-001·002, 장비 99 쓰기는 ER-008·009, 값 유지는 ER-003~007·010·011, 조회 200은 ER-012에 연결된다. 실행 전이라고 밝혀 완료를 주장하지 않는다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 범위 밖 항목과 같다. TC에도 서버 모드 인증을 다루는 조작이나 기대결과가 없다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 범위 밖 항목과 같다. TC는 상태 번호와 오류 코드만 판정하고 message 문구는 판정하지 않는다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "PRODUCT_INTERFACE/0/operations/5/meaning"
+        ],
+        "reason": "요청의 판정 대상은 API 쓰기 요청이고 api.role은 그 요청을 보낼 때 쓰는 권한이므로 VIEWER를 고르는 해석은 타당하며, 해석한 사실과 다루지 않는 범위를 밝혔다. 다만 이 입력에는 이 TC가 쓰는 연결 항목만 있어, 화면 권한을 바꾸는 조작이 전체 연결표에 없다는 부분은 여기서 확인할 수 없다. 이 부분은 시험 판정에 영향을 주지 않는다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-GRP-008/acceptance"
+        ],
+        "reason": "요청은 조회 요청이 200이라고만 하고 경로를 정하지 않았다. GET /api/status는 SRS에 적힌 조회 경로이며 ACT-017·018과 ER-012가 이 경로를 쓴다. 다른 조회 경로를 확인하지 않는다는 한계도 사실대로 적었다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-API-002/acceptance",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/reason"
+        ],
+        "reason": "인수 기준의 순서는 권한·통신 끊김·처리 중·고장·잠김이고 틀린 값과 없는 장비는 적혀 있지 않으며, 13절 표 본문도 입력에 없다. 두 경우의 403 FORBIDDEN은 요청의 인수 조건에 직접 적혀 있어 설명이 맞다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/2",
+          "PRODUCT_INTERFACE/0/timing",
+          "PRODUCT_INTERFACE/0/unchanged_reference",
+          "PRODUCT_INTERFACE/0/restoration/capture_timing",
+          "PRODUCT_INTERFACE/0/restoration/comparison_timing",
+          "PRODUCT_INTERFACE/0/restoration/behavior"
+        ],
+        "reason": "준비(ACT-001~005)에서 장비 1을 고르고 COOL·24°C를 적용한 뒤 통신·오류·잠금·선택·모드·온도를 확인한다. 시험은 조건마다 권한·방법·경로·본문을 새로 정해 보내고 그 직후에 판정한다. 거부될 쓰기와 조회뿐이라 중간 초기화가 없어도 요청 순서와 어긋나지 않으며, 조건 1이 값을 바꾸면 조건 2의 값 유지도 함께 실패할 수 있다. 복원은 준비 전에 기록한 저장 상태로 되돌리고(ACT-021) ER 관찰값과 장비 전체를 비교하도록 연결됐다. 이는 계획이며 실제 복원 성공의 증거는 아니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/after_value",
+          "SRS/REQ-AUTH-001/acceptance",
+          "SRS/REQ-TEMP-001/statement"
+        ],
+        "reason": "TC-CAND-001의 ACT-006~010이 VIEWER로 PATCH /api/devices/1에 setTemp 99를 보내고, 같은 보내기(ACT-010) 뒤 ER-001이 403, ER-002가 FORBIDDEN을 확인한다. 99는 허용 범위 16~30°C 밖이라 값 오류가 겹친 상황이 맞다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "ACT-011~015가 VIEWER로 PATCH /api/devices/99에 같은 본문을 보내고, ACT-015 뒤 ER-008이 403, ER-009가 FORBIDDEN을 확인한다. 참고: 조건 1의 답도 403 FORBIDDEN이라 화면에 남은 이전 답과 값이 같다. 늦게 바뀐 답은 1.7초 유지 관찰로 잡히지만, 요청이 아예 보내지지 않은 경우는 이 두 결과만으로 구별되지 않으므로 실행 기록에서 전송 여부를 함께 보는 것이 좋다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/description",
+          "PRODUCT_INTERFACE/0/timing",
+          "PRODUCT_INTERFACE/0/unchanged_reference"
+        ],
+        "reason": "장비 1 요청(ACT-010) 뒤 ER-003 패널, ER-004 카드, ER-005 내부 setTemp가 요청 전과 같은 24인지 보고, ER-006·007이 장비 1의 카드 표시와 내부 전원·모드·온도·풍량·잠금을 비교한다. 장비 99 요청(ACT-015) 뒤에는 ER-010·011이 실제 장비들의 유지를 본다. 기대결과에 1.7초 뒤 시점이 적혀 있고, 실행 설명도 상태를 바꾸는 TC에서 1.7초 동안 유지되는지 본다. 이 TC는 준비에서 상태를 바꾸고 state_effect가 BLOCKED_CHANGE이므로 이 관찰이 적용되는 것으로 읽었다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-GRP-008/acceptance"
+        ],
+        "reason": "ACT-016~020이 VIEWER로 본문 없이 GET /api/status를 보내고 ACT-020 뒤 ER-012가 200을 확인한다. 직전 답은 403이라 이전 답과 구별된다. 요청이 경로를 정하지 않아 대표 경로 한 개로 확인하는 범위이다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-API-002/acceptance",
+          "REQUEST/reason",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "SRS 인수 기준의 오류 형식과 권한 우선 순서를 그대로 옮긴 보조 근거이다. ER-002·009가 두 쓰기 요청의 error.code를 FORBIDDEN으로 확인해 권한 우선 부분에 연결된다. message 문구는 요청의 범위 밖이고, 통신 끊김·처리 중·고장·잠김 사이의 순서는 요청한 사례가 아니어서 시험하지 않아도 누락이 아니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "SRS의 VIEWER API 쓰기 차단(403)과 같다. VIEWER로 보낸 두 PATCH 요청(ACT-010, ACT-015) 뒤 ER-001과 ER-008이 403을 확인한다. 그룹·예약 쓰기는 요청의 사례가 아니어서 필수로 넓히지 않는다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-008/acceptance",
+            "quote": "현황판 수 = 장비 상태로 센 수(화면 갱신 뒤), 그룹마다 + 그룹 밖 = 전체. 통신이 끊긴 동안은 고장 장비도 '통신 불가'로 셈(에러 0). 상태별 고르기와 API 상태 수(GET /api/status)도 같음. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "세 조건의 권한·방법·경로·본문이 요청과 같다. ACT-006~010은 VIEWER로 장비 1에 PATCH setTemp 99, ACT-011~015는 장비 99에 같은 요청, ACT-016~020은 GET 조회이다. 응답은 각 보내기 직후 403·FORBIDDEN(ER-001·002, ER-008·009)과 200(ER-012)으로 판정하고, 장비 1의 값 유지는 같은 조작 뒤 패널·카드·내부값(ER-003~005)으로 확인한다. ER-006·007·010·011은 '장비 값은 바뀌지 않습니다'를 넓게 본 추가 관찰이라 반려 사유가 아니다. 참고: ER-006·010은 카드 표시 전체를 비교하는데 SRS는 현재 온도가 바뀔 수 있다고 하므로, 이 두 결과만 실패하면 현재 온도 변화 때문인지 먼저 가려야 한다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          }
+        ],
+        "reason": "요약한 범위가 TC-CAND-001의 실제 설계와 맞는다. 장비 1 쓰기는 ER-001·002, 장비 99 쓰기는 ER-008·009, 값 유지는 ER-003~007·010·011, 조회 200은 ER-012에 연결된다. 실행 전이라고 밝혀 완료를 주장하지 않는다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드의 인증"
+          }
+        ],
+        "reason": "요청의 범위 밖 항목과 같다. TC에도 서버 모드 인증을 다루는 조작이나 기대결과가 없다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "응답 글의 문구"
+          }
+        ],
+        "reason": "요청의 범위 밖 항목과 같다. TC는 상태 번호와 오류 코드만 판정하고 message 문구는 판정하지 않는다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/operations/5/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          }
+        ],
+        "reason": "요청의 판정 대상은 API 쓰기 요청이고 api.role은 그 요청을 보낼 때 쓰는 권한이므로 VIEWER를 고르는 해석은 타당하며, 해석한 사실과 다루지 않는 범위를 밝혔다. 다만 이 입력에는 이 TC가 쓰는 연결 항목만 있어, 화면 권한을 바꾸는 조작이 전체 연결표에 없다는 부분은 여기서 확인할 수 없다. 이 부분은 시험 판정에 영향을 주지 않는다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-008/acceptance",
+            "quote": "현황판 수 = 장비 상태로 센 수(화면 갱신 뒤), 그룹마다 + 그룹 밖 = 전체. 통신이 끊긴 동안은 고장 장비도 '통신 불가'로 셈(에러 0). 상태별 고르기와 API 상태 수(GET /api/status)도 같음. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "요청은 조회 요청이 200이라고만 하고 경로를 정하지 않았다. GET /api/status는 SRS에 적힌 조회 경로이며 ACT-017·018과 ER-012가 이 경로를 쓴다. 다른 조회 경로를 확인하지 않는다는 한계도 사실대로 적었다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "요구사항 13절은 권한 오류를 다른 오류보다 먼저 알리라고 정합니다."
+          }
+        ],
+        "reason": "인수 기준의 순서는 권한·통신 끊김·처리 중·고장·잠김이고 틀린 값과 없는 장비는 적혀 있지 않으며, 13절 표 본문도 입력에 없다. 두 경우의 403 FORBIDDEN은 요청의 인수 조건에 직접 적혀 있어 설명이 맞다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비(ACT-001~005)에서 장비 1을 고르고 COOL·24°C를 적용한 뒤 통신·오류·잠금·선택·모드·온도를 확인한다. 시험은 조건마다 권한·방법·경로·본문을 새로 정해 보내고 그 직후에 판정한다. 거부될 쓰기와 조회뿐이라 중간 초기화가 없어도 요청 순서와 어긋나지 않으며, 조건 1이 값을 바꾸면 조건 2의 값 유지도 함께 실패할 수 있다. 복원은 준비 전에 기록한 저장 상태로 되돌리고(ACT-021) ER 관찰값과 장비 전체를 비교하도록 연결됐다. 이는 계획이며 실제 복원 성공의 증거는 아니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          }
+        ],
+        "reason": "TC-CAND-001의 ACT-006~010이 VIEWER로 PATCH /api/devices/1에 setTemp 99를 보내고, 같은 보내기(ACT-010) 뒤 ER-001이 403, ER-002가 FORBIDDEN을 확인한다. 99는 허용 범위 16~30°C 밖이라 값 오류가 겹친 상황이 맞다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "ACT-011~015가 VIEWER로 PATCH /api/devices/99에 같은 본문을 보내고, ACT-015 뒤 ER-008이 403, ER-009가 FORBIDDEN을 확인한다. 참고: 조건 1의 답도 403 FORBIDDEN이라 화면에 남은 이전 답과 값이 같다. 늦게 바뀐 답은 1.7초 유지 관찰로 잡히지만, 요청이 아예 보내지지 않은 경우는 이 두 결과만으로 구별되지 않으므로 실행 기록에서 전송 여부를 함께 보는 것이 좋다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "장비 1 요청(ACT-010) 뒤 ER-003 패널, ER-004 카드, ER-005 내부 setTemp가 요청 전과 같은 24인지 보고, ER-006·007이 장비 1의 카드 표시와 내부 전원·모드·온도·풍량·잠금을 비교한다. 장비 99 요청(ACT-015) 뒤에는 ER-010·011이 실제 장비들의 유지를 본다. 기대결과에 1.7초 뒤 시점이 적혀 있고, 실행 설명도 상태를 바꾸는 TC에서 1.7초 동안 유지되는지 본다. 이 TC는 준비에서 상태를 바꾸고 state_effect가 BLOCKED_CHANGE이므로 이 관찰이 적용되는 것으로 읽었다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-008/acceptance",
+            "quote": "현황판 수 = 장비 상태로 센 수(화면 갱신 뒤), 그룹마다 + 그룹 밖 = 전체. 통신이 끊긴 동안은 고장 장비도 '통신 불가'로 셈(에러 0). 상태별 고르기와 API 상태 수(GET /api/status)도 같음. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "ACT-016~020이 VIEWER로 본문 없이 GET /api/status를 보내고 ACT-020 뒤 ER-012가 200을 확인한다. 직전 답은 403이라 이전 답과 구별된다. 요청이 경로를 정하지 않아 대표 경로 한 개로 확인하는 범위이다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "요구사항 13절은 권한 오류를 다른 오류보다 먼저 알리라고 정합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "응답 글의 문구"
+          }
+        ],
+        "reason": "SRS 인수 기준의 오류 형식과 권한 우선 순서를 그대로 옮긴 보조 근거이다. ER-002·009가 두 쓰기 요청의 error.code를 FORBIDDEN으로 확인해 권한 우선 부분에 연결된다. message 문구는 요청의 범위 밖이고, 통신 끊김·처리 중·고장·잠김 사이의 순서는 요청한 사례가 아니어서 시험하지 않아도 누락이 아니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          }
+        ],
+        "reason": "SRS의 VIEWER API 쓰기 차단(403)과 같다. VIEWER로 보낸 두 PATCH 요청(ACT-010, ACT-015) 뒤 ER-001과 ER-008이 403을 확인한다. 그룹·예약 쓰기는 요청의 사례가 아니어서 필수로 넓히지 않는다."
+      }
+    ]
+  }
+}

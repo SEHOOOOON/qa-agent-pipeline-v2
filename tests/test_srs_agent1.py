@@ -1208,6 +1208,25 @@ def test_agent1_sees_confirmed_rules_with_a_guard_against_contradicting_them():
     assert "세 곳" in fan_rule
 
 
+def test_agent1_reviewer_sees_the_rules_the_author_can_cite():
+    """2026-12-23 fan run on the v2 screen: the analysis cited F-1, the reviewer could not find it."""
+    from qa_pipeline_contracts import QA_AGENT1_RULES_NOTE, QA_CONFIRMED_RULES
+    payload = pipeline.build_grounding_input("AGENT1", cp1_request(), cp1_requirements(), cp1_valid_analysis())
+    rules = [item["text"] for item in payload["source_documents"] if item["source_id"] == "CONFIRMED_RULES"]
+    assert rules == [QA_AGENT1_RULES_NOTE + "\n" + QA_CONFIRMED_RULES]
+
+
+def test_cp1_names_the_value_missing_from_the_quoted_source():
+    """2026-12-23: 3 of 10 analyses added a true value ("2대") absent from that condition's own quote."""
+    analysis = cp1_valid_analysis()
+    first = analysis.confirmed_conditions[0]
+    extra = first.model_copy(update={"statement": first.statement + " 장비 977대"})
+    changed = analysis.model_copy(update={"confirmed_conditions": [extra, *analysis.confirmed_conditions[1:]]})
+    check = cp1_check(pipeline.evaluate_checkpoint1(cp1_request(), changed, cp1_requirements()), "CP1-007")
+    assert check.status == CheckStatus.FAIL
+    assert first.condition_id + ": " in check.message and "없는 값: 977" in check.message
+
+
 def test_agent1_analysis_must_be_korean():
     """2026-10-25: CP1-LANG. User questions and analysis are read by people."""
     request, analysis = cp1_request(), cp1_valid_analysis()

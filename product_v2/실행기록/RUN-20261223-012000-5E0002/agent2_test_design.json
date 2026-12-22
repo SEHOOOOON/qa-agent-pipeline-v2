@@ -1,0 +1,498 @@
+{
+  "request_id": "DRAFT-V2-API-POWER",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "보기 전용 권한의 켜기 API 요청 거부와 정지한 장비 1의 값 유지",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002"
+      ],
+      "control_path": "NOT_APPLICABLE",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 전원을 정지로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 정지를 장비 1에 적용한다.",
+        "시험 시작 전 장비 1이 골라져 있고, 장비 1의 제어 패널 전원 표시·카드 전원 표시·내부 status는 모두 정지(STOP)이다."
+      ],
+      "steps": [
+        "API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+        "API 화면에서 보낼 방법을 PATCH로 고른다.",
+        "API 화면에서 보낼 경로에 /api/devices/1을 적는다.",
+        "API 화면에서 보낼 본문에 {\"status\": \"OPERATION\"}을 적는다.",
+        "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "보기 전용 권한으로 정지한 장비 1에 켜기를 보낸 답의 상태 번호는 403이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 상태 번호"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "보기 전용 권한으로 정지한 장비 1에 켜기를 보낸 답의 오류 코드는 FORBIDDEN이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 제어 패널의 전원 표시는 요청 전과 같은 정지이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "장비 1을 고른 제어 패널의 전원 표시"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 전원 표시는 요청 전과 같은 정지이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "장비 1 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 status는 요청 전과 같은 STOP이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "장비 1의 내부 status"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 표시는 요청 전과 같다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "장비 1 카드의 표시 전체(장비 2~16은 비교에서 뺌)"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 전원·모드·설정 온도·풍량·잠금은 요청 전과 같다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+          "observation_target": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금(장비 2~16은 비교에서 뺌)"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "ACCESS_CONTROL"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-API-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 선택과 정지 상태를 직접 준비하고 확인한 뒤 시험하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "켜기가 거부된 뒤 장비 1이 정지 그대로인지 화면(제어 패널·카드)과 내부값에서 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+        "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+        "제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "장비 1 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "장비 1의 내부 status를 준비 전 관찰값과 비교한다.",
+        "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다.",
+        "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "장비 1 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "장비 1의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "권한·방법·경로·본문을 정해 보내는 조작과 답의 상태 번호·오류 코드, 장비 1의 화면·내부값 관찰, 저장 상태 복원이 모두 새 기능 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 장비 1의 전원을 정지로 선택한다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 정지를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "VIEWER",
+            "source_text": "API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "API 화면에서 보낼 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "API 화면에서 보낼 경로에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"status\": \"OPERATION\"}",
+            "source_text": "API 화면에서 보낼 본문에 {\"status\": \"OPERATION\"}을 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 403,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "api.status"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "FORBIDDEN",
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "api.error_code"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "panel.status"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "card.status:1"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "device.status:1"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "cards.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "devices.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 제어 패널 전원 표시·카드 전원 표시·내부 status는 모두 정지(STOP)이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 제어 패널 전원 표시·카드 전원 표시·내부 status는 모두 정지(STOP)이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "panel.status"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 제어 패널 전원 표시·카드 전원 표시·내부 status는 모두 정지(STOP)이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 제어 패널 전원 표시·카드 전원 표시·내부 status는 모두 정지(STOP)이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:1"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [
+    {
+      "tc_id": "TC-V2-003",
+      "source_condition_ids": [
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007"
+      ],
+      "selection_reason": "보기 전용 권한으로 장비 1에 setTemp 99를 보낸 답이 403 FORBIDDEN인지(COND-003), 1.7초 뒤 제어 패널·카드·내부 설정 온도가 요청 전과 같은지(COND-004), 없는 장비 99에 보낸 답이 403 FORBIDDEN인지(COND-005), 조회 요청의 답이 200인지(COND-006)를 모두 그대로 확인한다. COND-007은 틀린 값이나 없는 장비가 권한 문제와 겹친 요청에도 권한 거부로 답하는 부분만 확인한다. 응답 글의 문구나 서버 모드 인증은 검사하지 않아 이번 제외 범위와 충돌하지 않는다."
+    }
+  ],
+  "coverage_summary": "새 후보 1건은 보기 전용 권한으로 정지한 장비 1에 켜기를 보낸 답이 403 FORBIDDEN인지와, 1.7초가 지난 뒤에도 장비 1이 정지 그대로이고 다른 값도 바뀌지 않았는지를 제어 패널·카드·내부값으로 확인합니다. 유지 조건인 setTemp 99 거부, 없는 장비 99 거부, 조회 200은 기존 TC-V2-003을 다시 실행해 확인합니다.",
+  "coverage_notes": [
+    "개정 기준은 운전 상태를 바꾸는 요청 전체에 적용되지만, 이번 시험은 요청이 적은 정지한 장비 1의 켜기 한 가지만 확인합니다. 끄기 요청과 여러 대 명령은 이번에 시험하지 않습니다.",
+    "COND-007은 참고 기준입니다. TC-V2-003이 확인하는 것은 틀린 값·없는 장비와 겹쳐도 권한 거부로 답하는 부분뿐이며, 통신 끊김·처리 중·고장·잠김이 권한과 겹칠 때의 순서는 이번에 확인하지 않습니다.",
+    "TC-V2-003은 설정 온도 변경 요청과 조회만 다루고 켜기 요청은 보내지 않으므로 COND-001과 COND-002는 새 후보로 확인합니다. 보내는 값과 확인 대상이 달라 기존 TC를 고쳐 쓰지 않고 그대로 둡니다.",
+    "나머지 기존 TC(TC-MODE-001~003, TC-LOCK-001, TC-ERR-001, TC-TEMP-001, TC-V2-001, TC-V2-002, TC-V2-004)는 보기 전용 권한의 API 요청을 다루지 않아 선택하지 않았습니다."
+  ],
+  "제외_범위": [
+    "서버 모드의 인증",
+    "응답 글의 문구"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "REQ-API-002가 가리키는 13절 '오류 이름표' 표의 내용은 입력에 없었습니다. 403 FORBIDDEN은 변경 요청 원문을 근거로 했으므로, 개정안을 승인할 때 표의 글자와 같은지 확인해 주세요."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-API-002",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-007"
+      ],
+      "current_acceptance_criteria": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**",
+      "proposed_acceptance_criteria": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**",
+      "reason": "변경 요청에 따라 보기 전용 권한으로 운전 상태를 바꾸는 요청의 답(403 FORBIDDEN)과 장비 값 유지를 한 문장으로 추가했습니다. 오류 형식, 이름표, 거부 순서, 여러 대 명령의 기존 기준은 그대로 두었습니다."
+    }
+  ]
+}

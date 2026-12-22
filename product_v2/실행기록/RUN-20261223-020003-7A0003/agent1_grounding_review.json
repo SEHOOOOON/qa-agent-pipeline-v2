@@ -1,0 +1,880 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "00bf380c09768cb5ed8a32292f601c12bd07f463eb9d7514c8ced22f506632f0",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCK-001/statement",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "변경 전 차단 정책이 before_condition과 COND-002에 그대로 반영되었고, 변경 후에도 유지되는 확정 기대값이 아니라 비교 기준으로만 구분되어 있습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "일부 명령을 허용하려는 방향과 허용 관제점·조건 미정이 after_condition·정보 부족·질문에 모두 반영되었습니다. 임의로 허용 명령을 정하지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "새로 허용할 명령과 조건이 대상이라는 점, 기대결과 정보가 없다는 점, 기존 잠금 해제 재시험이 아니라는 점이 각각 정보 부족·질문·제외 범위에 반영되었습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "대상 장비, 현재 차단 정책, 일부 허용으로의 변경 방향, 명령·조건·기대결과 미정이 요청 원문과 일치합니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "SRS/REQ-LOCK-001/statement"
+        ],
+        "reason": "요청의 변경 전 값과 현재 SRS 문장과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값과 같으며 미정 상태를 그대로 유지합니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "허용할 명령, 허용 조건, 기대결과가 모두 미정이라 이번 요청의 대상에 대한 시험 조건을 확정할 수 없습니다. 기존 해제 동작의 재시험도 요청이 아니어서 따로 진행할 확정 범위가 없으므로 사용자 답변을 기다리는 판단이 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/description"
+        ],
+        "reason": "단일 장비 IDU-00과 변경 전 기준이라는 확정 사실만 담았고, 새 명령의 기대결과를 정하지 않는다는 한정도 원문과 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-LOCK-001/statement",
+          "SRS/REQ-LOCK-001/acceptance",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/after_value"
+        ],
+        "reason": "현재 SRS의 차단·상태 유지·차단 안내·API 423 기준을 정확히 옮겼고, 변경 후 차단이 남는 범위는 미정으로 구분했습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "SRS/REQ-LOCK-001/statement"
+        ],
+        "reason": "현재의 전면 차단 정책에 예외를 두려는 요청이므로 기존 기능 확인이 아니라 정책 변경인 MODIFIED가 맞습니다. 개정 내용이 미정이라는 설명도 원문과 일치합니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "SRS/REQ-POWER-001/statement",
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "전원은 허용 여부를 확인할 후보로만 언급되었고 전원 설정 기준 자체를 바꾸라는 내용은 없습니다. 확정된 영향이 없다는 잠정 분류이며 답변 후 재분류한다고 밝혔습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "SRS/REQ-MODE-001/statement",
+          "SRS/REQ-MODE-001/acceptance"
+        ],
+        "reason": "모드는 허용 여부를 확인할 후보로만 언급되었고 모드 선택 기준을 바꾸라는 내용은 없습니다. 답변 후 재분류한다는 한정이 있어 미정 사항을 확정하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "온도는 허용 여부를 확인할 후보로만 언급되었고 16~30°C 범위를 바꾸라는 내용은 없습니다. 답변 후 재분류한다는 한정도 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "풍량은 허용 여부를 확인할 후보로만 언급되었고 풍량 선택 기준을 바꾸라는 내용은 없습니다. 답변 후 재분류한다는 한정도 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCK-001/acceptance",
+          "SRS/REQ-API-002/statement",
+          "SRS/REQ-API-002/acceptance"
+        ],
+        "reason": "API가 화면과 같은 규칙을 따른다는 기준과 잠김 거부 기준은 SRS에 있고, 요청에는 API 적용 여부가 없습니다. 같은 규칙 원칙 때문에 예외가 확정되면 영향이 생길 수 있으나, 이 항목은 영향 없음을 확정하지 않고 답변 후 재분류로 남겼으며 질문에도 연결했습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-SCH-004/statement",
+          "SRS/REQ-SCH-004/acceptance"
+        ],
+        "reason": "잠긴 장비의 예약은 해제 예약을 제외하고 실행하지 않는다는 기준이 맞고, 요청에는 예약 적용 여부가 없습니다. 영향 없음을 확정하지 않고 답변 후 재분류로 남겼으며 질문에도 연결했습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/out_of_scope/0",
+          "SRS/REQ-GRP-005/statement",
+          "SRS/REQ-GRP-005/acceptance"
+        ],
+        "reason": "그룹 일괄 제어에 잠금 규칙이 걸리는 기준은 맞지만, 요청 대상은 단일 장비이고 다중 장비 제어는 명시적으로 제외되었습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청 설명에서 재시험 대상이 아니라고 밝힌 내용이므로 제외 범위 분류가 맞습니다."
+      },
+      {
+        "item_id": "information_gaps/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "요청이 확인이 필요하다고 명시한 내용이며 정보 부족 분류가 맞습니다."
+      },
+      {
+        "item_id": "information_gaps/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값에 미정이라고 명시된 내용입니다."
+      },
+      {
+        "item_id": "information_gaps/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description"
+        ],
+        "reason": "요청 설명에 기대결과를 정할 정보가 없다고 명시된 내용입니다."
+      },
+      {
+        "item_id": "user_questions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value"
+        ],
+        "reason": "요청이 미정으로 둔 허용 명령을 네 후보 그대로 묻습니다. 전원 끄기는 허용 범위를 묻는 예시일 뿐 기대값으로 정하지 않았습니다."
+      },
+      {
+        "item_id": "user_questions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "미정인 허용 조건을 직접 묻는 필요한 질문이며, 특정 조건을 사실로 정하지 않았습니다."
+      },
+      {
+        "item_id": "user_questions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "요청에 없는 기대결과를 묻고, 현재 SRS의 차단·상태 유지 기준이 허용하지 않은 명령에 남는지도 확인합니다. 답을 미리 정하지 않았습니다."
+      },
+      {
+        "item_id": "user_questions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "SRS/REQ-CONTROL-001/statement",
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "일부 명령만 허용하면 패널 대기값을 적용할 때 허용 항목과 차단 항목이 섞일 수 있으나 처리 기준이 요청에 없습니다. 기대결과를 정하는 데 필요한 확인 질문입니다."
+      },
+      {
+        "item_id": "user_questions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCK-001/acceptance",
+          "SRS/REQ-API-002/statement",
+          "SRS/REQ-API-002/acceptance",
+          "SRS/REQ-SCH-004/statement",
+          "SRS/REQ-SCH-004/acceptance"
+        ],
+        "reason": "현재 잠금 기준은 API와 예약에도 걸려 있지만 새 예외의 적용 경로는 요청에 명시되지 않았습니다. 범위를 임의로 넓히지 않고 확인하는 질문입니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "변경 전 차단 정책이 before_condition과 COND-002에 그대로 반영되었고, 변경 후에도 유지되는 확정 기대값이 아니라 비교 기준으로만 구분되어 있습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          }
+        ],
+        "reason": "일부 명령을 허용하려는 방향과 허용 관제점·조건 미정이 after_condition·정보 부족·질문에 모두 반영되었습니다. 임의로 허용 명령을 정하지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "기존 잠금 해제 기능의 변경"
+          }
+        ],
+        "reason": "새로 허용할 명령과 조건이 대상이라는 점, 기대결과 정보가 없다는 점, 기존 잠금 해제 재시험이 아니라는 점이 각각 정보 부족·질문·제외 범위에 반영되었습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          }
+        ],
+        "reason": "대상 장비, 현재 차단 정책, 일부 허용으로의 변경 방향, 명령·조건·기대결과 미정이 요청 원문과 일치합니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          }
+        ],
+        "reason": "요청의 변경 전 값과 현재 SRS 문장과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 같으며 미정 상태를 그대로 유지합니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          }
+        ],
+        "reason": "허용할 명령, 허용 조건, 기대결과가 모두 미정이라 이번 요청의 대상에 대한 시험 조건을 확정할 수 없습니다. 기존 해제 동작의 재시험도 요청이 아니어서 따로 진행할 확정 범위가 없으므로 사용자 답변을 기다리는 판단이 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          }
+        ],
+        "reason": "단일 장비 IDU-00과 변경 전 기준이라는 확정 사실만 담았고, 새 명령의 기대결과를 정하지 않는다는 한정도 원문과 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          }
+        ],
+        "reason": "현재 SRS의 차단·상태 유지·차단 안내·API 423 기준을 정확히 옮겼고, 변경 후 차단이 남는 범위는 미정으로 구분했습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          }
+        ],
+        "reason": "현재의 전면 차단 정책에 예외를 두려는 요청이므로 기존 기능 확인이 아니라 정책 변경인 MODIFIED가 맞습니다. 개정 내용이 미정이라는 설명도 원문과 일치합니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/statement",
+            "quote": "장비 전원을 OPERATION 또는 STOP으로 설정할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "전원은 허용 여부를 확인할 후보로만 언급되었고 전원 설정 기준 자체를 바꾸라는 내용은 없습니다. 확정된 영향이 없다는 잠정 분류이며 답변 후 재분류한다고 밝혔습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/statement",
+            "quote": "COOL·HEAT·FAN·DRY·AUTO 모드를 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "모드는 허용 여부를 확인할 후보로만 언급되었고 모드 선택 기준을 바꾸라는 내용은 없습니다. 답변 후 재분류한다는 한정이 있어 미정 사항을 확정하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "온도는 허용 여부를 확인할 후보로만 언급되었고 16~30°C 범위를 바꾸라는 내용은 없습니다. 답변 후 재분류한다는 한정도 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "풍량은 허용 여부를 확인할 후보로만 언급되었고 풍량 선택 기준을 바꾸라는 내용은 없습니다. 답변 후 재분류한다는 한정도 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "SRS/REQ-API-002/statement",
+            "quote": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          }
+        ],
+        "reason": "API가 화면과 같은 규칙을 따른다는 기준과 잠김 거부 기준은 SRS에 있고, 요청에는 API 적용 여부가 없습니다. 같은 규칙 원칙 때문에 예외가 확정되면 영향이 생길 수 있으나, 이 항목은 영향 없음을 확정하지 않고 답변 후 재분류로 남겼으며 질문에도 연결했습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-004/statement",
+            "quote": "잠김(해제 예약 제외)·오류·처리 중·응답 없음 장비와 통신이 끊긴 동안은 예약을 실행하지 않고 이력에 남겨야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-004/acceptance",
+            "quote": "그 장비 값 그대로, 이력에 '건너뜀'·'실행 못 함'. 잠긴 장비에 해제+다른 항목 예약 → 잠금만 풀림. 재부팅 중인 장비는 건너뛰지 않고 재부팅이 끝난 뒤 실행(끝났을 때 잠김·고장·통신 끊김이면 건너뜀, 알림에서는 적용으로 셈). **(3차 답 3)**"
+          }
+        ],
+        "reason": "잠긴 장비의 예약은 해제 예약을 제외하고 실행하지 않는다는 기준이 맞고, 요청에는 예약 적용 여부가 없습니다. 영향 없음을 확정하지 않고 답변 후 재분류로 남겼으며 질문에도 연결했습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/statement",
+            "quote": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다."
+          }
+        ],
+        "reason": "그룹 일괄 제어에 잠금 규칙이 걸리는 기준은 맞지만, 요청 대상은 단일 장비이고 다중 장비 제어는 명시적으로 제외되었습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "기존 잠금 해제 기능의 변경"
+          }
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "기존 잠금 해제 기능의 변경"
+          }
+        ],
+        "reason": "요청 설명에서 재시험 대상이 아니라고 밝힌 내용이므로 제외 범위 분류가 맞습니다."
+      },
+      {
+        "item_id": "information_gaps/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          }
+        ],
+        "reason": "요청이 확인이 필요하다고 명시한 내용이며 정보 부족 분류가 맞습니다."
+      },
+      {
+        "item_id": "information_gaps/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값에 미정이라고 명시된 내용입니다."
+      },
+      {
+        "item_id": "information_gaps/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          }
+        ],
+        "reason": "요청 설명에 기대결과를 정할 정보가 없다고 명시된 내용입니다."
+      },
+      {
+        "item_id": "user_questions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          }
+        ],
+        "reason": "요청이 미정으로 둔 허용 명령을 네 후보 그대로 묻습니다. 전원 끄기는 허용 범위를 묻는 예시일 뿐 기대값으로 정하지 않았습니다."
+      },
+      {
+        "item_id": "user_questions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          }
+        ],
+        "reason": "미정인 허용 조건을 직접 묻는 필요한 질문이며, 특정 조건을 사실로 정하지 않았습니다."
+      },
+      {
+        "item_id": "user_questions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영 편의를 위해 잠금 예외를 검토 중입니다. 이번 요청의 대상은 새로 허용할 명령과 조건이며 그에 대한 기대결과를 정할 정보는 아직 없습니다. 기존 잠금 해제 동작의 재시험을 요청하는 것은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "요청에 없는 기대결과를 묻고, 현재 SRS의 차단·상태 유지 기준이 허용하지 않은 명령에 남는지도 확인합니다. 답을 미리 정하지 않았습니다."
+      },
+      {
+        "item_id": "user_questions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "전원·모드·온도·풍량 중 어느 명령을 새로 허용할지와 그 조건은 확인이 필요합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/statement",
+            "quote": "제어 패널 대기값은 적용 후 허용 장비에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "일부 명령만 허용하면 패널 대기값을 적용할 때 허용 항목과 차단 항목이 섞일 수 있으나 처리 기준이 요청에 없습니다. 기대결과를 정하는 데 필요한 확인 질문입니다."
+      },
+      {
+        "item_id": "user_questions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠금 중에도 일부 중앙 관제 명령을 허용하는 방향으로 정책을 바꾸려 합니다. 허용할 관제점과 허용 조건은 아직 정해지지 않았습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "대상은 단일 장비 IDU-00의 중앙 관제이며 현재 잠금 정책을 변경 전 기준으로 사용합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "SRS/REQ-API-002/statement",
+            "quote": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          },
+          {
+            "source_id": "SRS/REQ-SCH-004/statement",
+            "quote": "잠김(해제 예약 제외)·오류·처리 중·응답 없음 장비와 통신이 끊긴 동안은 예약을 실행하지 않고 이력에 남겨야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-004/acceptance",
+            "quote": "그 장비 값 그대로, 이력에 '건너뜀'·'실행 못 함'. 잠긴 장비에 해제+다른 항목 예약 → 잠금만 풀림. 재부팅 중인 장비는 건너뛰지 않고 재부팅이 끝난 뒤 실행(끝났을 때 잠김·고장·통신 끊김이면 건너뜀, 알림에서는 적용으로 셈). **(3차 답 3)**"
+          }
+        ],
+        "reason": "현재 잠금 기준은 API와 예약에도 걸려 있지만 새 예외의 적용 경로는 요청에 명시되지 않았습니다. 범위를 임의로 넓히지 않고 확인하는 질문입니다."
+      }
+    ]
+  }
+}

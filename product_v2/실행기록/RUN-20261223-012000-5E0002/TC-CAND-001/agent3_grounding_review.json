@@ -1,0 +1,1127 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "2238efc8a5bdb3a829ba2c1defdb95e881c11dcf43acf11c204b4f5a970793d9",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/2/meaning"
+        ],
+        "reason": "통신 연결(true), 장비 1의 오류 코드 NONE, 장비 1의 잠금 false를 각각 실행 시 확인하므로 세 상태가 빠짐없이 검사됩니다. 대상 장비도 1로 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "REVIEW_RESPONSIBILITIES"
+        ],
+        "reason": "상태 확인 문장이 아니라 준비 조작 지시이며, ACT-001이 복수 선택 체크를 끄는 조작으로 구현합니다. 원문이 별도의 확인을 요구하지 않아 checks가 비어 있어도 누락이 아닙니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/3/meaning"
+        ],
+        "reason": "준비 조작 지시이며 ACT-002가 복수 선택을 끈 뒤 장비 1 카드를 누릅니다. 이미 골라진 카드가 빠지는 경우는 마지막 사전조건의 장비 1 선택 확인에서 드러납니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/meaning"
+        ],
+        "reason": "준비 조작 지시이며 ACT-003이 제어 패널의 정지를 누릅니다. 선택 결과는 마지막 사전조건의 패널 전원 STOP 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/6/meaning"
+        ],
+        "reason": "준비 조작 지시이며 ACT-004가 정지 선택 뒤에 적용을 누릅니다. 적용 결과는 마지막 사전조건의 카드·내부 전원 STOP 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/4/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/6/meaning"
+        ],
+        "reason": "장비 1의 선택(true), 패널 전원, 카드 전원, 내부 status(모두 STOP)를 서로 다른 관찰 위치에서 각각 확인하므로 원문의 네 상태가 모두 검사됩니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "EXECUTION_INTERFACE/verifications/0/meaning",
+          "APPROVED_TC/execution_spec/verifications/0/after_action_id"
+        ],
+        "reason": "보내기(ACT-009) 뒤 API 창의 마지막 답 상태 번호를 403과 비교합니다. 대상·값·시점이 기대결과와 같습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "EXECUTION_INTERFACE/verifications/1/meaning",
+          "APPROVED_TC/execution_spec/verifications/1/after_action_id"
+        ],
+        "reason": "보내기(ACT-009) 뒤 API 창의 마지막 답 오류 코드를 FORBIDDEN과 비교합니다. 대상·값·시점이 기대결과와 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "EXECUTION_INTERFACE/verifications/2/meaning",
+          "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/precondition_verifications/3/meaning"
+        ],
+        "reason": "보내기 뒤 제어 패널의 전원 표시를 STOP과 비교합니다. 장비 1이 골라져 있고 패널이 STOP인 것은 시험 전에 확인합니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/expected_results/3/observation_target",
+          "EXECUTION_INTERFACE/verifications/3/meaning",
+          "APPROVED_TC/execution_spec/verifications/3/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "보내기 뒤 장비 1 카드의 전원 표시를 STOP과 비교합니다. 패널이나 내부값으로 대신하지 않습니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "APPROVED_TC/expected_results/4/observation_target",
+          "EXECUTION_INTERFACE/verifications/4/meaning",
+          "APPROVED_TC/execution_spec/verifications/4/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "보내기 뒤 장비 1의 내부 전원을 STOP과 비교합니다. 화면값으로 대신하지 않고 내부값을 읽습니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "APPROVED_TC/expected_results/5/observation_target",
+          "EXECUTION_INTERFACE/verifications/5/meaning",
+          "APPROVED_TC/execution_spec/verifications/5/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "장비 2~16을 뺀 나머지, 곧 장비 1 카드의 표시가 첫 시험 조작 직전과 같은지 true로 비교합니다. 기준 시점과 대상이 기대결과와 같고 한 장비 카드의 불변이라는 한 사실입니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "APPROVED_TC/expected_results/6/observation_target",
+          "EXECUTION_INTERFACE/verifications/6/meaning",
+          "APPROVED_TC/execution_spec/verifications/6/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "장비 2~16을 뺀 나머지, 곧 장비 1의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지 true로 비교합니다. 원문의 다섯 항목을 모두 포함하며 한 장비 값 묶음의 불변이라는 한 사실입니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/0/selector",
+          "UI_INVENTORY/elements/0/action_hint"
+        ],
+        "reason": "관찰된 복수 선택 체크박스를 해제하는 조작으로, 준비 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "장비 1 카드의 본문 영역을 눌러 장비 1을 고르는 조작으로, 준비 원문의 대상과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "UI_INVENTORY/elements/2/selector",
+          "UI_INVENTORY/elements/2/text"
+        ],
+        "reason": "관찰된 패널의 정지 버튼을 누르는 조작으로, 준비 원문의 정지 선택과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "UI_INVENTORY/elements/3/selector",
+          "UI_INVENTORY/elements/3/text"
+        ],
+        "reason": "관찰된 적용 버튼을 정지 선택 뒤에 누르는 조작으로, 준비 원문의 순서와 대상이 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/5/selector",
+          "UI_INVENTORY/elements/5/text"
+        ],
+        "reason": "권한 선택 목록에서 관찰된 선택지 VIEWER를 고르며 원문의 값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "UI_INVENTORY/elements/6/text"
+        ],
+        "reason": "방법 선택 목록에서 관찰된 선택지 PATCH를 고르며 원문의 값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/7/selector",
+          "UI_INVENTORY/elements/7/action_hint"
+        ],
+        "reason": "경로 입력란에 원문과 같은 /api/devices/1을 적으며, 요청 대상이 장비 1과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "UI_INVENTORY/elements/8/selector",
+          "UI_INVENTORY/elements/8/action_hint"
+        ],
+        "reason": "본문 입력란에 원문과 같은 {\"status\": \"OPERATION\"}을 적으며, 켜기 요청 값을 그대로 보존합니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "EXECUTION_INTERFACE/operations/8/meaning",
+          "UI_INVENTORY/elements/9/selector",
+          "UI_INVENTORY/elements/9/text"
+        ],
+        "reason": "권한·방법·경로·본문을 정한 뒤 관찰된 보내기 버튼을 누르는 마지막 시험 조작으로, 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 실행기의 복원 기능에 연결되어 원문과 같습니다. 실제 복원 성공은 실행 때 확인할 일입니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "API 창의 마지막 답 상태 번호: ER-001과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "API 창의 마지막 답 오류 코드: ER-002과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "제어 패널의 전원 표시: ER-003과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+          "APPROVED_TC/expected_results/3/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "장비 1 카드의 전원 표시: ER-004과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4/source_text",
+          "APPROVED_TC/restoration/confirmations/4/comparisons/0/basis",
+          "APPROVED_TC/expected_results/4/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "장비 1의 내부 status: ER-005과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5/source_text",
+          "APPROVED_TC/restoration/confirmations/5/comparisons/0/basis",
+          "APPROVED_TC/expected_results/5/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "장비 1 카드의 표시 전체: ER-006과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6/source_text",
+          "APPROVED_TC/restoration/confirmations/6/comparisons/0/basis",
+          "APPROVED_TC/expected_results/6/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금: ER-007과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "게이트웨이 통신이 이어져 있는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "그 장비의 내부 오류 코드. 없으면 NONE."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/meaning",
+            "quote": "그 장비의 내부 잠금(true/false)"
+          }
+        ],
+        "reason": "통신 연결(true), 장비 1의 오류 코드 NONE, 장비 1의 잠금 false를 각각 실행 시 확인하므로 세 상태가 빠짐없이 검사됩니다. 대상 장비도 1로 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 끕니다."
+          },
+          {
+            "source_id": "REVIEW_RESPONSIBILITIES",
+            "quote": "Execution/review responsibilities for new runs:\nThe host checks IDs, allowed readers/actions, target identity, typed plan values and actual execution. Review requirement meaning, observation targets, missing checks and unjustified additions, not the host reader implementation again.\nFor INTERNAL_VALUE device-index paths, the host checks the observed index's id against target_device_id AND emits a runtime id guard before reading; an index path with this guard is not an unbound device read. This does not prove that the TC chose the correct semantic target.\nPreconditions may contain state facts, setup instructions and instructions to record original values. State facts require concrete runtime checks; setup instructions require corresponding actions and any stated post-setup checks. Pure recording instructions may use the host's listed automatic baseline captures. Capture or a setup action alone is not proof of a required initial state. Visibility does not prove a recorded value, mode, power or lock state. Do not invent a fixed initial value to represent a capture instruction. If the required target is not covered, reject; if unclear, request human review.\nAgent 2 expected-result prose can mention the triggering input and observation time. Review the actual expected output against the original request/SRS; do not treat a triggering input as the expected output. Unsupported expected values and missing observations still fail review.\n"
+          }
+        ],
+        "reason": "상태 확인 문장이 아니라 준비 조작 지시이며, ACT-001이 복수 선택 체크를 끄는 조작으로 구현합니다. 원문이 별도의 확인을 요구하지 않아 checks가 비어 있어도 누락이 아닙니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          }
+        ],
+        "reason": "준비 조작 지시이며 ACT-002가 복수 선택을 끈 뒤 장비 1 카드를 누릅니다. 이미 골라진 카드가 빠지는 경우는 마지막 사전조건의 장비 1 선택 확인에서 드러납니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 장비 1의 전원을 정지로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "status.stop"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 전원"
+          }
+        ],
+        "reason": "준비 조작 지시이며 ACT-003이 제어 패널의 정지를 누릅니다. 선택 결과는 마지막 사전조건의 패널 전원 STOP 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "준비 조작 지시이며 ACT-004가 정지 선택 뒤에 적용을 누릅니다. 적용 결과는 마지막 사전조건의 카드·내부 전원 STOP 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 제어 패널 전원 표시·카드 전원 표시·내부 status는 모두 정지(STOP)이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "장비 1의 선택(true), 패널 전원, 카드 전원, 내부 status(모두 STOP)를 서로 다른 관찰 위치에서 각각 확인하므로 원문의 네 상태가 모두 검사됩니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "보기 전용 권한으로 정지한 장비 1에 켜기를 보낸 답의 상태 번호는 403이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 상태 번호"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "API 창에 보이는 마지막 답의 상태 번호. 예: 403"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+            "quote": "ACT-009"
+          }
+        ],
+        "reason": "보내기(ACT-009) 뒤 API 창의 마지막 답 상태 번호를 403과 비교합니다. 대상·값·시점이 기대결과와 같습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "보기 전용 권한으로 정지한 장비 1에 켜기를 보낸 답의 오류 코드는 FORBIDDEN이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "API 창에 보이는 마지막 답의 오류 코드. 없으면 NONE."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+            "quote": "ACT-009"
+          }
+        ],
+        "reason": "보내기(ACT-009) 뒤 API 창의 마지막 답 오류 코드를 FORBIDDEN과 비교합니다. 대상·값·시점이 기대결과와 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 제어 패널의 전원 표시는 요청 전과 같은 정지이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "장비 1을 고른 제어 패널의 전원 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 전원"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          }
+        ],
+        "reason": "보내기 뒤 제어 패널의 전원 표시를 STOP과 비교합니다. 장비 1이 골라져 있고 패널이 STOP인 것은 시험 전에 확인합니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 전원 표시는 요청 전과 같은 정지이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/observation_target",
+            "quote": "장비 1 카드의 전원 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/after_action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "보내기 뒤 장비 1 카드의 전원 표시를 STOP과 비교합니다. 패널이나 내부값으로 대신하지 않습니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 status는 요청 전과 같은 STOP이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/observation_target",
+            "quote": "장비 1의 내부 status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/meaning",
+            "quote": "그 장비의 내부 전원"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/after_action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "보내기 뒤 장비 1의 내부 전원을 STOP과 비교합니다. 화면값으로 대신하지 않고 내부값을 읽습니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 표시는 요청 전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/observation_target",
+            "quote": "장비 1 카드의 표시 전체(장비 2~16은 비교에서 뺌)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비 카드의 표시가 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/after_action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "장비 2~16을 뺀 나머지, 곧 장비 1 카드의 표시가 첫 시험 조작 직전과 같은지 true로 비교합니다. 기준 시점과 대상이 기대결과와 같고 한 장비 카드의 불변이라는 한 사실입니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "장비 1에 대한 켜기 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 전원·모드·설정 온도·풍량·잠금은 요청 전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/observation_target",
+            "quote": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금(장비 2~16은 비교에서 뺌)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/after_action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "장비 2~16을 뺀 나머지, 곧 장비 1의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지 true로 비교합니다. 원문의 다섯 항목을 모두 포함하며 한 장비 값 묶음의 불변이라는 한 사실입니다. 거부 뒤 유지 시간은 실행기의 1.7초 유지 관찰로 다룹니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 끕니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/action_hint",
+            "quote": "CHECK_OR_UNCHECK"
+          }
+        ],
+        "reason": "관찰된 복수 선택 체크박스를 해제하는 조작으로, 준비 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "장비 1 카드의 본문 영역을 눌러 장비 1을 고르는 조작으로, 준비 원문의 대상과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 장비 1의 전원을 정지로 선택한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#det-power-off-btn"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/text",
+            "quote": "정지"
+          }
+        ],
+        "reason": "관찰된 패널의 정지 버튼을 누르는 조작으로, 준비 원문의 정지 선택과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/text",
+            "quote": "적용"
+          }
+        ],
+        "reason": "관찰된 적용 버튼을 정지 선택 뒤에 누르는 조작으로, 준비 원문의 순서와 대상이 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#v2-api-role"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/text",
+            "quote": "ADMIN\nVIEWER"
+          }
+        ],
+        "reason": "권한 선택 목록에서 관찰된 선택지 VIEWER를 고르며 원문의 값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "API 화면에서 보낼 방법을 PATCH로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "보낼 방법."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-api-method"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/text",
+            "quote": "GET\nPATCH\nPOST\nDELETE"
+          }
+        ],
+        "reason": "방법 선택 목록에서 관찰된 선택지 PATCH를 고르며 원문의 값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "API 화면에서 보낼 경로에 /api/devices/1을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "보낼 경로. 예: /api/devices/1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-api-path"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/action_hint",
+            "quote": "FILL"
+          }
+        ],
+        "reason": "경로 입력란에 원문과 같은 /api/devices/1을 적으며, 요청 대상이 장비 1과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "API 화면에서 보낼 본문에 {\"status\": \"OPERATION\"}을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-api-body"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/action_hint",
+            "quote": "FILL"
+          }
+        ],
+        "reason": "본문 입력란에 원문과 같은 {\"status\": \"OPERATION\"}을 적으며, 켜기 요청 값을 그대로 보존합니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "API 화면에서 보내기를 눌러 장비 1에 대한 켜기 요청을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "요청을 보냅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-api-send"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/text",
+            "quote": "보내기"
+          }
+        ],
+        "reason": "권한·방법·경로·본문을 정한 뒤 관찰된 보내기 버튼을 누르는 마지막 시험 조작으로, 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 실행기의 복원 기능에 연결되어 원문과 같습니다. 실제 복원 성공은 실행 때 확인할 일입니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 상태 번호"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "API 창의 마지막 답 상태 번호: ER-001과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "API 창의 마지막 답 오류 코드: ER-002과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "제어 패널의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "장비 1을 고른 제어 패널의 전원 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "제어 패널의 전원 표시: ER-003과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "장비 1 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/observation_target",
+            "quote": "장비 1 카드의 전원 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "장비 1 카드의 전원 표시: ER-004과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/source_text",
+            "quote": "장비 1의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/observation_target",
+            "quote": "장비 1의 내부 status"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "장비 1의 내부 status: ER-005과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/source_text",
+            "quote": "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/observation_target",
+            "quote": "장비 1 카드의 표시 전체(장비 2~16은 비교에서 뺌)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "장비 1 카드의 표시 전체: ER-006과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/source_text",
+            "quote": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/observation_target",
+            "quote": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금(장비 2~16은 비교에서 뺌)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금: ER-007과 같은 관찰 위치를 쓰고, 고정 초기값이 아니라 준비 전 관찰값과 복원 뒤에 비교합니다. 원문의 대상·기준과 같습니다."
+      }
+    ]
+  }
+}

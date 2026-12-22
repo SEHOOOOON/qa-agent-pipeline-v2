@@ -1,0 +1,833 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "ba29d401fbd42439fee272973fbf451d04e4915c2429d900f6c7eef2ffcfa86d",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_006",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/read_kind",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "저장된 예약 수를 내부값 schedule.count로 읽어 0과 비교하므로, 사전조건이 요구한 시작 상태를 실행 시 직접 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/read_kind",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning"
+        ],
+        "reason": "예약 창 목록의 예약 줄 수를 화면값 schedule.rows로 읽어 0과 비교합니다. 내부 예약 수 확인으로 대신하지 않고 화면 목록을 따로 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/0/expected_value",
+          "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "예약 추가(ACT-007) 직후 예약 창 목록에 '온도빈칸' 이름이 보이는지를 화면에서 읽어 true와 비교합니다. 대상·값·시점이 기대결과와 같고 한 가지 사실입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "예약 추가(ACT-007) 직후 '온도빈칸' 이름의 예약이 저장되어 있는지를 내부값으로 읽어 true와 비교합니다. 화면 목록 확인과 구분된 한 가지 사실입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "예약 추가(ACT-007) 직후 '온도빈칸' 예약에 저장된 설정 온도를 읽어 NONE과 비교합니다. 연결표에서 NONE은 정하지 않은 상태를 뜻하므로 기대결과와 맞습니다. 예약의 존재 자체는 ER-005가 따로 확인합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/operations/0/action_type",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/1/selector",
+          "UI_INVENTORY/elements/1/action_hint"
+        ],
+        "reason": "요일 값 1은 연결표(0=일 … 6=토)에서 월요일이고, 선택자는 관찰된 요일 체크박스 하나를 가리킵니다. '월'을 체크하는 절차와 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "APPROVED_TC/execution_spec/operations/1/action_type",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/1/value",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/2/selector",
+          "UI_INVENTORY/elements/2/action_hint"
+        ],
+        "reason": "관찰된 시각 입력 칸에 09:00을 적습니다. 절차의 칸과 값이 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "APPROVED_TC/execution_spec/operations/2/action_type",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "APPROVED_TC/execution_spec/operations/2/value",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "UI_INVENTORY/elements/3/selector",
+          "UI_INVENTORY/elements/3/action_hint"
+        ],
+        "reason": "관찰된 이름 입력 칸에 '온도빈칸'을 적습니다. 절차의 칸과 값이 같고, 이후 기대결과가 찾는 예약 이름과도 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "APPROVED_TC/execution_spec/operations/3/action_type",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "APPROVED_TC/execution_spec/operations/3/value",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "UI_INVENTORY/elements/4/selector",
+          "UI_INVENTORY/elements/4/action_hint",
+          "UI_INVENTORY/elements/4/text"
+        ],
+        "reason": "관찰된 대상 선택 칸에서 ALL을 고릅니다. 연결표에서 ALL은 전체이고 화면 선택지에도 '전체'가 있습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "APPROVED_TC/execution_spec/operations/4/action_type",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "APPROVED_TC/execution_spec/operations/4/value",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/5/selector",
+          "UI_INVENTORY/elements/5/action_hint",
+          "UI_INVENTORY/elements/5/text"
+        ],
+        "reason": "관찰된 예약 동작의 전원 선택 칸에서 OPERATION(운전)을 고릅니다. 절차의 '켜기'에 해당하고 화면 선택지에도 '켜기'가 있으며, '그대로'인 빈 값과 구분됩니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "APPROVED_TC/execution_spec/operations/5/action_type",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "UI_INVENTORY/elements/6/action_hint"
+        ],
+        "reason": "관찰된 설정 온도 입력 칸에 빈 글을 넣습니다. 연결표에서 빈 글은 칸을 비우는 조작이므로 절차와 같고, 다른 온도 값을 넣지 않습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/6",
+          "APPROVED_TC/execution_spec/operations/6/action_type",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/7/selector",
+          "UI_INVENTORY/elements/7/action_hint",
+          "UI_INVENTORY/elements/7/text"
+        ],
+        "reason": "관찰된 '예약 추가' 버튼을 한 번 누릅니다. 모든 입력을 마친 뒤의 마지막 시험 조작이라 절차 순서와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/execution_spec/operations/7/phase",
+          "APPROVED_TC/execution_spec/operations/7/action_type",
+          "APPROVED_TC/execution_spec/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "복원 단계에서 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 여는 조작으로, TC의 복원 절차와 같습니다. body는 화면 전체 대상의 표시이며, 실제 복원 성공은 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/restoration/verify_when",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "예약 창 목록 표시 여부(ER-004)를 복원 뒤 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결했습니다. 고정 초기값을 새로 만들지 않고 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/restoration/verify_when",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "예약의 내부 저장 여부(ER-005)를 복원 뒤 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결했습니다. 고정 초기값을 새로 만들지 않고 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/restoration/verify_when",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "예약에 저장된 설정 온도(ER-006)를 복원 뒤 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결했습니다. 고정 초기값을 새로 만들지 않고 TC의 복원 확인 문장과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/read_kind",
+            "quote": "INTERNAL_VALUE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+            "quote": "schedule.count"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "저장된 예약 수를 내부값 schedule.count로 읽어 0과 비교하므로, 사전조건이 요구한 시작 상태를 실행 시 직접 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/read_kind",
+            "quote": "UI_VALUE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+            "quote": "schedule.rows"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "예약 창 목록의 예약 줄 수를 화면값 schedule.rows로 읽어 0과 비교합니다. 내부 예약 수 확인으로 대신하지 않고 화면 목록을 따로 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "예약 창의 예약 목록에 '온도빈칸' 예약이 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "예약 창 목록의 '온도빈칸' 예약"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "schedule.listed:온도빈칸"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "예약 창 목록에 그 이름이 보이는지(true/false)"
+          }
+        ],
+        "reason": "예약 추가(ACT-007) 직후 예약 창 목록에 '온도빈칸' 이름이 보이는지를 화면에서 읽어 true와 비교합니다. 대상·값·시점이 기대결과와 같고 한 가지 사실입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "'온도빈칸' 예약이 내부에 저장되어 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "내부에 저장된 '온도빈칸' 예약"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "schedule.exists:온도빈칸"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "그 이름의 예약이 저장되어 있는지(true/false)"
+          }
+        ],
+        "reason": "예약 추가(ACT-007) 직후 '온도빈칸' 이름의 예약이 저장되어 있는지를 내부값으로 읽어 true와 비교합니다. 화면 목록 확인과 구분된 한 가지 사실입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로')."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "'온도빈칸' 예약에 저장된 설정 온도"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "schedule.set.setTemp:온도빈칸"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "그 예약에 저장된 설정 온도(숫자, °C). 정하지 않았으면 NONE."
+          }
+        ],
+        "reason": "예약 추가(ACT-007) 직후 '온도빈칸' 예약에 저장된 설정 온도를 읽어 NONE과 비교합니다. 연결표에서 NONE은 정하지 않은 상태를 뜻하므로 기대결과와 맞습니다. 예약의 존재 자체는 ER-005가 따로 확인합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "CHECK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "schedule.day.check:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#v2-sch-days input[value='1']"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/action_hint",
+            "quote": "CHECK_OR_UNCHECK"
+          }
+        ],
+        "reason": "요일 값 1은 연결표(0=일 … 6=토)에서 월요일이고, 선택자는 관찰된 요일 체크박스 하나를 가리킵니다. '월'을 체크하는 절차와 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/action_type",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "schedule.time"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/value",
+            "quote": "09:00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "예약 시각을 적습니다(HH:MM)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#v2-sch-time"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/action_hint",
+            "quote": "FILL"
+          }
+        ],
+        "reason": "관찰된 시각 입력 칸에 09:00을 적습니다. 절차의 칸과 값이 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "예약 창의 이름 칸에 '온도빈칸'을 적는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "schedule.name"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/value",
+            "quote": "온도빈칸"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "예약 이름을 적습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-sch-name"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/action_hint",
+            "quote": "FILL"
+          }
+        ],
+        "reason": "관찰된 이름 입력 칸에 '온도빈칸'을 적습니다. 절차의 칸과 값이 같고, 이후 기대결과가 찾는 예약 이름과도 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "schedule.target"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/value",
+            "quote": "ALL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#v2-sch-target"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/text",
+            "quote": "전체\n장비 고르기"
+          }
+        ],
+        "reason": "관찰된 대상 선택 칸에서 ALL을 고릅니다. 연결표에서 ALL은 전체이고 화면 선택지에도 '전체'가 있습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "예약 창의 동작 중 전원에서 '켜기'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/action_type",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "schedule.power"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "예약 동작의 전원. 빈 값=그대로."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#v2-sch-power"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/text",
+            "quote": "그대로\n켜기\n끄기"
+          }
+        ],
+        "reason": "관찰된 예약 동작의 전원 선택 칸에서 OPERATION(운전)을 고릅니다. 절차의 '켜기'에 해당하고 화면 선택지에도 '켜기'가 있으며, '그대로'인 빈 값과 구분됩니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "예약 창의 동작 중 설정 온도 칸을 비운다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/action_type",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "schedule.temperature"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-sch-temp"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/action_hint",
+            "quote": "FILL"
+          }
+        ],
+        "reason": "관찰된 설정 온도 입력 칸에 빈 글을 넣습니다. 연결표에서 빈 글은 칸을 비우는 조작이므로 절차와 같고, 다른 온도 값을 넣지 않습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/6",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "schedule.add"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "예약 추가를 누릅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-sch-add"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/action_hint",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/text",
+            "quote": "예약 추가"
+          }
+        ],
+        "reason": "관찰된 '예약 추가' 버튼을 한 번 누릅니다. 모든 입력을 마친 뒤의 마지막 시험 조작이라 절차 순서와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/phase",
+            "quote": "RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/action_type",
+            "quote": "RESTORE_SAVED_STATE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 단계에서 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 여는 조작으로, TC의 복원 절차와 같습니다. body는 화면 전체 대상의 표시이며, 실제 복원 성공은 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-004"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "예약 창 목록의 '온도빈칸' 예약"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "예약 창 목록 표시 여부(ER-004)를 복원 뒤 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결했습니다. 고정 초기값을 새로 만들지 않고 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-005"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "내부에 저장된 '온도빈칸' 예약"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "예약의 내부 저장 여부(ER-005)를 복원 뒤 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결했습니다. 고정 초기값을 새로 만들지 않고 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+            "quote": "ER-006"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "'온도빈칸' 예약에 저장된 설정 온도"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "예약에 저장된 설정 온도(ER-006)를 복원 뒤 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결했습니다. 고정 초기값을 새로 만들지 않고 TC의 복원 확인 문장과 같습니다."
+      }
+    ]
+  }
+}

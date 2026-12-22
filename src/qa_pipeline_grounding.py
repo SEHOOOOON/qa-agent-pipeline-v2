@@ -20,7 +20,7 @@ from qa_pipeline_contracts import (
     QA_EXECUTION_CONTRACT, QA_REVIEW_RESPONSIBILITIES, QA_TASK_BOUNDARIES,
     QA_PRODUCT_VERDICT_CONTRACT, QA_EXPECTATION_SCOPE_GUIDANCE, QA_DESIGN_REVIEW_GUIDANCE,
     QA_HUMAN_JUDGMENT_EXAMPLES, QA_CONTROLLER_BASELINE_GUIDANCE, QA_RANGE_CHANGE_RULES,
-    QA_CONFIRMED_RULES, QA_REVIEW_SEVERITY_GUIDANCE, QA_LANGUAGE_RULE, foreign_script_texts,
+    QA_AGENT1_RULES_NOTE, QA_CONFIRMED_RULES, QA_REVIEW_SEVERITY_GUIDANCE, QA_LANGUAGE_RULE, foreign_script_texts,
 )
 from qa_pipeline_agent1 import _response_usage_summary
 from qa_pipeline_feature_map import product_interface_facts, uses_product_map
@@ -551,8 +551,10 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
     if stage in {"AGENT1", "AGENT2"}:
         # Only [치명] findings stop (2026-10-17).
         payload["review_severity_contract"] = "1.0"
-        if stage == "AGENT2":
-            doc("CONFIRMED_RULES", QA_CONFIRMED_RULES)
+        # The reviewer reads the same rules as the author it reviews. Agent 1 once
+        # cited F-1 and its reviewer, never shown F-1, had to answer UNCERTAIN.
+        doc("CONFIRMED_RULES", QA_CONFIRMED_RULES if stage == "AGENT2"
+            else QA_AGENT1_RULES_NOTE + "\n" + QA_CONFIRMED_RULES)
     if stage == "AGENT3":
         payload["execution_interface_contract"] = "1.2"
         payload["product_verdict_contract"] = "1.0"

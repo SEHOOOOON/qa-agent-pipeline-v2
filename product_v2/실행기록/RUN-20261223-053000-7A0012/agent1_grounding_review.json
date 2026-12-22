@@ -1,0 +1,782 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "4e7ec95b681152e6d1de06cdd8af75037916b6171c71541ec3c7bb76635856e1",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "준비 상태 LOW가 before_condition, COND-001·COND-002의 시작 조건과 첫 번째 절차에 반영되어 있습니다. LOW를 새 기대값이나 별도 시험값으로 바꾸지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "HIGH 적용 뒤 카드의 강풍 표시는 COND-001, 내부 fanSpeed=HIGH는 COND-002로 나뉘어 빠짐없이 반영되었습니다. 값과 대상이 요청과 같습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "정책 재확인은 COND-001과 VERIFY 분류로, 한글 라벨과 내부 코드의 의미 일치는 COND-003으로 반영되었습니다. 새 정책이나 SRS 개정이 아니라는 점도 요약과 REQ-FAN-001 영향 이유에 유지되어 있습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "REQUEST/reason",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "회귀 재확인이라는 목적, 단일 장비 IDU-00, LOW에서 HIGH 적용, 화면 강풍과 내부 HIGH 확인이 모두 요청 원문과 일치하며 추가된 동작이 없습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 준비 상태 원문과 같습니다. LOW는 과거 정책값이 아니라 시험 시작값으로 쓰였습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "요청의 적용 후 결과 원문과 같고, HIGH를 강풍으로 표시하며 내부 코드는 선택값과 같아야 한다는 SRS 기준과도 맞습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "대상 장비, 시작값, 적용값, 화면·내부 기대값, 복원 절차가 요청에 확정되어 있습니다. '적용 직후'의 판정 시점도 SRS의 '처리가 끝난 뒤'로 정해지므로 설계를 막는 누락이나 충돌이 없어 진행 판단이 타당합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-CMD-001/acceptance"
+        ],
+        "reason": "대상·시작값·적용값·카드 강풍 표시가 요청과 일치합니다. SRS상 적용을 누른 바로 그 순간에는 값이 아직 그대로이므로, 요청의 '적용 직후'를 처리가 끝난 뒤로 명시한 것은 제품 기준에 맞는 해석입니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-CMD-001/acceptance"
+        ],
+        "reason": "내부 fanSpeed=HIGH라는 값과 대상이 요청과 일치하고, 처리가 끝난 뒤 판정한다는 시점은 SRS 인수 기준에 근거합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "한글 라벨과 내부 코드의 의미 일치 확인은 요청이 직접 요구했고, fanSpeed가 같은 동작 의미를 나타내야 한다는 SRS 기준과도 맞습니다. 이 조건 문장에는 판정 시점이 따로 없지만 COND-004가 처리가 끝난 뒤로 정하고 있어 의미가 달라지지 않습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-FAN-001/acceptance",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "처리가 끝난 뒤의 내부 코드 일치와 HIGH의 강풍 표시는 SRS 인수 기준 그대로입니다. MED 표시를 이번 시험 대상에서 뺀 것은 전체 조합 제외와 일치합니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "요청이 새 정책이나 SRS 개정이 아니라고 명시했고, LOW와 HIGH는 모두 SRS가 허용하는 풍량이므로 기존 기준의 검증(VERIFY)이 맞습니다. '적용 직후'를 처리가 끝난 뒤로 해석했다는 점도 밝혀 두었습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/reason",
+          "SRS/REQ-STATE-001/statement",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "화면과 내부 상태의 동시 반영 및 라벨·코드 의미 일치를 요청이 직접 요구하므로 검증 대상이 맞습니다. 관련 범위를 풍량으로 한정하여 다른 공통 값 시험으로 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/statement",
+          "SRS/REQ-CMD-001/acceptance",
+          "SRS/REQ-FAN-001/acceptance",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "반영 시간 0.3~1.5초와 적용 직후 값 유지 설명이 SRS와 같습니다. 요청은 반영 시간이나 '처리 중' 표시의 시험을 요구하지 않으며, 필요한 판정 시점은 REQ-FAN-001 기준으로 전달됩니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/statement",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "REQUEST/description",
+          "CONFIRMED_RULES"
+        ],
+        "reason": "요청은 대기값 처리 정책의 변경이나 별도 시험을 요구하지 않으므로 영향 없음 판단이 가능합니다. 이유 문장은 확정 규칙 F-1의 적용 후 패널 풍량 표시 확인을 제외한다고 쓰지 않았으므로, 그 확인은 시험 설계 단계에 그대로 적용됩니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-GATEWAY-001/statement",
+          "SRS/REQ-GATEWAY-001/acceptance"
+        ],
+        "reason": "요청에서 연결 상태는 대상 장비의 시작 조건이며, 게이트웨이 오프라인 차단 시험은 요구하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-ERROR-001/statement",
+          "SRS/REQ-ERROR-001/acceptance"
+        ],
+        "reason": "요청에서 오류 없음은 대상 장비의 시작 조건이며, 오류 장비의 제어 차단 시험은 요구하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCK-001/statement",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "요청에서 잠금 없음은 대상 장비의 시작 조건이며, 잠금 장비의 제어 차단 시험은 요구하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/out_of_scope/0",
+          "SRS/REQ-BATCH-001/statement"
+        ],
+        "reason": "대상이 단일 장비 IDU-00이고 다중 장비 제어가 명시적으로 제외되어 복수 장비 적용 기준은 이번 시험과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2",
+          "REQUEST/description",
+          "SRS/REQ-NOTIFY-001/statement"
+        ],
+        "reason": "알림 문구·색상 검사가 명시적으로 제외되었고, 요청에 알림 정책 변경이나 알림 확인 요구가 없습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "요청의 준비 확인 후 적용 순서와 LOW·HIGH 값이 원문 그대로 유지되었습니다."
+      },
+      {
+        "item_id": "procedure_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "준비 전 기록, 시험 후 복원, 화면·내부값 확인의 순서와 범위가 원문 그대로 유지되었습니다. 특정 기본값으로 되돌린다는 내용을 추가하지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 같습니다. LOW를 준비값으로 쓰는 것은 전체 조합 시험이 아니므로 이 제외와 충돌하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 LOW 풍량입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "LOW 준비 상태를 확인한 뒤 HIGH를 적용합니다."
+          }
+        ],
+        "reason": "준비 상태 LOW가 before_condition, COND-001·COND-002의 시작 조건과 첫 번째 절차에 반영되어 있습니다. LOW를 새 기대값이나 별도 시험값으로 바꾸지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "HIGH 적용 뒤 카드의 강풍 표시는 COND-001, 내부 fanSpeed=HIGH는 COND-002로 나뉘어 빠짐없이 반영되었습니다. 값과 대상이 요청과 같습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "정책 재확인은 COND-001과 VERIFY 분류로, 한글 라벨과 내부 코드의 의미 일치는 COND-003으로 반영되었습니다. 새 정책이나 SRS 개정이 아니라는 점도 요약과 REQ-FAN-001 영향 이유에 유지되어 있습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "릴리스 전에 강풍 적용 결과가 사용자 화면과 내부 상태에 함께 반영되는지 확인하려는 요청입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "회귀 재확인이라는 목적, 단일 장비 IDU-00, LOW에서 HIGH 적용, 화면 강풍과 내부 HIGH 확인이 모두 요청 원문과 일치하며 추가된 동작이 없습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 LOW 풍량입니다."
+          }
+        ],
+        "reason": "요청의 준비 상태 원문과 같습니다. LOW는 과거 정책값이 아니라 시험 시작값으로 쓰였습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "요청의 적용 후 결과 원문과 같고, HIGH를 강풍으로 표시하며 내부 코드는 선택값과 같아야 한다는 SRS 기준과도 맞습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 LOW 풍량입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "LOW 준비 상태를 확인한 뒤 HIGH를 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "대상 장비, 시작값, 적용값, 화면·내부 기대값, 복원 절차가 요청에 확정되어 있습니다. '적용 직후'의 판정 시점도 SRS의 '처리가 끝난 뒤'로 정해지므로 설계를 막는 누락이나 충돌이 없어 진행 판단이 타당합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          }
+        ],
+        "reason": "대상·시작값·적용값·카드 강풍 표시가 요청과 일치합니다. SRS상 적용을 누른 바로 그 순간에는 값이 아직 그대로이므로, 요청의 '적용 직후'를 처리가 끝난 뒤로 명시한 것은 제품 기준에 맞는 해석입니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          }
+        ],
+        "reason": "내부 fanSpeed=HIGH라는 값과 대상이 요청과 일치하고, 처리가 끝난 뒤 판정한다는 시점은 SRS 인수 기준에 근거합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "한글 라벨과 내부 코드의 의미 일치 확인은 요청이 직접 요구했고, fanSpeed가 같은 동작 의미를 나타내야 한다는 SRS 기준과도 맞습니다. 이 조건 문장에는 판정 시점이 따로 없지만 COND-004가 처리가 끝난 뒤로 정하고 있어 의미가 달라지지 않습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "LOW·MED·AUTO 전체 조합과 풍량 정책 변경"
+          }
+        ],
+        "reason": "처리가 끝난 뒤의 내부 코드 일치와 HIGH의 강풍 표시는 SRS 인수 기준 그대로입니다. MED 표시를 이번 시험 대상에서 뺀 것은 전체 조합 제외와 일치합니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "요청이 새 정책이나 SRS 개정이 아니라고 명시했고, LOW와 HIGH는 모두 SRS가 허용하는 풍량이므로 기존 기준의 검증(VERIFY)이 맞습니다. '적용 직후'를 처리가 끝난 뒤로 해석했다는 점도 밝혀 두었습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "릴리스 전에 강풍 적용 결과가 사용자 화면과 내부 상태에 함께 반영되는지 확인하려는 요청입니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/statement",
+            "quote": "사용자 화면과 내부 장비 상태가 일치해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "화면과 내부 상태의 동시 반영 및 라벨·코드 의미 일치를 요청이 직접 요구하므로 검증 대상이 맞습니다. 관련 범위를 풍량으로 한정하여 다른 공통 값 시험으로 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/statement",
+            "quote": "적용한 명령은 장비마다 0.3~1.5초 뒤에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          }
+        ],
+        "reason": "반영 시간 0.3~1.5초와 적용 직후 값 유지 설명이 SRS와 같습니다. 요청은 반영 시간이나 '처리 중' 표시의 시험을 요구하지 않으며, 필요한 판정 시점은 REQ-FAN-001 기준으로 전달됩니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/statement",
+            "quote": "제어 패널 대기값은 적용 후 허용 장비에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "아래 확정 규칙은 Agent 2가 시험을 설계할 때 적용하는 기준입니다(분석 단계 참고용):\n- 이 규칙이 요구하는 확인(예: 적용 직후 패널·카드·내부값 세 곳)을 영향 분석·이유·범위 설명에서 '확인하지 않는다', '별도 검사로 추가하지 않는다'처럼 제외하지 않습니다.\n- 규칙만을 근거로 confirmed_conditions를 새로 만들지 않습니다. 조건은 지금처럼 요청·SRS 원문에 근거합니다.\n- 요청·SRS가 규칙과 다르게 명시하면 원문을 따르고, 충돌이 판단에 필요하면 정보 부족으로 남깁니다.\n\n사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n유지되는 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "요청은 대기값 처리 정책의 변경이나 별도 시험을 요구하지 않으므로 영향 없음 판단이 가능합니다. 이유 문장은 확정 규칙 F-1의 적용 후 패널 풍량 표시 확인을 제외한다고 쓰지 않았으므로, 그 확인은 시험 설계 단계에 그대로 적용됩니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/statement",
+            "quote": "게이트웨이 오프라인에서 중앙 명령을 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/acceptance",
+            "quote": "모든 장비가 OFFLINE이고 중앙 명령 후 상태가 변경되지 않습니다(API는 503)."
+          }
+        ],
+        "reason": "요청에서 연결 상태는 대상 장비의 시작 조건이며, 게이트웨이 오프라인 차단 시험은 요구하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/statement",
+            "quote": "오류 장비의 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          }
+        ],
+        "reason": "요청에서 오류 없음은 대상 장비의 시작 조건이며, 오류 장비의 제어 차단 시험은 요구하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "요청에서 잠금 없음은 대상 장비의 시작 조건이며, 잠금 장비의 제어 차단 시험은 요구하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-001/statement",
+            "quote": "복수 선택한 허용 장비에 공통값을 적용해야 합니다."
+          }
+        ],
+        "reason": "대상이 단일 장비 IDU-00이고 다중 장비 제어가 명시적으로 제외되어 복수 장비 적용 기준은 이번 시험과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "알림 문구·색상 검사"
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/statement",
+            "quote": "주요 적용·차단·오류 결과를 사용자에게 안내해야 합니다."
+          }
+        ],
+        "reason": "알림 문구·색상 검사가 명시적으로 제외되었고, 요청에 알림 정책 변경이나 알림 확인 요구가 없습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "LOW 준비 상태를 확인한 뒤 HIGH를 적용합니다."
+          }
+        ],
+        "reason": "요청의 준비 확인 후 적용 순서와 LOW·HIGH 값이 원문 그대로 유지되었습니다."
+      },
+      {
+        "item_id": "procedure_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          }
+        ],
+        "reason": "준비 전 기록, 시험 후 복원, 화면·내부값 확인의 순서와 범위가 원문 그대로 유지되었습니다. 특정 기본값으로 되돌린다는 내용을 추가하지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "LOW·MED·AUTO 전체 조합과 풍량 정책 변경"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다. LOW를 준비값으로 쓰는 것은 전체 조합 시험이 아니므로 이 제외와 충돌하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "알림 문구·색상 검사"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  }
+}

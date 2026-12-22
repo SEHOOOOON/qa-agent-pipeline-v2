@@ -1,0 +1,657 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "1fc1eeb6b8b4f9841f591366a5d829ac6e57c52a150285a640e4b3c385f40d13",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-MODE-001/acceptance",
+          "SRS/REQ-MODE-002/acceptance",
+          "SRS/REQ-MONITOR-001/acceptance",
+          "CONFIRMED_RULES"
+        ],
+        "reason": "대상 IDU-00, 냉방 26°C 준비·적용(ACT-002~004), 제습 적용(ACT-006~007), 온도 재입력 없는 냉방 복귀 적용(ACT-008~009)의 순서가 요청과 같다. 제습 결과 ER-001~007은 ACT-007 뒤, 복귀 결과 ER-008~015는 ACT-009 뒤에 각각 판정하고, 문장의 기대값과 실행 정의의 값·관찰 위치도 일치한다. 요청에 없는 제품 기대결과는 보이지 않는다. 실제 실행 성공을 확인한 판정은 아니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/3",
+          "CATALOG/2/approved_spec/steps/1"
+        ],
+        "reason": "요약한 준비·두 번의 적용·확인 항목이 TC-CAND-001의 ACT-002~009와 ER-001~015에 모두 있다. TC-MODE-003은 적용 버튼을 누르지 않는 시험이므로 그대로 재사용하지 않는다는 설명도 맞다. 실행 완료나 전체 모드 검증을 주장하지 않는다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 정한 제외 범위와 같다. 단일 장비 IDU-00의 필수 확인을 면제하는 내용이 아니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청이 정한 제외 범위와 같다. 요청한 제습·냉방 전환 확인은 TC-CAND-001에 남아 있다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "CATALOG/2/approved_spec/steps/1",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "TC-MODE-003은 적용 전 선택 상태만 확인하고 TC-CAND-001은 적용 후 결과를 확인하므로 확인 시점이 다르다. 교체할지 함께 둘지를 사람의 결정으로 남긴 것은 공식 TC 등록에 별도 사람 승인이 필요하다는 계약과 맞다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "CATALOG/2/approved_spec/steps/0",
+          "CATALOG/2/approved_spec/steps/1",
+          "CATALOG/2/approved_spec/expected_results/1/statement",
+          "CATALOG/2/approved_spec/expected_results/3/statement",
+          "CATALOG/2/approved_spec/restore_steps/0",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "제습 후 냉방 복귀와 온도 조작 비활성·--- 표시·재활성이라는 공통점이 맞고, 기존 TC에 없는 26°C 준비, 적용 단계, 카드·내부 mode, 내부 설정 온도와 복귀 후 26°C 확인이 후보에 추가됐다. 참고로 기존 TC에도 공통 실행부의 복원 비교는 있으므로 복원 보완은 TC 절차에 관점별 비교를 직접 적었다는 뜻으로만 볼 수 있다. 적용 전 선택 상태 확인은 후보에 옮겨지지 않았으며 이 점은 사람 결정 사항으로 따로 남아 있다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "PROCEDURE_SOURCE/0",
+          "REQUEST/acceptance_notes/4",
+          "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison",
+          "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes",
+          "COMPILER_RECOVERY/0/controller_recovery/baseline_capture_order/before_action_id",
+          "CONTROLLER_BASELINE_ORDER"
+        ],
+        "reason": "대상 선택(ACT-001) 뒤 첫 준비 조작(ACT-002) 전에 원래 상태를 기록하고, 준비·본시험 뒤 ACT-010으로 모드와 설정 온도를 복원한다. 복원 후 패널·카드·내부 mode와 설정 온도, 두 온도 버튼 상태를 고정값이 아닌 준비 전 관찰값과 비교한다. 요청에 중간 초기화는 없고 연속 전환이 필요하므로 비어 있는 것이 맞다. 실제 복원 성공은 아직 증명되지 않았다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "TC-CAND-001이 IDU-00을 ACT-001·ACT-005로 선택하고, 사전 확인에서 대상 표시·연결·오류 없음·잠금 없음을 각각 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value"
+        ],
+        "reason": "ACT-002~004로 냉방 26°C를 적용하고 패널·카드·내부 mode와 설정 온도를 사전 확인한다. 이어 ACT-006~007로 제습, ACT-008~009로 냉방을 순서대로 적용한다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/description",
+          "SRS/REQ-MODE-001/acceptance"
+        ],
+        "reason": "제습 적용 ACT-007 뒤 패널(ER-001)·카드(ER-002)·내부 mode(ER-003)를 각각 DRY로 확인한다. 선택 직후가 아니라 적용 뒤의 판정이다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "제습 적용 ACT-007 뒤 ER-004가 제어 패널의 설정 온도 표시창 문자를 ---로 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "제습 적용 ACT-007 뒤 ER-005가 증가 버튼, ER-006이 감소 버튼의 비활성을 각각 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/after_value"
+        ],
+        "reason": "ER-004의 --- 표시와 같은 ACT-007 뒤에 ER-007이 같은 장비의 내부 setTemp 26을 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/description",
+          "SRS/REQ-MODE-001/acceptance"
+        ],
+        "reason": "냉방 복귀 적용 ACT-009 뒤 패널(ER-008)·카드(ER-009)·내부 mode(ER-010)를 각각 COOL로 확인한다. 준비 단계의 냉방 확인으로 대신하지 않는다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/after_value"
+        ],
+        "reason": "냉방 복귀 적용 ACT-009 뒤 ER-011이 증가 버튼, ER-012가 감소 버튼의 활성을 각각 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/reason"
+        ],
+        "reason": "본시험에서 온도를 다시 조작하지 않고 ACT-009 뒤 패널(ER-013)·카드(ER-014)·내부 setTemp(ER-015)를 각각 26°C로 확인하므로 기존 설정 온도 유지를 판정할 수 있다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MODE-001/acceptance"
+        ],
+        "reason": "ER-001~003은 제습 적용 처리가 끝난 뒤, ER-008~010은 냉방 복귀 적용 처리가 끝난 뒤로 시점을 적고 세 위치의 mode를 선택한 값과 대조한다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-MODE-002/statement",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "제습 적용 ACT-007 뒤 ER-004가 --- 표시를, ER-005·ER-006이 두 온도 버튼의 비활성을 확인한다. 송풍 모드는 이번 전환의 대상이 아니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MONITOR-001/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "냉방 복귀 적용 ACT-009 뒤 카드 설정 온도(ER-014)와 같은 장비의 내부 setTemp(ER-015)를 모두 26°C로 확인하므로 두 값의 일치가 판정된다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-STATE-001/statement",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "각 결과가 적용 처리가 끝난 뒤의 값으로 적혀 있고, ER-001~003과 ER-008~010은 mode를, ER-013~015는 설정 온도를 같은 장비의 화면과 내부값으로 대조한다. 요청 범위 밖의 다른 공통 값까지 확인했다고 주장하지 않는다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "제습에서 온도가 ---로 표시되어도 내부 설정 온도 26°C는 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          },
+          {
+            "source_id": "SRS/REQ-MONITOR-001/acceptance",
+            "quote": "카드의 현재 온도는 내부 currentTemp와, 설정 온도는 온도 활성 모드에서 내부 setTemp와 같습니다. FAN·DRY의 설정 온도는 비활성 표시를 사용합니다. **(v2 바뀜)** 현재 온도는 장비 쪽 실내 온도 변화에 따라 바뀔 수 있습니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n유지되는 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "대상 IDU-00, 냉방 26°C 준비·적용(ACT-002~004), 제습 적용(ACT-006~007), 온도 재입력 없는 냉방 복귀 적용(ACT-008~009)의 순서가 요청과 같다. 제습 결과 ER-001~007은 ACT-007 뒤, 복귀 결과 ER-008~015는 ACT-009 뒤에 각각 판정하고, 문장의 기대값과 실행 정의의 값·관찰 위치도 일치한다. 요청에 없는 제품 기대결과는 보이지 않는다. 실제 실행 성공을 확인한 판정은 아니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "CATALOG/2/approved_spec/steps/1",
+            "quote": "COOL을 선택하고 온도 조작과 표시 상태를 다시 확인한다. 두 선택 모두 적용 버튼은 누르지 않는다."
+          }
+        ],
+        "reason": "요약한 준비·두 번의 적용·확인 항목이 TC-CAND-001의 ACT-002~009와 ER-001~015에 모두 있다. TC-MODE-003은 적용 버튼을 누르지 않는 시험이므로 그대로 재사용하지 않는다는 설명도 맞다. 실행 완료나 전체 모드 검증을 주장하지 않는다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청이 정한 제외 범위와 같다. 단일 장비 IDU-00의 필수 확인을 면제하는 내용이 아니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "새로운 알림 문구·색상 정책과 전체 모드 조합"
+          }
+        ],
+        "reason": "요청이 정한 제외 범위와 같다. 요청한 제습·냉방 전환 확인은 TC-CAND-001에 남아 있다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "CATALOG/2/approved_spec/steps/1",
+            "quote": "COOL을 선택하고 온도 조작과 표시 상태를 다시 확인한다. 두 선택 모두 적용 버튼은 누르지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "TC-MODE-003은 적용 전 선택 상태만 확인하고 TC-CAND-001은 적용 후 결과를 확인하므로 확인 시점이 다르다. 교체할지 함께 둘지를 사람의 결정으로 남긴 것은 공식 TC 등록에 별도 사람 승인이 필요하다는 계약과 맞다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "CATALOG/2/approved_spec/steps/0",
+            "quote": "1번 장비에서 DRY를 선택하고 온도 조작과 표시 상태를 확인한다."
+          },
+          {
+            "source_id": "CATALOG/2/approved_spec/steps/1",
+            "quote": "COOL을 선택하고 온도 조작과 표시 상태를 다시 확인한다. 두 선택 모두 적용 버튼은 누르지 않는다."
+          },
+          {
+            "source_id": "CATALOG/2/approved_spec/expected_results/1/statement",
+            "quote": "DRY 선택 시 온도 올림·내림이 비활성이고 ---가 표시된다."
+          },
+          {
+            "source_id": "CATALOG/2/approved_spec/expected_results/3/statement",
+            "quote": "COOL 선택 시 올림·내림이 활성이고 표시창에 ---는 없으며 °C가 있다."
+          },
+          {
+            "source_id": "CATALOG/2/approved_spec/restore_steps/0",
+            "quote": "공통 실행부가 기존 함수 호출 전 전체 장비 내부 상태·선택·제어패널·카드를 기록한다. 본시험 통과/실패와 별개로 변경된 상태를 가상 시스템 저장 상태 복구 후 다시 읽어 비교한다. 변경이 없으면 복원 조작 없이 동일함을 확인한다. 복원 실패는 실행 오류로 기록하고 해당 컨텍스트를 폐기한다. 실제 결과는 native-restoration.json에서 확인한다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          }
+        ],
+        "reason": "제습 후 냉방 복귀와 온도 조작 비활성·--- 표시·재활성이라는 공통점이 맞고, 기존 TC에 없는 26°C 준비, 적용 단계, 카드·내부 mode, 내부 설정 온도와 복귀 후 26°C 확인이 후보에 추가됐다. 참고로 기존 TC에도 공통 실행부의 복원 비교는 있으므로 복원 보완은 TC 절차에 관점별 비교를 직접 적었다는 뜻으로만 볼 수 있다. 적용 전 선택 상태 확인은 후보에 옮겨지지 않았으며 이 점은 사람 결정 사항으로 따로 남아 있다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "PROCEDURE_SOURCE/0",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/baseline_capture_order/before_action_id",
+            "quote": "ACT-002"
+          },
+          {
+            "source_id": "CONTROLLER_BASELINE_ORDER",
+            "quote": "실행기의 원래값 기록 순서 (제품 기대결과가 아님):\n지원되는 중앙제어 복원 경로는 대상 장비를 선택하고 selectedUnitId가 그 대상인지 확인한 뒤, 준비 조작을 시작하기 전에 해당 장비의 원래값을 기록합니다.\nBEFORE_SETUP은 '대상 선택 완료 후 → 원래값 기록 → 첫 준비/시험 조작'입니다. 장비 선택 전 기록을 의미하지 않습니다.\n초기 UI Inventory에서 보인 패널은 다른 장비일 수 있으며 복원 기준값으로 사용하지 않습니다. 복원은 같은 대상·같은 관찰 위치의 실제 기록값과 비교합니다.\n이는 지원되는 전원·모드·풍량·온도·잠금 복원 기능의 순서 설명입니다. TC별 compiler_recovery_facts가 없는 경로나 다른 관찰 대상의 지원·성공을 보장하지 않습니다.\n요청에 별도의 기록 순서가 명시되어 충돌한다면 요청이나 TC를 몰래 바꾸지 말고 충돌을 설명합니다. 임의 초기값·제품 기대결과·새 필수 검사를 추가하지 않습니다.\nBEFORE_SETUP means after the leading target-selection actions and their selectedUnitId waits, before the first non-selection action. The initial UI Inventory panel may show another device; it is not the captured baseline. This describes compiler order only, not a successful trial or permission to use another target/reader."
+          }
+        ],
+        "reason": "대상 선택(ACT-001) 뒤 첫 준비 조작(ACT-002) 전에 원래 상태를 기록하고, 준비·본시험 뒤 ACT-010으로 모드와 설정 온도를 복원한다. 복원 후 패널·카드·내부 mode와 설정 온도, 두 온도 버튼 상태를 고정값이 아닌 준비 전 관찰값과 비교한다. 요청에 중간 초기화는 없고 연속 전환이 필요하므로 비어 있는 것이 맞다. 실제 복원 성공은 아직 증명되지 않았다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "TC-CAND-001이 IDU-00을 ACT-001·ACT-005로 선택하고, 사전 확인에서 대상 표시·연결·오류 없음·잠금 없음을 각각 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "ACT-002~004로 냉방 26°C를 적용하고 패널·카드·내부 mode와 설정 온도를 사전 확인한다. 이어 ACT-006~007로 제습, ACT-008~009로 냉방을 순서대로 적용한다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "제습 적용 ACT-007 뒤 패널(ER-001)·카드(ER-002)·내부 mode(ER-003)를 각각 DRY로 확인한다. 선택 직후가 아니라 적용 뒤의 판정이다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "제습 적용 ACT-007 뒤 ER-004가 제어 패널의 설정 온도 표시창 문자를 ---로 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "제습 적용 ACT-007 뒤 ER-005가 증가 버튼, ER-006이 감소 버튼의 비활성을 각각 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "제습에서 온도가 ---로 표시되어도 내부 설정 온도 26°C는 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "ER-004의 --- 표시와 같은 ACT-007 뒤에 ER-007이 같은 장비의 내부 setTemp 26을 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "냉방 복귀 적용 ACT-009 뒤 패널(ER-008)·카드(ER-009)·내부 mode(ER-010)를 각각 COOL로 확인한다. 준비 단계의 냉방 확인으로 대신하지 않는다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "냉방 복귀 적용 ACT-009 뒤 ER-011이 증가 버튼, ER-012가 감소 버튼의 활성을 각각 확인한다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "운영자가 제습을 사용한 뒤 냉방으로 복귀할 때 설정 온도를 다시 입력하지 않아도 되도록 확인하려는 요청입니다."
+          }
+        ],
+        "reason": "본시험에서 온도를 다시 조작하지 않고 ACT-009 뒤 패널(ER-013)·카드(ER-014)·내부 setTemp(ER-015)를 각각 26°C로 확인하므로 기존 설정 온도 유지를 판정할 수 있다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "ER-001~003은 제습 적용 처리가 끝난 뒤, ER-008~010은 냉방 복귀 적용 처리가 끝난 뒤로 시점을 적고 세 위치의 mode를 선택한 값과 대조한다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-002/statement",
+            "quote": "FAN·DRY에서 설정 온도 입력을 비활성화해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "제습 적용 ACT-007 뒤 ER-004가 --- 표시를, ER-005·ER-006이 두 온도 버튼의 비활성을 확인한다. 송풍 모드는 이번 전환의 대상이 아니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MONITOR-001/acceptance",
+            "quote": "카드의 현재 온도는 내부 currentTemp와, 설정 온도는 온도 활성 모드에서 내부 setTemp와 같습니다. FAN·DRY의 설정 온도는 비활성 표시를 사용합니다. **(v2 바뀜)** 현재 온도는 장비 쪽 실내 온도 변화에 따라 바뀔 수 있습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "냉방 복귀 적용 ACT-009 뒤 카드 설정 온도(ER-014)와 같은 장비의 내부 setTemp(ER-015)를 모두 26°C로 확인하므로 두 값의 일치가 판정된다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-STATE-001/statement",
+            "quote": "사용자 화면과 내부 장비 상태가 일치해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "각 결과가 적용 처리가 끝난 뒤의 값으로 적혀 있고, ER-001~003과 ER-008~010은 mode를, ER-013~015는 설정 온도를 같은 장비의 화면과 내부값으로 대조한다. 요청 범위 밖의 다른 공통 값까지 확인했다고 주장하지 않는다."
+      }
+    ]
+  }
+}

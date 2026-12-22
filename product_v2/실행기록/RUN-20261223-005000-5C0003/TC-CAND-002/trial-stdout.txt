@@ -1,0 +1,14 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_002 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 0
+PRECONDITION_OBSERVED: 2 0
+PRECONDITIONS_VERIFIED: 2
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-005000-5C0003", "tc_id": "TC-CAND-002", "target_device_id": 1, "assertion": {"result_id": "ER-004", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.listed:\uc628\ub3c4\ube48\uce78", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-005000-5C0003", "tc_id": "TC-CAND-002", "target_device_id": 1, "assertion": {"result_id": "ER-005", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.exists:\uc628\ub3c4\ube48\uce78", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-005000-5C0003", "tc_id": "TC-CAND-002", "target_device_id": 1, "assertion": {"result_id": "ER-006", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.set.setTemp:\uc628\ub3c4\ube48\uce78", "expected_number": null, "expected_text": null, "expected_value": "NONE", "expected_fields": [], "after_action_id": "ACT-007"}, "actual": "NONE", "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-005000-5C0003", "tc_id": "TC-CAND-002"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-004,ER-005,ER-006
+1 passed in 7.88s

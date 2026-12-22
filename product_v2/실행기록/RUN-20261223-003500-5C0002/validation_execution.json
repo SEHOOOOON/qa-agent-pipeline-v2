@@ -1,0 +1,162 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-003500-5C0002",
+  "stage": "VALIDATION_EXECUTION",
+  "status": "COMPLETED",
+  "candidate_result": {
+    "test_id": "TC-CAND-001",
+    "source": "NEW_AUTOMATION_CANDIDATE",
+    "requirement_ids": [
+      "REQ-SCH-002"
+    ],
+    "status": "ASSERTION_FAILED",
+    "source_outcome": "PRODUCT_MISMATCH_CANDIDATE",
+    "exit_code": 1,
+    "duration_ms": 13972,
+    "test_file": "agent3_candidates/TC-CAND-001/candidates/test_tc_cand_001.py",
+    "test_sha256": "8ed960009bde47af4157120b7c0276b7436241365da3a0c1b1ade1d4f4efb9b8",
+    "target_sha256": "6e9fd512929dee4b2b7f4598073e75fe8d35225edd93b6269294005fe9ee1e17",
+    "reused": true,
+    "stdout_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+    "stderr_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+    "evidence_files": [
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+    ],
+    "evidence_sha256": {
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt": "a8d1ea46d3700362968226539f29da17c083f1c4e365b915a09832a1ad1cca65",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png": "5044fc9ea6bacf83af13e22517faf609dd5bc1215775e153f58dbdd2d2a643c6",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip": "77164f7ca2ed2a042fd8862ee559e0b064dfa4e41139f62366b38704646c0878"
+    },
+    "evidence_complete": true,
+    "exception_type": "AssertionError",
+    "raw_message": "1 failed in 12.68s"
+  },
+  "candidate_results": [
+    {
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "ASSERTION_FAILED",
+      "source_outcome": "PRODUCT_MISMATCH_CANDIDATE",
+      "exit_code": 1,
+      "duration_ms": 13972,
+      "test_file": "agent3_candidates/TC-CAND-001/candidates/test_tc_cand_001.py",
+      "test_sha256": "8ed960009bde47af4157120b7c0276b7436241365da3a0c1b1ade1d4f4efb9b8",
+      "target_sha256": "6e9fd512929dee4b2b7f4598073e75fe8d35225edd93b6269294005fe9ee1e17",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt": "a8d1ea46d3700362968226539f29da17c083f1c4e365b915a09832a1ad1cca65",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png": "5044fc9ea6bacf83af13e22517faf609dd5bc1215775e153f58dbdd2d2a643c6",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip": "77164f7ca2ed2a042fd8862ee559e0b064dfa4e41139f62366b38704646c0878"
+      },
+      "evidence_complete": true,
+      "exception_type": "AssertionError",
+      "raw_message": "1 failed in 12.68s"
+    },
+    {
+      "test_id": "TC-CAND-002",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 8332,
+      "test_file": "agent3_candidates/TC-CAND-002/candidates/test_tc_cand_002.py",
+      "test_sha256": "3de14db86d77fabb0d4d7ae9ecadd7588c8c46bf8ce877618dbed4ef8fbcdc08",
+      "target_sha256": "6e9fd512929dee4b2b7f4598073e75fe8d35225edd93b6269294005fe9ee1e17",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt": "e101ffd26dc336a461332e5b5a260e532bc38f45908b9bfab9c770fff056dcd5",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png": "f8702424108ca6b88a07c8b6aec5d169c09616b507e0d40f1bd42e0b16bd63d1",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip": "f649b4d6592c88921558f1eb7fccd9c5f0078a9a5a21b0388358e6b36d5560ca"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 7.45s"
+    }
+  ],
+  "environment_precheck": {
+    "test_id": "TC-ENV-000",
+    "source": "ENVIRONMENT_PRECHECK",
+    "requirement_ids": [
+      "REQ-ENV-001"
+    ],
+    "status": "PASSED",
+    "source_outcome": "PYTEST_PASSED",
+    "exit_code": 0,
+    "duration_ms": 1209,
+    "test_file": "test_controller.py",
+    "test_sha256": "c41ecc54bca9241a3b6c95611ae8de8b34af0a3968ef1dfbe683c080ee686ece",
+    "target_sha256": "6e9fd512929dee4b2b7f4598073e75fe8d35225edd93b6269294005fe9ee1e17",
+    "reused": false,
+    "stdout_file": "validation_evidence/TC-ENV-000/stdout.txt",
+    "stderr_file": "validation_evidence/TC-ENV-000/stderr.txt",
+    "evidence_files": [
+      "validation_evidence/TC-ENV-000/stdout.txt",
+      "validation_evidence/TC-ENV-000/stderr.txt"
+    ],
+    "evidence_sha256": {
+      "validation_evidence/TC-ENV-000/stdout.txt": "8bb4e0037c08ac95d2e0e4cbc39391996e2aee924897a10a4cc99fd934febc82",
+      "validation_evidence/TC-ENV-000/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence_complete": true,
+    "exception_type": null,
+    "raw_message": "1 passed in 0.79s"
+  },
+  "selected_regression_ids": [],
+  "regression_results": [],
+  "blocked_reason": null,
+  "제외_범위": [
+    "예약 실행 결과",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP1: 변경 전 값이 대상 SRS 행에서 직접 확인되지 않습니다.",
+    "CP2: 설정 온도 범위 안내의 정확한 문구는 요청과 SRS에 없습니다. 자동 확인은 요청에 적힌 말인 '설정 온도'가 안내에 들어 있는지만 보므로, 실제 안내가 범위를 알리는 뜻인지 사람이 확인해 주세요. 다른 표현으로 같은 뜻을 안내해 이 확인이 실패하면 제품 결함으로 단정하지 말고 문구를 먼저 확인해 주세요."
+  ],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-SCH-002",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004"
+      ],
+      "current_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "proposed_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "reason": "현재 인수 기준에는 설정 온도 칸의 숫자가 아닌 글과 빈칸을 어떻게 처리하는지가 없습니다. 요청에 따라 숫자가 아닌 글은 안내 후 거부, 빈칸은 '그대로'로 허용한다는 기준만 더하고 나머지 기준은 그대로 옮겼습니다. 사람이 승인하기 전의 제안입니다."
+    }
+  ],
+  "자동화_제외_TC": [],
+  "created_at": "2026-12-22T15:34:05.640989+00:00"
+}

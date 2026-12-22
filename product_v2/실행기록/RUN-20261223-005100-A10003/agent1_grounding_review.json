@@ -1,0 +1,767 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "c48491e0ff85d82123288aa123c8cf37bedcde8f7e8827aa8e726487184f12b0",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/reason"
+        ],
+        "reason": "400 BAD_REQUEST는 변경 전 동작입니다. 분석은 이를 이전 동작으로만 기록하고 새 기대값으로 쓰지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "다른 오류가 있어도 403 FORBIDDEN이라는 요구가 값 오류(COND-001)와 없는 장비(COND-002) 두 경우로 반영되었습니다. 두 경우 모두 인수 조건이 지정한 사례입니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "보기 전용 권한, 장비 1, 설정 온도 99, 403 FORBIDDEN, 장비 값 유지가 COND-001과 COND-003에 모두 있습니다. 권한을 바꾸는 준비는 별도 절차 항목이 아니라 조건의 시작 상태로 적혀 있습니다. 다음 단계에서 실제 준비 조작으로 연결해야 합니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "틀린 값과 없는 장비의 403, 거부 뒤 값 유지, 조회 200이 요청 원문과 일치하며 추가된 기대값이 없습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 변경 전 값과 글자까지 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값과 글자까지 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "요청 경로·대상·보내는 값·기대 상태 번호와 이름표·값 확인 시점이 원문에 정해져 있어 설계 단계로 진행할 수 있습니다. 조회할 경로는 원문에 하나로 지정되지 않았고 13절 표 본문도 제공되지 않았지만, 요청에 기대값이 직접 적혀 있어 진행을 막는 부족이나 충돌은 아닙니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance",
+          "SRS/REQ-API-002/acceptance"
+        ],
+        "reason": "PATCH /api/devices/1, setTemp 99, 403 FORBIDDEN이 인수 조건과 같습니다. 99는 16~30°C 밖이므로 값이 틀린 오류가 함께 있다는 설명도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "없는 장비 99에 보내도 403 FORBIDDEN이라는 인수 조건과 대상·기대값이 같습니다. '같은 쓰기 요청'은 앞 인수 조건의 요청을 이어 받은 해석으로 원문 흐름과 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/description",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "장비 값이 바뀌지 않는다는 점과 1.7초가 지난 뒤라는 확인 시점이 원문과 같습니다. 요청 전 값과의 비교는 '그대로인지 확인'의 뜻과 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "조회 요청 200은 인수 조건 그대로이며, 보기 전용 권한의 차단 대상이 쓰기 요청이라는 설명은 SRS와 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-002/acceptance"
+        ],
+        "reason": "오류 형식과 권한 우선 순서가 SRS 인수 기준과 같습니다. 나머지 사유의 순서를 모두 시험하지 않는다고 밝혀 시험 범위를 넓히지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/acceptance",
+          "SRS/REQ-AUTH-001/statement"
+        ],
+        "reason": "VIEWER의 API 쓰기 요청을 403으로 차단한다는 SRS 기준과 같고, 참고 기준으로만 사용했습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-002/acceptance",
+          "REQUEST/reason",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "SRS는 이미 권한을 가장 먼저 두고 요청 이유도 13절이 그렇게 정한다고 하므로, 정책 변경이 아닌 기존 기준의 확인(VERIFY)으로 본 판단이 맞습니다. 순서 목록에 값 오류와 없는 장비가 직접 없다는 한계도 사실대로 적고 요청 원문을 근거로 삼았습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "보기 전용 권한의 API 쓰기 차단과 상태 유지는 이 기준의 내용이며 요청이 직접 다룹니다. 요청에 사례로 없는 그룹·예약 쓰기를 추가하지 않은 것도 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-TEMP-001/acceptance",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "99가 허용 범위 밖이라는 근거로만 연결했고 기대 응답은 요청대로 403으로 유지했습니다. 범위 경계 시험을 추가하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/after_value"
+        ],
+        "reason": "요청은 거부되는 쓰기의 응답을 다루며 0.3~1.5초 반영 규칙을 바꾸지 않습니다. 1.7초 확인 시점은 요청 원문에 직접 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-PERF-003/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "응답 시간 p95 기준은 오류 우선순위와 다른 내용이고 요청에 성능 확인이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-001/statement",
+          "SRS/REQ-API-001/acceptance",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "요청은 경로나 방법을 바꾸지 않습니다. 조회 200은 COND-004에서 요청 조건으로 따로 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-003/statement",
+          "SRS/REQ-API-003/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "이 기준은 받아들인 제어의 202와 결과 조회에 관한 것이고, 이번 쓰기 요청은 모두 403으로 거부되는 경우입니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-ERROR-001/statement",
+          "SRS/REQ-ERROR-001/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "요청에 오류 장비 상태가 없고 오류 장비 차단 규칙을 바꾸는 내용도 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GATEWAY-001/statement",
+          "SRS/REQ-GATEWAY-001/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "요청에 통신 끊김 상태가 없고 오프라인 차단 규칙을 바꾸는 내용도 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-LOCK-001/statement",
+          "SRS/REQ-LOCK-001/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "요청에 잠금 상태가 없고 잠금 장비 차단 규칙을 바꾸는 내용도 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 글자까지 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 글자까지 같습니다. 상태 번호와 오류 이름표 확인은 문구 제외와 충돌하지 않습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "보기 전용 권한으로 틀린 값을 보내면 400 BAD_REQUEST로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "요구사항 13절은 권한 오류를 다른 오류보다 먼저 알리라고 정합니다."
+          }
+        ],
+        "reason": "400 BAD_REQUEST는 변경 전 동작입니다. 분석은 이를 이전 동작으로만 기록하고 새 기대값으로 쓰지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          }
+        ],
+        "reason": "다른 오류가 있어도 403 FORBIDDEN이라는 요구가 값 오류(COND-001)와 없는 장비(COND-002) 두 경우로 반영되었습니다. 두 경우 모두 인수 조건이 지정한 사례입니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          }
+        ],
+        "reason": "보기 전용 권한, 장비 1, 설정 온도 99, 403 FORBIDDEN, 장비 값 유지가 COND-001과 COND-003에 모두 있습니다. 권한을 바꾸는 준비는 별도 절차 항목이 아니라 조건의 시작 상태로 적혀 있습니다. 다음 단계에서 실제 준비 조작으로 연결해야 합니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "보기 전용 권한으로 틀린 값을 보내면 400 BAD_REQUEST로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          }
+        ],
+        "reason": "틀린 값과 없는 장비의 403, 거부 뒤 값 유지, 조회 200이 요청 원문과 일치하며 추가된 기대값이 없습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "보기 전용 권한으로 틀린 값을 보내면 400 BAD_REQUEST로 답합니다."
+          }
+        ],
+        "reason": "요청의 변경 전 값과 글자까지 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 글자까지 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "요청 경로·대상·보내는 값·기대 상태 번호와 이름표·값 확인 시점이 원문에 정해져 있어 설계 단계로 진행할 수 있습니다. 조회할 경로는 원문에 하나로 지정되지 않았고 13절 표 본문도 제공되지 않았지만, 요청에 기대값이 직접 적혀 있어 진행을 막는 부족이나 충돌은 아닙니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          }
+        ],
+        "reason": "PATCH /api/devices/1, setTemp 99, 403 FORBIDDEN이 인수 조건과 같습니다. 99는 16~30°C 밖이므로 값이 틀린 오류가 함께 있다는 설명도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          }
+        ],
+        "reason": "없는 장비 99에 보내도 403 FORBIDDEN이라는 인수 조건과 대상·기대값이 같습니다. '같은 쓰기 요청'은 앞 인수 조건의 요청을 이어 받은 해석으로 원문 흐름과 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "장비 값이 바뀌지 않는다는 점과 1.7초가 지난 뒤라는 확인 시점이 원문과 같습니다. 요청 전 값과의 비교는 '그대로인지 확인'의 뜻과 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "조회 요청 200은 인수 조건 그대로이며, 보기 전용 권한의 차단 대상이 쓰기 요청이라는 설명은 SRS와 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          }
+        ],
+        "reason": "오류 형식과 권한 우선 순서가 SRS 인수 기준과 같습니다. 나머지 사유의 순서를 모두 시험하지 않는다고 밝혀 시험 범위를 넓히지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/statement",
+            "quote": "VIEWER 역할의 중앙 명령을 차단해야 합니다."
+          }
+        ],
+        "reason": "VIEWER의 API 쓰기 요청을 403으로 차단한다는 SRS 기준과 같고, 참고 기준으로만 사용했습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "요구사항 13절은 권한 오류를 다른 오류보다 먼저 알리라고 정합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "없는 장비 99에 보내도 403 FORBIDDEN입니다."
+          }
+        ],
+        "reason": "SRS는 이미 권한을 가장 먼저 두고 요청 이유도 13절이 그렇게 정한다고 하므로, 정책 변경이 아닌 기존 기준의 확인(VERIFY)으로 본 판단이 맞습니다. 순서 목록에 값 오류와 없는 장비가 직접 없다는 한계도 사실대로 적고 요청 원문을 근거로 삼았습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          }
+        ],
+        "reason": "보기 전용 권한의 API 쓰기 차단과 상태 유지는 이 기준의 내용이며 요청이 직접 다룹니다. 요청에 사례로 없는 그룹·예약 쓰기를 추가하지 않은 것도 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "PATCH /api/devices/1에 setTemp 99를 보내면 403 FORBIDDEN입니다."
+          }
+        ],
+        "reason": "99가 허용 범위 밖이라는 근거로만 연결했고 기대 응답은 요청대로 403으로 유지했습니다. 범위 경계 시험을 추가하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "장비 값은 바뀌지 않습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          }
+        ],
+        "reason": "요청은 거부되는 쓰기의 응답을 다루며 0.3~1.5초 반영 규칙을 바꾸지 않습니다. 1.7초 확인 시점은 요청 원문에 직접 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-PERF-003/statement",
+            "quote": "페이지 안 API 응답 p95가 장비 128대에서 130ms 안이어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          }
+        ],
+        "reason": "응답 시간 p95 기준은 오류 우선순위와 다른 내용이고 요청에 성능 확인이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-001/statement",
+            "quote": "아래 '경로 표'의 API를 제공해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-API-001/acceptance",
+            "quote": "경로 표의 경로가 모두 표에 적은 방법으로 응답합니다. **(2차 답 10)**"
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "조회 요청은 200으로 답합니다."
+          }
+        ],
+        "reason": "요청은 경로나 방법을 바꾸지 않습니다. 조회 200은 COND-004에서 요청 조건으로 따로 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-003/statement",
+            "quote": "제어는 202와 명령 번호로 받고 결과(DONE·PARTIAL·FAILED)를 조회할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-API-003/acceptance",
+            "quote": "명령 결과 = 장비 값 변화. 처음에 거부된 장비(rejected)가 있으면 받아들인 장비가 모두 돼도 PARTIAL. 성공 번호: 만들기 201, 바꾸기·켜기/끄기·삭제 200, 장비 제어 202. **(3차 답 5·6)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한의 쓰기 요청은 다른 오류가 있어도 403 FORBIDDEN으로 답합니다."
+          }
+        ],
+        "reason": "이 기준은 받아들인 제어의 202와 결과 조회에 관한 것이고, 이번 쓰기 요청은 모두 403으로 거부되는 경우입니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-ERROR-001/statement",
+            "quote": "오류 장비의 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "요청에 오류 장비 상태가 없고 오류 장비 차단 규칙을 바꾸는 내용도 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/statement",
+            "quote": "게이트웨이 오프라인에서 중앙 명령을 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/acceptance",
+            "quote": "모든 장비가 OFFLINE이고 중앙 명령 후 상태가 변경되지 않습니다(API는 503)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "요청에 통신 끊김 상태가 없고 오프라인 차단 규칙을 바꾸는 내용도 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 장비 1에 설정 온도 99를 보냅니다. 답이 403 FORBIDDEN이고 장비 값이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "요청에 잠금 상태가 없고 잠금 장비 차단 규칙을 바꾸는 내용도 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드의 인증"
+          }
+        ],
+        "reason": "요청의 제외 항목과 글자까지 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "응답 글의 문구"
+          }
+        ],
+        "reason": "요청의 제외 항목과 글자까지 같습니다. 상태 번호와 오류 이름표 확인은 문구 제외와 충돌하지 않습니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "a1c38a2c80c6e8d9013c0747d6d8a33c3582a45a2f6a689132d90b15bb3fd02f",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "CONFIRMED_RULES",
+          "EXECUTION_CONTRACT",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison"
+        ],
+        "reason": "TC-CAND-001은 IDU-00을 LOW로 준비·확인(ACT-002·003)한 뒤 HIGH를 선택·적용(ACT-005·006)하고, 같은 ACT-006 뒤에 카드 강풍(ER-001)·제어 패널 풍량(ER-002)·내부 fanSpeed=HIGH(ER-003)를 확인합니다. 대상·순서·기대값이 요청과 같고, 판정 시점은 SRS의 '처리가 끝난 뒤'와 맞습니다. 연결·오류 없음·잠금 없음도 사전 확인에 있습니다. 제어 패널 확인은 요청 원문에는 없지만 확정 규칙 F-1이 요구하는 확인입니다. 자동 검사의 HIGH 값은 실행 계약상 화면 표시를 코드로 해석한 값이며, 카드의 기대 표시는 ER-001에 강풍으로 적혀 있습니다. 실제 실행 성공은 이 검토로 확인되지 않습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-FAN-001/acceptance",
+          "CONFIRMED_RULES",
+          "CATALOG/6/approved_spec/expected_results/0/statement",
+          "CATALOG/6/approved_spec/expected_results/1/statement"
+        ],
+        "reason": "요약한 범위(IDU-00, LOW 준비 후 HIGH 적용 한 가지 전환, 카드·제어 패널·내부값 확인)가 TC-CAND-001의 실제 조작과 ER-001~003에 일치합니다. 기존 TC-V2-001의 기대결과는 카드와 내부값 두 가지뿐이므로 제어 패널 확인을 보완했다는 설명도 맞습니다. 전체 풍량 조합을 확인했다는 주장은 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 범위와 같습니다. TC-CAND-001은 단일 장비만 다루므로 필수 검사가 빠지지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/out_of_scope/1",
+          "REQUEST/description"
+        ],
+        "reason": "요청의 제외 범위와 같습니다. LOW는 시험 준비 상태로만 사용하며, 요청한 HIGH 적용 확인은 제외되지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "요청의 제외 범위와 같습니다. 기대결과에 알림 문구나 색상 검사가 없고, 카드의 강풍 표시 확인은 ER-001에 남아 있습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "CONFIRMED_RULES",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "요청 원문의 확인 항목은 카드의 강풍과 내부 fanSpeed=HIGH이고, 제어 패널 확인은 확정 규칙 F-1에서 온 것이 맞습니다. 공식 TC 등록·교체에 사람의 별도 승인이 필요하다는 설명도 실행 계약과 일치합니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "CATALOG/6/tc_id",
+          "CATALOG/6/approved_spec/preconditions/0",
+          "CATALOG/6/approved_spec/preconditions/1",
+          "CATALOG/6/approved_spec/expected_results/0/statement",
+          "CATALOG/6/approved_spec/expected_results/1/statement",
+          "CATALOG/6/approved_spec/restore_steps/0",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-FAN-001/acceptance",
+          "CONFIRMED_RULES"
+        ],
+        "reason": "TC-V2-001은 단일 장비 LOW 준비, HIGH 적용, 카드 강풍·내부 HIGH 확인, 복원까지 같고 제어 패널 확인과 그 복원 비교가 없습니다. 장비 이름과 처리 완료 시점도 적혀 있지 않으므로 같은 점과 고친 점의 설명이 실제 내용과 맞고, F-1에 따른 수정 사유도 타당합니다. 참고로 기존 TC에 연결된 REQ-CONTROL-001이 후보의 요구사항 연결에는 없으나 이 설명에 적혀 있지 않으므로, 교체를 승인할 때 사람이 확인하는 것이 좋습니다. 시험 조작이나 확인의 누락은 아닙니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "PROCEDURE_SOURCE/0",
+          "PROCEDURE_SOURCE/1",
+          "CONTROLLER_BASELINE_ORDER",
+          "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison",
+          "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes"
+        ],
+        "reason": "대상 선택(ACT-001) 뒤 준비 조작 전에 원래 상태를 기록하고, LOW 적용(ACT-002·003) 뒤 카드와 내부값이 LOW인지 확인한 다음 HIGH를 적용(ACT-004~006)합니다. 시험 뒤에는 ACT-007로 준비 전 상태로 되돌리고 카드·제어 패널·내부 fanSpeed를 준비 전 관찰값과 비교합니다. 복원 기준이 LOW 준비 상태가 아니라 준비 전 기록값이므로 요청 순서와 일치합니다. 단일 흐름이라 중간 초기화는 필요하지 않습니다. 실제 복원 성공의 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-001에서 LOW 준비·확인 뒤 HIGH를 적용(ACT-006)하고, 그 처리가 끝난 뒤 같은 장비 카드의 강풍 표시를 ER-001로 확인합니다. 연결·오류 없음·잠금 없음은 사전 확인에 연결되어 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-001에서 LOW 준비·확인 뒤 HIGH를 적용(ACT-006)하고, 그 처리가 끝난 뒤 같은 장비의 내부 fanSpeed=HIGH를 ER-003으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-STATE-001/acceptance",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "같은 HIGH 적용(ACT-006) 뒤 같은 장비에서 카드의 강풍(ER-001)과 내부 fanSpeed=HIGH(ER-003)를 각각 확인하므로 라벨과 코드의 의미 일치를 판정할 수 있습니다. 제어 패널의 풍량(ER-002)도 같은 시점에 대조합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-CMD-001/acceptance",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "ER-001~003이 모두 'HIGH 적용 처리가 끝난 뒤'를 판정 시점으로 적고 ACT-006 뒤에 연결되어 SRS 기준과 맞습니다. 강풍 표시는 ER-001, 선택한 코드와의 일치는 ER-003이 확인합니다. MED의 중풍 표시는 요청이 전체 풍량 조합을 제외했으므로 이번에 시험하지 않아도 됩니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "LOW 준비 상태를 확인한 뒤 HIGH를 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n유지되는 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          }
+        ],
+        "reason": "TC-CAND-001은 IDU-00을 LOW로 준비·확인(ACT-002·003)한 뒤 HIGH를 선택·적용(ACT-005·006)하고, 같은 ACT-006 뒤에 카드 강풍(ER-001)·제어 패널 풍량(ER-002)·내부 fanSpeed=HIGH(ER-003)를 확인합니다. 대상·순서·기대값이 요청과 같고, 판정 시점은 SRS의 '처리가 끝난 뒤'와 맞습니다. 연결·오류 없음·잠금 없음도 사전 확인에 있습니다. 제어 패널 확인은 요청 원문에는 없지만 확정 규칙 F-1이 요구하는 확인입니다. 자동 검사의 HIGH 값은 실행 계약상 화면 표시를 코드로 해석한 값이며, 카드의 기대 표시는 ER-001에 강풍으로 적혀 있습니다. 실제 실행 성공은 이 검토로 확인되지 않습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 LOW 풍량입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n유지되는 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/0/statement",
+            "quote": "대상 장비 카드에 강풍이 표시된다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/1/statement",
+            "quote": "대상 장비의 내부 fanSpeed는 HIGH이다."
+          }
+        ],
+        "reason": "요약한 범위(IDU-00, LOW 준비 후 HIGH 적용 한 가지 전환, 카드·제어 패널·내부값 확인)가 TC-CAND-001의 실제 조작과 ER-001~003에 일치합니다. 기존 TC-V2-001의 기대결과는 카드와 내부값 두 가지뿐이므로 제어 패널 확인을 보완했다는 설명도 맞습니다. 전체 풍량 조합을 확인했다는 주장은 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다. TC-CAND-001은 단일 장비만 다루므로 필수 검사가 빠지지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "LOW·MED·AUTO 전체 조합과 풍량 정책 변경"
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다. LOW는 시험 준비 상태로만 사용하며, 요청한 HIGH 적용 확인은 제외되지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "알림 문구·색상 검사"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다. 기대결과에 알림 문구나 색상 검사가 없고, 카드의 강풍 표시 확인은 ER-001에 남아 있습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n유지되는 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "요청 원문의 확인 항목은 카드의 강풍과 내부 fanSpeed=HIGH이고, 제어 패널 확인은 확정 규칙 F-1에서 온 것이 맞습니다. 공식 TC 등록·교체에 사람의 별도 승인이 필요하다는 설명도 실행 계약과 일치합니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "CATALOG/6/tc_id",
+            "quote": "TC-V2-001"
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/preconditions/0",
+            "quote": "중앙 관제 패널에서 온라인으로 연결되어 있고 오류와 잠금이 없는 단일 장비를 대상으로 한다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/preconditions/1",
+            "quote": "대상 장비를 선택하고 LOW 풍량을 적용한 뒤 장비 카드와 내부 fanSpeed가 LOW인지 확인한다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/0/statement",
+            "quote": "대상 장비 카드에 강풍이 표시된다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/1/statement",
+            "quote": "대상 장비의 내부 fanSpeed는 HIGH이다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/restore_steps/0",
+            "quote": "준비와 시험으로 바뀐 관제점 값을 준비 전 기록한 원래 상태로 복원하고 적용한다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n유지되는 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "TC-V2-001은 단일 장비 LOW 준비, HIGH 적용, 카드 강풍·내부 HIGH 확인, 복원까지 같고 제어 패널 확인과 그 복원 비교가 없습니다. 장비 이름과 처리 완료 시점도 적혀 있지 않으므로 같은 점과 고친 점의 설명이 실제 내용과 맞고, F-1에 따른 수정 사유도 타당합니다. 참고로 기존 TC에 연결된 REQ-CONTROL-001이 후보의 요구사항 연결에는 없으나 이 설명에 적혀 있지 않으므로, 교체를 승인할 때 사람이 확인하는 것이 좋습니다. 시험 조작이나 확인의 누락은 아닙니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "PROCEDURE_SOURCE/0",
+            "quote": "LOW 준비 상태를 확인한 뒤 HIGH를 적용합니다."
+          },
+          {
+            "source_id": "PROCEDURE_SOURCE/1",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "CONTROLLER_BASELINE_ORDER",
+            "quote": "실행기의 원래값 기록 순서 (제품 기대결과가 아님):\n지원되는 중앙제어 복원 경로는 대상 장비를 선택하고 selectedUnitId가 그 대상인지 확인한 뒤, 준비 조작을 시작하기 전에 해당 장비의 원래값을 기록합니다.\nBEFORE_SETUP은 '대상 선택 완료 후 → 원래값 기록 → 첫 준비/시험 조작'입니다. 장비 선택 전 기록을 의미하지 않습니다.\n초기 UI Inventory에서 보인 패널은 다른 장비일 수 있으며 복원 기준값으로 사용하지 않습니다. 복원은 같은 대상·같은 관찰 위치의 실제 기록값과 비교합니다.\n이는 지원되는 전원·모드·풍량·온도·잠금 복원 기능의 순서 설명입니다. TC별 compiler_recovery_facts가 없는 경로나 다른 관찰 대상의 지원·성공을 보장하지 않습니다.\n요청에 별도의 기록 순서가 명시되어 충돌한다면 요청이나 TC를 몰래 바꾸지 말고 충돌을 설명합니다. 임의 초기값·제품 기대결과·새 필수 검사를 추가하지 않습니다.\nBEFORE_SETUP means after the leading target-selection actions and their selectedUnitId waits, before the first non-selection action. The initial UI Inventory panel may show another device; it is not the captured baseline. This describes compiler order only, not a successful trial or permission to use another target/reader."
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          }
+        ],
+        "reason": "대상 선택(ACT-001) 뒤 준비 조작 전에 원래 상태를 기록하고, LOW 적용(ACT-002·003) 뒤 카드와 내부값이 LOW인지 확인한 다음 HIGH를 적용(ACT-004~006)합니다. 시험 뒤에는 ACT-007로 준비 전 상태로 되돌리고 카드·제어 패널·내부 fanSpeed를 준비 전 관찰값과 비교합니다. 복원 기준이 LOW 준비 상태가 아니라 준비 전 기록값이므로 요청 순서와 일치합니다. 단일 흐름이라 중간 초기화는 필요하지 않습니다. 실제 복원 성공의 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-001에서 LOW 준비·확인 뒤 HIGH를 적용(ACT-006)하고, 그 처리가 끝난 뒤 같은 장비 카드의 강풍 표시를 ER-001로 확인합니다. 연결·오류 없음·잠금 없음은 사전 확인에 연결되어 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-001에서 LOW 준비·확인 뒤 HIGH를 적용(ACT-006)하고, 그 처리가 끝난 뒤 같은 장비의 내부 fanSpeed=HIGH를 ER-003으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다. 사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. 새 제품 정책이나 SRS 개정을 요구하는 요청은 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "같은 HIGH 적용(ACT-006) 뒤 같은 장비에서 카드의 강풍(ER-001)과 내부 fanSpeed=HIGH(ER-003)를 각각 확인하므로 라벨과 코드의 의미 일치를 판정할 수 있습니다. 제어 패널의 풍량(ER-002)도 같은 시점에 대조합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "LOW·MED·AUTO 전체 조합과 풍량 정책 변경"
+          }
+        ],
+        "reason": "ER-001~003이 모두 'HIGH 적용 처리가 끝난 뒤'를 판정 시점으로 적고 ACT-006 뒤에 연결되어 SRS 기준과 맞습니다. 강풍 표시는 ER-001, 선택한 코드와의 일치는 ER-003이 확인합니다. MED의 중풍 표시는 요청이 전체 풍량 조합을 제외했으므로 이번에 시험하지 않아도 됩니다."
+      }
+    ]
+  }
+}

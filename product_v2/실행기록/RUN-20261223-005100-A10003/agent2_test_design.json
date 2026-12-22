@@ -1,0 +1,744 @@
+{
+  "request_id": "DRAFT-V2-API",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "보기 전용 권한의 API 쓰기 요청은 틀린 값·없는 장비여도 403 FORBIDDEN, 조회는 200",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-API-002",
+        "REQ-AUTH-001",
+        "REQ-TEMP-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006"
+      ],
+      "control_path": "NOT_APPLICABLE",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": 99.0,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "INDEPENDENT_VARIANTS",
+      "grouping_reason": "보기 전용 권한의 API 요청을 어떻게 판정하는지라는 같은 규칙에서 요청 내용만 다르다. 조건마다 권한·방법·경로·본문을 새로 정하고 보낸 직후에 판정한다. 쓰기 두 건은 거부되어야 하고 조회는 값을 바꾸지 않으므로 조건 사이에 장비 값을 되돌리는 조작은 두지 않았다.",
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+        "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+        "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다."
+      ],
+      "steps": [
+        "[조건 1: 틀린 값] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+        "[조건 1: 틀린 값] 보낼 방법을 PATCH로 고른다.",
+        "[조건 1: 틀린 값] 보낼 경로에 /api/devices/1를 적는다.",
+        "[조건 1: 틀린 값] 보낼 본문에 {\"setTemp\": 99}를 적는다.",
+        "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+        "[조건 2: 없는 장비] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+        "[조건 2: 없는 장비] 보낼 방법을 PATCH로 고른다.",
+        "[조건 2: 없는 장비] 보낼 경로에 /api/devices/99를 적는다.",
+        "[조건 2: 없는 장비] 보낼 본문에 {\"setTemp\": 99}를 적는다.",
+        "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다.",
+        "[조건 3: 조회] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+        "[조건 3: 조회] 보낼 방법을 GET로 고른다.",
+        "[조건 3: 조회] 보낼 경로에 /api/status를 적는다.",
+        "[조건 3: 조회] 보낼 본문을 비운다.",
+        "[조건 3: 조회] 보내기를 눌러 상태 수 조회 요청을 보낸다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "보기 전용 권한으로 장비 1에 setTemp 99를 보낸 답의 상태 번호는 403이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-006"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 상태 번호"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "보기 전용 권한으로 장비 1에 setTemp 99를 보낸 답의 오류 코드는 FORBIDDEN이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 제어 패널의 설정 온도는 요청 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "장비 1을 고른 제어 패널의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 설정 온도는 요청 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "장비 1 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 setTemp는 요청 전과 같은 24이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "장비 1의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 표시는 요청 전과 같다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "장비 1 카드의 표시 전체(장비 2~16은 비교에서 뺌)"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 전원·모드·설정 온도·풍량·잠금은 요청 전과 같다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금(장비 2~16은 비교에서 뺌)"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "보기 전용 권한으로 없는 장비 99에 쓰기 요청을 보낸 답의 상태 번호는 403이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006"
+          ],
+          "verify_after_step": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 상태 번호"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "보기 전용 권한으로 없는 장비 99에 쓰기 요청을 보낸 답의 오류 코드는 FORBIDDEN이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-005"
+          ],
+          "verify_after_step": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "없는 장비 99에 대한 요청이 거부되고 1.7초가 지난 뒤에도 실제로 있는 장비들의 카드 표시는 요청 전과 같다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "실제로 있는 모든 장비 카드의 표시"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "없는 장비 99에 대한 요청이 거부되고 1.7초가 지난 뒤에도 실제로 있는 장비들의 내부 전원·모드·설정 온도·풍량·잠금은 요청 전과 같다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다.",
+          "observation_target": "실제로 있는 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "보기 전용 권한으로 보낸 조회 요청의 답 상태 번호는 200이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "[조건 3: 조회] 보내기를 눌러 상태 수 조회 요청을 보낸다.",
+          "observation_target": "API 화면에 보이는 마지막 답의 상태 번호"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "ACCESS_CONTROL"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-API-002",
+        "REQ-AUTH-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 모드와 설정 온도를 직접 준비하고 확인한 뒤 시험하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "쓰기 요청이 막혔는지를 응답만이 아니라 화면 값과 내부값으로 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+        "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+        "제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다.",
+        "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+        "실제로 있는 모든 장비 카드의 표시를 준비 전 관찰값과 비교한다.",
+        "실제로 있는 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001",
+              "ER-008",
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002",
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "실제로 있는 모든 장비 카드의 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "실제로 있는 모든 장비 카드의 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "실제로 있는 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "실제로 있는 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "권한·방법·경로·본문 입력, 답의 상태 번호와 오류 코드, 장비의 화면·내부값, 저장 상태 복원이 모두 새 기능 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "VIEWER",
+            "source_text": "[조건 1: 틀린 값] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "[조건 1: 틀린 값] 보낼 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "[조건 1: 틀린 값] 보낼 경로에 /api/devices/1를 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\": 99}",
+            "source_text": "[조건 1: 틀린 값] 보낼 본문에 {\"setTemp\": 99}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "VIEWER",
+            "source_text": "[조건 2: 없는 장비] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "[조건 2: 없는 장비] 보낼 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/99",
+            "source_text": "[조건 2: 없는 장비] 보낼 경로에 /api/devices/99를 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\": 99}",
+            "source_text": "[조건 2: 없는 장비] 보낼 본문에 {\"setTemp\": 99}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "VIEWER",
+            "source_text": "[조건 3: 조회] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "GET",
+            "source_text": "[조건 3: 조회] 보낼 방법을 GET로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/status",
+            "source_text": "[조건 3: 조회] 보낼 경로에 /api/status를 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "",
+            "source_text": "[조건 3: 조회] 보낼 본문을 비운다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "[조건 3: 조회] 보내기를 눌러 상태 수 조회 요청을 보낸다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 403,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "api.status"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "FORBIDDEN",
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "api.error_code"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "cards.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "devices.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 403,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "api.status"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "FORBIDDEN",
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "api.error_code"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "cards.unchanged_except:none"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "devices.unchanged_except:none"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 200,
+            "expected_fields": [],
+            "after_action_id": "ACT-020",
+            "target": "api.status"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "후보 1건으로 보기 전용 권한의 틀린 값(장비 1, setTemp 99) 쓰기와 없는 장비 99 쓰기가 각각 403 FORBIDDEN인지, 거부 뒤 장비 값이 그대로인지, 조회 요청이 200인지 확인한다. 아직 실행한 결과는 아니다.",
+  "coverage_notes": [
+    "기존 TC에는 API 요청을 보내거나 보기 전용 권한을 다루는 시험이 없어 재사용하거나 고쳐 쓸 대상이 없다. TC-TEMP-001은 화면의 온도 상한 시험, TC-LOCK-001과 TC-ERR-001은 잠금·오류 차단 시험이라 대상과 조작이 다르다.",
+    "setTemp 99는 허용 범위 16~30°C 밖의 틀린 값으로만 쓴다. 온도 범위 경계와 관리자 권한의 400 응답은 확인하지 않는다.",
+    "COND-005의 거부 순서 가운데 권한이 먼저라는 부분과 오류 코드 위치만 관련된다. 통신 끊김·처리 중·고장·잠김 사이의 순서와 message 내용은 확인하지 않는다.",
+    "보기 전용 권한의 쓰기 차단은 장비 PATCH 요청으로만 확인한다. 그룹·예약의 쓰기 요청은 이번 요청의 사례가 아니어서 확인하지 않는다.",
+    "준비 값 COOL·24°C는 요청이 정한 값이 아니라 설정 온도를 화면에서 읽고 유지 여부를 비교하려고 정한 시험 자료이다.",
+    "조건 2의 값 유지는 첫 시험 조작 직전과 비교하므로, 조건 1에서 장비 값이 바뀌면 조건 2의 값 유지 결과도 함께 실패할 수 있다. 이때는 조건 1의 결과를 먼저 본다."
+  ],
+  "제외_범위": [
+    "서버 모드의 인증",
+    "응답 글의 문구"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "요청의 '권한을 보기 전용으로 바꾸고'를 API 화면에서 요청에 붙이는 권한(VIEWER)으로 해석했다. 화면 자체의 사용자 권한을 바꾸는 조작은 연결표에 없어 이 시험에서 다루지 않는다.",
+    "조회 요청의 경로가 요청에 정해져 있지 않아 SRS에 적힌 GET /api/status를 대표로 골랐다. 다른 조회 경로의 200은 확인하지 않는다.",
+    "제공된 REQ-API-002 인수 기준의 거부 순서에는 틀린 값과 없는 장비가 직접 적혀 있지 않고 13절 본문도 제공되지 않았다. 두 경우의 403 FORBIDDEN은 변경 요청 원문을 근거로 했다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": []
+}

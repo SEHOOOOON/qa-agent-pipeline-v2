@@ -1,0 +1,37 @@
+{
+  "contract_version": "1.0",
+  "run_id": "RUN-20261223-003400-6E0002",
+  "stage": "ORCHESTRATOR_AGENT_1_TO_3",
+  "status": "PARTIAL",
+  "selected_tc_id": "TC-CAND-001",
+  "target_file": "virtual-controller.html",
+  "stage_exit_codes": {
+    "agent1": 0,
+    "agent2": 0,
+    "agent3": 0
+  },
+  "completed_stages": [
+    "agent1",
+    "agent2",
+    "agent3"
+  ],
+  "stopped_at": null,
+  "created_at": "2026-12-22T15:35:14.243018+00:00",
+  "agent1_manifest_sha256": "8fd0c1511deecf63576f941fd4e9b619171285aa084de1ca30900098b9ec0884",
+  "agent2_manifest_sha256": "a2f77375018d7613413da3d4c6b69aab71da10a4aea4e102d96ddd579977f6d2",
+  "agent3_manifest_sha256": null,
+  "agent3_selection_sha256": "97895285596593ceb295a9b3f293d90b89f4cddf92930d78223d6edc2c1754bb",
+  "selected_tc_ids": [
+    "TC-CAND-001"
+  ],
+  "agent3_run_summary_sha256": "87b04dda108f7120af4ac744f553e60966a3bc1019fe02c2b94f3a78dc77ad0e",
+  "executed_tc_ids": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-001",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: ER/0: 근거/검사 연결 부족: 대상(1번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.; ER/1: 근거/검사 연결 부족: 대상(1번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.; ER/2: 근거/검사 연결 부족: 대상(2번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.; ER/3: 근거/검사 연결 부족: 대상(2번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-001"
+    }
+  ]
+}

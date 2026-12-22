@@ -518,8 +518,10 @@ def evaluate_checkpoint1(
             numeric_sources += " " + request_authority
             if baseline_test:
                 numeric_sources += " " + request.before_value
-        if _numeric_facts(condition.statement) - _numeric_facts(numeric_sources):
-            invalid_conditions.append(condition.condition_id + ": 원문과 분석의 값·의미 불일치")
+        extra_values = _numeric_facts(condition.statement) - _numeric_facts(numeric_sources)
+        if extra_values:
+            invalid_conditions.append(condition.condition_id + ": 원문과 분석의 값·의미 불일치(이 조건의 인용문에 없는 값: "
+                                      + ", ".join(sorted(map(str, extra_values))) + ")")
         if condition.source_type == ConditionSource.SRS and not (
             grounded if quoted_srs else all(
                 srs_contains(requirement_id, condition.source_text)

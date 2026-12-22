@@ -1,0 +1,1054 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "c8ca19dfb4af8fc1e23033cbb50108255571a9a052049c1a5a8399900938b560",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "UI_INVENTORY/elements/1/text",
+          "UI_INVENTORY/verified_execution_context/target_device_id",
+          "UI_INVENTORY/verified_execution_context/target_device_visible",
+          "UI_INVENTORY/verified_execution_context/online",
+          "UI_INVENTORY/verified_execution_context/error_free",
+          "UI_INVENTORY/verified_execution_context/unlocked",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target"
+        ],
+        "reason": "카드 표시(IDU-00)와 장비 ID 1이 대상과 맞고, 표시·연결·무오류·잠금 해제 네 상태를 각각 실행 시 true로 확인하도록 연결되어 있다. 관찰 기록에서도 네 상태가 모두 true이다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/after_selection_action_ids/0",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/before_action_id",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/meaning",
+          "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/observation_target",
+          "REVIEW_RESPONSIBILITIES"
+        ],
+        "reason": "선택은 ACT-001이 수행하고, 원래 상태 기록은 선택 후 첫 준비 조작(ACT-002) 전에 카드·패널·내부값과 전체 제어 상태를 자동 캡처하는 계획으로 연결된다. 기록만 요구한 절차이므로 고정값 검사가 없어도 누락이 아니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/0/value",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/0/selector",
+          "UI_INVENTORY/elements/20/selector",
+          "UI_INVENTORY/elements/20/text",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target"
+        ],
+        "reason": "ACT-002가 약풍(LOW) 버튼을 누르고 ACT-003이 적용하여 준비 조작이 순서대로 구현된다. 준비 결과인 LOW 상태는 다음 사전조건의 카드·내부값 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+          "EXECUTION_INTERFACE/ui_decoders/#device-card-1/fan_labels/약풍",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/selector",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/required_device_id",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/runtime_id_guard",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "카드 풍량 표시와 내부 fanSpeed를 각각 LOW와 비교하며 검사 시점은 준비 이후이다. 내부값 경로는 관찰 ID와 요구 ID가 모두 1이고 실행 시 ID 확인이 있어 대상이 맞다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "APPROVED_TC/execution_spec/verifications/0/expected_fields/0/expected_value",
+          "EXECUTION_INTERFACE/readers/0/read_selectors/0",
+          "EXECUTION_INTERFACE/readers/0/target_device_id",
+          "EXECUTION_INTERFACE/readers/0/after_action_id",
+          "EXECUTION_INTERFACE/readers/0/effective_expected/fanSpeed",
+          "EXECUTION_INTERFACE/ui_decoders/#device-card-1/fan",
+          "EXECUTION_INTERFACE/ui_decoders/#device-card-1/fan_labels/강풍"
+        ],
+        "reason": "카드 DOM의 풍량 문구를 읽어 강풍에 해당하는 HIGH와 비교하고, 적용 조작 ACT-006 직후에 판정한다. 대상·값·시점이 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "APPROVED_TC/execution_spec/verifications/1/expected_fields/0/expected_value",
+          "EXECUTION_INTERFACE/readers/1/read_selectors/0",
+          "EXECUTION_INTERFACE/readers/1/target_device_id",
+          "EXECUTION_INTERFACE/readers/1/after_action_id",
+          "EXECUTION_INTERFACE/readers/1/effective_expected/fanSpeed",
+          "EXECUTION_INTERFACE/ui_decoders/.detail-panel/selection",
+          "EXECUTION_INTERFACE/ui_decoders/.detail-panel/selected_buttons/fanSpeed/2/value",
+          "EXECUTION_INTERFACE/ui_decoders/.detail-panel/selected_buttons/fanSpeed/2/selector",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "패널에서 활성 상태인 풍량 버튼이 강풍(HIGH)인지 ACT-006 직후에 비교한다. 패널은 ACT-004에서 선택한 대상 장비를 표시하며 카드나 내부값으로 대신하지 않는다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "APPROVED_TC/execution_spec/verifications/2/expected_fields/0/expected_value",
+          "EXECUTION_INTERFACE/readers/2/read_selectors/0",
+          "EXECUTION_INTERFACE/readers/2/target_device_id",
+          "EXECUTION_INTERFACE/readers/2/after_action_id",
+          "EXECUTION_INTERFACE/readers/2/effective_expected/fanSpeed",
+          "EXECUTION_INTERFACE/readers/2/behavior"
+        ],
+        "reason": "장비 ID 1의 내부 fanSpeed 필드를 HIGH와 같은지 ACT-006 직후에 비교한다. 화면이 아닌 내부 상태를 직접 읽으므로 대상·값·시점이 기대결과와 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "APPROVED_TC/execution_spec/operations/0/action_type",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "UI_INVENTORY/elements/11/selector",
+          "UI_INVENTORY/elements/11/text",
+          "UI_INVENTORY/elements/11/action_hint",
+          "UI_INVENTORY/verified_execution_context/target_device_id",
+          "EXECUTION_CONTRACT",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/meaning"
+        ],
+        "reason": "대상 장비 카드(ID 1) 안의 클릭 영역을 선택하며 화면 목록에 하나만 존재하는 위치이다. 원문의 기록 부분은 선택 뒤 준비 조작 전에 실행되는 자동 캡처가 맡는다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/0/value",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/0/selector",
+          "UI_INVENTORY/elements/4/text",
+          "UI_INVENTORY/elements/4/action_hint"
+        ],
+        "reason": "#det-fan-low는 약풍(LOW) 버튼으로 관찰되어 준비 원문의 LOW 풍량 선택과 일치한다. 원문의 적용 부분은 다음 조작 ACT-003이 수행한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "APPROVED_TC/execution_spec/operations/2/action_type",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "UI_INVENTORY/elements/20/selector",
+          "UI_INVENTORY/elements/20/text",
+          "UI_INVENTORY/elements/20/match_count"
+        ],
+        "reason": "화면에 하나뿐인 적용 버튼을 눌러 직전에 선택한 LOW 풍량을 준비 단계에서 적용한다. 원문의 선택 후 적용 순서와 일치한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/operations/3/action_type",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "UI_INVENTORY/elements/11/selector",
+          "UI_INVENTORY/elements/11/text",
+          "UI_INVENTORY/elements/11/action_hint",
+          "UI_INVENTORY/verified_execution_context/target_device_id",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "시험 첫 단계의 대상 장비 카드 선택을 ID 1 카드의 클릭 영역으로 수행하고 선택된 장비 ID를 확인한다. 준비 단계와 같은 대상이다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/2/value",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/2/selector",
+          "UI_INVENTORY/elements/6/text",
+          "UI_INVENTORY/elements/6/action_hint"
+        ],
+        "reason": "#det-fan-high는 강풍(HIGH) 버튼으로 관찰되어 시험 단계의 HIGH 풍량 선택과 값·대상이 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "APPROVED_TC/execution_spec/operations/5/action_type",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "UI_INVENTORY/elements/20/selector",
+          "UI_INVENTORY/elements/20/text",
+          "UI_INVENTORY/elements/20/match_count"
+        ],
+        "reason": "적용 버튼을 눌러 선택한 HIGH 풍량을 적용하는 마지막 시험 조작이며, 세 기대결과의 판정 시점도 이 조작 이후로 연결된다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/execution_spec/operations/6/action_type",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "COMPILER_PLAN_FACTS/controller_recovery/action_id",
+          "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+          "COMPILER_PLAN_FACTS/controller_recovery/includes_preparation_changes",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "준비 전에 캡처한 원래 제어 상태를 화면 조작으로 되돌리고 적용하는 복원 조작이며, 준비 단계의 변경도 포함한다. 실제 복원 성공은 실행 단계에서 확인해야 한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/restoration/verify_when",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/reader/selector",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/reader/field_names/0",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/sequence/3"
+        ],
+        "reason": "복원 후 카드의 풍량 표시를 ER-001과 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결된다. 고정값이 아닌 실제 기록값을 기준으로 하므로 원문과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/restoration/verify_when",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/reader/selector",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/reader/field_names/0",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/sequence/3"
+        ],
+        "reason": "복원 후 제어 패널의 풍량 표시를 ER-002과 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결된다. 고정값이 아닌 실제 기록값을 기준으로 하므로 원문과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/restoration/verify_when",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/reader/selector",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/reader/field_names/0",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/sequence/3"
+        ],
+        "reason": "복원 후 내부 fanSpeed를 ER-003과 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결된다. 고정값이 아닌 실제 기록값을 기준으로 하므로 원문과 일치한다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 관제 패널에서 게이트웨이에 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상 장비로 한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/text",
+            "quote": "❄️ 냉방\n약풍\n25.0°C\n24.0°C\n16.0 ~ 30.0\nIDU-00"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/target_device_visible",
+            "quote": "true"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/online",
+            "quote": "true"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/error_free",
+            "quote": "true"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/unlocked",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+            "quote": "context.target_device_visible"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+            "quote": "context.online"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+            "quote": "context.error_free"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+            "quote": "context.unlocked"
+          }
+        ],
+        "reason": "카드 표시(IDU-00)와 장비 ID 1이 대상과 맞고, 표시·연결·무오류·잠금 해제 네 상태를 각각 실행 시 true로 확인하도록 연결되어 있다. 관찰 기록에서도 네 상태가 모두 true이다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "대상 장비 카드를 선택하고, 준비 조작을 시작하기 전에 대상 장비의 원래 상태(제어 패널·카드·내부값)를 기록한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/after_selection_action_ids/0",
+            "quote": "ACT-001"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/before_action_id",
+            "quote": "ACT-002"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/meaning",
+            "quote": "BEFORE_SETUP means after the leading target-selection actions and their selectedUnitId waits, before the first non-selection action. The initial UI Inventory panel may show another device; it is not the captured baseline. This describes compiler order only, not a successful trial or permission to use another target/reader."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/observation_target",
+            "quote": "대상 장비 카드의 풍량 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/observation_target",
+            "quote": "대상 장비를 표시하는 제어 패널의 풍량 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/observation_target",
+            "quote": "대상 장비의 내부 fanSpeed"
+          },
+          {
+            "source_id": "REVIEW_RESPONSIBILITIES",
+            "quote": "Execution/review responsibilities for new runs:\nThe host checks IDs, allowed readers/actions, target identity, typed plan values and actual execution. Review requirement meaning, observation targets, missing checks and unjustified additions, not the host reader implementation again.\nFor INTERNAL_VALUE device-index paths, the host checks the observed index's id against target_device_id AND emits a runtime id guard before reading; an index path with this guard is not an unbound device read. This does not prove that the TC chose the correct semantic target.\nPreconditions may contain state facts, setup instructions and instructions to record original values. State facts require concrete runtime checks; setup instructions require corresponding actions and any stated post-setup checks. Pure recording instructions may use the host's listed automatic baseline captures. Capture or a setup action alone is not proof of a required initial state. Visibility does not prove a recorded value, mode, power or lock state. Do not invent a fixed initial value to represent a capture instruction. If the required target is not covered, reject; if unclear, request human review.\nAgent 2 expected-result prose can mention the triggering input and observation time. Review the actual expected output against the original request/SRS; do not treat a triggering input as the expected output. Unsupported expected values and missing observations still fail review.\n"
+          }
+        ],
+        "reason": "선택은 ACT-001이 수행하고, 원래 상태 기록은 선택 후 첫 준비 조작(ACT-002) 전에 카드·패널·내부값과 전체 제어 상태를 자동 캡처하는 계획으로 연결된다. 기록만 요구한 절차이므로 고정값 검사가 없어도 누락이 아니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "제어 패널에서 LOW 풍량을 선택하고 적용하여 대상 장비를 시험 시작 상태로 준비한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "fanSpeed.low"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/0/value",
+            "quote": "LOW"
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/0/selector",
+            "quote": "#det-fan-low"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/text",
+            "quote": "적용"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+            "quote": "card.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+            "quote": "internal.fanSpeed"
+          }
+        ],
+        "reason": "ACT-002가 약풍(LOW) 버튼을 누르고 ACT-003이 적용하여 준비 조작이 순서대로 구현된다. 준비 결과인 LOW 상태는 다음 사전조건의 카드·내부값 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "준비 적용의 처리가 끝난 뒤 대상 장비 카드의 풍량 표시와 내부 fanSpeed가 LOW 상태인지 확인한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+            "quote": "card.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+            "quote": "LOW"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+            "quote": "internal.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+            "quote": "LOW"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/ui_decoders/#device-card-1/fan_labels/약풍",
+            "quote": "LOW"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/selector",
+            "quote": "window.__vccs.devices[0].fanSpeed"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/required_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/runtime_id_guard",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "카드 풍량 표시와 내부 fanSpeed를 각각 LOW와 비교하며 검사 시점은 준비 이후이다. 내부값 경로는 관찰 ID와 요구 ID가 모두 1이고 실행 시 ID 확인이 있어 대상이 맞다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "HIGH 적용 처리가 끝난 뒤 대상 장비 카드의 풍량 표시에 강풍이 표시된다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "대상 장비 카드의 풍량 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "card.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_fields/0/expected_value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/read_selectors/0",
+            "quote": "#device-card-1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/after_action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/effective_expected/fanSpeed",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/ui_decoders/#device-card-1/fan",
+            "quote": ".fan-speed-indicator의 공백을 정리한 전체 문구를 매핑합니다. 미등록 문구는 null입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/ui_decoders/#device-card-1/fan_labels/강풍",
+            "quote": "HIGH"
+          }
+        ],
+        "reason": "카드 DOM의 풍량 문구를 읽어 강풍에 해당하는 HIGH와 비교하고, 적용 조작 ACT-006 직후에 판정한다. 대상·값·시점이 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "HIGH 적용 처리가 끝난 뒤 대상 장비를 표시하는 제어 패널의 풍량 표시가 강풍에 해당하는 풍량을 나타낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "대상 장비를 표시하는 제어 패널의 풍량 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "panel.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_fields/0/expected_value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/read_selectors/0",
+            "quote": ".detail-panel"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/after_action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/effective_expected/fanSpeed",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/ui_decoders/.detail-panel/selection",
+            "quote": "active 클래스가 정확히 하나인 버튼의 값을 읽습니다. 없거나 여러 개이면 null입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/ui_decoders/.detail-panel/selected_buttons/fanSpeed/2/value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/ui_decoders/.detail-panel/selected_buttons/fanSpeed/2/selector",
+            "quote": "#det-fan-high"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "패널에서 활성 상태인 풍량 버튼이 강풍(HIGH)인지 ACT-006 직후에 비교한다. 패널은 ACT-004에서 선택한 대상 장비를 표시하며 카드나 내부값으로 대신하지 않는다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "HIGH 적용 처리가 끝난 뒤 대상 장비의 내부 fanSpeed는 HIGH이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "대상 장비의 내부 fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "internal.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_fields/0/expected_value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/read_selectors/0",
+            "quote": "window.__vccs.devices"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/after_action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/effective_expected/fanSpeed",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/behavior",
+            "quote": "대상 장비 ID의 지정 내부 필드를 expected_fields와 비교합니다."
+          }
+        ],
+        "reason": "장비 ID 1의 내부 fanSpeed 필드를 HIGH와 같은지 ACT-006 직후에 비교한다. 화면이 아닌 내부 상태를 직접 읽으므로 대상·값·시점이 기대결과와 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "대상 장비 카드를 선택하고, 준비 조작을 시작하기 전에 대상 장비의 원래 상태(제어 패널·카드·내부값)를 기록한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "device.select"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#device-card-1 .card-body-split"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/text",
+            "quote": "❄️ 냉방\n약풍\n25.0°C\n24.0°C\n16.0 ~ 30.0"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/action_hint",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/meaning",
+            "quote": "BEFORE_SETUP means after the leading target-selection actions and their selectedUnitId waits, before the first non-selection action. The initial UI Inventory panel may show another device; it is not the captured baseline. This describes compiler order only, not a successful trial or permission to use another target/reader."
+          }
+        ],
+        "reason": "대상 장비 카드(ID 1) 안의 클릭 영역을 선택하며 화면 목록에 하나만 존재하는 위치이다. 원문의 기록 부분은 선택 뒤 준비 조작 전에 실행되는 자동 캡처가 맡는다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "제어 패널에서 LOW 풍량을 선택하고 적용하여 대상 장비를 시험 시작 상태로 준비한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "fanSpeed.low"
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/0/value",
+            "quote": "LOW"
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/0/selector",
+            "quote": "#det-fan-low"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/text",
+            "quote": "약풍"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "#det-fan-low는 약풍(LOW) 버튼으로 관찰되어 준비 원문의 LOW 풍량 선택과 일치한다. 원문의 적용 부분은 다음 조작 ACT-003이 수행한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "제어 패널에서 LOW 풍량을 선택하고 적용하여 대상 장비를 시험 시작 상태로 준비한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/text",
+            "quote": "적용"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/match_count",
+            "quote": "1"
+          }
+        ],
+        "reason": "화면에 하나뿐인 적용 버튼을 눌러 직전에 선택한 LOW 풍량을 준비 단계에서 적용한다. 원문의 선택 후 적용 순서와 일치한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "중앙 관제 화면에서 대상 장비 카드를 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "device.select"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#device-card-1 .card-body-split"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/text",
+            "quote": "❄️ 냉방\n약풍\n25.0°C\n24.0°C\n16.0 ~ 30.0"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/action_hint",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "시험 첫 단계의 대상 장비 카드 선택을 ID 1 카드의 클릭 영역으로 수행하고 선택된 장비 ID를 확인한다. 준비 단계와 같은 대상이다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "선택한 장비의 제어 패널에서 HIGH 풍량을 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "fanSpeed.high"
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/2/value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/2/selector",
+            "quote": "#det-fan-high"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/text",
+            "quote": "강풍"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "#det-fan-high는 강풍(HIGH) 버튼으로 관찰되어 시험 단계의 HIGH 풍량 선택과 값·대상이 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/text",
+            "quote": "적용"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/match_count",
+            "quote": "1"
+          }
+        ],
+        "reason": "적용 버튼을 눌러 선택한 HIGH 풍량을 적용하는 마지막 시험 조작이며, 세 기대결과의 판정 시점도 이 조작 이후로 연결된다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비와 시험으로 바뀐 풍량을 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비와 시험으로 바뀐 풍량을 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/action_type",
+            "quote": "RESTORE_OBSERVED_CONTROLLER"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "controller.restore"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "준비 전에 캡처한 원래 제어 상태를 화면 조작으로 되돌리고 적용하는 복원 조작이며, 준비 단계의 변경도 포함한다. 실제 복원 성공은 실행 단계에서 확인해야 한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "대상 장비 카드의 풍량 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/observation_target",
+            "quote": "대상 장비 카드의 풍량 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/reader/selector",
+            "quote": "#device-card-1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/reader/field_names/0",
+            "quote": "fanSpeed"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/sequence/3",
+            "quote": "RESTORE_AND_COMPARE_SAME_READERS"
+          }
+        ],
+        "reason": "복원 후 카드의 풍량 표시를 ER-001과 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결된다. 고정값이 아닌 실제 기록값을 기준으로 하므로 원문과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 대상 장비를 표시하는 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "대상 장비를 표시하는 제어 패널의 풍량 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/observation_target",
+            "quote": "대상 장비를 표시하는 제어 패널의 풍량 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/reader/selector",
+            "quote": ".detail-panel"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/reader/field_names/0",
+            "quote": "fanSpeed"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/sequence/3",
+            "quote": "RESTORE_AND_COMPARE_SAME_READERS"
+          }
+        ],
+        "reason": "복원 후 제어 패널의 풍량 표시를 ER-002과 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결된다. 고정값이 아닌 실제 기록값을 기준으로 하므로 원문과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "복원 후 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "대상 장비의 내부 fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/observation_target",
+            "quote": "대상 장비의 내부 fanSpeed"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/reader/selector",
+            "quote": "window.__vccs.devices"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/reader/field_names/0",
+            "quote": "fanSpeed"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/sequence/3",
+            "quote": "RESTORE_AND_COMPARE_SAME_READERS"
+          }
+        ],
+        "reason": "복원 후 내부 fanSpeed를 ER-003과 같은 관찰 위치에서 준비 전 기록값과 비교하도록 연결된다. 고정값이 아닌 실제 기록값을 기준으로 하므로 원문과 일치한다."
+      }
+    ]
+  }
+}

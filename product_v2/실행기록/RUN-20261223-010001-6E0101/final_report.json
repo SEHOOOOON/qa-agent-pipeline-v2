@@ -1,0 +1,47 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-010001-6E0101",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "da5d26e4c25fd3db49479ab3b4f3b43b75f01261cee8cbf0465d33053191ea54",
+  "checkpoint4_sha256": "4e0709735a0d1485d1735aa3b28390a079e0c7aa839c80a2f8c0d875f41ac9c3",
+  "total_results": 2,
+  "status_counts": {
+    "PASSED": 2,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 1,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "그룹 만들기와 지우기",
+    "서버 모드",
+    "잠긴 장비와 오류 장비"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP1: 변경 전 값이 대상 SRS 행에서 직접 확인되지 않습니다.",
+    "CP2: 일괄 켜기 뒤 제어 패널에 눌러만 둔 난방·26°C를 남길지, 장비의 실제 값인 냉방·24°C로 다시 보일지는 요청에 없습니다. 이 TC는 패널의 모드와 온도를 판정하지 않으니 원하는 동작을 확인해 주세요.",
+    "CP2: 요청은 일괄 켜기만 다룹니다. 일괄 끄기도 전원만 보내야 하는지는 정해지지 않아 시험과 SRS 개정안에 넣지 않았습니다."
+  ],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-GRP-005",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-005"
+      ],
+      "current_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다.",
+      "proposed_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다.",
+      "reason": "현재 인수 기준에는 일괄 켜기가 보내는 항목이 없습니다. 기존 규칙은 그대로 두고, 요청이 정한 '전원만 보냄' 기준을 더합니다."
+    }
+  ],
+  "자동화_제외_TC": [],
+  "recommendation": "PASS",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-22T15:43:36.256699+00:00"
+}

@@ -1,0 +1,710 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "f80dba9eaf3da3097946fc69d57fad55a4840c361d28f4ee1985957405963fb8",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "변경 전 상태가 before_condition에 요청 원문 그대로 반영됐고, 새 기대값으로 쓰이지 않았습니다. SRS의 기존 권한 기준과 어긋나는 설명은 requirement_effects/0에서 따로 지적합니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "403 FORBIDDEN 답은 COND-001에, 장비 값 유지는 COND-002에 반영됐고 after_condition도 원문과 같습니다. 허용·차단의 반전이나 값 누락이 없습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "보기 전용 권한과 정지한 장비 1이라는 시작 조건, 켜기 거부와 정지 유지가 COND-001·002에 있습니다. 기존 거부의 유지 확인은 인수 메모가 구체화한 대로 COND-003~006에 있습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "운전 상태 변경 요청의 403 FORBIDDEN 거부와 값 유지, 장비 1 켜기 확인, 설정 온도·없는 장비 거부와 조회 허용의 유지 확인이 모두 요청 원문에 있습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청이 적은 변경 전 설명을 그대로 옮겼습니다. 운전 상태만 따로 적은 문장이 없다는 뜻으로는 맞지만, API 쓰기 전체의 403 차단은 REQ-AUTH-001에 이미 있으므로 거부 기준 자체가 없었다는 뜻으로 읽으면 안 됩니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값과 대상·답·값 유지가 모두 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "시험 대상 장비, 요청 값, 기대하는 답, 유지 확인 시점과 유지 항목이 원문에 정해져 있어 설계로 진행할 수 있습니다. SRS의 권한 기준도 같은 방향이라 기대값을 막는 충돌이 없습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "보기 전용 권한, 정지한 장비 1, PATCH 경로와 status OPERATION, 403 FORBIDDEN이 원문과 같고 새로 명시하는 결과이므로 변경 역할도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "거부 뒤 장비 1이 정지 그대로이고 1.7초가 지난 뒤 확인한다는 대상·값·시점이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이라는 유지 조건이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "같은 요청 뒤 설정 온도가 그대로라는 유지 조건을 답 확인과 나누어 보존했습니다. 고정된 온도 값을 새로 만들지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "없는 장비 99에 보낸 요청도 지금처럼 403 FORBIDDEN이라는 유지 조건이 원문과 같습니다. 원문이 적지 않은 요청 종류나 본문을 만들어 넣지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "보기 전용의 조회 요청이 지금처럼 200이라는 유지 조건이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-002/statement",
+          "SRS/REQ-API-002/acceptance"
+        ],
+        "reason": "화면과 같은 규칙을 따른다는 문장과 거부 사유가 겹칠 때 권한이 맨 앞이라는 순서가 SRS에 있습니다. 보조 근거로만 두어 다른 사유의 시험으로 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/statement",
+          "SRS/REQ-AUTH-001/acceptance",
+          "SRS/REQ-GRP-006/acceptance",
+          "REQUEST/before_value",
+          "REQUEST/after_value"
+        ],
+        "reason": "[경고] 요청이 REQ-API-002의 보완을 명시한 점은 맞지만, 이유가 기존 기준을 빠뜨렸습니다. REQ-AUTH-001은 이미 VIEWER의 중앙 명령을 막고 대상 상태를 유지하며 API 쓰기 요청도 403으로 차단한다고 적고 있어, 운전 상태 변경의 403 거부와 값 유지는 완전히 새로운 정책이 아닙니다. 그런데 분석은 '따로 적지 않았습니다'라고만 하고 REQ-AUTH-001을 영향 목록 어디에도 적지 않았으며, 403의 직접 근거도 변경 요청뿐인 것처럼 설명합니다. 실제로 새로 분명해지는 것은 이 요청에 대한 FORBIDDEN 이름표와 확인 조건입니다. 기대값과 확인 항목은 달라지지 않으므로 경고로 남깁니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/statement",
+          "SRS/REQ-CMD-001/acceptance",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "1.7초는 SRS의 1.5초와 여유 0.2초의 합과 같고, 요청은 이를 거부 뒤 유지 확인 시점으로만 씁니다. 반영 시간 기준은 바뀌지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-PERF-003/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "이 기준은 장비 128대에서의 응답 시간이고, 요청은 권한 거부의 답과 값 유지만 다루므로 영향 없음이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-POWER-001/statement",
+          "SRS/REQ-POWER-001/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "전원 설정 기능과 처리 후 표시 기준은 바뀌지 않고, 요청은 보기 전용의 거부만 다룹니다. 정지 유지 확인은 COND-002에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-TEMP-001/acceptance",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "16~30°C 범위와 범위 밖 차단은 바뀌지 않습니다. 요청의 setTemp 99는 권한 거부의 유지 확인이며 COND-003·004에서 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-006/acceptance",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "건물 전체 끄기의 보기 전용 차단은 이미 403 FORBIDDEN으로 정해져 있어 요청과 어긋나지 않고, 요청이 나열한 유지 확인 항목에도 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-006/statement",
+          "SRS/REQ-SCH-006/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "예약 만들기·바꾸기의 거부 기준은 장비 운전 상태 변경과 대상이 다르고, 요청이 나열한 유지 확인 항목에도 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 제외로 적은 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청이 제외로 적은 항목과 같습니다. 상태 번호와 오류 이름표 확인은 제외되지 않고 조건에 남아 있습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청의 답은 따로 적혀 있지 않습니다."
+          }
+        ],
+        "reason": "변경 전 상태가 before_condition에 요청 원문 그대로 반영됐고, 새 기대값으로 쓰이지 않았습니다. SRS의 기존 권한 기준과 어긋나는 설명은 requirement_effects/0에서 따로 지적합니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1이 정지일 때 PATCH /api/devices/1에 status OPERATION을 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "장비 1은 정지 그대로입니다. 1.7초가 지난 뒤에 확인합니다."
+          }
+        ],
+        "reason": "403 FORBIDDEN 답은 COND-001에, 장비 값 유지는 COND-002에 반영됐고 after_condition도 원문과 같습니다. 허용·차단의 반전이나 값 누락이 없습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 정지한 장비 1에 켜기를 보냅니다. 답이 403 FORBIDDEN이고 장비 1이 정지 그대로인지 확인합니다. 이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1이 정지일 때 PATCH /api/devices/1에 status OPERATION을 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "장비 1은 정지 그대로입니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다."
+          }
+        ],
+        "reason": "보기 전용 권한과 정지한 장비 1이라는 시작 조건, 켜기 거부와 정지 유지가 COND-001·002에 있습니다. 기존 거부의 유지 확인은 인수 메모가 구체화한 대로 COND-003~006에 있습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 정지한 장비 1에 켜기를 보냅니다. 답이 403 FORBIDDEN이고 장비 1이 정지 그대로인지 확인합니다. 이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다."
+          }
+        ],
+        "reason": "운전 상태 변경 요청의 403 FORBIDDEN 거부와 값 유지, 장비 1 켜기 확인, 설정 온도·없는 장비 거부와 조회 허용의 유지 확인이 모두 요청 원문에 있습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청의 답은 따로 적혀 있지 않습니다."
+          }
+        ],
+        "reason": "요청이 적은 변경 전 설명을 그대로 옮겼습니다. 운전 상태만 따로 적은 문장이 없다는 뜻으로는 맞지만, API 쓰기 전체의 403 차단은 REQ-AUTH-001에 이미 있으므로 거부 기준 자체가 없었다는 뜻으로 읽으면 안 됩니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 대상·답·값 유지가 모두 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1이 정지일 때 PATCH /api/devices/1에 status OPERATION을 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "장비 1은 정지 그대로입니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다."
+          }
+        ],
+        "reason": "시험 대상 장비, 요청 값, 기대하는 답, 유지 확인 시점과 유지 항목이 원문에 정해져 있어 설계로 진행할 수 있습니다. SRS의 권한 기준도 같은 방향이라 기대값을 막는 충돌이 없습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1이 정지일 때 PATCH /api/devices/1에 status OPERATION을 보내면 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 정지한 장비 1에 켜기를 보냅니다. 답이 403 FORBIDDEN이고 장비 1이 정지 그대로인지 확인합니다. 이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다."
+          }
+        ],
+        "reason": "보기 전용 권한, 정지한 장비 1, PATCH 경로와 status OPERATION, 403 FORBIDDEN이 원문과 같고 새로 명시하는 결과이므로 변경 역할도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "장비 1은 정지 그대로입니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 정지한 장비 1에 켜기를 보냅니다. 답이 403 FORBIDDEN이고 장비 1이 정지 그대로인지 확인합니다. 이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다."
+          }
+        ],
+        "reason": "거부 뒤 장비 1이 정지 그대로이고 1.7초가 지난 뒤 확인한다는 대상·값·시점이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          }
+        ],
+        "reason": "보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이라는 유지 조건이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          }
+        ],
+        "reason": "같은 요청 뒤 설정 온도가 그대로라는 유지 조건을 답 확인과 나누어 보존했습니다. 고정된 온도 값을 새로 만들지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다."
+          }
+        ],
+        "reason": "없는 장비 99에 보낸 요청도 지금처럼 403 FORBIDDEN이라는 유지 조건이 원문과 같습니다. 원문이 적지 않은 요청 종류나 본문을 만들어 넣지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다."
+          }
+        ],
+        "reason": "보기 전용의 조회 요청이 지금처럼 200이라는 유지 조건이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/statement",
+            "quote": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          }
+        ],
+        "reason": "화면과 같은 규칙을 따른다는 문장과 거부 사유가 겹칠 때 권한이 맨 앞이라는 순서가 SRS에 있습니다. 보조 근거로만 두어 다른 사유의 시험으로 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/statement",
+            "quote": "VIEWER 역할의 중앙 명령을 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-006/acceptance",
+            "quote": "첫 번째: '한 번 더' 안내만, 두 번째: 실행. 잠긴 장비도 꺼짐(잠금은 유지), 처리 중이던 장비는 앞서 보낸 명령이 취소되고 꺼짐(이력 '건물 전체 끄기로 취소됨'). 고장 장비는 고장 그대로, 통신이 끊긴 동안은 보낼 수 없음, 응답 없는 장비는 꺼지지 않고 안내. 보기 전용은 막음(API 403 FORBIDDEN). API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST. **(답 13·2차 답 4)** 반영은 다른 명령처럼 0.3~1.5초 처리 중을 거침(1.7초 안). **(3차 답 1)**"
+          },
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청의 답은 따로 적혀 있지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          }
+        ],
+        "reason": "[경고] 요청이 REQ-API-002의 보완을 명시한 점은 맞지만, 이유가 기존 기준을 빠뜨렸습니다. REQ-AUTH-001은 이미 VIEWER의 중앙 명령을 막고 대상 상태를 유지하며 API 쓰기 요청도 403으로 차단한다고 적고 있어, 운전 상태 변경의 403 거부와 값 유지는 완전히 새로운 정책이 아닙니다. 그런데 분석은 '따로 적지 않았습니다'라고만 하고 REQ-AUTH-001을 영향 목록 어디에도 적지 않았으며, 403의 직접 근거도 변경 요청뿐인 것처럼 설명합니다. 실제로 새로 분명해지는 것은 이 요청에 대한 FORBIDDEN 이름표와 확인 조건입니다. 기대값과 확인 항목은 달라지지 않으므로 경고로 남깁니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/statement",
+            "quote": "적용한 명령은 장비마다 0.3~1.5초 뒤에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "장비 1은 정지 그대로입니다. 1.7초가 지난 뒤에 확인합니다."
+          }
+        ],
+        "reason": "1.7초는 SRS의 1.5초와 여유 0.2초의 합과 같고, 요청은 이를 거부 뒤 유지 확인 시점으로만 씁니다. 반영 시간 기준은 바뀌지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-PERF-003/statement",
+            "quote": "페이지 안 API 응답 p95가 장비 128대에서 130ms 안이어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          }
+        ],
+        "reason": "이 기준은 장비 128대에서의 응답 시간이고, 요청은 권한 거부의 답과 값 유지만 다루므로 영향 없음이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/statement",
+            "quote": "장비 전원을 OPERATION 또는 STOP으로 설정할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          }
+        ],
+        "reason": "전원 설정 기능과 처리 후 표시 기준은 바뀌지 않고, 요청은 보기 전용의 거부만 다룹니다. 정지 유지 확인은 COND-002에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          }
+        ],
+        "reason": "16~30°C 범위와 범위 밖 차단은 바뀌지 않습니다. 요청의 setTemp 99는 권한 거부의 유지 확인이며 COND-003·004에서 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-006/acceptance",
+            "quote": "첫 번째: '한 번 더' 안내만, 두 번째: 실행. 잠긴 장비도 꺼짐(잠금은 유지), 처리 중이던 장비는 앞서 보낸 명령이 취소되고 꺼짐(이력 '건물 전체 끄기로 취소됨'). 고장 장비는 고장 그대로, 통신이 끊긴 동안은 보낼 수 없음, 응답 없는 장비는 꺼지지 않고 안내. 보기 전용은 막음(API 403 FORBIDDEN). API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST. **(답 13·2차 답 4)** 반영은 다른 명령처럼 0.3~1.5초 처리 중을 거침(1.7초 안). **(3차 답 1)**"
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "권한을 보기 전용으로 바꾸고 정지한 장비 1에 켜기를 보냅니다. 답이 403 FORBIDDEN이고 장비 1이 정지 그대로인지 확인합니다. 이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다."
+          }
+        ],
+        "reason": "건물 전체 끄기의 보기 전용 차단은 이미 403 FORBIDDEN으로 정해져 있어 요청과 어긋나지 않고, 요청이 나열한 유지 확인 항목에도 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-006/statement",
+            "quote": "보기 전용 권한은 예약을 만들거나 바꿀 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-006/acceptance",
+            "quote": "거부 안내, 목록 그대로."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다."
+          }
+        ],
+        "reason": "예약 만들기·바꾸기의 거부 기준은 장비 운전 상태 변경과 대상이 다르고, 요청이 나열한 유지 확인 항목에도 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드의 인증"
+          }
+        ],
+        "reason": "요청이 제외로 적은 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "응답 글의 문구"
+          }
+        ],
+        "reason": "요청이 제외로 적은 항목과 같습니다. 상태 번호와 오류 이름표 확인은 제외되지 않고 조건에 남아 있습니다."
+      }
+    ]
+  }
+}

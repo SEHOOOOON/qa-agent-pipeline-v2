@@ -1,0 +1,806 @@
+{
+  "request_id": "REP-20261010-MODE",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "냉방 26°C에서 제습 적용 후 냉방 복귀 시 모드·온도 조작·설정 온도 유지 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "STATE_CONSISTENCY",
+      "requirement_ids": [
+        "REQ-MODE-001",
+        "REQ-MODE-002",
+        "REQ-MONITOR-001",
+        "REQ-STATE-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007",
+        "COND-008",
+        "COND-009",
+        "COND-010",
+        "COND-011",
+        "COND-012",
+        "COND-013"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [
+          "DRY",
+          "COOL"
+        ],
+        "initial_temperature_c": 26.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SEQUENTIAL_TRANSITION",
+      "grouping_reason": "제습 적용 결과와 이어지는 냉방 복귀 결과를 순서대로 각각 판정해야 설정 온도가 전환 중에 유지되는지 확인할 수 있어 한 TC로 묶는다.",
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+        "중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+        "준비 조작을 시작하기 전에 대상 장비의 원래 운전 모드·설정 온도와 온도 증가·감소 버튼 상태를 화면과 내부값으로 기록한다.",
+        "대상 장비의 제어 패널에서 운전 모드를 냉방(COOL)으로 선택한다.",
+        "대상 장비의 제어 패널에서 설정 온도를 26°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 준비값인 냉방(COOL) 26°C를 대상 장비에 적용한다.",
+        "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다."
+      ],
+      "steps": [
+        "중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+        "대상 장비의 제어 패널에서 운전 모드를 제습(DRY)으로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+        "설정 온도를 다시 조작하지 않고 대상 장비의 제어 패널에서 운전 모드를 냉방(COOL)으로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비 제어 패널의 운전 모드는 제습(DRY)이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-010",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 운전 모드 표시"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비 카드의 운전 모드는 제습(DRY)이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-010",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 카드의 운전 모드 표시"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비의 내부 mode는 DRY이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-010",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비의 내부 mode"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비 제어 패널의 설정 온도 자리에 ---가 표시된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-011"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 설정 온도 표시창 문자"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비 제어 패널의 온도 증가 버튼은 비활성이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 온도 증가 버튼 활성 상태"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비 제어 패널의 온도 감소 버튼은 비활성이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 온도 감소 버튼 활성 상태"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "제습(DRY) 적용 처리가 끝난 뒤 대상 장비의 내부 설정 온도(setTemp)는 26°C로 유지된다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비 제어 패널의 운전 모드는 냉방(COOL)이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-007",
+            "COND-010",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 운전 모드 표시"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비 카드의 운전 모드는 냉방(COOL)이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-007",
+            "COND-010",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비 카드의 운전 모드 표시"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비의 내부 mode는 COOL이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-007",
+            "COND-010",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비의 내부 mode"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비 제어 패널의 온도 증가 버튼은 활성이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 온도 증가 버튼 활성 상태"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비 제어 패널의 온도 감소 버튼은 활성이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 온도 감소 버튼 활성 상태"
+        },
+        {
+          "result_id": "ER-013",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비 제어 패널의 설정 온도는 26°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-009",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비 제어 패널의 설정 온도 값"
+        },
+        {
+          "result_id": "ER-014",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비 카드의 설정 온도는 26°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-009",
+            "COND-012",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-015",
+          "statement": "냉방(COOL) 복귀 적용 처리가 끝난 뒤 대상 장비의 내부 설정 온도(setTemp)는 26°C이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-009",
+            "COND-012",
+            "COND-013"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+          "observation_target": "대상 장비의 내부 setTemp"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-MODE-001",
+        "REQ-MODE-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "냉방 26°C 시작 상태를 직접 준비·확인하고 종료 후 준비 전 상태로 되돌리므로 다른 TC 결과에 의존하지 않는다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "적용한 모드와 설정 온도를 화면(제어 패널·카드)과 같은 장비의 내부값으로 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 대상 장비의 운전 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+        "복원 후 대상 장비 제어 패널의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 카드의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비의 내부 mode를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 제어 패널의 설정 온도 표시창 문자를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 제어 패널의 설정 온도 값을 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 제어 패널의 온도 증가 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 제어 패널의 온도 감소 버튼 활성 상태를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 대상 장비의 운전 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 대상 장비 제어 패널의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001",
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 카드의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002",
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 대상 장비 카드의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 대상 장비 카드의 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비의 내부 mode를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003",
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 대상 장비의 내부 mode를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 대상 장비의 내부 mode를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 제어 패널의 설정 온도 표시창 문자를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 설정 온도 표시창 문자를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 제어 패널의 설정 온도 값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-013"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-013",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 설정 온도 값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-014"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-014",
+                "source_excerpt": "복원 후 대상 장비 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007",
+              "ER-015"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 대상 장비의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-015",
+                "source_excerpt": "복원 후 대상 장비의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 제어 패널의 온도 증가 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005",
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 온도 증가 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 온도 증가 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 제어 패널의 온도 감소 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006",
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 온도 감소 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 대상 장비 제어 패널의 온도 감소 버튼 활성 상태를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 장비 선택·모드·온도·적용·복원 조작과 화면·내부값 확인 항목이 모두 실행 연결표에 있다. 실제 실행 성공 여부는 아직 확인되지 않았다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "대상 장비의 제어 패널에서 운전 모드를 냉방(COOL)으로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 26,
+            "source_text": "대상 장비의 제어 패널에서 설정 온도를 26°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 준비값인 냉방(COOL) 26°C를 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SET_MODE",
+            "value": "DRY",
+            "source_text": "대상 장비의 제어 패널에서 운전 모드를 제습(DRY)으로 선택한다.",
+            "target": "mode.dry"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 제습(DRY)을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "설정 온도를 다시 조작하지 않고 대상 장비의 제어 패널에서 운전 모드를 냉방(COOL)으로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 냉방(COOL)을 대상 장비에 다시 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 대상 장비의 운전 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "DRY"
+              }
+            ],
+            "after_action_id": "ACT-007",
+            "target": "panel.mode"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "DRY"
+              }
+            ],
+            "after_action_id": "ACT-007",
+            "target": "card.mode"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "DRY"
+              }
+            ],
+            "after_action_id": "ACT-007",
+            "target": "internal.mode"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "DISABLED_TEMPERATURE_TEXT",
+            "expected_number": null,
+            "expected_text": "---",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "temperature.display"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "UI_ENABLED_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "temperature.increase"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_ENABLED_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "temperature.decrease"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_SET_TEMP",
+            "expected_number": 26.0,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "internal.setTemp"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "COOL"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "panel.mode"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "COOL"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "card.mode"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "COOL"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "internal.mode"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "UI",
+            "strategy": "UI_ENABLED_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "temperature.increase"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "UI",
+            "strategy": "UI_ENABLED_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "temperature.decrease"
+          },
+          {
+            "result_id": "ER-013",
+            "observation_layer": "UI",
+            "strategy": "UI_TEMPERATURE",
+            "expected_number": 26.0,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-014",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 26
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-015",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_SET_TEMP",
+            "expected_number": 26.0,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "internal.setTemp"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.target_device_visible"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.online"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.error_free"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.unlocked"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "COOL",
+            "observation_target": "panel.mode"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "COOL",
+            "observation_target": "card.mode"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "internal.mode"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": 26,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": 26,
+            "observation_target": "card.setTemp"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부 mode가 냉방(COOL)이고 제어 패널·장비 카드·내부 설정 온도가 26°C인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 26,
+            "observation_target": "internal.setTemp"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "IDU-00 한 대를 냉방 26°C로 준비한 뒤 제습 적용과 냉방 복귀 적용을 순서대로 수행하는 후보 1건이다. 제습 적용 후 모드 세 곳, --- 표시, 온도 증가·감소 버튼 비활성, 내부 설정 온도 26°C를 확인하고, 냉방 복귀 후 모드 세 곳, 두 버튼 활성, 제어 패널·카드·내부 설정 온도 26°C를 확인한다. 기존 TC-MODE-003을 고쳐 쓴 후보이며 그대로 재사용하는 기존 TC는 없다.",
+  "coverage_notes": [
+    "TC-MODE-003은 제습 선택 후 냉방 복귀라는 흐름이 같지만 적용 버튼을 누르지 않고 카드·내부값과 26°C 유지를 확인하지 않아 그대로 재사용하지 않고 고쳐 쓴 후보로 작성했다.",
+    "TC-MODE-001은 난방 적용, TC-MODE-002는 송풍 선택만 다루므로 이번 제습·냉방 전환을 검증하지 못해 선택하지 않았다.",
+    "TC-LOCK-001, TC-ERR-001, TC-TEMP-001, TC-V2-001, TC-V2-002는 잠금·오류·온도 상한·풍량 시험으로 이번 전환과 목적이 달라 선택하지 않았다.",
+    "REQ-MODE-001은 제습과 냉방 두 모드만, REQ-MONITOR-001은 냉방 복귀 후 설정 온도만, REQ-STATE-001은 mode와 설정 온도만 확인한다. 나머지 모드와 현재 온도·풍량 등 다른 공통 값은 이번에 확인하지 않는다.",
+    "제습 적용 중 장비 카드의 설정 온도 표시는 요청이 따로 요구하지 않아 기대결과에 넣지 않았다. 관련 SRS 기준은 비활성 표시를 사용한다는 내용이다.",
+    "기존 SRS 기준 안에서 확인하는 시험이라 SRS 개정안은 작성하지 않았다. 26°C 유지는 SRS 문장이 아니라 이번 요청이 명시한 기대결과이다.",
+    "요청에 전원 상태 조건이 없어 시작 전원 상태를 별도 사전조건으로 정하지 않았다."
+  ],
+  "제외_범위": [
+    "다중 장비 제어 및 실제 장비 통신",
+    "새로운 알림 문구·색상 정책과 전체 모드 조합"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "TC-CAND-001로 기존 TC-MODE-003을 교체할지, 적용 전 선택 상태만 확인하는 기존 TC를 함께 남길지는 사람이 결정해야 한다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": [],
+  "기존_TC_수정": [
+    {
+      "tc_id": "TC-MODE-003",
+      "revised_by": "TC-CAND-001",
+      "reason": "같은 1번 장비(IDU-00)에서 제습 후 냉방으로 돌아오며 온도 조작 비활성·--- 표시·재활성을 확인하는 점이 같다. 냉방 26°C 준비, 각 모드의 적용 단계, 제어 패널·카드·내부 mode 확인, 내부 설정 온도 유지와 복귀 후 26°C 확인, 준비 전 상태 복원 확인을 보완했다."
+    }
+  ]
+}

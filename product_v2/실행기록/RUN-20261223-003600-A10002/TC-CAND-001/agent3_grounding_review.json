@@ -1,0 +1,2331 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "f7b06732cf064519808b469c3556367889936ba21482ad585978927516eae5b8",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/0/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/2/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/2/expected_value"
+        ],
+        "reason": "통신 연결(true), 장비 1 오류 코드(NONE), 장비 1 잠금(false)을 각각 실행 시 내부값으로 확인하므로 세 가지 시작 상태가 모두 연결됐다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "복수 선택을 끄라는 준비 조작이며 ACT-001이 그 조작을 한다. 별도 상태값을 요구하는 문장은 아니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target"
+        ],
+        "reason": "장비 1을 고르는 준비 조작이며 ACT-002가 복수 선택을 끈 다음 장비 1 카드를 누른다. 골라진 결과는 마지막 사전조건의 device.selected:1에서 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "모드 COOL 선택은 ACT-003이 수행하고, 적용 후 내부 모드는 마지막 사전조건에서 따로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "설정 온도 24°C 맞추기는 ACT-004가 값 24로 수행하고, 결과는 마지막 사전조건의 패널·카드·내부값 확인으로 이어진다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "적용 버튼 누르기는 ACT-005가 모드·온도 선택 뒤에 수행하고, 적용 결과는 마지막 사전조건에서 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/3/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/5/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/5/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/6/target",
+          "EXECUTION_INTERFACE/precondition_verifications/6/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/6/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/7/target",
+          "EXECUTION_INTERFACE/precondition_verifications/7/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/7/expected_value"
+        ],
+        "reason": "장비 1 선택, 내부 모드 COOL, 패널·카드·내부 설정 온도 24를 다섯 개의 실행 시 확인으로 빠짐없이 나누어 검사한다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/0/expected_value",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning",
+          "EXECUTION_INTERFACE/verifications/0/after_action_id"
+        ],
+        "reason": "조건 1의 보내기(ACT-010) 직후 API 창의 마지막 답 상태 번호를 403과 비교하므로 대상·값·시점이 기대결과와 같다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/1/expected_value",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning",
+          "EXECUTION_INTERFACE/verifications/1/after_action_id"
+        ],
+        "reason": "조건 1의 보내기(ACT-010) 직후 API 창의 마지막 답 오류 코드를 FORBIDDEN과 비교하므로 대상·값·시점이 기대결과와 같다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/2/expected_value",
+          "EXECUTION_INTERFACE/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/meaning",
+          "EXECUTION_INTERFACE/verifications/2/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "ACT-010 뒤 제어 패널의 설정 온도를 24와 비교한다. 준비에서 장비 1만 골랐고 시험 중 선택을 바꾸는 조작이 없어 장비 1의 패널 값이다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/expected_results/3/observation_target",
+          "APPROVED_TC/expected_results/3/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/3/expected_value",
+          "EXECUTION_INTERFACE/verifications/3/target",
+          "EXECUTION_INTERFACE/verifications/3/meaning",
+          "EXECUTION_INTERFACE/verifications/3/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "ACT-010 뒤 장비 1 카드의 설정 온도 표시를 24와 비교한다. 패널·내부값과 구분된 카드 관찰이다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "APPROVED_TC/expected_results/4/observation_target",
+          "APPROVED_TC/expected_results/4/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/4/expected_value",
+          "EXECUTION_INTERFACE/verifications/4/target",
+          "EXECUTION_INTERFACE/verifications/4/meaning",
+          "EXECUTION_INTERFACE/verifications/4/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "ACT-010 뒤 장비 1의 내부 설정 온도를 24와 비교한다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "APPROVED_TC/expected_results/5/observation_target",
+          "APPROVED_TC/expected_results/5/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/5/expected_value",
+          "EXECUTION_INTERFACE/verifications/5/target",
+          "EXECUTION_INTERFACE/verifications/5/meaning",
+          "EXECUTION_INTERFACE/verifications/5/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "장비 2~16을 뺀 카드 비교이므로 남는 대상은 장비 1 카드이고, 첫 시험 조작 직전 표시와 같은지 본다. 그 사이 장비를 바꾸는 조작이 없어 요청 전 기준과 맞다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "APPROVED_TC/expected_results/6/observation_target",
+          "APPROVED_TC/expected_results/6/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/6/expected_value",
+          "EXECUTION_INTERFACE/verifications/6/target",
+          "EXECUTION_INTERFACE/verifications/6/meaning",
+          "EXECUTION_INTERFACE/verifications/6/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "장비 2~16을 뺀 내부값 비교이므로 남는 대상은 장비 1이고, 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지 본다. 다섯 값은 장비 1 내부 상태 유지라는 한 사실의 비교 범위다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7/statement",
+          "APPROVED_TC/expected_results/7/observation_target",
+          "APPROVED_TC/expected_results/7/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/7/expected_value",
+          "EXECUTION_INTERFACE/verifications/7/target",
+          "EXECUTION_INTERFACE/verifications/7/meaning",
+          "EXECUTION_INTERFACE/verifications/7/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "조건 2의 보내기(ACT-015) 직후 API 창의 마지막 답 상태 번호를 403과 비교한다. 조작 처리가 끝난 뒤 읽으므로 없는 장비 99 요청의 답이 대상이다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8/statement",
+          "APPROVED_TC/expected_results/8/observation_target",
+          "APPROVED_TC/expected_results/8/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/8/expected_value",
+          "EXECUTION_INTERFACE/verifications/8/target",
+          "EXECUTION_INTERFACE/verifications/8/meaning",
+          "EXECUTION_INTERFACE/verifications/8/after_action_id",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "조건 2의 보내기(ACT-015) 직후 API 창의 마지막 답 오류 코드를 FORBIDDEN과 비교한다. 조작 처리가 끝난 뒤 읽으므로 없는 장비 99 요청의 답이 대상이다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9/statement",
+          "APPROVED_TC/expected_results/9/observation_target",
+          "APPROVED_TC/expected_results/9/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/9/expected_value",
+          "EXECUTION_INTERFACE/verifications/9/target",
+          "EXECUTION_INTERFACE/verifications/9/meaning",
+          "EXECUTION_INTERFACE/verifications/9/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "ACT-015 뒤 제외 장비 없이 모든 장비 카드 표시를 비교한다. 기준은 조건 1 시작 직전 값이라 99번 요청 직전보다 이르지만, 조건 사이에 값을 바꾸는 준비 조작이 없어 요청 전 상태 유지를 확인할 수 있다. 불일치가 나면 조건 1의 영향인지도 함께 살펴야 한다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10/statement",
+          "APPROVED_TC/expected_results/10/observation_target",
+          "APPROVED_TC/expected_results/10/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/10/expected_value",
+          "EXECUTION_INTERFACE/verifications/10/target",
+          "EXECUTION_INTERFACE/verifications/10/meaning",
+          "EXECUTION_INTERFACE/verifications/10/after_action_id",
+          "EXECUTION_INTERFACE/timing",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "ACT-015 뒤 제외 장비 없이 모든 장비의 내부 전원·모드·온도·풍량·잠금을 비교한다. 기준은 조건 1 시작 직전 값이지만 조건 사이에 값을 바꾸는 준비 조작이 없어 요청 전 상태 유지를 확인할 수 있다. 불일치가 나면 조건 1의 영향인지도 함께 살펴야 한다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11/statement",
+          "APPROVED_TC/expected_results/11/observation_target",
+          "APPROVED_TC/expected_results/11/verify_after_step",
+          "APPROVED_TC/execution_spec/verifications/11/expected_value",
+          "EXECUTION_INTERFACE/verifications/11/target",
+          "EXECUTION_INTERFACE/verifications/11/meaning",
+          "EXECUTION_INTERFACE/verifications/11/after_action_id"
+        ],
+        "reason": "조건 3의 보내기(ACT-020) 직후 API 창의 마지막 답 상태 번호를 200과 비교하므로 조회 요청의 답을 맞는 시점에 확인한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/0/selector",
+          "UI_INVENTORY/elements/0/action_hint"
+        ],
+        "reason": "복수 선택 체크박스를 끄는 조작으로 사전조건 원문과 대상·동작이 같다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/1/selector",
+          "UI_INVENTORY/elements/1/action_hint"
+        ],
+        "reason": "장비 1 카드를 누르는 조작이며 복수 선택을 끈 뒤 실행되어 장비 1만 고르라는 원문과 맞다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "UI_INVENTORY/elements/2/selector",
+          "UI_INVENTORY/elements/2/action_hint",
+          "EXECUTION_INTERFACE/operations/2/value"
+        ],
+        "reason": "제어 패널의 냉방 모드 버튼으로 COOL을 고르는 조작이며 원문의 모드와 같다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "UI_INVENTORY/elements/3/selector",
+          "UI_INVENTORY/elements/3/action_hint",
+          "EXECUTION_INTERFACE/operations/3/value"
+        ],
+        "reason": "제어 패널의 설정 온도를 24로 맞추는 조작이며 원문의 값과 같다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/4/selector",
+          "UI_INVENTORY/elements/4/action_hint"
+        ],
+        "reason": "제어 패널의 적용 버튼을 누르는 조작이며 모드·온도 선택 뒤에 놓여 원문 순서와 같다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "UI_INVENTORY/elements/6/action_hint",
+          "EXECUTION_INTERFACE/operations/5/value"
+        ],
+        "reason": "조건 1에서 보낼 권한 선택란을 VIEWER로 고르며 원문의 보기 전용 권한과 같다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/7/selector",
+          "UI_INVENTORY/elements/7/action_hint",
+          "EXECUTION_INTERFACE/operations/6/value"
+        ],
+        "reason": "조건 1에서 보낼 방법 선택란을 PATCH로 고르며 원문과 같다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "UI_INVENTORY/elements/8/selector",
+          "UI_INVENTORY/elements/8/action_hint",
+          "EXECUTION_INTERFACE/operations/7/value"
+        ],
+        "reason": "조건 1에서 보낼 경로 입력란에 /api/devices/1를 적으며 원문의 요청 대상과 같다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "EXECUTION_INTERFACE/operations/8/meaning",
+          "UI_INVENTORY/elements/9/selector",
+          "UI_INVENTORY/elements/9/action_hint",
+          "EXECUTION_INTERFACE/operations/8/value"
+        ],
+        "reason": "조건 1에서 본문 입력란에 {\"setTemp\": 99}를 적으며 원문의 본문과 같다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "UI_INVENTORY/elements/10/selector",
+          "UI_INVENTORY/elements/10/action_hint"
+        ],
+        "reason": "조건 1의 권한·방법·경로·본문을 정한 다음 보내기 버튼을 눌러 원문의 요청을 보낸다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "UI_INVENTORY/elements/6/action_hint",
+          "EXECUTION_INTERFACE/operations/10/value"
+        ],
+        "reason": "조건 2에서 보낼 권한 선택란을 VIEWER로 고르며 원문의 보기 전용 권한과 같다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/6",
+          "EXECUTION_INTERFACE/operations/11/target",
+          "EXECUTION_INTERFACE/operations/11/meaning",
+          "UI_INVENTORY/elements/7/selector",
+          "UI_INVENTORY/elements/7/action_hint",
+          "EXECUTION_INTERFACE/operations/11/value"
+        ],
+        "reason": "조건 2에서 보낼 방법 선택란을 PATCH로 고르며 원문과 같다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/7",
+          "EXECUTION_INTERFACE/operations/12/target",
+          "EXECUTION_INTERFACE/operations/12/meaning",
+          "UI_INVENTORY/elements/8/selector",
+          "UI_INVENTORY/elements/8/action_hint",
+          "EXECUTION_INTERFACE/operations/12/value"
+        ],
+        "reason": "조건 2에서 보낼 경로 입력란에 /api/devices/99를 적으며 원문의 요청 대상과 같다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/8",
+          "EXECUTION_INTERFACE/operations/13/target",
+          "EXECUTION_INTERFACE/operations/13/meaning",
+          "UI_INVENTORY/elements/9/selector",
+          "UI_INVENTORY/elements/9/action_hint",
+          "EXECUTION_INTERFACE/operations/13/value"
+        ],
+        "reason": "조건 2에서 본문 입력란에 {\"setTemp\": 99}를 적으며 원문의 본문과 같다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/9",
+          "EXECUTION_INTERFACE/operations/14/target",
+          "EXECUTION_INTERFACE/operations/14/meaning",
+          "UI_INVENTORY/elements/10/selector",
+          "UI_INVENTORY/elements/10/action_hint"
+        ],
+        "reason": "조건 2의 권한·방법·경로·본문을 정한 다음 보내기 버튼을 눌러 원문의 요청을 보낸다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/10",
+          "EXECUTION_INTERFACE/operations/15/target",
+          "EXECUTION_INTERFACE/operations/15/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "UI_INVENTORY/elements/6/action_hint",
+          "EXECUTION_INTERFACE/operations/15/value"
+        ],
+        "reason": "조건 3에서 보낼 권한 선택란을 VIEWER로 고르며 원문의 보기 전용 권한과 같다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/11",
+          "EXECUTION_INTERFACE/operations/16/target",
+          "EXECUTION_INTERFACE/operations/16/meaning",
+          "UI_INVENTORY/elements/7/selector",
+          "UI_INVENTORY/elements/7/action_hint",
+          "EXECUTION_INTERFACE/operations/16/value"
+        ],
+        "reason": "조건 3에서 보낼 방법 선택란을 GET로 고르며 원문과 같다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/12",
+          "EXECUTION_INTERFACE/operations/17/target",
+          "EXECUTION_INTERFACE/operations/17/meaning",
+          "UI_INVENTORY/elements/8/selector",
+          "UI_INVENTORY/elements/8/action_hint",
+          "EXECUTION_INTERFACE/operations/17/value"
+        ],
+        "reason": "조건 3에서 보낼 경로 입력란에 /api/status를 적으며 원문의 요청 대상과 같다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/13",
+          "EXECUTION_INTERFACE/operations/18/target",
+          "EXECUTION_INTERFACE/operations/18/meaning",
+          "UI_INVENTORY/elements/9/selector",
+          "UI_INVENTORY/elements/9/action_hint"
+        ],
+        "reason": "조건 3에서 본문 입력란을 빈 글로 채우며, 빈 글은 본문 없음이므로 본문을 비우라는 원문과 같다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/14",
+          "EXECUTION_INTERFACE/operations/19/target",
+          "EXECUTION_INTERFACE/operations/19/meaning",
+          "UI_INVENTORY/elements/10/selector",
+          "UI_INVENTORY/elements/10/action_hint"
+        ],
+        "reason": "조건 3의 권한·방법·경로·본문을 정한 다음 보내기 버튼을 눌러 원문의 요청을 보낸다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "EXECUTION_INTERFACE/operations/20/target",
+          "EXECUTION_INTERFACE/operations/20/meaning",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 원문과 같다. 복원의 실제 성공은 실행에서 확인해야 한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/7/target",
+          "EXECUTION_INTERFACE/verifications/11/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 세 상태 번호 결과(ER-001·008·012)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/8/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 두 오류 코드 결과(ER-002·009)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "EXECUTION_INTERFACE/verifications/2/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 패널 설정 온도 결과(ER-003)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "EXECUTION_INTERFACE/verifications/3/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 카드 설정 온도 결과(ER-004)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4/source_text",
+          "EXECUTION_INTERFACE/verifications/4/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 내부 설정 온도 결과(ER-005)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5/source_text",
+          "EXECUTION_INTERFACE/verifications/5/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 카드 표시 결과(ER-006)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6/source_text",
+          "EXECUTION_INTERFACE/verifications/6/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 내부 다섯 값 결과(ER-007)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/7/source_text",
+          "EXECUTION_INTERFACE/verifications/9/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 모든 장비 카드 표시 결과(ER-010)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/8/source_text",
+          "EXECUTION_INTERFACE/verifications/10/target",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 모든 장비 내부 다섯 값 결과(ER-011)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "게이트웨이 통신이 이어져 있고, 대상인 장비 1(IDU-00)에 오류와 잠금이 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "게이트웨이 통신이 이어져 있는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "그 장비의 내부 오류 코드. 없으면 NONE."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/target",
+            "quote": "device.locked:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/meaning",
+            "quote": "그 장비의 내부 잠금(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/expected_value",
+            "quote": "false"
+          }
+        ],
+        "reason": "통신 연결(true), 장비 1 오류 코드(NONE), 장비 1 잠금(false)을 각각 실행 시 내부값으로 확인하므로 세 가지 시작 상태가 모두 연결됐다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "복수 선택을 끄라는 준비 조작이며 ACT-001이 그 조작을 한다. 별도 상태값을 요구하는 문장은 아니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "device.selected:1"
+          }
+        ],
+        "reason": "장비 1을 고르는 준비 조작이며 ACT-002가 복수 선택을 끈 다음 장비 1 카드를 누른다. 골라진 결과는 마지막 사전조건의 device.selected:1에서 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 장비 1의 모드를 COOL로 선택한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "mode.cool"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          }
+        ],
+        "reason": "모드 COOL 선택은 ACT-003이 수행하고, 적용 후 내부 모드는 마지막 사전조건에서 따로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "temperature.set"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "설정 온도 24°C 맞추기는 ACT-004가 값 24로 수행하고, 결과는 마지막 사전조건의 패널·카드·내부값 확인으로 이어진다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "적용 버튼 누르기는 ACT-005가 모드·온도 선택 뒤에 수행하고, 적용 결과는 마지막 사전조건에서 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "시험 시작 전 장비 1이 골라져 있고, 장비 1의 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "device.selected:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "device.mode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/meaning",
+            "quote": "그 장비의 내부 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+            "quote": "COOL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/target",
+            "quote": "panel.setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/target",
+            "quote": "card.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/target",
+            "quote": "device.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/expected_value",
+            "quote": "24"
+          }
+        ],
+        "reason": "장비 1 선택, 내부 모드 COOL, 패널·카드·내부 설정 온도 24를 다섯 개의 실행 시 확인으로 빠짐없이 나누어 검사한다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "보기 전용 권한으로 장비 1에 setTemp 99를 보낸 답의 상태 번호는 403이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 상태 번호"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_value",
+            "quote": "403"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "api.status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "API 창에 보이는 마지막 답의 상태 번호. 예: 403"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "조건 1의 보내기(ACT-010) 직후 API 창의 마지막 답 상태 번호를 403과 비교하므로 대상·값·시점이 기대결과와 같다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "보기 전용 권한으로 장비 1에 setTemp 99를 보낸 답의 오류 코드는 FORBIDDEN이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_value",
+            "quote": "FORBIDDEN"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "api.error_code"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "API 창에 보이는 마지막 답의 오류 코드. 없으면 NONE."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "조건 1의 보내기(ACT-010) 직후 API 창의 마지막 답 오류 코드를 FORBIDDEN과 비교하므로 대상·값·시점이 기대결과와 같다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 제어 패널의 설정 온도는 요청 전과 같은 24°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "장비 1을 고른 제어 패널의 설정 온도 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/target",
+            "quote": "panel.setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "ACT-010 뒤 제어 패널의 설정 온도를 24와 비교한다. 준비에서 장비 1만 골랐고 시험 중 선택을 바꾸는 조작이 없어 장비 1의 패널 값이다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 설정 온도는 요청 전과 같은 24°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/observation_target",
+            "quote": "장비 1 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/target",
+            "quote": "card.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "ACT-010 뒤 장비 1 카드의 설정 온도 표시를 24와 비교한다. 패널·내부값과 구분된 카드 관찰이다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 setTemp는 요청 전과 같은 24이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/observation_target",
+            "quote": "장비 1의 내부 setTemp"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/target",
+            "quote": "device.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "ACT-010 뒤 장비 1의 내부 설정 온도를 24와 비교한다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1 카드의 표시는 요청 전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/observation_target",
+            "quote": "장비 1 카드의 표시 전체(장비 2~16은 비교에서 뺌)"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/target",
+            "quote": "cards.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비 카드의 표시가 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "장비 2~16을 뺀 카드 비교이므로 남는 대상은 장비 1 카드이고, 첫 시험 조작 직전 표시와 같은지 본다. 그 사이 장비를 바꾸는 조작이 없어 요청 전 기준과 맞다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "장비 1에 대한 요청이 거부되고 1.7초가 지난 뒤에도 장비 1의 내부 전원·모드·설정 온도·풍량·잠금은 요청 전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/observation_target",
+            "quote": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금(장비 2~16은 비교에서 뺌)"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/verify_after_step",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/target",
+            "quote": "devices.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "장비 2~16을 뺀 내부값 비교이므로 남는 대상은 장비 1이고, 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지 본다. 다섯 값은 장비 1 내부 상태 유지라는 한 사실의 비교 범위다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7/statement",
+            "quote": "보기 전용 권한으로 없는 장비 99에 쓰기 요청을 보낸 답의 상태 번호는 403이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/7/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 상태 번호"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/7/verify_after_step",
+            "quote": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7/expected_value",
+            "quote": "403"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/target",
+            "quote": "api.status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/meaning",
+            "quote": "API 창에 보이는 마지막 답의 상태 번호. 예: 403"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/after_action_id",
+            "quote": "ACT-015"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "조건 2의 보내기(ACT-015) 직후 API 창의 마지막 답 상태 번호를 403과 비교한다. 조작 처리가 끝난 뒤 읽으므로 없는 장비 99 요청의 답이 대상이다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8/statement",
+            "quote": "보기 전용 권한으로 없는 장비 99에 쓰기 요청을 보낸 답의 오류 코드는 FORBIDDEN이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/8/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 오류 코드(error.code)"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/8/verify_after_step",
+            "quote": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8/expected_value",
+            "quote": "FORBIDDEN"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/target",
+            "quote": "api.error_code"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/meaning",
+            "quote": "API 창에 보이는 마지막 답의 오류 코드. 없으면 NONE."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/after_action_id",
+            "quote": "ACT-015"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "조건 2의 보내기(ACT-015) 직후 API 창의 마지막 답 오류 코드를 FORBIDDEN과 비교한다. 조작 처리가 끝난 뒤 읽으므로 없는 장비 99 요청의 답이 대상이다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9/statement",
+            "quote": "없는 장비 99에 대한 요청이 거부되고 1.7초가 지난 뒤에도 실제로 있는 장비들의 카드 표시는 요청 전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/9/observation_target",
+            "quote": "실제로 있는 모든 장비 카드의 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/9/verify_after_step",
+            "quote": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/target",
+            "quote": "cards.unchanged_except:none"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비 카드의 표시가 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/after_action_id",
+            "quote": "ACT-015"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "ACT-015 뒤 제외 장비 없이 모든 장비 카드 표시를 비교한다. 기준은 조건 1 시작 직전 값이라 99번 요청 직전보다 이르지만, 조건 사이에 값을 바꾸는 준비 조작이 없어 요청 전 상태 유지를 확인할 수 있다. 불일치가 나면 조건 1의 영향인지도 함께 살펴야 한다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10/statement",
+            "quote": "없는 장비 99에 대한 요청이 거부되고 1.7초가 지난 뒤에도 실제로 있는 장비들의 내부 전원·모드·설정 온도·풍량·잠금은 요청 전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/10/observation_target",
+            "quote": "실제로 있는 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/10/verify_after_step",
+            "quote": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/target",
+            "quote": "devices.unchanged_except:none"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/after_action_id",
+            "quote": "ACT-015"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "ACT-015 뒤 제외 장비 없이 모든 장비의 내부 전원·모드·온도·풍량·잠금을 비교한다. 기준은 조건 1 시작 직전 값이지만 조건 사이에 값을 바꾸는 준비 조작이 없어 요청 전 상태 유지를 확인할 수 있다. 불일치가 나면 조건 1의 영향인지도 함께 살펴야 한다. 확인 방식에 1.7초 동안 값이 유지되는지 더 보는 절차가 있어 판정 시점도 맞다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11/statement",
+            "quote": "보기 전용 권한으로 보낸 조회 요청의 답 상태 번호는 200이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/11/observation_target",
+            "quote": "API 화면에 보이는 마지막 답의 상태 번호"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/11/verify_after_step",
+            "quote": "[조건 3: 조회] 보내기를 눌러 상태 수 조회 요청을 보낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11/expected_value",
+            "quote": "200"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/11/target",
+            "quote": "api.status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/11/meaning",
+            "quote": "API 창에 보이는 마지막 답의 상태 번호. 예: 403"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/11/after_action_id",
+            "quote": "ACT-020"
+          }
+        ],
+        "reason": "조건 3의 보내기(ACT-020) 직후 API 창의 마지막 답 상태 번호를 200과 비교하므로 조회 요청의 답을 맞는 시점에 확인한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 끕니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/action_hint",
+            "quote": "CHECK_OR_UNCHECK"
+          }
+        ],
+        "reason": "복수 선택 체크박스를 끄는 조작으로 사전조건 원문과 대상·동작이 같다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "장비 1 카드를 누르는 조작이며 복수 선택을 끈 뒤 실행되어 장비 1만 고르라는 원문과 맞다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 장비 1의 모드를 COOL로 선택한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "mode.cool"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#det-mode-cool"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/action_hint",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/value",
+            "quote": "COOL"
+          }
+        ],
+        "reason": "제어 패널의 냉방 모드 버튼으로 COOL을 고르는 조작이며 원문의 모드와 같다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "temperature.set"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#det-temp-display"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/action_hint",
+            "quote": "READ_STATE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/value",
+            "quote": "24"
+          }
+        ],
+        "reason": "제어 패널의 설정 온도를 24로 맞추는 조작이며 원문의 값과 같다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "제어 패널의 적용 버튼을 누르는 조작이며 모드·온도 선택 뒤에 놓여 원문 순서와 같다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "[조건 1: 틀린 값] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "api.role"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-api-role"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/value",
+            "quote": "VIEWER"
+          }
+        ],
+        "reason": "조건 1에서 보낼 권한 선택란을 VIEWER로 고르며 원문의 보기 전용 권한과 같다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "[조건 1: 틀린 값] 보낼 방법을 PATCH로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "api.method"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "보낼 방법."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-api-method"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/value",
+            "quote": "PATCH"
+          }
+        ],
+        "reason": "조건 1에서 보낼 방법 선택란을 PATCH로 고르며 원문과 같다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "[조건 1: 틀린 값] 보낼 경로에 /api/devices/1를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "api.path"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "보낼 경로. 예: /api/devices/1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-api-path"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/value",
+            "quote": "/api/devices/1"
+          }
+        ],
+        "reason": "조건 1에서 보낼 경로 입력란에 /api/devices/1를 적으며 원문의 요청 대상과 같다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "[조건 1: 틀린 값] 보낼 본문에 {\"setTemp\": 99}를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "api.body"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-api-body"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/value",
+            "quote": "{\"setTemp\": 99}"
+          }
+        ],
+        "reason": "조건 1에서 본문 입력란에 {\"setTemp\": 99}를 적으며 원문의 본문과 같다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "[조건 1: 틀린 값] 보내기를 눌러 장비 1에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "api.send"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "요청을 보냅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-api-send"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "조건 1의 권한·방법·경로·본문을 정한 다음 보내기 버튼을 눌러 원문의 요청을 보낸다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "[조건 2: 없는 장비] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "api.role"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-api-role"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/value",
+            "quote": "VIEWER"
+          }
+        ],
+        "reason": "조건 2에서 보낼 권한 선택란을 VIEWER로 고르며 원문의 보기 전용 권한과 같다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/6",
+            "quote": "[조건 2: 없는 장비] 보낼 방법을 PATCH로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/target",
+            "quote": "api.method"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "보낼 방법."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-api-method"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/value",
+            "quote": "PATCH"
+          }
+        ],
+        "reason": "조건 2에서 보낼 방법 선택란을 PATCH로 고르며 원문과 같다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/7",
+            "quote": "[조건 2: 없는 장비] 보낼 경로에 /api/devices/99를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/target",
+            "quote": "api.path"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "보낼 경로. 예: /api/devices/1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-api-path"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/value",
+            "quote": "/api/devices/99"
+          }
+        ],
+        "reason": "조건 2에서 보낼 경로 입력란에 /api/devices/99를 적으며 원문의 요청 대상과 같다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/8",
+            "quote": "[조건 2: 없는 장비] 보낼 본문에 {\"setTemp\": 99}를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/target",
+            "quote": "api.body"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-api-body"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/value",
+            "quote": "{\"setTemp\": 99}"
+          }
+        ],
+        "reason": "조건 2에서 본문 입력란에 {\"setTemp\": 99}를 적으며 원문의 본문과 같다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/9",
+            "quote": "[조건 2: 없는 장비] 보내기를 눌러 없는 장비 99에 대한 쓰기 요청을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/target",
+            "quote": "api.send"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "요청을 보냅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-api-send"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "조건 2의 권한·방법·경로·본문을 정한 다음 보내기 버튼을 눌러 원문의 요청을 보낸다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/10",
+            "quote": "[조건 3: 조회] API 화면에서 보낼 권한을 VIEWER(보기 전용)로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/target",
+            "quote": "api.role"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-api-role"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/value",
+            "quote": "VIEWER"
+          }
+        ],
+        "reason": "조건 3에서 보낼 권한 선택란을 VIEWER로 고르며 원문의 보기 전용 권한과 같다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/11",
+            "quote": "[조건 3: 조회] 보낼 방법을 GET로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/target",
+            "quote": "api.method"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "보낼 방법."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-api-method"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/value",
+            "quote": "GET"
+          }
+        ],
+        "reason": "조건 3에서 보낼 방법 선택란을 GET로 고르며 원문과 같다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/12",
+            "quote": "[조건 3: 조회] 보낼 경로에 /api/status를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/target",
+            "quote": "api.path"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/meaning",
+            "quote": "보낼 경로. 예: /api/devices/1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-api-path"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/value",
+            "quote": "/api/status"
+          }
+        ],
+        "reason": "조건 3에서 보낼 경로 입력란에 /api/status를 적으며 원문의 요청 대상과 같다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/13",
+            "quote": "[조건 3: 조회] 보낼 본문을 비운다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/target",
+            "quote": "api.body"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-api-body"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/action_hint",
+            "quote": "FILL"
+          }
+        ],
+        "reason": "조건 3에서 본문 입력란을 빈 글로 채우며, 빈 글은 본문 없음이므로 본문을 비우라는 원문과 같다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/14",
+            "quote": "[조건 3: 조회] 보내기를 눌러 상태 수 조회 요청을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/target",
+            "quote": "api.send"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/meaning",
+            "quote": "요청을 보냅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-api-send"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/action_hint",
+            "quote": "CLICK"
+          }
+        ],
+        "reason": "조건 3의 권한·방법·경로·본문을 정한 다음 보내기 버튼을 눌러 원문의 요청을 보낸다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 원문과 같다. 복원의 실제 성공은 실행에서 확인해야 한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "API 화면의 마지막 답 상태 번호 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "api.status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/target",
+            "quote": "api.status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/11/target",
+            "quote": "api.status"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 세 상태 번호 결과(ER-001·008·012)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "API 화면의 마지막 답 오류 코드 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "api.error_code"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/target",
+            "quote": "api.error_code"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 두 오류 코드 결과(ER-002·009)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/target",
+            "quote": "panel.setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 패널 설정 온도 결과(ER-003)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/target",
+            "quote": "card.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 카드 설정 온도 결과(ER-004)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/source_text",
+            "quote": "장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/target",
+            "quote": "device.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 내부 설정 온도 결과(ER-005)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/source_text",
+            "quote": "장비 1 카드의 표시 전체를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/target",
+            "quote": "cards.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 카드 표시 결과(ER-006)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/source_text",
+            "quote": "장비 1의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/target",
+            "quote": "devices.unchanged_except:2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 장비 1 내부 다섯 값 결과(ER-007)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7/source_text",
+            "quote": "실제로 있는 모든 장비 카드의 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/target",
+            "quote": "cards.unchanged_except:none"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 모든 장비 카드 표시 결과(ER-010)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8/source_text",
+            "quote": "실제로 있는 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/target",
+            "quote": "devices.unchanged_except:none"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "원문의 관찰 대상과 같은 위치를 읽는 모든 장비 내부 다섯 값 결과(ER-011)에 연결됐고, 고정값이 아니라 준비 전에 기록한 관찰값과 복원 후 비교한다. 장비 전체 값과 카드 표시도 준비 전 기록과 따로 비교하므로 유지 여부 참·거짓값만으로 판단하지 않는다."
+      }
+    ]
+  }
+}

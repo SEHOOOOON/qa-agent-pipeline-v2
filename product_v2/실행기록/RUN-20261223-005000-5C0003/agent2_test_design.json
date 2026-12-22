@@ -1,0 +1,548 @@
+{
+  "request_id": "DRAFT-V2-SCH",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "예약 온도 칸에 숫자가 아닌 글 '2-'가 있으면 안내하고 예약을 만들지 않음",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-004"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.",
+        "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다."
+      ],
+      "steps": [
+        "예약 창에서 요일 '월'을 체크한다.",
+        "예약 창의 시각 칸에 '09:00'을 적는다.",
+        "예약 창의 이름 칸에 '온도글자'을 적는다.",
+        "예약 창의 대상에서 '전체'를 고른다.",
+        "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+        "예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.",
+        "예약 창에서 예약 추가 버튼을 누른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 추가 뒤에 뜬 안내"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "예약 창의 예약 목록은 비어 있다(예약 줄 수 0).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록에 보이는 예약 줄 수"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "내부에 저장된 예약 수는 0이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 예약 수"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "USER_FEEDBACK"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "예약이 만들어지지 않은 것을 예약 창 목록과 내부 저장값에서 각각 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "예약 입력·추가와 안내·예약 목록·저장된 예약 수 확인이 모두 연결표에 있고, 저장 상태 복원을 쓸 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창의 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "온도글자",
+            "source_text": "예약 창의 이름 칸에 '온도글자'을 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "예약 창의 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "2-",
+            "source_text": "예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "설정 온도",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "notification.toast"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 0,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "schedule.rows"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 0,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "schedule.count"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.count"
+          },
+          {
+            "source_text": "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.rows"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "예약 온도 칸을 비우면 설정 온도를 정하지 않은 예약이 만들어짐",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "source_condition_ids": [
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.",
+        "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다."
+      ],
+      "steps": [
+        "예약 창에서 요일 '월'을 체크한다.",
+        "예약 창의 시각 칸에 '09:00'을 적는다.",
+        "예약 창의 이름 칸에 '온도빈칸'을 적는다.",
+        "예약 창의 대상에서 '전체'를 고른다.",
+        "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+        "예약 창의 동작 중 설정 온도 칸을 비운다.",
+        "예약 창에서 예약 추가 버튼을 누른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-004",
+          "statement": "예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록의 '온도빈칸' 예약"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "'온도빈칸' 예약이 내부에 저장되어 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 '온도빈칸' 예약"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+          "observation_target": "'온도빈칸' 예약에 저장된 설정 온도"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "예약이 만들어진 것을 예약 창 목록과 내부 저장값에서 각각 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "예약 입력·추가와 예약 목록·저장된 예약 확인이 모두 연결표에 있고, 저장 상태 복원을 쓸 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창의 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "온도빈칸",
+            "source_text": "예약 창의 이름 칸에 '온도빈칸'을 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "예약 창의 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "",
+            "source_text": "예약 창의 동작 중 설정 온도 칸을 비운다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "schedule.listed:온도빈칸"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "schedule.exists:온도빈칸"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "NONE",
+            "expected_fields": [],
+            "after_action_id": "ACT-007",
+            "target": "schedule.set.setTemp:온도빈칸"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.count"
+          },
+          {
+            "source_text": "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.rows"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "새 후보 2건입니다. TC-CAND-001은 온도 칸에 '2-'를 넣은 켜기 예약에서 설정 온도 범위 안내가 보이고 예약 목록과 저장된 예약 수가 0으로 남는지 확인합니다. TC-CAND-002는 다른 입력을 같은 조건으로 두고 온도 칸만 비웠을 때 예약이 만들어지고 설정 온도가 정해지지 않은 채 저장되는지 확인합니다.",
+  "coverage_notes": [
+    "기존 TC 카탈로그에는 예약 창을 다루는 TC가 없어 선택한 기존 TC가 없습니다. TC-TEMP-001은 제어 패널의 30°C 상한과 초과 증가 차단을 확인하는 시험이라 예약 온도 칸의 글 입력과 대상·조작이 다릅니다.",
+    "숫자가 아닌 글은 요청이 예로 든 '2-' 하나로 확인합니다. 다른 글자 조합까지 확인한 것은 아닙니다.",
+    "COND-004는 참고 기준입니다. TC-CAND-001은 그중 '거부 안내, 목록 그대로'가 숫자가 아닌 글에도 적용되는지만 확인합니다. 16~30 범위의 경계값과 요일·시각·동작·장비·이름·개수 거부는 이번에 확인하지 않습니다.",
+    "요일 '월', 시각 09:00, 대상 '전체', 예약 이름은 요청에 없어 온도 칸 말고는 거부될 이유가 없도록 정한 시험 입력값입니다. 제품 기대값이 아닙니다.",
+    "온도 칸에 '2-'가 실제로 남아 있는지 읽는 관찰 항목은 연결표에 없습니다. 입력 조작 뒤의 안내와 예약 목록으로 결과를 판정합니다."
+  ],
+  "제외_범위": [
+    "예약 실행 결과",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "설정 온도 범위 안내의 정확한 문구는 요청과 SRS에 없습니다. 자동 확인은 요청에 적힌 말인 '설정 온도'가 안내에 들어 있는지만 보므로, 실제 안내가 범위를 알리는 뜻인지 사람이 확인해 주세요. 다른 표현으로 같은 뜻을 안내해 이 확인이 실패하면 제품 결함으로 단정하지 말고 문구를 먼저 확인해 주세요."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-SCH-002",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004"
+      ],
+      "current_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "proposed_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "reason": "현재 인수 기준에는 설정 온도 칸의 숫자가 아닌 글과 빈칸을 어떻게 처리하는지가 없습니다. 요청에 따라 숫자가 아닌 글은 안내 후 거부, 빈칸은 '그대로'로 허용한다는 기준만 더하고 나머지 기준은 그대로 옮겼습니다. 사람이 승인하기 전의 제안입니다."
+    }
+  ]
+}

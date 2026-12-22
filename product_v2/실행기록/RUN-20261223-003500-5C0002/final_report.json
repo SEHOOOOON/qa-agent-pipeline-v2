@@ -1,0 +1,65 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-003500-5C0002",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "875f1c0ebde1060a797d53d238f6a44b008197993e8dc0a8a6fb7571466cce00",
+  "checkpoint4_sha256": "67dc158d6bcf4008ec714faf6ed4f47e5048d21b0b66913c4b078c30fbce76fd",
+  "total_results": 3,
+  "status_counts": {
+    "PASSED": 2,
+    "ASSERTION_FAILED": 1,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 2,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [
+    {
+      "finding_id": "FIND-001",
+      "category": "PRODUCT_MISMATCH_CANDIDATE",
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "ASSERTION_FAILED",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "rationale": "기대 결과와 관찰 결과가 달라 제품 불일치 후보로 분류합니다. 제품 결함 확정은 아닙니다."
+    }
+  ],
+  "제외_범위": [
+    "예약 실행 결과",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP1: 변경 전 값이 대상 SRS 행에서 직접 확인되지 않습니다.",
+    "CP2: 설정 온도 범위 안내의 정확한 문구는 요청과 SRS에 없습니다. 자동 확인은 요청에 적힌 말인 '설정 온도'가 안내에 들어 있는지만 보므로, 실제 안내가 범위를 알리는 뜻인지 사람이 확인해 주세요. 다른 표현으로 같은 뜻을 안내해 이 확인이 실패하면 제품 결함으로 단정하지 말고 문구를 먼저 확인해 주세요."
+  ],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-SCH-002",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004"
+      ],
+      "current_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "proposed_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "reason": "현재 인수 기준에는 설정 온도 칸의 숫자가 아닌 글과 빈칸을 어떻게 처리하는지가 없습니다. 요청에 따라 숫자가 아닌 글은 안내 후 거부, 빈칸은 '그대로'로 허용한다는 기준만 더하고 나머지 기준은 그대로 옮겼습니다. 사람이 승인하기 전의 제안입니다."
+    }
+  ],
+  "자동화_제외_TC": [],
+  "recommendation": "HUMAN_REVIEW",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-22T15:34:06.540024+00:00"
+}

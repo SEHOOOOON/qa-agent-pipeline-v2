@@ -1,0 +1,60 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_001 _______________________________
+
+    def test_tc_cand_001():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches, restore_problems = [], []
+        original, completed = None, False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            try:
+                page.goto(TARGET_URL, wait_until='load')
+                _ready(page)
+                original = _baseline(page, RESTORABLE)
+                _watch_notifications(page)
+                # PRECONDITION: 저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.
+                # PRECONDITION: 예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.
+                _verify_preconditions(page, [{'reader': {'kind': 'READ', 'js': 'V.schedules.length', 'param': None, 'window': None, 'compare': 'EQUALS'}, 'expected': 0}, {'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].filter(r => seen(r) && r.cells.length > 1).length", 'param': None, 'window': 'schedule', 'compare': 'EQUALS'}, 'expected': 0}], original['reference'])
+                reference = _read(page, REFERENCE)
+                # ACT-001 TEST schedule.day.check:1: 예약 창에서 요일 '월'을 체크한다.
+                _act(page, 'CHECK', "#v2-sch-days input[value='1']", window='schedule')
+                # ACT-002 TEST schedule.time: 예약 창의 시각 칸에 '09:00'을 적는다.
+                _act(page, 'FILL', '#v2-sch-time', value='09:00', window='schedule')
+                # ACT-003 TEST schedule.name: 예약 창의 이름 칸에 '온도글자'을 적는다.
+                _act(page, 'FILL', '#v2-sch-name', value='온도글자', window='schedule')
+                # ACT-004 TEST schedule.target: 예약 창의 대상에서 '전체'를 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-target', value='ALL', window='schedule')
+                # ACT-005 TEST schedule.power: 예약 창의 동작 중 전원에서 '켜기'를 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-power', value='OPERATION', window='schedule')
+                # ACT-006 TEST schedule.temperature: 예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.
+                _act(page, 'FILL', '#v2-sch-temp', value='2-', window='schedule', method='keys')
+                # ACT-007 TEST schedule.add: 예약 창에서 예약 추가 버튼을 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-sch-add', window='schedule')
+                # EXPECTED_RESULT: ER-001
+                # EXPECTED_RESULT: ER-002
+                # EXPECTED_RESULT: ER-003
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-001', 'observation_layer': 'NOTIFICATION', 'strategy': 'UI_TEXT_CONTAINS', 'selector': 'map:notification.toast', 'expected_number': None, 'expected_text': '설정 온도', 'expected_value': None, 'expected_fields': [], 'after_action_id': 'ACT-007'}, 'reader': {'kind': 'NOTIFICATION', 'js': '', 'param': None, 'window': None, 'compare': 'CONTAINS'}, 'expected': '설정 온도'}, {'assertion': {'result_id': 'ER-002', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.rows', 'expected_number': None, 'expected_text': None, 'expected_value': 0, 'expected_fields': [], 'after_action_id': 'ACT-007'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].filter(r => seen(r) && r.cells.length > 1).length", 'param': None, 'window': 'schedule', 'compare': 'EQUALS'}, 'expected': 0}, {'assertion': {'result_id': 'ER-003', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.count', 'expected_number': None, 'expected_text': None, 'expected_value': 0, 'expected_fields': [], 'after_action_id': 'ACT-007'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.length', 'param': None, 'window': None, 'compare': 'EQUALS'}, 'expected': 0}], reference, since, hold=True)
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-001 expected='설정 온도' actual=['예약을 추가했습니다.'] | ER-003 expected=0 actual=1 | ER-002 expected=0 actual=1
+E               assert not ["ER-001 expected='설정 온도' actual=['예약을 추가했습니다.']", 'ER-003 expected=0 actual=1', 'ER-002 expected=0 actual=1']
+
+test_tc_cand_001.py:281: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 0
+PRECONDITION_OBSERVED: 2 0
+PRECONDITIONS_VERIFIED: 2
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-003500-5C0002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-001", "observation_layer": "NOTIFICATION", "strategy": "UI_TEXT_CONTAINS", "selector": "map:notification.toast", "expected_number": null, "expected_text": "\uc124\uc815 \uc628\ub3c4", "expected_value": null, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": ["\uc608\uc57d\uc744 \ucd94\uac00\ud588\uc2b5\ub2c8\ub2e4."], "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-003500-5C0002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-003", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.count", "expected_number": null, "expected_text": null, "expected_value": 0, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": 1, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-003500-5C0002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-002", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.rows", "expected_number": null, "expected_text": null, "expected_value": 0, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": 1, "matched": false}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-003500-5C0002", "tc_id": "TC-CAND-001"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-002,ER-003
+1 failed in 12.68s

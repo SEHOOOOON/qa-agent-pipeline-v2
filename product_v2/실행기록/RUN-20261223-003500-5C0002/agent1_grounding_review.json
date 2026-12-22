@@ -1,0 +1,870 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "f0597978ef8fd4b5a9728c3455cea66e8582b8ba340ce1f31cdb42811bf8420d",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value"
+        ],
+        "reason": "변경 전 동작(숫자가 아닌 글을 넣어도 온도 없이 예약이 만들어짐)이 before_condition과 change_summary에 과거 동작으로만 반영됐고, 새 기대값으로 쓰이지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "안내 표시는 COND-001, 예약을 만들지 않음은 COND-002에 각각 반영됐습니다. 조건은 요청이 정한 시험값 '2-'로 적었고, '숫자가 아닌 글' 전체에 대한 기준은 after_condition과 change_summary에 남아 있어 누락이나 반전이 없습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "온도 칸 '2-' 입력, 켜기 예약 추가, 안내 확인, 예약 목록 그대로 확인이 COND-001과 COND-002에 모두 반영됐습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "변경 전·후 동작, 안내가 설정 온도 범위 안내라는 점, 빈칸은 '그대로'라서 예약이 만들어진다는 점이 요청 원문과 같습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 변경 전 문장과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 문장과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "시작 상태(예약 없음), 입력값 '2-', 조작(켜기 예약 추가), 확인할 결과(범위 안내, 빈 목록)와 빈칸일 때의 동작이 모두 정해져 있고 서로 충돌하지 않아 다음 설계로 진행할 수 있습니다. 안내의 정확한 문구는 정해져 있지 않지만 '설정 온도 범위 안내'라는 뜻은 확정돼 있어 진행을 막지 않습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "'2-'를 넣고 켜기 예약의 추가를 누르면 설정 온도 범위 안내가 보인다는 내용이 원문과 일치하며, 정해지지 않은 안내 문구를 지어내지 않았습니다. 변경 역할도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "예약이 만들어지지 않고, 예약이 없던 상태에서 시작하므로 목록이 비어 있다는 내용이 원문과 일치합니다. 다른 상태의 유지는 추가하지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-SCH-001/statement"
+        ],
+        "reason": "빈칸은 '그대로'라는 뜻이라 예약이 만들어진다는 요청 문장과 일치합니다. 고른 항목으로 예약을 만드는 기존 기준과도 맞아 유지 역할이 타당합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "예약 설정 온도가 16~30 정수 밖이면 거부 안내를 하고 목록을 그대로 둔다는 현재 기준과 일치합니다. 요청에는 범위 값을 바꾸는 내용이 없고, 나머지 거부 항목은 참고로만 두어 시험 범위를 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "현재 인수 기준에는 16~30 정수 밖 거부만 있고 숫자가 아닌 글과 빈칸의 구분은 직접 적혀 있지 않습니다. 요청이 변경 전·후 동작과 빈칸 처리를 명시해 이 기준을 구체화하므로 MODIFIED로 볼 근거가 있습니다. 기존 '정수 밖' 기준과 충돌하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-SCH-001/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "요청이 빈칸이면 예약이 만들어진다고 직접 적었으므로 온도를 고르지 않은 예약 만들기를 그 범위에서 확인하는 것이 맞습니다. 동작이 하나 이상 필요하다는 설명도 '동작 없음' 거부 기준과 일치합니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-TEMP-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "16~30°C 범위와 예약에 같은 범위를 쓰는 기준은 요청으로 바뀌지 않습니다. 범위 안내와 거부는 REQ-SCH-002 조건에서 다루므로 확인이 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-NOTIFY-001/statement",
+          "SRS/REQ-NOTIFY-001/acceptance",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "결과를 안내하는 공통 기준은 바뀌지 않으며, 요청된 안내 확인은 COND-001에 남아 있어 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "보기 전용 권한의 예약 만들기 차단 기준은 그대로이고, 요청에는 권한 조건이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/statement",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "이 기준은 제어 패널 대기값을 장비에 적용하는 규칙이고, 요청은 예약 창의 온도 칸 입력만 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-003/statement",
+          "SRS/REQ-GRP-003/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "켜진 예약에 쓰이는 그룹의 삭제 제한은 온도 칸 입력 처리와 관계가 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-005/statement",
+          "SRS/REQ-GRP-005/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "그룹 일괄 켜기·끄기의 적용 규칙이며, 요청의 켜기 예약 추가와는 다른 기능입니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-001/statement",
+          "SRS/REQ-HIST-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "요청이 확인하라고 한 것은 안내와 예약 목록이며, 이력 기준의 변경이나 확인은 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-LOCK-001/statement",
+          "SRS/REQ-LOCK-001/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "잠금 장비의 제어 차단 기준은 예약을 만들 때의 온도 입력 검사와 별개이고, 요청에 잠금 조건이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MODE-002/statement",
+          "SRS/REQ-MODE-002/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "송풍·제습에서 온도 조작을 비활성화하는 기준은 그대로이고, 요청은 모드를 다루지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-004/statement",
+          "SRS/REQ-SCH-004/acceptance",
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "예약 실행 때 건너뛰는 규칙이며, 예약 실행 결과는 요청에서 제외됐습니다."
+      },
+      {
+        "item_id": "requirement_effects/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-002/statement",
+          "SRS/REQ-API-002/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "요청은 예약 창에서의 입력만 다루고 API 거부 응답을 바꾸거나 확인하라고 하지 않으므로, API로 넓히지 않은 판단이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SRV-001/statement",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "서버 모드는 요청에서 명시적으로 제외됐습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "요청의 시작 조건과 같은 문장이며, 제품 기대결과가 아닌 준비 절차로 올바르게 분류됐습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 범위와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 범위와 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "온도 칸에 '2-'처럼 숫자가 아닌 글을 넣어도 온도 없이 예약이 만들어집니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          }
+        ],
+        "reason": "변경 전 동작(숫자가 아닌 글을 넣어도 온도 없이 예약이 만들어짐)이 before_condition과 change_summary에 과거 동작으로만 반영됐고, 새 기대값으로 쓰이지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "예약 목록은 비어 있습니다."
+          }
+        ],
+        "reason": "안내 표시는 COND-001, 예약을 만들지 않음은 COND-002에 각각 반영됐습니다. 조건은 요청이 정한 시험값 '2-'로 적었고, '숫자가 아닌 글' 전체에 대한 기준은 after_condition과 change_summary에 남아 있어 누락이나 반전이 없습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "예약 목록은 비어 있습니다."
+          }
+        ],
+        "reason": "온도 칸 '2-' 입력, 켜기 예약 추가, 안내 확인, 예약 목록 그대로 확인이 COND-001과 COND-002에 모두 반영됐습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "온도 칸에 '2-'처럼 숫자가 아닌 글을 넣어도 온도 없이 예약이 만들어집니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "온도 칸을 비우면 '그대로'라는 뜻이므로 예약이 만들어집니다."
+          }
+        ],
+        "reason": "변경 전·후 동작, 안내가 설정 온도 범위 안내라는 점, 빈칸은 '그대로'라서 예약이 만들어진다는 점이 요청 원문과 같습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "온도 칸에 '2-'처럼 숫자가 아닌 글을 넣어도 온도 없이 예약이 만들어집니다."
+          }
+        ],
+        "reason": "요청의 변경 전 문장과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          }
+        ],
+        "reason": "요청의 변경 후 문장과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "예약이 하나도 없는 상태에서 시작합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "예약 목록은 비어 있습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "온도 칸을 비우면 '그대로'라는 뜻이므로 예약이 만들어집니다."
+          }
+        ],
+        "reason": "시작 상태(예약 없음), 입력값 '2-', 조작(켜기 예약 추가), 확인할 결과(범위 안내, 빈 목록)와 빈칸일 때의 동작이 모두 정해져 있고 서로 충돌하지 않아 다음 설계로 진행할 수 있습니다. 안내의 정확한 문구는 정해져 있지 않지만 '설정 온도 범위 안내'라는 뜻은 확정돼 있어 진행을 막지 않습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          }
+        ],
+        "reason": "'2-'를 넣고 켜기 예약의 추가를 누르면 설정 온도 범위 안내가 보인다는 내용이 원문과 일치하며, 정해지지 않은 안내 문구를 지어내지 않았습니다. 변경 역할도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "예약이 하나도 없는 상태에서 시작합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "예약 목록은 비어 있습니다."
+          }
+        ],
+        "reason": "예약이 만들어지지 않고, 예약이 없던 상태에서 시작하므로 목록이 비어 있다는 내용이 원문과 일치합니다. 다른 상태의 유지는 추가하지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "온도 칸을 비우면 '그대로'라는 뜻이므로 예약이 만들어집니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-001/statement",
+            "quote": "요일·시각·대상(전체·그룹·고른 장비)·동작(제어 패널 항목 중 고른 것)·이름으로 예약을 만들 수 있어야 합니다."
+          }
+        ],
+        "reason": "빈칸은 '그대로'라는 뜻이라 예약이 만들어진다는 요청 문장과 일치합니다. 고른 항목으로 예약을 만드는 기존 기준과도 맞아 유지 역할이 타당합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          }
+        ],
+        "reason": "예약 설정 온도가 16~30 정수 밖이면 거부 안내를 하고 목록을 그대로 둔다는 현재 기준과 일치합니다. 요청에는 범위 값을 바꾸는 내용이 없고, 나머지 거부 항목은 참고로만 두어 시험 범위를 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "온도 칸에 '2-'처럼 숫자가 아닌 글을 넣어도 온도 없이 예약이 만들어집니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "온도 칸을 비우면 '그대로'라는 뜻이므로 예약이 만들어집니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "현재 인수 기준에는 16~30 정수 밖 거부만 있고 숫자가 아닌 글과 빈칸의 구분은 직접 적혀 있지 않습니다. 요청이 변경 전·후 동작과 빈칸 처리를 명시해 이 기준을 구체화하므로 MODIFIED로 볼 근거가 있습니다. 기존 '정수 밖' 기준과 충돌하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "온도 칸을 비우면 '그대로'라는 뜻이므로 예약이 만들어집니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-001/statement",
+            "quote": "요일·시각·대상(전체·그룹·고른 장비)·동작(제어 패널 항목 중 고른 것)·이름으로 예약을 만들 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "요청이 빈칸이면 예약이 만들어진다고 직접 적었으므로 온도를 고르지 않은 예약 만들기를 그 범위에서 확인하는 것이 맞습니다. 동작이 하나 이상 필요하다는 설명도 '동작 없음' 거부 기준과 일치합니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          }
+        ],
+        "reason": "16~30°C 범위와 예약에 같은 범위를 쓰는 기준은 요청으로 바뀌지 않습니다. 범위 안내와 거부는 REQ-SCH-002 조건에서 다루므로 확인이 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/statement",
+            "quote": "주요 적용·차단·오류 결과를 사용자에게 안내해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/acceptance",
+            "quote": "처리 결과와 일치하는 Toast가 표시되며 차단 안내 시 대상 상태가 유지됩니다. 일부만 처리된 명령은 전체 성공으로 안내하지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "추가를 누르면 설정 온도 범위 안내가 보입니다."
+          }
+        ],
+        "reason": "결과를 안내하는 공통 기준은 바뀌지 않으며, 요청된 안내 확인은 COND-001에 남아 있어 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "보기 전용 권한의 예약 만들기 차단 기준은 그대로이고, 요청에는 권한 조건이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/statement",
+            "quote": "제어 패널 대기값은 적용 후 허용 장비에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "이 기준은 제어 패널 대기값을 장비에 적용하는 규칙이고, 요청은 예약 창의 온도 칸 입력만 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-003/statement",
+            "quote": "켜진 예약에 쓰이는 그룹은 지울 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-003/acceptance",
+            "quote": "거부 안내, 그룹 그대로(API 409 IN_USE). 꺼 둔 예약에만 쓰이면 지울 수 있음. 그 예약은 꺼져 있는 동안 아무 이력도 없고, 다시 켜면 실행 시각에 '실행할 장비 없음'. **(답 4·2차 답 3)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          }
+        ],
+        "reason": "켜진 예약에 쓰이는 그룹의 삭제 제한은 온도 칸 입력 처리와 관계가 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/statement",
+            "quote": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "그룹 일괄 켜기·끄기의 적용 규칙이며, 요청의 켜기 예약 추가와는 다른 기능입니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/acceptance",
+            "quote": "각 종류가 이력에 나타납니다. '접속'은 권한(관리자·보기 전용) 바꾸기. **(답 8)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "온도 칸에 숫자가 아닌 글이 있으면 안내를 보여 주고 예약을 만들지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "요청이 확인하라고 한 것은 안내와 예약 목록이며, 이력 기준의 변경이나 확인은 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "잠금 장비의 제어 차단 기준은 예약을 만들 때의 온도 입력 검사와 별개이고, 요청에 잠금 조건이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-002/statement",
+            "quote": "FAN·DRY에서 설정 온도 입력을 비활성화해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "송풍·제습에서 온도 조작을 비활성화하는 기준은 그대로이고, 요청은 모드를 다루지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-004/statement",
+            "quote": "잠김(해제 예약 제외)·오류·처리 중·응답 없음 장비와 통신이 끊긴 동안은 예약을 실행하지 않고 이력에 남겨야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-004/acceptance",
+            "quote": "그 장비 값 그대로, 이력에 '건너뜀'·'실행 못 함'. 잠긴 장비에 해제+다른 항목 예약 → 잠금만 풀림. 재부팅 중인 장비는 건너뛰지 않고 재부팅이 끝난 뒤 실행(끝났을 때 잠김·고장·통신 끊김이면 건너뜀, 알림에서는 적용으로 셈). **(3차 답 3)**"
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "예약 실행 결과"
+          }
+        ],
+        "reason": "예약 실행 때 건너뛰는 규칙이며, 예약 실행 결과는 요청에서 제외됐습니다."
+      },
+      {
+        "item_id": "requirement_effects/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/statement",
+            "quote": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 온도 칸에 '2-'를 넣고 켜기 예약을 추가합니다. 안내가 나오고 예약 목록이 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "요청은 예약 창에서의 입력만 다루고 API 거부 응답을 바꾸거나 확인하라고 하지 않으므로, API로 넓히지 않은 판단이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SRV-001/statement",
+            "quote": "서버 모드에서 서버가 장비 상태의 주인이어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "서버 모드는 요청에서 명시적으로 제외됐습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "예약이 하나도 없는 상태에서 시작합니다."
+          }
+        ],
+        "reason": "요청의 시작 조건과 같은 문장이며, 제품 기대결과가 아닌 준비 절차로 올바르게 분류됐습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "예약 실행 결과"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다."
+      }
+    ]
+  }
+}

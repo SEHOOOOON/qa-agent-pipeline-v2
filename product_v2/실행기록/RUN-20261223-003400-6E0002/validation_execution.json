@@ -1,0 +1,73 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-003400-6E0002",
+  "stage": "VALIDATION_EXECUTION",
+  "status": "COMPLETED",
+  "candidate_result": null,
+  "candidate_results": [],
+  "environment_precheck": {
+    "test_id": "TC-ENV-000",
+    "source": "ENVIRONMENT_PRECHECK",
+    "requirement_ids": [
+      "REQ-ENV-001"
+    ],
+    "status": "PASSED",
+    "source_outcome": "PYTEST_PASSED",
+    "exit_code": 0,
+    "duration_ms": 1196,
+    "test_file": "test_controller.py",
+    "test_sha256": "c41ecc54bca9241a3b6c95611ae8de8b34af0a3968ef1dfbe683c080ee686ece",
+    "target_sha256": "6e9fd512929dee4b2b7f4598073e75fe8d35225edd93b6269294005fe9ee1e17",
+    "reused": false,
+    "stdout_file": "validation_evidence/TC-ENV-000/stdout.txt",
+    "stderr_file": "validation_evidence/TC-ENV-000/stderr.txt",
+    "evidence_files": [
+      "validation_evidence/TC-ENV-000/stdout.txt",
+      "validation_evidence/TC-ENV-000/stderr.txt"
+    ],
+    "evidence_sha256": {
+      "validation_evidence/TC-ENV-000/stdout.txt": "008cfe0e67d06dae2c337f3ae25e84c94a0e7385e0ff80b02748a5a93df7ee66",
+      "validation_evidence/TC-ENV-000/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence_complete": true,
+    "exception_type": null,
+    "raw_message": "1 passed in 0.76s"
+  },
+  "selected_regression_ids": [],
+  "regression_results": [],
+  "blocked_reason": null,
+  "제외_범위": [
+    "그룹 만들기와 지우기",
+    "서버 모드",
+    "잠긴 장비와 오류 장비",
+    "그룹 일괄 끄기의 전송 항목(요청은 일괄 켜기만 변경 대상으로 명시함)"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP1: 변경 전 값이 대상 SRS 행에서 직접 확인되지 않습니다.",
+    "CP2: 두 대가 1.7초 안에 운전으로 바뀌었는지는 사람이 실행 기록의 시각으로 확인해야 합니다. 자동 확인은 명령이 끝난 뒤의 값과 그 값이 1.7초 동안 유지되는지를 보며, 바뀌는 데 걸린 시간은 따로 재지 않습니다.",
+    "CP2: 일괄 켜기 뒤 제어 패널에 눌러 둔 난방, 26°C가 남아야 하는지, 장비의 실제 값인 냉방, 24°C로 돌아와야 하는지는 요청에 없습니다. 이 후보는 패널의 모드와 온도를 판정하지 않으니 원하는 동작을 확인해 주세요."
+  ],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-GRP-005",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-005"
+      ],
+      "current_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다.",
+      "proposed_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다.",
+      "reason": "현재 인수 기준에는 일괄 켜기가 무엇을 보내는지가 없습니다. 기존 규칙은 그대로 두고 요청한 전송 항목 기준을 더합니다. 일괄 끄기의 전송 항목은 요청에 없어 정하지 않았습니다."
+    }
+  ],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-001",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: ER/0: 근거/검사 연결 부족: 대상(1번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.; ER/1: 근거/검사 연결 부족: 대상(1번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.; ER/2: 근거/검사 연결 부족: 대상(2번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.; ER/3: 근거/검사 연결 부족: 대상(2번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-001"
+    }
+  ],
+  "created_at": "2026-12-22T15:35:16.524860+00:00"
+}

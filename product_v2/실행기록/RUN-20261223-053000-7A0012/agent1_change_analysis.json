@@ -1,0 +1,126 @@
+{
+  "request_id": "REP-20261010-FAN",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-FAN-001",
+  "change_summary": "이미 반영된 강풍 표시 정책을 릴리스 전에 다시 확인하는 회귀 시험 요청이며, 새 정책이나 SRS 개정은 없습니다. LOW 풍량인 단일 장비 IDU-00에 HIGH를 적용했을 때 화면의 강풍 표시와 내부 fanSpeed=HIGH가 함께 반영되는지 확인합니다.",
+  "before_condition": "시험 준비 상태는 LOW 풍량입니다.",
+  "after_condition": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00이 LOW 풍량일 때 HIGH 풍량을 적용하면, 적용 직후 장비 카드에 강풍이 표시됩니다. 판정 시점은 COND-004의 SRS 기준에 따라 적용 처리가 끝난 뒤입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다. | 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다. | 적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다. | 릴리스 전 회귀 대상으로 이미 반영된 강풍 표시 정책을 재확인합니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00이 LOW 풍량일 때 HIGH 풍량을 적용하면, 적용 직후 내부 fanSpeed는 HIGH입니다. 판정 시점은 COND-004의 SRS 기준에 따라 적용 처리가 끝난 뒤입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다. | 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다. | 적용 직후 장비 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인합니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "HIGH 적용 결과에서 사용자 화면의 한글 라벨(강풍)과 내부 코드(fanSpeed=HIGH)가 같은 풍량을 뜻합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "사용자 화면의 한글 라벨과 내부 코드가 일치하는 의미인지 확인합니다. | LOW 풍량인 단일 장비에 HIGH 풍량을 적용하면 장비 카드에는 강풍이 표시되고 내부 fanSpeed는 HIGH여야 합니다.",
+      "requirement_ids": [
+        "REQ-FAN-001",
+        "REQ-STATE-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "풍량 적용 결과의 판정 시점은 처리가 끝난 뒤이며, 그때 내부 fanSpeed는 선택한 코드와 같고 HIGH는 강풍으로 표시됩니다. 원문에 함께 있는 MED의 중풍 표시는 인용 문맥일 뿐 이번 시험 대상이 아닙니다.",
+      "source_type": "SRS",
+      "source_text": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-FAN-001",
+      "relation": "VERIFY",
+      "reason": "SRS는 LOW·MED·HIGH·AUTO 선택을 허용하고, 처리가 끝난 뒤 내부 fanSpeed가 선택한 코드와 같으며 HIGH가 강풍으로 표시되어야 한다고 정합니다. 이번 요청은 이 기준 안에서 LOW인 장비에 HIGH를 적용해 결과를 재확인하는 시험이고, 새 정책이나 SRS 개정이 아님을 요청이 명시했으므로 수정이 아니라 검증 대상입니다. 요청의 '적용 직후'는 SRS의 '처리가 끝난 뒤'로 해석했습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-STATE-001",
+      "relation": "VERIFY",
+      "reason": "요청은 강풍 적용 결과가 사용자 화면과 내부 상태에 함께 반영되고 한글 라벨과 내부 코드의 의미가 일치하는지 확인하도록 직접 요구합니다. 이는 fanSpeed의 화면·내부 일치 기준에 해당합니다. 이번에는 풍량에 관한 부분만 관련되며 다른 공통 값 전체의 시험으로 넓히지 않습니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-003"
+        ],
+        "srs_source_text": "사용자 화면과 내부 장비 상태가 일치해야 합니다. | fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "적용한 명령이 0.3~1.5초 뒤에 반영되고 적용 직후에는 값이 그대로라는 기준은 결과를 읽는 시점을 이해하는 참고입니다. 이번 요청은 반영 시간이나 '처리 중' 표시를 바꾸거나 시험하도록 요구하지 않으며, 필요한 판정 시점은 REQ-FAN-001의 '처리가 끝난 뒤'로 이미 전달됩니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "NO_IMPACT",
+      "reason": "대기값과 실제 상태의 구분, 차단된 대기값 처리 정책은 이번 요청으로 바뀌지 않습니다. 풍량 적용 결과의 화면 표시는 REQ-FAN-001과 REQ-STATE-001의 조건으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GATEWAY-001",
+      "relation": "NO_IMPACT",
+      "reason": "장비가 연결되어 있다는 것은 시험의 시작 조건일 뿐이며, 게이트웨이 오프라인 차단 동작은 요청되지 않았습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-ERROR-001",
+      "relation": "NO_IMPACT",
+      "reason": "오류가 없는 장비를 대상으로 하는 시작 조건일 뿐이며, 오류 장비의 제어 차단은 요청되지 않았습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "NO_IMPACT",
+      "reason": "잠금이 없는 장비를 대상으로 하는 시작 조건일 뿐이며, 잠금 장비의 제어 차단은 요청되지 않았습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "단일 장비 시험이고 다중 장비 제어는 요청에서 명시적으로 제외되었습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-NOTIFY-001",
+      "relation": "NO_IMPACT",
+      "reason": "알림 문구·색상 검사는 요청에서 명시적으로 제외되었고, 알림 정책의 변경도 없습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "다중 장비 제어 및 실제 장비 통신",
+    "LOW·MED·AUTO 전체 조합과 풍량 정책 변경",
+    "알림 문구·색상 검사"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [
+    "LOW 준비 상태를 확인한 뒤 HIGH를 적용합니다.",
+    "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+  ],
+  "decision": "PROCEED"
+}

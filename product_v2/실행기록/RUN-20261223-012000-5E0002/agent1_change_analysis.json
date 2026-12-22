@@ -1,0 +1,133 @@
+{
+  "request_id": "DRAFT-V2-API-POWER",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-API-002",
+  "change_summary": "보기 전용 권한으로 장비의 운전 상태를 바꾸는 API 요청은 403 FORBIDDEN으로 거부하고 장비 값을 바꾸지 않도록 기준을 명시합니다. 정지한 장비 1의 켜기로 이를 확인하고, 기존 보기 전용 거부(설정 온도 변경, 없는 장비)와 조회 허용이 그대로인지 함께 확인합니다.",
+  "before_condition": "보기 전용 권한으로 운전 상태를 바꾸는 요청의 답은 따로 적혀 있지 않습니다.",
+  "after_condition": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "보기 전용 권한에서 정지 상태인 장비 1에 PATCH /api/devices/1로 status OPERATION을 보내면 403 FORBIDDEN으로 거부합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다. | 권한을 보기 전용으로 바꾸고 정지한 장비 1에 켜기를 보냅니다. | 장비 1이 정지일 때 PATCH /api/devices/1에 status OPERATION을 보내면 403 FORBIDDEN입니다.",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "보기 전용 권한의 켜기 요청이 거부된 뒤 장비 1의 값은 바뀌지 않고 정지 그대로입니다. 이 유지는 1.7초가 지난 뒤에 확인합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다. | 답이 403 FORBIDDEN이고 장비 1이 정지 그대로인지 확인합니다. | 장비 1은 정지 그대로입니다. 1.7초가 지난 뒤에 확인합니다.",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "보기 전용 권한에서 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN으로 거부합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다. | 유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다.",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "보기 전용 권한의 setTemp 99 요청이 거부된 뒤 장비 1의 설정 온도는 요청 전 값 그대로입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다. | 유지: 보기 전용으로 장비 1에 setTemp 99를 보내면 지금처럼 403 FORBIDDEN이고 설정 온도는 그대로입니다.",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "보기 전용 권한에서 없는 장비 99에 보낸 요청은 지금처럼 403 FORBIDDEN으로 거부합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "이미 정한 보기 전용 거부가 그대로인지도 함께 확인합니다. | 유지: 보기 전용으로 없는 장비 99에 보내면 지금처럼 403 FORBIDDEN입니다.",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "보기 전용 권한의 조회 요청은 거부하지 않고 지금처럼 200으로 답합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "유지: 보기 전용의 조회 요청은 지금처럼 200입니다.",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "API는 화면과 같은 규칙을 따르고, 장비 하나에 여러 거부 사유가 겹치면 권한 사유를 가장 먼저 적용합니다.",
+      "source_type": "SRS",
+      "source_text": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다. | 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR).",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-API-002",
+      "relation": "MODIFIED",
+      "reason": "현재 기준은 API가 화면과 같은 규칙을 따르고 권한 사유를 먼저 적용한다고만 적고, 보기 전용의 운전 상태 변경 요청에 대한 답은 따로 적지 않았습니다. 요청은 이 답을 403 FORBIDDEN과 장비 값 유지로 새로 명시하므로 기준 문장의 보완이 필요합니다. 새 정책은 운전 상태를 바꾸는 요청 전체에 적용되며, 이번에 요청된 확인 사례는 정지한 장비 1의 켜기입니다. 설정 온도 변경 거부, 없는 장비에 대한 거부, 조회 허용은 요청이 유지 확인으로 명시했습니다. 인수 기준이 가리키는 13절 '오류 이름표' 표의 내용은 입력에 없어 403 FORBIDDEN의 직접 근거는 변경 요청 원문입니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "적용된 명령의 반영 시간 기준은 바뀌지 않습니다. 요청의 1.7초는 이 기준의 1.5초와 여유 0.2초를 더한 값과 같아, 거부된 명령이 늦게 반영되지 않았는지 보는 관찰 시점으로 COND-002에 보존했습니다. 정상 명령의 반영 시간을 새로 시험하라는 요청은 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-PERF-003",
+      "relation": "NO_IMPACT",
+      "reason": "장비 128대에서의 API 응답 시간 기준이며, 이번 요청은 권한 거부의 답과 값 유지만 다루고 응답 시간을 바꾸거나 확인하라고 하지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-POWER-001",
+      "relation": "NO_IMPACT",
+      "reason": "운전·정지를 설정하는 기능과 처리 후 표시 기준은 바뀌지 않습니다. 이번 요청은 보기 전용 권한의 켜기가 거부되는 경우이며, 거부 뒤 장비 1이 정지 그대로인지는 REQ-API-002의 조건으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-TEMP-001",
+      "relation": "NO_IMPACT",
+      "reason": "설정 온도 16~30°C 범위와 범위 밖 차단 기준은 바뀌지 않습니다. setTemp 99는 범위 밖 값이지만 요청이 확인하려는 것은 보기 전용 권한 때문에 403 FORBIDDEN으로 거부되고 설정 온도가 그대로인지이며, 이는 REQ-API-002의 조건으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-006",
+      "relation": "NO_IMPACT",
+      "reason": "건물 전체 끄기에 대한 보기 전용 차단(API 403 FORBIDDEN)이 이미 정해져 있고 이번 요청과 어긋나지 않습니다. 요청이 유지 확인 대상으로 적은 것은 장비 1의 설정 온도 변경, 없는 장비 99, 조회이며 건물 전체 끄기는 포함하지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-006",
+      "relation": "NO_IMPACT",
+      "reason": "예약 만들기·바꾸기에 대한 보기 전용 거부 기준이며 장비 운전 상태 변경 요청의 답을 정하는 이번 변경으로 문장이 바뀌지 않습니다. 요청이 적은 유지 확인 대상에도 예약은 없습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "서버 모드의 인증",
+    "응답 글의 문구"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

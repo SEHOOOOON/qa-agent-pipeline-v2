@@ -1,0 +1,1109 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "9194e4631ecfc85952007d27dd4c4b7a4b7368696b5dfc9bc8cf653f6ade1588",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "시험 준비 상태인 냉방(COOL)·설정 온도 26°C가 before_condition과 COND-002에 시작 상태로 그대로 반영됐습니다. 새 제품 기대값으로 바뀌지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "제습 적용 후 온도 버튼 비활성(COND-005), 패널 ---(COND-004), 내부 26°C 유지(COND-006)와 냉방 복귀 후 버튼 활성(COND-008), 패널·카드·내부 26°C(COND-009)가 모두 반영됐습니다. 적용 순서도 COND-002에 있으며 누락이나 값 반전이 없습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "복귀 후 기존 설정 온도를 잃지 않는지는 COND-009에, 선택 상태가 아니라 적용 명령 후 실제 장비 모드와 화면이 함께 바뀌는지는 COND-003·COND-007에 반영됐습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-MODE-001/statement",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "대상 IDU-00, 냉방 26°C→제습→냉방 순서, 모드·온도 버튼·온도 표시와 26°C 유지 확인이 요청과 같습니다. DRY·COOL은 SRS가 이미 허용하는 모드이고 요청도 스스로 전환 시험이라고 하므로 정책 개정이 아니라는 설명이 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 준비 상태 원문과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 적용 순서와 제습·냉방 복귀 후 결과 원문과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "대상 장비, 시작값, 적용 순서, 각 모드 적용 후 화면·내부 기대값, 버튼 상태와 복원 절차가 모두 확정돼 있습니다. SRS와 충돌하거나 진행을 막는 미정 조건이 보이지 않아 PROCEED가 타당합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "연결됨·오류 없음·잠금 없음인 단일 장비 IDU-00이라는 대상 조건이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value"
+        ],
+        "reason": "시작 상태 냉방 26°C와 제습 적용 후 냉방 재적용 순서가 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "SRS/REQ-MODE-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "각 모드 적용 후 패널·카드·내부 mode가 적용한 모드와 같아야 한다는 요구를 제습 단계에 맞게 옮겼습니다. 적용 명령 후 실제 장비와 화면을 함께 본다는 요구도 보존했습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "제습 적용 후 제어 패널에 ---를 표시한다는 요청과 같고, SRS의 설정 온도 표시 기준과도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "제습에서 온도 증가·감소 두 버튼이 비활성이어야 한다는 요청과 같고, SRS의 온도 조작 버튼 disabled 기준과도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/after_value"
+        ],
+        "reason": "제습에서 ---로 표시되어도 내부 설정 온도 26°C를 유지한다는 요청과 대상·값·시점이 같으며, 유지 역할 분류도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "SRS/REQ-MODE-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "냉방 재적용 후 패널·카드·내부 mode가 모두 COOL이어야 한다는 내용은 각 모드 적용 후의 일치 요구를 복귀 단계에 맞게 옮긴 것입니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/after_value"
+        ],
+        "reason": "냉방 복귀 후 온도 증가·감소 두 버튼이 다시 활성이어야 한다는 요청과 같습니다. 비활성 대상을 FAN·DRY로 정한 SRS와 충돌하지 않습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "SRS/REQ-MONITOR-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "냉방 복귀 후 패널·카드·내부 설정 온도 26°C와 기존 설정 온도 보존이 요청과 같습니다. 카드와 내부 setTemp가 같아야 한다는 SRS 기준과도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MODE-001/acceptance"
+        ],
+        "reason": "처리가 끝난 뒤 패널·카드·내부 mode를 선택한 값과 비교한다는 판정 시점과 대상이 SRS 인수 기준과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MODE-002/statement",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "SRS의 FAN·DRY 기준 중 이번 시험 대상인 DRY에 적용되는 버튼 disabled와 --- 표시를 정확히 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MONITOR-001/acceptance"
+        ],
+        "reason": "온도 활성 모드에서 카드 설정 온도가 내부 setTemp와 같다는 SRS 기준을 냉방에 적용했습니다. FAN·DRY만 비활성 표시를 쓰므로 냉방을 온도 활성 모드로 본 것도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-STATE-001/statement",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "화면과 내부 상태의 일치를 처리 중이 아니고 화면 갱신이 끝난 뒤에 본다는 시점이 SRS와 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MODE-001/statement",
+          "SRS/REQ-MODE-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/description"
+        ],
+        "reason": "DRY·COOL은 이미 허용된 모드이고 요청은 적용 결과를 확인하는 전환 시험이므로 VERIFY가 맞습니다. 26°C 유지를 SRS 문장이 아닌 이번 요청의 명시 기대결과로 구분한 설명도 원문과 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-MODE-002/statement",
+          "SRS/REQ-MODE-002/acceptance"
+        ],
+        "reason": "제습의 버튼 비활성과 --- 표시는 기존 인수 기준과 같고, 냉방 복귀 후 재활성은 요청이 직접 요구하며 기존 기준과 충돌하지 않습니다. 기존 기능 확인인 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-MONITOR-001/acceptance"
+        ],
+        "reason": "냉방 복귀 후 카드·내부 설정 온도 26°C 요구가 온도 활성 모드의 카드 설정 온도 기준에 연결됩니다. 현재 온도까지 시험 범위를 넓히지 않는다고 제한한 것도 요청 범위와 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "SRS/REQ-STATE-001/statement",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "요청이 mode와 설정 온도의 화면·내부 결과를 직접 요구하므로 상태 일치 기준의 VERIFY 연결이 맞습니다. 다른 공통 값 전체로 확대하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/acceptance",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "요청은 적용 후 결과를 보며 대기값 구분이나 차단된 대기값 처리 정책의 변경·확인을 따로 요구하지 않습니다. 적용 후 패널과 장비의 모드 일치는 COND-003·COND-007에 남아 있어 필요한 검사가 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "SRS/REQ-MODE-001/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "요청에는 반영 시간이나 처리 중 표시에 대한 요구가 없습니다. 처리가 끝난 뒤 판정하는 시점은 REQ-MODE-001 기준인 COND-010으로 전달돼 영향 없음 판단이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-TEMP-001/acceptance",
+          "REQUEST/before_value",
+          "REQUEST/after_value"
+        ],
+        "reason": "26°C는 16~30°C 범위 안이며 요청은 범위 변경이나 범위 밖 입력을 다루지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-002/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 온도 기대값은 모두 °C이고 표시 단위 전환 요구가 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GATEWAY-001/statement",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "요청은 연결된 장비만 대상으로 하므로 오프라인 차단 동작은 시험하거나 바꾸는 범위가 아닙니다. 연결 조건은 COND-001에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-ERROR-001/statement",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "요청은 오류가 없는 장비만 대상으로 하므로 오류 장비 차단 동작은 범위가 아닙니다. 오류 없음 조건은 COND-001에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-LOCK-001/statement",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "요청은 잠금이 없는 장비만 대상으로 하므로 잠금 장비 차단 동작은 범위가 아닙니다. 잠금 없음 조건은 COND-001에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-BATCH-001/statement",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "대상은 단일 장비 IDU-00이고 다중 장비 제어는 명시적으로 제외돼 복수 장비 적용 기준에 영향이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-BATCH-002/statement",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "단일 장비 시험이고 다중 장비 제어가 제외돼 있으며, 요청은 비대상·차단 장비의 상태 확인을 따로 요구하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-NOTIFY-001/statement",
+          "REQUEST/after_value",
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 기대결과에 안내 표시가 없고 새로운 알림 문구·색상 정책은 제외돼 있어 영향 없음 판단이 맞습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "준비 전 상태 기록, 시험 후 복원, 화면·내부값 확인의 내용과 순서가 요청 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          }
+        ],
+        "reason": "시험 준비 상태인 냉방(COOL)·설정 온도 26°C가 before_condition과 COND-002에 시작 상태로 그대로 반영됐습니다. 새 제품 기대값으로 바뀌지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          }
+        ],
+        "reason": "제습 적용 후 온도 버튼 비활성(COND-005), 패널 ---(COND-004), 내부 26°C 유지(COND-006)와 냉방 복귀 후 버튼 활성(COND-008), 패널·카드·내부 26°C(COND-009)가 모두 반영됐습니다. 적용 순서도 COND-002에 있으며 누락이나 값 반전이 없습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          }
+        ],
+        "reason": "복귀 후 기존 설정 온도를 잃지 않는지는 COND-009에, 선택 상태가 아니라 적용 명령 후 실제 장비 모드와 화면이 함께 바뀌는지는 COND-003·COND-007에 반영됐습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/statement",
+            "quote": "COOL·HEAT·FAN·DRY·AUTO 모드를 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "대상 IDU-00, 냉방 26°C→제습→냉방 순서, 모드·온도 버튼·온도 표시와 26°C 유지 확인이 요청과 같습니다. DRY·COOL은 SRS가 이미 허용하는 모드이고 요청도 스스로 전환 시험이라고 하므로 정책 개정이 아니라는 설명이 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          }
+        ],
+        "reason": "요청의 준비 상태 원문과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "요청의 적용 순서와 제습·냉방 복귀 후 결과 원문과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "제습에서 온도가 ---로 표시되어도 내부 설정 온도 26°C는 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          }
+        ],
+        "reason": "대상 장비, 시작값, 적용 순서, 각 모드 적용 후 화면·내부 기대값, 버튼 상태와 복원 절차가 모두 확정돼 있습니다. SRS와 충돌하거나 진행을 막는 미정 조건이 보이지 않아 PROCEED가 타당합니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "연결됨·오류 없음·잠금 없음인 단일 장비 IDU-00이라는 대상 조건이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "시작 상태 냉방 26°C와 제습 적용 후 냉방 재적용 순서가 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "각 모드 적용 후 패널·카드·내부 mode가 적용한 모드와 같아야 한다는 요구를 제습 단계에 맞게 옮겼습니다. 적용 명령 후 실제 장비와 화면을 함께 본다는 요구도 보존했습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "제습 적용 후 제어 패널에 ---를 표시한다는 요청과 같고, SRS의 설정 온도 표시 기준과도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "제습에서 온도 증가·감소 두 버튼이 비활성이어야 한다는 요청과 같고, SRS의 온도 조작 버튼 disabled 기준과도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "제습에서 온도가 ---로 표시되어도 내부 설정 온도 26°C는 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "제습에서 ---로 표시되어도 내부 설정 온도 26°C를 유지한다는 요청과 대상·값·시점이 같으며, 유지 역할 분류도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "냉방 재적용 후 패널·카드·내부 mode가 모두 COOL이어야 한다는 내용은 각 모드 적용 후의 일치 요구를 복귀 단계에 맞게 옮긴 것입니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "냉방 복귀 후 온도 증가·감소 두 버튼이 다시 활성이어야 한다는 요청과 같습니다. 비활성 대상을 FAN·DRY로 정한 SRS와 충돌하지 않습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "SRS/REQ-MONITOR-001/acceptance",
+            "quote": "카드의 현재 온도는 내부 currentTemp와, 설정 온도는 온도 활성 모드에서 내부 setTemp와 같습니다. FAN·DRY의 설정 온도는 비활성 표시를 사용합니다. **(v2 바뀜)** 현재 온도는 장비 쪽 실내 온도 변화에 따라 바뀔 수 있습니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "냉방 복귀 후 패널·카드·내부 설정 온도 26°C와 기존 설정 온도 보존이 요청과 같습니다. 카드와 내부 setTemp가 같아야 한다는 SRS 기준과도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "처리가 끝난 뒤 패널·카드·내부 mode를 선택한 값과 비교한다는 판정 시점과 대상이 SRS 인수 기준과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-002/statement",
+            "quote": "FAN·DRY에서 설정 온도 입력을 비활성화해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "SRS의 FAN·DRY 기준 중 이번 시험 대상인 DRY에 적용되는 버튼 disabled와 --- 표시를 정확히 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MONITOR-001/acceptance",
+            "quote": "카드의 현재 온도는 내부 currentTemp와, 설정 온도는 온도 활성 모드에서 내부 setTemp와 같습니다. FAN·DRY의 설정 온도는 비활성 표시를 사용합니다. **(v2 바뀜)** 현재 온도는 장비 쪽 실내 온도 변화에 따라 바뀔 수 있습니다."
+          }
+        ],
+        "reason": "온도 활성 모드에서 카드 설정 온도가 내부 setTemp와 같다는 SRS 기준을 냉방에 적용했습니다. FAN·DRY만 비활성 표시를 쓰므로 냉방을 온도 활성 모드로 본 것도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-STATE-001/statement",
+            "quote": "사용자 화면과 내부 장비 상태가 일치해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "화면과 내부 상태의 일치를 처리 중이 아니고 화면 갱신이 끝난 뒤에 본다는 시점이 SRS와 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-001/statement",
+            "quote": "COOL·HEAT·FAN·DRY·AUTO 모드를 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "제습에서 온도가 ---로 표시되어도 내부 설정 온도 26°C는 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          }
+        ],
+        "reason": "DRY·COOL은 이미 허용된 모드이고 요청은 적용 결과를 확인하는 전환 시험이므로 VERIFY가 맞습니다. 26°C 유지를 SRS 문장이 아닌 이번 요청의 명시 기대결과로 구분한 설명도 원문과 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "제습에서는 온도 증가·감소 버튼이 비활성이고, 냉방 복귀 후 두 버튼이 다시 활성 상태여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/statement",
+            "quote": "FAN·DRY에서 설정 온도 입력을 비활성화해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-002/acceptance",
+            "quote": "온도 조작 버튼이 disabled이고 설정 온도 표시가 ---입니다."
+          }
+        ],
+        "reason": "제습의 버튼 비활성과 --- 표시는 기존 인수 기준과 같고, 냉방 복귀 후 재활성은 요청이 직접 요구하며 기존 기준과 충돌하지 않습니다. 기존 기능 확인인 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MONITOR-001/acceptance",
+            "quote": "카드의 현재 온도는 내부 currentTemp와, 설정 온도는 온도 활성 모드에서 내부 setTemp와 같습니다. FAN·DRY의 설정 온도는 비활성 표시를 사용합니다. **(v2 바뀜)** 현재 온도는 장비 쪽 실내 온도 변화에 따라 바뀔 수 있습니다."
+          }
+        ],
+        "reason": "냉방 복귀 후 카드·내부 설정 온도 26°C 요구가 온도 활성 모드의 카드 설정 온도 기준에 연결됩니다. 현재 온도까지 시험 범위를 넓히지 않는다고 제한한 것도 요청 범위와 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/statement",
+            "quote": "사용자 화면과 내부 장비 상태가 일치해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "요청이 mode와 설정 온도의 화면·내부 결과를 직접 요구하므로 상태 일치 기준의 VERIFY 연결이 맞습니다. 다른 공통 값 전체로 확대하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운영자가 제습으로 바꾸었다가 냉방으로 돌아왔을 때 기존 설정 온도를 잃지 않는지 확인합니다. 버튼 선택 상태뿐 아니라 적용 명령 후 실제 장비의 모드와 화면이 함께 바뀌는지 확인하는 전환 시험입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "각 모드 적용 후 제어 패널·장비 카드·내부 mode는 적용한 모드와 같아야 합니다."
+          }
+        ],
+        "reason": "요청은 적용 후 결과를 보며 대기값 구분이나 차단된 대기값 처리 정책의 변경·확인을 따로 요구하지 않습니다. 적용 후 패널과 장비의 모드 일치는 COND-003·COND-007에 남아 있어 필요한 검사가 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "요청에는 반영 시간이나 처리 중 표시에 대한 요구가 없습니다. 처리가 끝난 뒤 판정하는 시점은 REQ-MODE-001 기준인 COND-010으로 전달돼 영향 없음 판단이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 냉방(COOL), 설정 온도 26°C입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "26°C는 16~30°C 범위 안이며 요청은 범위 변경이나 범위 밖 입력을 다루지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-002/statement",
+            "quote": "°C·°F 표시 단위를 전환할 수 있어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          }
+        ],
+        "reason": "요청의 온도 기대값은 모두 °C이고 표시 단위 전환 요구가 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/statement",
+            "quote": "게이트웨이 오프라인에서 중앙 명령을 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "요청은 연결된 장비만 대상으로 하므로 오프라인 차단 동작은 시험하거나 바꾸는 범위가 아닙니다. 연결 조건은 COND-001에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-ERROR-001/statement",
+            "quote": "오류 장비의 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "요청은 오류가 없는 장비만 대상으로 하므로 오류 장비 차단 동작은 범위가 아닙니다. 오류 없음 조건은 COND-001에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "요청은 잠금이 없는 장비만 대상으로 하므로 잠금 장비 차단 동작은 범위가 아닙니다. 잠금 없음 조건은 COND-001에 남아 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-BATCH-001/statement",
+            "quote": "복수 선택한 허용 장비에 공통값을 적용해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "대상은 단일 장비 IDU-00이고 다중 장비 제어는 명시적으로 제외돼 복수 장비 적용 기준에 영향이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-BATCH-002/statement",
+            "quote": "비대상 장비와 차단 장비의 상태를 변경하지 않아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "단일 장비 시험이고 다중 장비 제어가 제외돼 있으며, 요청은 비대상·차단 장비의 상태 확인을 따로 요구하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/statement",
+            "quote": "주요 적용·차단·오류 결과를 사용자에게 안내해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "냉방 26°C인 장비에 제습(DRY)을 적용한 뒤 다시 냉방(COOL)을 적용합니다. 제습 적용 후 온도 입력은 비활성이고 제어 패널에는 ---가 표시되어야 합니다. 내부 설정 온도는 26°C를 유지해야 합니다. 냉방 복귀 후 온도 입력은 활성이고 제어 패널·카드·내부 설정 온도는 26°C여야 합니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "새로운 알림 문구·색상 정책과 전체 모드 조합"
+          }
+        ],
+        "reason": "요청의 기대결과에 안내 표시가 없고 새로운 알림 문구·색상 정책은 제외돼 있어 영향 없음 판단이 맞습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          }
+        ],
+        "reason": "준비 전 상태 기록, 시험 후 복원, 화면·내부값 확인의 내용과 순서가 요청 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "새로운 알림 문구·색상 정책과 전체 모드 조합"
+          }
+        ],
+        "reason": "요청의 제외 범위 원문과 같습니다."
+      }
+    ]
+  }
+}

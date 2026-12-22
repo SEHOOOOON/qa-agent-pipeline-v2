@@ -1,0 +1,515 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "57fdfb69e8ff09acde2b8e126194e04ec48cd1a2ae5e253f5331b8f13e53ea1c",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-001/acceptance",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "[경고] 대상(IDU-00·IDU-01), 준비 순서(그룹 생성→정지·냉방·24°C 적용→난방·26°C 미적용 대기), 본시험 조작(ACT-016 회의실 '켬'), 전원·모드·설정 온도·다른 14대의 기대값은 요청과 일치합니다. 다만 ER-001~ER-004의 문장은 '1.7초 안에'인데 연결된 확인은 값이 맞을 때까지 최대 3.0초를 기다리는 일치 비교라서, 1.7초를 넘겨 바뀌어도 자동 판정은 통과할 수 있습니다. 기대값 자체는 맞고 시간 확인을 사람에게 넘긴다고 밝혀 두었으므로 경고로 기록합니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/3",
+          "REQUEST/acceptance_notes/4",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "TC-CAND-001의 실제 범위와 같습니다. 전원은 ER-001~ER-005, 냉방·24°C 유지는 ER-006~ER-013, 다른 14대는 ER-014·ER-015에서 확인합니다. 1.7초 시간 측정이 자동 확인에 없다는 한계도 사실대로 적었습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 직접 제외한 범위입니다. TC의 그룹 만들기는 요청한 준비 절차이며 제품 기대결과로 판정하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청이 직접 제외한 범위입니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "요청이 직접 제외한 범위입니다. TC는 두 대에 잠김과 오류가 없는지만 준비 조건으로 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "요청의 변경 후 값과 조작은 일괄 켜기만 다룹니다. 일괄 끄기의 전송 항목을 추정하지 않고 제외한 것은 요청 범위와 맞으며, 필수 검사를 빼는 제외가 아닙니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "실행 설명은 최대 3.0초까지 기대값을 기다린 뒤 1.7초 동안 유지되는지 본다고 되어 있어, 걸린 시간을 재지 않는다는 설명이 맞습니다. 다만 실행 기록에 사람이 판단할 만한 시각이 남는지는 제공된 자료로 확인되지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "요청은 장비 두 대의 모드·온도만 정하고 일괄 켜기 뒤 패널의 대기값은 정하지 않았으며, TC가 패널의 모드·온도를 판정하지 않는 것도 사실입니다. 다만 REQ-CONTROL-001에는 적용 처리 후 패널이 장비의 실제 상태를 다시 표시한다는 기준이 있으므로, 사람이 답할 때 이 기준이 일괄 켜기에도 적용되는지를 함께 봐야 합니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-005/acceptance"
+        ],
+        "reason": "현재 인수 기준(권한·잠금·오류·처리 중·일부 실패 규칙)을 그대로 보존하고 요청의 변경 후 값인 전원만 전송, 미적용 모드·온도 미전송을 더했습니다. 요청에 없는 일괄 끄기 정책은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "PROCEDURE_SOURCE/0",
+          "PROCEDURE_SOURCE/1",
+          "PRODUCT_INTERFACE/0/restoration/behavior"
+        ],
+        "reason": "그룹 생성(ACT-001~004), 두 대 선택(ACT-005~009), 정지·냉방·24°C 적용(ACT-010~013), 난방·26°C를 누르고 적용하지 않음(ACT-014·015), 본시험(ACT-016)의 순서가 원문과 맞습니다. 그룹 구성, 잠김·오류 없음, 카드·내부 시작값, 패널 대기값, 선택 상태도 준비 확인에 연결돼 있습니다. 복원은 ACT-017이 준비 전 기록으로 되돌려 비교하도록 계획돼 있고, 조작이 한 번이라 중간 초기화는 필요하지 않습니다. 실제 복원 성공은 실행 증거로 따로 확인해야 합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "패널에 미적용 난방·26°C가 있는 상태를 준비에서 확인한 뒤 ACT-016을 누르고, ER-006~ER-013에서 두 대의 카드·내부값이 냉방·24°C로 남는지 봅니다. 대기값이 함께 전송되어 반영되면 이 확인에서 드러납니다. 전송 내용을 직접 읽는 것은 아니며 장비 값으로 판정합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/description",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "[경고] ACT-016 뒤 두 대가 운전으로 바뀌는지는 ER-001~ER-004(카드·내부)와 ER-005(패널)에 연결돼 있습니다. 그러나 요청의 '1.7초 안에'는 기대결과 문장에만 있고, 실행 확인은 최대 3.0초까지 기다려 1.7초 초과를 실패로 가르지 못합니다. 이 부분은 사람의 시각 확인에 남아 있으므로 자동 통과만으로 시간 조건을 충족했다고 보고하면 안 됩니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/3",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "ACT-016 뒤 ER-006~ER-013이 두 대 각각의 카드·내부 모드 냉방(COOL)과 설정 온도 24°C를 확인합니다. 명령 처리가 끝난 뒤 1.7초 동안 값이 유지되는지 더 보므로 1.7초가 지난 뒤 확인하라는 시점과도 맞습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/4",
+          "SRS/REQ-BATCH-002/acceptance",
+          "PRODUCT_INTERFACE/0/unchanged_reference"
+        ],
+        "reason": "ACT-016 뒤 ER-014(카드)와 ER-015(내부)가 IDU-00·IDU-01을 뺀 나머지 모든 장비를 첫 시험 조작 직전의 값과 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/statement",
+          "SRS/REQ-GRP-005/acceptance",
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "변경의 배경으로 쓰는 기존 기준입니다. 권한·잠금·오류·처리 중·일부 실패 규칙은 이번 변경 대상이 아니고 잠긴 장비와 오류 장비는 요청이 제외했으므로 필수 시험으로 확대하지 않습니다. TC-CAND-001은 허용된 두 대의 정상 흐름만 확인하며, 개정안은 기존 규칙을 보존합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "[경고] 대기값과 장비 상태의 구분은 준비 확인(패널 난방·26°C, 카드·내부 냉방·24°C)과 ER-006~ER-013에 연결됩니다. 그러나 처리 뒤 패널이 실제 상태를 다시 표시하는지는 ER-005에서 전원만 확인하고, 모드·설정 온도 표시는 확인하지 않습니다. 같은 기준을 전원에는 적용하고 모드·온도는 질문으로 남긴 상태입니다. 요청이 직접 요구한 확인은 아닌 보조 기준이라 경고로 기록합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "ACT-016의 처리가 끝난 뒤 ER-001·ER-003이 두 대의 카드 전원을, ER-002·ER-004가 내부 status를 OPERATION과 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "[경고] ER-001~ER-004는 처리 뒤 바뀐 값을 확인하지만, 1.7초 안에 바뀌었는지는 자동으로 판정하지 못하고 적용 직후의 값 유지와 '처리 중' 표시도 확인하지 않습니다. 유지되는 보조 기준의 확인 누락이므로 경고로 기록합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "일괄 켜기 뒤 1.7초 안에 두 대가 운전으로 바뀝니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "[경고] 대상(IDU-00·IDU-01), 준비 순서(그룹 생성→정지·냉방·24°C 적용→난방·26°C 미적용 대기), 본시험 조작(ACT-016 회의실 '켬'), 전원·모드·설정 온도·다른 14대의 기대값은 요청과 일치합니다. 다만 ER-001~ER-004의 문장은 '1.7초 안에'인데 연결된 확인은 값이 맞을 때까지 최대 3.0초를 기다리는 일치 비교라서, 1.7초를 넘겨 바뀌어도 자동 판정은 통과할 수 있습니다. 기대값 자체는 맞고 시간 확인을 사람에게 넘긴다고 밝혀 두었으므로 경고로 기록합니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 현황 표의 '회의실' 칸에서 '켬'을 누릅니다. 회의실 장비 2대의 전원만 운전으로 바뀌고 냉방, 24°C는 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "두 대의 모드는 냉방, 설정 온도는 24°C로 남습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "다른 14대는 바뀌지 않습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "TC-CAND-001의 실제 범위와 같습니다. 전원은 ER-001~ER-005, 냉방·24°C 유지는 ER-006~ER-013, 다른 14대는 ER-014·ER-015에서 확인합니다. 1.7초 시간 측정이 자동 확인에 없다는 한계도 사실대로 적었습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "그룹 만들기와 지우기"
+          }
+        ],
+        "reason": "요청이 직접 제외한 범위입니다. TC의 그룹 만들기는 요청한 준비 절차이며 제품 기대결과로 판정하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청이 직접 제외한 범위입니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "잠긴 장비와 오류 장비"
+          }
+        ],
+        "reason": "요청이 직접 제외한 범위입니다. TC는 두 대에 잠김과 오류가 없는지만 준비 조건으로 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 현황 표의 '회의실' 칸에서 '켬'을 누릅니다. 회의실 장비 2대의 전원만 운전으로 바뀌고 냉방, 24°C는 그대로인지 확인합니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 조작은 일괄 켜기만 다룹니다. 일괄 끄기의 전송 항목을 추정하지 않고 제외한 것은 요청 범위와 맞으며, 필수 검사를 빼는 제외가 아닙니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "일괄 켜기 뒤 1.7초 안에 두 대가 운전으로 바뀝니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "실행 설명은 최대 3.0초까지 기대값을 기다린 뒤 1.7초 동안 유지되는지 본다고 되어 있어, 걸린 시간을 재지 않는다는 설명이 맞습니다. 다만 실행 기록에 사람이 판단할 만한 시각이 남는지는 제공된 자료로 확인되지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "두 대의 모드는 냉방, 설정 온도는 24°C로 남습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "요청은 장비 두 대의 모드·온도만 정하고 일괄 켜기 뒤 패널의 대기값은 정하지 않았으며, TC가 패널의 모드·온도를 판정하지 않는 것도 사실입니다. 다만 REQ-CONTROL-001에는 적용 처리 후 패널이 장비의 실제 상태를 다시 표시한다는 기준이 있으므로, 사람이 답할 때 이 기준이 일괄 켜기에도 적용되는지를 함께 봐야 합니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다."
+          }
+        ],
+        "reason": "현재 인수 기준(권한·잠금·오류·처리 중·일부 실패 규칙)을 그대로 보존하고 요청의 변경 후 값인 전원만 전송, 미적용 모드·온도 미전송을 더했습니다. 요청에 없는 일괄 끄기 정책은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "PROCEDURE_SOURCE/0",
+            "quote": "장비 2대로 '회의실' 그룹을 만듭니다. 두 대는 정지, 냉방, 24°C이고 잠김과 오류가 없습니다."
+          },
+          {
+            "source_id": "PROCEDURE_SOURCE/1",
+            "quote": "두 대를 고르고 난방, 26°C를 누르되 적용하지 않습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "그룹 생성(ACT-001~004), 두 대 선택(ACT-005~009), 정지·냉방·24°C 적용(ACT-010~013), 난방·26°C를 누르고 적용하지 않음(ACT-014·015), 본시험(ACT-016)의 순서가 원문과 맞습니다. 그룹 구성, 잠김·오류 없음, 카드·내부 시작값, 패널 대기값, 선택 상태도 준비 확인에 연결돼 있습니다. 복원은 ACT-017이 준비 전 기록으로 되돌려 비교하도록 계획돼 있고, 조작이 한 번이라 중간 초기화는 필요하지 않습니다. 실제 복원 성공은 실행 증거로 따로 확인해야 합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "두 대를 고르고 난방, 26°C를 누르되 적용하지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "두 대의 모드는 냉방, 설정 온도는 24°C로 남습니다. 1.7초가 지난 뒤에 확인합니다."
+          }
+        ],
+        "reason": "패널에 미적용 난방·26°C가 있는 상태를 준비에서 확인한 뒤 ACT-016을 누르고, ER-006~ER-013에서 두 대의 카드·내부값이 냉방·24°C로 남는지 봅니다. 대기값이 함께 전송되어 반영되면 이 확인에서 드러납니다. 전송 내용을 직접 읽는 것은 아니며 장비 값으로 판정합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "일괄 켜기 뒤 1.7초 안에 두 대가 운전으로 바뀝니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 현황 표의 '회의실' 칸에서 '켬'을 누릅니다. 회의실 장비 2대의 전원만 운전으로 바뀌고 냉방, 24°C는 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "[경고] ACT-016 뒤 두 대가 운전으로 바뀌는지는 ER-001~ER-004(카드·내부)와 ER-005(패널)에 연결돼 있습니다. 그러나 요청의 '1.7초 안에'는 기대결과 문장에만 있고, 실행 확인은 최대 3.0초까지 기다려 1.7초 초과를 실패로 가르지 못합니다. 이 부분은 사람의 시각 확인에 남아 있으므로 자동 통과만으로 시간 조건을 충족했다고 보고하면 안 됩니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 현황 표의 '회의실' 칸에서 '켬'을 누릅니다. 회의실 장비 2대의 전원만 운전으로 바뀌고 냉방, 24°C는 그대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "두 대의 모드는 냉방, 설정 온도는 24°C로 남습니다. 1.7초가 지난 뒤에 확인합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "ACT-016 뒤 ER-006~ER-013이 두 대 각각의 카드·내부 모드 냉방(COOL)과 설정 온도 24°C를 확인합니다. 명령 처리가 끝난 뒤 1.7초 동안 값이 유지되는지 더 보므로 1.7초가 지난 뒤 확인하라는 시점과도 맞습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "다른 14대는 바뀌지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "ACT-016 뒤 ER-014(카드)와 ER-015(내부)가 IDU-00·IDU-01을 뺀 나머지 모든 장비를 첫 시험 조작 직전의 값과 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/statement",
+            "quote": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다."
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "잠긴 장비와 오류 장비"
+          }
+        ],
+        "reason": "변경의 배경으로 쓰는 기존 기준입니다. 권한·잠금·오류·처리 중·일부 실패 규칙은 이번 변경 대상이 아니고 잠긴 장비와 오류 장비는 요청이 제외했으므로 필수 시험으로 확대하지 않습니다. TC-CAND-001은 허용된 두 대의 정상 흐름만 확인하며, 개정안은 기존 규칙을 보존합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "[경고] 대기값과 장비 상태의 구분은 준비 확인(패널 난방·26°C, 카드·내부 냉방·24°C)과 ER-006~ER-013에 연결됩니다. 그러나 처리 뒤 패널이 실제 상태를 다시 표시하는지는 ER-005에서 전원만 확인하고, 모드·설정 온도 표시는 확인하지 않습니다. 같은 기준을 전원에는 적용하고 모드·온도는 질문으로 남긴 상태입니다. 요청이 직접 요구한 확인은 아닌 보조 기준이라 경고로 기록합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "ACT-016의 처리가 끝난 뒤 ER-001·ER-003이 두 대의 카드 전원을, ER-002·ER-004가 내부 status를 OPERATION과 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "[경고] ER-001~ER-004는 처리 뒤 바뀐 값을 확인하지만, 1.7초 안에 바뀌었는지는 자동으로 판정하지 못하고 적용 직후의 값 유지와 '처리 중' 표시도 확인하지 않습니다. 유지되는 보조 기준의 확인 누락이므로 경고로 기록합니다."
+      }
+    ]
+  }
+}

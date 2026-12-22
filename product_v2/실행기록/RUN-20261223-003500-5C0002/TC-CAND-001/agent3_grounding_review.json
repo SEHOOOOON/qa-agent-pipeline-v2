@@ -1,0 +1,777 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "42ce34d6f297b53d299b50caaf232ab1d517c395da3d80187cf7388be2fce803",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "사전조건은 저장된 예약 수 0의 확인입니다. 계획은 저장된 예약 수를 읽는 schedule.count를 내부값으로 읽어 0과 비교하므로 대상과 값이 같습니다. 실제 시작 상태는 실행 때 확인됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning"
+        ],
+        "reason": "사전조건은 예약 창 목록의 줄 수 0의 확인입니다. 계획은 예약 창 목록에 보이는 줄 수를 읽는 schedule.rows를 화면값으로 읽어 0과 비교합니다. 내부값 확인으로 대신하지 않았습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/execution_spec/verifications/0/expected_text",
+          "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning",
+          "EXECUTION_INTERFACE/notification",
+          "TC_EXECUTION_HANDOFF/responsibility"
+        ],
+        "reason": "예약 추가(ACT-007) 뒤에 뜬 안내를 모아 '설정 온도' 포함 여부를 봅니다. 대상과 시점이 기대결과와 같고, 확인 문구는 승인된 TC의 실행 정의에 정해진 값을 그대로 옮긴 것입니다. 한계: '범위'라는 말이나 범위 숫자는 검사하지 않으므로, 설정 온도를 언급한 다른 안내도 이 검사만은 통과할 수 있습니다. 실제 안내 문구의 원문은 제공 자료에 없어 대조하지 못했습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/execution_spec/verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "예약 추가(ACT-007) 뒤 예약 창 목록에 보이는 줄 수를 schedule.rows로 읽어 0과 비교합니다. 기대결과의 화면 대상·값·시점과 같고 한 가지 사실만 확인합니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/execution_spec/verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "예약 추가(ACT-007) 뒤 저장된 예약 수를 schedule.count 내부값으로 읽어 0과 비교합니다. 기대결과의 내부 대상·값·시점과 같고 화면 목록 확인과 별도로 검사합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/1/selector",
+          "UI_INVENTORY/elements/1/action_hint",
+          "UI_INVENTORY/elements/1/match_count"
+        ],
+        "reason": "요일 번호는 0=일 … 6=토이므로 1은 월요일입니다. 선택자는 값이 1인 요일 체크 칸이며 화면에서 하나만 관찰됐고 체크할 수 있습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/1/value",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/2/selector",
+          "UI_INVENTORY/elements/2/action_hint",
+          "UI_INVENTORY/elements/2/input_type"
+        ],
+        "reason": "예약 시각 칸(#v2-sch-time)에 절차와 같은 '09:00'을 적습니다. 관찰된 칸은 시각 입력 칸이고 HH:MM 형식과도 맞습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "APPROVED_TC/execution_spec/operations/2/value",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "UI_INVENTORY/elements/3/selector",
+          "UI_INVENTORY/elements/3/action_hint",
+          "UI_INVENTORY/elements/3/input_type"
+        ],
+        "reason": "예약 이름 칸(#v2-sch-name)에 절차와 같은 '온도글자'를 적습니다. 관찰된 칸은 글을 적을 수 있는 칸입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "APPROVED_TC/execution_spec/operations/3/value",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "UI_INVENTORY/elements/4/selector",
+          "UI_INVENTORY/elements/4/action_hint",
+          "UI_INVENTORY/elements/4/text"
+        ],
+        "reason": "예약 대상 선택 칸(#v2-sch-target)에서 ALL을 고릅니다. ALL은 '전체'를 뜻하고 화면 선택지에도 '전체'가 있어 절차와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "APPROVED_TC/execution_spec/operations/4/value",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/5/selector",
+          "UI_INVENTORY/elements/5/action_hint",
+          "UI_INVENTORY/elements/5/text",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "예약 동작의 전원 선택 칸(#v2-sch-power)에서 OPERATION을 고릅니다. OPERATION은 운전 상태의 코드값이고 화면 선택지에 '켜기'가 있어 절차와 맞습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "APPROVED_TC/execution_spec/operations/5/value",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "UI_INVENTORY/elements/6/action_hint",
+          "EXECUTION_INTERFACE/operations/5/supported",
+          "UI_INVENTORY/elements/6/input_type"
+        ],
+        "reason": "예약 동작의 설정 온도 칸(#v2-sch-temp)에 절차와 같은 '2-'를 칩니다. 칸은 숫자 입력 칸이지만, 실행 설명에 글자를 하나씩 치며 숫자가 아닌 글도 사람이 친 것처럼 들어간다고 되어 있어 조작을 지원합니다. 실제 입력 결과는 실행 때 확인할 일입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/6",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/7/selector",
+          "UI_INVENTORY/elements/7/action_hint",
+          "UI_INVENTORY/elements/7/text"
+        ],
+        "reason": "'예약 추가' 글자가 있는 버튼(#v2-sch-add)을 누릅니다. 절차의 마지막 조작과 같고, 모든 입력 뒤에 실행됩니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/execution_spec/operations/7/action_type",
+          "APPROVED_TC/execution_spec/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "EXECUTION_INTERFACE/restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 복원 조작으로, TC의 복원 절차와 같습니다. 선택자 body는 특정 칸이 아니라 화면 전체의 복원에 쓰입니다. 복원 성공 여부는 실행 증거로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "복원 뒤 예약 창 목록에 보이는 예약 줄 수를 ER-002과 같은 위치에서 읽어 준비 전 관찰값과 비교합니다. TC의 복원 확인 문장과 대상·기준·시점이 같고, 임의의 고정값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "EXECUTION_INTERFACE/restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "복원 뒤 내부에 저장된 예약 수를 ER-003과 같은 위치에서 읽어 준비 전 관찰값과 비교합니다. TC의 복원 확인 문장과 대상·기준·시점이 같고, 임의의 고정값과 비교하지 않습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+            "quote": "schedule.count"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "사전조건은 저장된 예약 수 0의 확인입니다. 계획은 저장된 예약 수를 읽는 schedule.count를 내부값으로 읽어 0과 비교하므로 대상과 값이 같습니다. 실제 시작 상태는 실행 때 확인됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+            "quote": "schedule.rows"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "사전조건은 예약 창 목록의 줄 수 0의 확인입니다. 계획은 예약 창 목록에 보이는 줄 수를 읽는 schedule.rows를 화면값으로 읽어 0과 비교합니다. 내부값 확인으로 대신하지 않았습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "예약 추가 뒤에 뜬 안내"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_text",
+            "quote": "설정 온도"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "notification.toast"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "연결한 조작 뒤에 잠깐 뜬 안내. 여러 개면 모두 모아 봅니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/notification",
+            "quote": "연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다."
+          },
+          {
+            "source_id": "TC_EXECUTION_HANDOFF/responsibility",
+            "quote": "Agent 2가 정한 조작·reader·기대값·시점은 코드가 그대로 복사하고 무결성을 검사합니다. Agent 3에서는 이를 다시 설계하거나 문장 내 숫자로 재추정하지 않습니다. 각 selector가 원래 TC의 화면/내부값 대상과 같은지, 고정 조작·reader를 실제로 지원하는지 검토합니다. 준비·복원 구현은 실행기 계약을 사용합니다. 잘못 연결된 위치·장비·필드·없는 기능 대체는 계속 반려합니다."
+          }
+        ],
+        "reason": "예약 추가(ACT-007) 뒤에 뜬 안내를 모아 '설정 온도' 포함 여부를 봅니다. 대상과 시점이 기대결과와 같고, 확인 문구는 승인된 TC의 실행 정의에 정해진 값을 그대로 옮긴 것입니다. 한계: '범위'라는 말이나 범위 숫자는 검사하지 않으므로, 설정 온도를 언급한 다른 안내도 이 검사만은 통과할 수 있습니다. 실제 안내 문구의 원문은 제공 자료에 없어 대조하지 못했습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "예약 창의 예약 목록은 비어 있다(예약 줄 수 0)."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "schedule.rows"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "예약 추가(ACT-007) 뒤 예약 창 목록에 보이는 줄 수를 schedule.rows로 읽어 0과 비교합니다. 기대결과의 화면 대상·값·시점과 같고 한 가지 사실만 확인합니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "내부에 저장된 예약 수는 0이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "내부에 저장된 예약 수"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "schedule.count"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "저장된 예약 수"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "예약 추가(ACT-007) 뒤 저장된 예약 수를 schedule.count 내부값으로 읽어 0과 비교합니다. 기대결과의 내부 대상·값·시점과 같고 화면 목록 확인과 별도로 검사합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "schedule.day.check:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#v2-sch-days input[value='1']"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/action_hint",
+            "quote": "CHECK_OR_UNCHECK"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/match_count",
+            "quote": "1"
+          }
+        ],
+        "reason": "요일 번호는 0=일 … 6=토이므로 1은 월요일입니다. 선택자는 값이 1인 요일 체크 칸이며 화면에서 하나만 관찰됐고 체크할 수 있습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "schedule.time"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/value",
+            "quote": "09:00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "예약 시각을 적습니다(HH:MM)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#v2-sch-time"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/input_type",
+            "quote": "time"
+          }
+        ],
+        "reason": "예약 시각 칸(#v2-sch-time)에 절차와 같은 '09:00'을 적습니다. 관찰된 칸은 시각 입력 칸이고 HH:MM 형식과도 맞습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "예약 창의 이름 칸에 '온도글자'을 적는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "schedule.name"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/value",
+            "quote": "온도글자"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "예약 이름을 적습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-sch-name"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/input_type",
+            "quote": "text"
+          }
+        ],
+        "reason": "예약 이름 칸(#v2-sch-name)에 절차와 같은 '온도글자'를 적습니다. 관찰된 칸은 글을 적을 수 있는 칸입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "schedule.target"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/value",
+            "quote": "ALL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#v2-sch-target"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/text",
+            "quote": "전체\n장비 고르기"
+          }
+        ],
+        "reason": "예약 대상 선택 칸(#v2-sch-target)에서 ALL을 고릅니다. ALL은 '전체'를 뜻하고 화면 선택지에도 '전체'가 있어 절차와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "예약 창의 동작 중 전원에서 '켜기'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "schedule.power"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "예약 동작의 전원. 빈 값=그대로."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#v2-sch-power"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/action_hint",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/text",
+            "quote": "그대로\n켜기\n끄기"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "예약 동작의 전원 선택 칸(#v2-sch-power)에서 OPERATION을 고릅니다. OPERATION은 운전 상태의 코드값이고 화면 선택지에 '켜기'가 있어 절차와 맞습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "schedule.temperature"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/value",
+            "quote": "2-"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-sch-temp"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/action_hint",
+            "quote": "FILL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/supported",
+            "quote": "true"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/input_type",
+            "quote": "number"
+          }
+        ],
+        "reason": "예약 동작의 설정 온도 칸(#v2-sch-temp)에 절차와 같은 '2-'를 칩니다. 칸은 숫자 입력 칸이지만, 실행 설명에 글자를 하나씩 치며 숫자가 아닌 글도 사람이 친 것처럼 들어간다고 되어 있어 조작을 지원합니다. 실제 입력 결과는 실행 때 확인할 일입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/6",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "schedule.add"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "예약 추가를 누릅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-sch-add"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/action_hint",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/text",
+            "quote": "예약 추가"
+          }
+        ],
+        "reason": "'예약 추가' 글자가 있는 버튼(#v2-sch-add)을 누릅니다. 절차의 마지막 조작과 같고, 모든 입력 뒤에 실행됩니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/action_type",
+            "quote": "RESTORE_SAVED_STATE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 복원 조작으로, TC의 복원 절차와 같습니다. 선택자 body는 특정 칸이 아니라 화면 전체의 복원에 쓰입니다. 복원 성공 여부는 실행 증거로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-002"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 예약 창 목록에 보이는 예약 줄 수를 ER-002과 같은 위치에서 읽어 준비 전 관찰값과 비교합니다. TC의 복원 확인 문장과 대상·기준·시점이 같고, 임의의 고정값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-003"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "내부에 저장된 예약 수"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 내부에 저장된 예약 수를 ER-003과 같은 위치에서 읽어 준비 전 관찰값과 비교합니다. TC의 복원 확인 문장과 대상·기준·시점이 같고, 임의의 고정값과 비교하지 않습니다."
+      }
+    ]
+  }
+}

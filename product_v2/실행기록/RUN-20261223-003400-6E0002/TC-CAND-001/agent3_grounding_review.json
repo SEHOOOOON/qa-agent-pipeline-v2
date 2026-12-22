@@ -1,0 +1,1948 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "a1de87a7808fbb12a4b94fc3ae4440014493e7501efea38fbf8ca0098bda9a9e",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "게이트웨이 통신이 이어져 있는지를 읽는 확인에 기대값 true가 연결되어 시작 상태를 실제로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/2/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/4/meaning"
+        ],
+        "reason": "1번과 2번 장비 각각의 내부 잠금 false와 오류 코드 NONE을 모두 확인하므로 두 대의 잠김·오류 없음이 빠짐없이 연결되어 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "상태 사실이 아닌 준비 조작입니다. ACT-001~004가 1번·2번 체크, 이름 '회의실' 입력, 그룹 만들기를 원문 순서대로 수행하고, 결과는 다음 사전조건의 확인에서 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/6/meaning"
+        ],
+        "reason": "그룹 목록에 '회의실'이 보이는지와 구성 장비가 정확히 1,2인지를 각각 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "준비 조작입니다. ACT-005~009가 복수 선택 끄기, 1번 카드 누르기, 복수 선택 켜기, 1번·2번 고르기를 원문 순서대로 수행하며, 두 대가 골라진 상태는 마지막 사전조건에서 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "EXECUTION_INTERFACE/operations/10/meaning",
+          "EXECUTION_INTERFACE/operations/11/meaning",
+          "EXECUTION_INTERFACE/operations/12/meaning"
+        ],
+        "reason": "준비 조작입니다. ACT-010~013이 정지, 냉방, 24°C, 적용을 차례로 수행하고, 적용 결과는 다음 사전조건에서 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/precondition_verifications/7/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/8/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/9/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/10/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/11/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/12/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/13/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/14/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/15/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/16/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/17/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/18/meaning"
+        ],
+        "reason": "두 대 각각의 전원 STOP, 모드 COOL, 설정 온도 24를 카드 표시와 내부값에서 모두 확인하여 12개 확인이 원문 전체를 다룹니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/13/meaning",
+          "EXECUTION_INTERFACE/operations/14/meaning",
+          "EXECUTION_INTERFACE/operations/15/meaning"
+        ],
+        "reason": "준비 조작입니다. ACT-014에서 난방, ACT-015에서 26°C를 맞추고, 그 뒤 시험 조작 ACT-016 전까지 적용 조작이 없어 '적용 버튼은 누르지 않는다'와 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/precondition_verifications/19/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/20/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/21/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/22/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/23/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/24/meaning"
+        ],
+        "reason": "패널의 난방·26과 1번·2번 장비의 선택 상태를 내부값과 카드에서 확인합니다. 적용되지 않았다는 점은 두 대의 카드·내부값이 냉방·24°C라는 별도 확인과 함께 드러납니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/timing",
+          "APPROVED_TC/automation_reason",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "대상(1번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/timing",
+          "APPROVED_TC/automation_reason",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "대상(1번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/timing",
+          "APPROVED_TC/automation_reason",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "대상(2번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "EXECUTION_INTERFACE/timing",
+          "APPROVED_TC/automation_reason",
+          "EXECUTION_INTERFACE/verifications/3/meaning"
+        ],
+        "reason": "대상(2번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "APPROVED_TC/expected_results/4/observation_target",
+          "EXECUTION_INTERFACE/verifications/4/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "제어 패널의 전원을 읽어 OPERATION과 비교하며, 켬 조작의 명령 처리가 끝난 뒤에 확인합니다. 카드나 내부값으로 대신하지 않고 패널 위치를 직접 읽습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "APPROVED_TC/expected_results/5/observation_target",
+          "EXECUTION_INTERFACE/verifications/5/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "1번 장비 카드의 모드 표시를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "APPROVED_TC/expected_results/6/observation_target",
+          "EXECUTION_INTERFACE/verifications/6/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "1번 장비 내부 mode를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7/statement",
+          "APPROVED_TC/expected_results/7/observation_target",
+          "EXECUTION_INTERFACE/verifications/7/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "1번 장비 카드의 설정 온도 표시를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8/statement",
+          "APPROVED_TC/expected_results/8/observation_target",
+          "EXECUTION_INTERFACE/verifications/8/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "1번 장비 내부 setTemp를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9/statement",
+          "APPROVED_TC/expected_results/9/observation_target",
+          "EXECUTION_INTERFACE/verifications/9/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "2번 장비 카드의 모드 표시를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10/statement",
+          "APPROVED_TC/expected_results/10/observation_target",
+          "EXECUTION_INTERFACE/verifications/10/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "2번 장비 내부 mode를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11/statement",
+          "APPROVED_TC/expected_results/11/observation_target",
+          "EXECUTION_INTERFACE/verifications/11/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "2번 장비 카드의 설정 온도 표시를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12/statement",
+          "APPROVED_TC/expected_results/12/observation_target",
+          "EXECUTION_INTERFACE/verifications/12/meaning",
+          "EXECUTION_INTERFACE/timing"
+        ],
+        "reason": "2번 장비 내부 setTemp를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13/statement",
+          "APPROVED_TC/expected_results/13/observation_target",
+          "EXECUTION_INTERFACE/verifications/13/meaning",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "1번·2번을 뺀 나머지 모든 카드의 표시가 첫 시험 조작 직전과 같은지를 읽습니다. 시험 조작이 켬 하나뿐이므로 비교 기준이 '일괄 켜기를 누르기 직전'과 일치합니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/14/statement",
+          "APPROVED_TC/expected_results/14/observation_target",
+          "EXECUTION_INTERFACE/verifications/14/meaning",
+          "EXECUTION_INTERFACE/unchanged_reference"
+        ],
+        "reason": "1번·2번을 뺀 나머지 모든 장비의 내부 값이 켬 조작 직전과 같은지를 읽습니다. 비교 항목은 전원·모드·온도·풍량·잠금이며, 일괄 켜기가 다른 장비의 제어 상태를 바꾸지 않았는지 보는 데 맞습니다. 오류 코드 같은 다른 내부 항목까지 비교한다는 뜻은 아닙니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "1번 장비를 그룹 대상으로 체크합니다. 선택자의 값 1과 연결 대상이 원문의 1번 장비와 일치합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/10/selector"
+        ],
+        "reason": "2번 장비를 그룹 대상으로 체크합니다. 선택자의 값 2와 연결 대상이 원문의 2번 장비와 일치합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "UI_INVENTORY/elements/11/selector"
+        ],
+        "reason": "그룹 이름 입력란에 원문과 같은 '회의실'을 적습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "UI_INVENTORY/elements/12/selector"
+        ],
+        "reason": "체크한 장비로 그룹을 만드는 버튼을 누르며, 체크와 이름 입력 뒤에 놓여 순서도 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "복수 선택 체크를 해제하여 원문의 '복수 선택을 끄고'를 수행합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "복수 선택이 꺼진 상태에서 1번 카드를 눌러 그 장비만 고르므로 앞서 골라진 장비를 정리하는 단계와 일치합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "복수 선택을 다시 켜며, 1번 카드로 정리한 뒤에 놓여 원문 순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "복수 선택 상태에서 1번 장비를 고릅니다. 이미 골라져 있으면 그대로 두는 조작이라 앞 단계의 선택이 풀리지 않습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/8/meaning",
+          "UI_INVENTORY/elements/2/selector"
+        ],
+        "reason": "복수 선택 상태에서 2번 장비를 더해 원문의 두 대 선택을 완성합니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "제어 패널의 정지 버튼을 눌러 고른 두 대의 전원을 정지로 준비합니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/10/meaning",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "제어 패널의 냉방 버튼과 값 COOL이 원문의 모드 준비와 일치합니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/11/meaning",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "패널의 설정 온도를 24로 맞추며 원문의 준비값과 일치합니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/12/meaning",
+          "UI_INVENTORY/elements/6/selector"
+        ],
+        "reason": "정지·냉방·24°C를 고른 뒤 적용 버튼을 눌러 준비값을 장비에 보냅니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/13/meaning",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "적용이 끝난 뒤 패널에서 난방을 고르며, 원문의 적용하지 않은 난방 값을 만듭니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/14/meaning",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "패널의 설정 온도를 26으로 맞추고 뒤에 적용 조작이 없어 원문의 적용하지 않은 26°C 상태와 일치합니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/15/meaning",
+          "EXECUTION_INTERFACE/operations/15/supported"
+        ],
+        "reason": "유일한 시험 조작으로 운전 현황 표의 '회의실' 그룹 칸에서 켬을 누르며, 연결 대상과 선택자의 그룹 이름·켬 구분이 원문과 일치합니다. 이 버튼은 화면 요소 목록에 없으므로 존재는 관찰로 확인된 것이 아니고 연결표의 지원 표시에 근거하며, 실제 조작 여부는 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/16/meaning",
+          "UI_INVENTORY/elements/8/selector"
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 조작이며, 시험 뒤 복원 단계에 놓여 원문과 일치합니다. 실제 복원 성공은 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비 카드의 전원 표시를 같은 관찰 위치(ER-001)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비의 내부 status를 같은 관찰 위치(ER-002)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비 카드의 전원 표시를 같은 관찰 위치(ER-003)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/4",
+          "APPROVED_TC/expected_results/3/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비의 내부 status를 같은 관찰 위치(ER-004)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/5",
+          "APPROVED_TC/expected_results/4/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "제어 패널의 전원 표시를 같은 관찰 위치(ER-005)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/6",
+          "APPROVED_TC/expected_results/5/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비 카드의 모드 표시를 같은 관찰 위치(ER-006)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/7",
+          "APPROVED_TC/expected_results/6/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비의 내부 mode를 같은 관찰 위치(ER-007)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/8",
+          "APPROVED_TC/expected_results/7/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비 카드의 설정 온도 표시를 같은 관찰 위치(ER-008)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/9",
+          "APPROVED_TC/expected_results/8/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비의 내부 setTemp를 같은 관찰 위치(ER-009)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/10",
+          "APPROVED_TC/expected_results/9/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비 카드의 모드 표시를 같은 관찰 위치(ER-010)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/11",
+          "APPROVED_TC/expected_results/10/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비의 내부 mode를 같은 관찰 위치(ER-011)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/12",
+          "APPROVED_TC/expected_results/11/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비 카드의 설정 온도 표시를 같은 관찰 위치(ER-012)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/13",
+          "APPROVED_TC/expected_results/12/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비의 내부 setTemp를 같은 관찰 위치(ER-013)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/14",
+          "APPROVED_TC/expected_results/13/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "다른 14대의 카드 표시를 같은 관찰 위치(ER-014)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다. 나머지 장비의 원래 값 자체는 장비 전체 값과 카드 표시를 준비 전 기록과 비교하는 실행기 복원 확인이 함께 다룹니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/15",
+          "APPROVED_TC/expected_results/14/observation_target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "다른 14대의 내부 상태를 같은 관찰 위치(ER-015)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다. 나머지 장비의 원래 값 자체는 장비 전체 값과 카드 표시를 준비 전 기록과 비교하는 실행기 복원 확인이 함께 다룹니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 관제 화면에서 게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "게이트웨이 통신이 이어져 있는지(true/false)"
+          }
+        ],
+        "reason": "게이트웨이 통신이 이어져 있는지를 읽는 확인에 기대값 true가 연결되어 시작 상태를 실제로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "시험 대상은 1번 장비(IDU-00)와 2번 장비(IDU-01) 두 대이며, 두 대 모두 잠김과 오류가 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "그 장비의 내부 잠금(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/meaning",
+            "quote": "그 장비의 내부 오류 코드. 없으면 NONE."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/meaning",
+            "quote": "그 장비의 내부 잠금(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/meaning",
+            "quote": "그 장비의 내부 오류 코드. 없으면 NONE."
+          }
+        ],
+        "reason": "1번과 2번 장비 각각의 내부 잠금 false와 오류 코드 NONE을 모두 확인하므로 두 대의 잠김·오류 없음이 빠짐없이 연결되어 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "새 그룹 이름을 적습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "체크한 장비로 그룹을 만듭니다."
+          }
+        ],
+        "reason": "상태 사실이 아닌 준비 조작입니다. ACT-001~004가 1번·2번 체크, 이름 '회의실' 입력, 그룹 만들기를 원문 순서대로 수행하고, 결과는 다음 사전조건의 확인에서 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "'회의실' 그룹이 목록에 보이고, 그룹에 든 장비는 1번 장비와 2번 장비이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+            "quote": "그룹 창 목록에 그 이름이 보이는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/meaning",
+            "quote": "그 그룹의 장비 번호를 작은 수부터 쉼표로 이은 글. 예: 1,2. 없으면 NONE."
+          }
+        ],
+        "reason": "그룹 목록에 '회의실'이 보이는지와 구성 장비가 정확히 1,2인지를 각각 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "복수 선택을 끕니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "복수 선택을 켭니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "준비 조작입니다. ACT-005~009가 복수 선택 끄기, 1번 카드 누르기, 복수 선택 켜기, 1번·2번 고르기를 원문 순서대로 수행하며, 두 대가 골라진 상태는 마지막 사전조건에서 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "준비 조작입니다. ACT-010~013이 정지, 냉방, 24°C, 적용을 차례로 수행하고, 적용 결과는 다음 사전조건에서 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "두 대의 카드 표시와 내부값은 모두 정지, 냉방, 24°C이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/8/meaning",
+            "quote": "그 장비의 내부 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/9/meaning",
+            "quote": "그 장비 카드에 보이는 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/10/meaning",
+            "quote": "그 장비의 내부 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/11/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/12/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/13/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/14/meaning",
+            "quote": "그 장비의 내부 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/15/meaning",
+            "quote": "그 장비 카드에 보이는 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/16/meaning",
+            "quote": "그 장비의 내부 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/17/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/18/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          }
+        ],
+        "reason": "두 대 각각의 전원 STOP, 모드 COOL, 설정 온도 24를 카드 표시와 내부값에서 모두 확인하여 12개 확인이 원문 전체를 다룹니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "두 대를 고른 상태에서 제어 패널의 난방을 누르고 설정 온도를 26°C로 맞춘다. 적용 버튼은 누르지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다."
+          }
+        ],
+        "reason": "준비 조작입니다. ACT-014에서 난방, ACT-015에서 26°C를 맞추고, 그 뒤 시험 조작 ACT-016 전까지 적용 조작이 없어 '적용 버튼은 누르지 않는다'와 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "제어 패널에는 적용하지 않은 난방, 26°C가 표시되고, 1번 장비와 2번 장비는 골라진 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/19/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/20/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/21/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/22/meaning",
+            "quote": "그 장비 카드가 골라진 모양인지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/23/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/24/meaning",
+            "quote": "그 장비 카드가 골라진 모양인지(true/false)"
+          }
+        ],
+        "reason": "패널의 난방·26과 1번·2번 장비의 선택 상태를 내부값과 카드에서 확인합니다. 적용되지 않았다는 점은 두 대의 카드·내부값이 냉방·24°C라는 별도 확인과 함께 드러납니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "일괄 켜기를 누른 뒤 1.7초 안에 1번 장비(IDU-00) 카드의 전원 표시가 운전으로 바뀐다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/automation_reason",
+            "quote": "그룹 만들기, 장비 고르기, 패널 조작, 일괄 켜기와 필요한 화면·내부값 관찰이 모두 새 기능 연결표에 있다. 단, 1.7초 안에 바뀌었는지의 시간 측정은 연결표에 없어 최종 확인 사항으로 남긴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "대상(1번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "일괄 켜기를 누른 뒤 1.7초 안에 1번 장비(IDU-00)의 내부 status가 OPERATION으로 바뀐다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/automation_reason",
+            "quote": "그룹 만들기, 장비 고르기, 패널 조작, 일괄 켜기와 필요한 화면·내부값 관찰이 모두 새 기능 연결표에 있다. 단, 1.7초 안에 바뀌었는지의 시간 측정은 연결표에 없어 최종 확인 사항으로 남긴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "대상(1번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "일괄 켜기를 누른 뒤 1.7초 안에 2번 장비(IDU-01) 카드의 전원 표시가 운전으로 바뀐다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/automation_reason",
+            "quote": "그룹 만들기, 장비 고르기, 패널 조작, 일괄 켜기와 필요한 화면·내부값 관찰이 모두 새 기능 연결표에 있다. 단, 1.7초 안에 바뀌었는지의 시간 측정은 연결표에 없어 최종 확인 사항으로 남긴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "대상(2번 장비 카드의 전원 표시), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "일괄 켜기를 누른 뒤 1.7초 안에 2번 장비(IDU-01)의 내부 status가 OPERATION으로 바뀐다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/automation_reason",
+            "quote": "그룹 만들기, 장비 고르기, 패널 조작, 일괄 켜기와 필요한 화면·내부값 관찰이 모두 새 기능 연결표에 있다. 단, 1.7초 안에 바뀌었는지의 시간 측정은 연결표에 없어 최종 확인 사항으로 남긴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "대상(2번 장비 내부 status), 기대값 OPERATION, 시험 조작 직후라는 연결은 맞습니다. 그러나 기대결과는 '1.7초 안에' 바뀌는 것을 요구하는데, 실행기는 최대 3.0초까지 값이 맞기를 기다리고 바뀐 시각을 재지 않습니다. 1.7초를 넘어 3.0초 안에 바뀌어도 통과할 수 있어 시간 한도가 검사되지 않습니다. TC의 자동화 사유도 이 시간 측정이 연결표에 없다고 적고 있습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "일괄 켜기 처리가 끝난 뒤 제어 패널의 전원 표시는 고른 두 대의 실제 상태인 운전이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/observation_target",
+            "quote": "제어 패널의 전원 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 전원"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "제어 패널의 전원을 읽어 OPERATION과 비교하며, 켬 조작의 명령 처리가 끝난 뒤에 확인합니다. 카드나 내부값으로 대신하지 않고 패널 위치를 직접 읽습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00) 카드의 모드 표시는 냉방으로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 모드 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/meaning",
+            "quote": "그 장비 카드에 보이는 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "1번 장비 카드의 모드 표시를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00)의 내부 mode는 COOL로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 mode"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/meaning",
+            "quote": "그 장비의 내부 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "1번 장비 내부 mode를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/7/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "1번 장비 카드의 설정 온도 표시를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 1번 장비(IDU-00)의 내부 setTemp는 24로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/8/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "1번 장비 내부 setTemp를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01) 카드의 모드 표시는 냉방으로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/9/observation_target",
+            "quote": "2번 장비(IDU-01) 카드의 모드 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/meaning",
+            "quote": "그 장비 카드에 보이는 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "2번 장비 카드의 모드 표시를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01)의 내부 mode는 COOL로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/10/observation_target",
+            "quote": "2번 장비(IDU-01)의 내부 mode"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/meaning",
+            "quote": "그 장비의 내부 모드"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "2번 장비 내부 mode를 읽어 COOL과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/11/observation_target",
+            "quote": "2번 장비(IDU-01) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/11/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "2번 장비 카드의 설정 온도 표시를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12/statement",
+            "quote": "일괄 켜기 뒤 1.7초가 지나도 2번 장비(IDU-01)의 내부 setTemp는 24로 남아 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/12/observation_target",
+            "quote": "2번 장비(IDU-01)의 내부 setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/12/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/timing",
+            "quote": "조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다."
+          }
+        ],
+        "reason": "2번 장비 내부 setTemp를 읽어 24과 비교합니다. 켬 조작 처리가 끝난 뒤 값을 확인하고 1.7초 동안 유지되는지 더 보므로 '1.7초가 지나도 남아 있다'는 시점까지 다룹니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13/statement",
+            "quote": "1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시는 일괄 켜기를 누르기 직전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/13/observation_target",
+            "quote": "1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/13/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비 카드의 표시가 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "1번·2번을 뺀 나머지 모든 카드의 표시가 첫 시험 조작 직전과 같은지를 읽습니다. 시험 조작이 켬 하나뿐이므로 비교 기준이 '일괄 켜기를 누르기 직전'과 일치합니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/14/statement",
+            "quote": "1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태는 일괄 켜기를 누르기 직전과 같다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/14/observation_target",
+            "quote": "1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/14/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지(true/false)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/unchanged_reference",
+            "quote": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다."
+          }
+        ],
+        "reason": "1번·2번을 뺀 나머지 모든 장비의 내부 값이 켬 조작 직전과 같은지를 읽습니다. 비교 항목은 전원·모드·온도·풍량·잠금이며, 일괄 켜기가 다른 장비의 제어 상태를 바꾸지 않았는지 보는 데 맞습니다. 오류 코드 같은 다른 내부 항목까지 비교한다는 뜻은 아닙니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-group-devs input[value='1']"
+          }
+        ],
+        "reason": "1번 장비를 그룹 대상으로 체크합니다. 선택자의 값 1과 연결 대상이 원문의 1번 장비와 일치합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-group-devs input[value='2']"
+          }
+        ],
+        "reason": "2번 장비를 그룹 대상으로 체크합니다. 선택자의 값 2와 연결 대상이 원문의 2번 장비와 일치합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "새 그룹 이름을 적습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#v2-group-name"
+          }
+        ],
+        "reason": "그룹 이름 입력란에 원문과 같은 '회의실'을 적습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고 그룹 이름에 '회의실'을 적은 뒤 그룹을 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "체크한 장비로 그룹을 만듭니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/12/selector",
+            "quote": "#v2-group-save"
+          }
+        ],
+        "reason": "체크한 장비로 그룹을 만드는 버튼을 누르며, 체크와 이름 입력 뒤에 놓여 순서도 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "복수 선택을 끕니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "복수 선택 체크를 해제하여 원문의 '복수 선택을 끄고'를 수행합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "복수 선택이 꺼진 상태에서 1번 카드를 눌러 그 장비만 고르므로 앞서 골라진 장비를 정리하는 단계와 일치합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "복수 선택을 켭니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "복수 선택을 다시 켜며, 1번 카드로 정리한 뒤에 놓여 원문 순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "복수 선택 상태에서 1번 장비를 고릅니다. 이미 골라져 있으면 그대로 두는 조작이라 앞 단계의 선택이 풀리지 않습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 눌러 앞서 골라진 장비를 정리한 뒤, 복수 선택을 켜고 1번 장비와 2번 장비를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#device-card-2 .card-body-split"
+          }
+        ],
+        "reason": "복수 선택 상태에서 2번 장비를 더해 원문의 두 대 선택을 완성합니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#det-power-off-btn"
+          }
+        ],
+        "reason": "제어 패널의 정지 버튼을 눌러 고른 두 대의 전원을 정지로 준비합니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#det-mode-cool"
+          }
+        ],
+        "reason": "제어 패널의 냉방 버튼과 값 COOL이 원문의 모드 준비와 일치합니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#det-temp-display"
+          }
+        ],
+        "reason": "패널의 설정 온도를 24로 맞추며 원문의 준비값과 일치합니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "고른 두 대의 전원을 정지, 모드를 냉방, 설정 온도를 24°C로 맞추고 적용 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "정지·냉방·24°C를 고른 뒤 적용 버튼을 눌러 준비값을 장비에 보냅니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "두 대를 고른 상태에서 제어 패널의 난방을 누르고 설정 온도를 26°C로 맞춘다. 적용 버튼은 누르지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#det-mode-heat"
+          }
+        ],
+        "reason": "적용이 끝난 뒤 패널에서 난방을 고르며, 원문의 적용하지 않은 난방 값을 만듭니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "두 대를 고른 상태에서 제어 패널의 난방을 누르고 설정 온도를 26°C로 맞춘다. 적용 버튼은 누르지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#det-temp-display"
+          }
+        ],
+        "reason": "패널의 설정 온도를 26으로 맞추고 뒤에 적용 조작이 없어 원문의 적용하지 않은 26°C 상태와 일치합니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "운전 현황 표의 '회의실' 칸에서 '켬'을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/supported",
+            "quote": "true"
+          }
+        ],
+        "reason": "유일한 시험 조작으로 운전 현황 표의 '회의실' 그룹 칸에서 켬을 누르며, 연결 대상과 선택자의 그룹 이름·켬 구분이 원문과 일치합니다. 이 버튼은 화면 요소 목록에 없으므로 존재는 관찰로 확인된 것이 아니고 연결표의 지원 표시에 근거하며, 실제 조작 여부는 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "프로그램이 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "body"
+          }
+        ],
+        "reason": "준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 조작이며, 시험 뒤 복원 단계에 놓여 원문과 일치합니다. 실제 복원 성공은 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 전원 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 전원 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비 카드의 전원 표시를 같은 관찰 위치(ER-001)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 status를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 status"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비의 내부 status를 같은 관찰 위치(ER-002)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 전원 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "2번 장비(IDU-01) 카드의 전원 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비 카드의 전원 표시를 같은 관찰 위치(ER-003)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 status를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/observation_target",
+            "quote": "2번 장비(IDU-01)의 내부 status"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비의 내부 status를 같은 관찰 위치(ER-004)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/5",
+            "quote": "복원 후 제어 패널의 전원 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/observation_target",
+            "quote": "제어 패널의 전원 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "제어 패널의 전원 표시를 같은 관찰 위치(ER-005)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/6",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 모드 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 모드 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비 카드의 모드 표시를 같은 관찰 위치(ER-006)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/7",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 mode를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 mode"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비의 내부 mode를 같은 관찰 위치(ER-007)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/8",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/7/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비 카드의 설정 온도 표시를 같은 관찰 위치(ER-008)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/9",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 setTemp를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/8/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비의 내부 setTemp를 같은 관찰 위치(ER-009)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/10",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 모드 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/9/observation_target",
+            "quote": "2번 장비(IDU-01) 카드의 모드 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비 카드의 모드 표시를 같은 관찰 위치(ER-010)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/11",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 mode를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/10/observation_target",
+            "quote": "2번 장비(IDU-01)의 내부 mode"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비의 내부 mode를 같은 관찰 위치(ER-011)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/12",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/11/observation_target",
+            "quote": "2번 장비(IDU-01) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비 카드의 설정 온도 표시를 같은 관찰 위치(ER-012)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/13",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 setTemp를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/12/observation_target",
+            "quote": "2번 장비(IDU-01)의 내부 setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비의 내부 setTemp를 같은 관찰 위치(ER-013)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/14",
+            "quote": "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/13/observation_target",
+            "quote": "1번 장비와 2번 장비를 뺀 다른 14대의 카드 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "다른 14대의 카드 표시를 같은 관찰 위치(ER-014)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다. 나머지 장비의 원래 값 자체는 장비 전체 값과 카드 표시를 준비 전 기록과 비교하는 실행기 복원 확인이 함께 다룹니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/15",
+            "quote": "복원 후 1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태를 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/14/observation_target",
+            "quote": "1번 장비와 2번 장비를 뺀 다른 14대의 내부 상태"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "다른 14대의 내부 상태를 같은 관찰 위치(ER-015)의 준비 전 기록값과 복원 후에 비교하도록 연결되어 있고, 고정값을 기준으로 쓰지 않습니다. 나머지 장비의 원래 값 자체는 장비 전체 값과 카드 표시를 준비 전 기록과 비교하는 실행기 복원 확인이 함께 다룹니다."
+      }
+    ]
+  }
+}
