@@ -1,0 +1,28 @@
+{
+  "contract_version": "1.0",
+  "official_tc_id": "TC-V2-005",
+  "source_run_id": "RUN-20261223-010001-6E0101",
+  "source_tc_id": "TC-CAND-001",
+  "reviewer": "프로젝트 사용자(대화 승인)",
+  "approval_note": "2026-12-23 사용자가 TC_목록과 결과 문서를 보고 그룹·예약·API TC 등록과 요구사항 글 3개 개정을 승인. 작업자가 정식 등록 절차로 대신 실행.",
+  "proposals": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-GRP-005",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-005"
+      ],
+      "current_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다.",
+      "proposed_acceptance_criteria": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다.",
+      "reason": "현재 인수 기준에는 일괄 켜기가 보내는 항목이 없습니다. 기존 규칙은 그대로 두고, 요청이 정한 '전원만 보냄' 기준을 더합니다."
+    }
+  ],
+  "before_sha256": "81c0f898f9d8810c377cafe261fa57b41d546cb2a6ce30efc3921a8107df3391",
+  "after_sha256": "a401057e6305eb88f6e8a6d0a856e10d95dee628fe722a3ac5a041d30b751f95",
+  "changed_requirement_ids": [
+    "REQ-GRP-005"
+  ],
+  "already_applied_requirement_ids": [],
+  "approved_at": "2026-12-22T21:15:13.357457+00:00"
+}
