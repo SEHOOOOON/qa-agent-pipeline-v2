@@ -40,6 +40,10 @@
    "pattern": "^[^'\"\\\\{}<>\\r\\n]{1,20}$",
    "meaning": "이름 그대로. 예: 회의실"
   },
+  "milliseconds": {
+   "pattern": "^[1-9][0-9]{1,4}$",
+   "meaning": "밀리초. 예: 1.7초는 1700"
+  },
   "text": {
    "pattern": "^[^'\"\\\\{}<>\\r\\n]{1,80}$",
    "meaning": "찾을 글"
@@ -80,6 +84,10 @@
  "ready": "!!window.__v2 && !!window.__vccs && !window.__v2.renderPending && !!document.querySelector('#device-card-16')",
  "busy": "window.__v2.processing.size > 0 || window.__v2.rebooting.size > 0 || !!window.__v2.renderPending",
  "notification": "#global-toast",
+ "command": {
+  "pending": "V.processing.size > 0",
+  "shown": "window.__vccs.devices.map(d => d.id).filter(id => [...document.querySelectorAll('#device-card-' + id + ' .v2-badge')].some(e => seen(e) && e.innerText.trim() === '처리 중'))"
+ },
  "library": [
   "const V = window.__v2;",
   "const dev = id => window.__vccs.devices.find(d => d.id === Number(id));",
@@ -1181,6 +1189,26 @@
     "TEXT"
    ],
    "window": null
+  },
+  "command.finished_within": {
+   "layer": "INTERNAL_STATE",
+   "js": "window.__qaCommand && window.__qaCommand.started !== null ? window.__qaCommand.elapsed <= Number(param) && V.processing.size === 0 : null",
+   "meaning": "연결한 조작의 명령 처리가 그 시간(밀리초) 안에 끝났는지(true/false). 화면 안에서 누른 순간부터 잽니다. 기한 조건은 이 관찰로 따로 확인합니다. 예: command.finished_within:1700",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "milliseconds"
+  },
+  "card.processing_shown": {
+   "layer": "UI",
+   "js": "window.__qaCommand && window.__qaCommand.started !== null ? window.__qaCommand.shown.includes(Number(param)) : null",
+   "meaning": "연결한 조작 뒤에 그 장비 카드에 '처리 중' 표시가 한 번이라도 보였는지(true/false). 지금은 사라졌어도 됩니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
   }
  }
 }

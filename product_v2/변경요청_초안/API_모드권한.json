@@ -1,0 +1,17 @@
+{
+  "request_id": "DRAFT-V2-API-MODE",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-API-002",
+  "before_value": "보기 전용 권한으로 운전 모드를 바꾸는 요청의 답은 따로 적혀 있지 않습니다.",
+  "after_value": "보기 전용 권한으로 운전 모드를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않습니다.",
+  "description": "권한을 보기 전용으로 바꾸고 장비 1에 난방 모드를 보냅니다. 답이 403 FORBIDDEN이고 장비 1이 냉방 그대로인지 확인합니다.",
+  "reason": "보기 전용 사용자가 API로 장비를 제어하지 못해야 합니다. 이미 있는 보기 전용 거부 규칙은 그대로 유지합니다.",
+  "acceptance_notes": [
+    "장비 1이 냉방일 때 PATCH /api/devices/1에 mode HEAT를 보내면 403 FORBIDDEN입니다.",
+    "장비 1의 운전 모드는 냉방 그대로입니다. 1.7초가 지난 뒤에 확인합니다."
+  ],
+  "out_of_scope": [
+    "서버 모드의 인증",
+    "응답 글의 문구"
+  ]
+}

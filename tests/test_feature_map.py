@@ -86,7 +86,9 @@ def group_case():
          for layer, kind, target in (("UI", "UI_VALUE_EQUALS", f"card.{field}:{number}"),
                                      ("INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", f"device.{field}:{number}"))]
         + [(1, "UI", "UI_VALUE_EQUALS", "cards.unchanged_except:1,2", True),
-           (1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "devices.unchanged_except:1,2", True)])
+           (1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "devices.unchanged_except:1,2", True),
+           (1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "command.finished_within:1700", True),
+           (1, "UI", "UI_VALUE_EQUALS", "card.processing_shown:2", True)])
 
 
 def schedule_case(text="2-"):
@@ -138,9 +140,11 @@ FORGETS = """<script>window.addEventListener('load', () => { if (sessionStorage.
 @pytest.mark.parametrize("case, old, new, failed", [
     (group_case, "syncPanelFromSelectedDevice();   // 이미 같은 장비를 고른", "// 이미 같은 장비를 고른", "ER-003 ER-004 ER-005 ER-006 ER-009"),
     (group_case, None, LATE, "ER-013 ER-014"),
+    (group_case, "const delay = 300 + ((j.id", "const delay = 1800 + ((j.id", "ER-015"),
+    (group_case, "b.className = 'v2-badge'; b.textContent = '처리 중'; head.appendChild(b);", "", "ER-016"),
     (schedule_case, "if (document.getElementById('v2-sch-temp').validity.badInput)", "if (false)", "ER-002 ER-003"),
     (api_case, "if (method !== 'GET' && role === 'VIEWER') {", "if (false) {", "ER-001 ER-002"),
-], ids=["pending_values_sent", "late_change_of_another_device", "schedule_created_without_temperature", "permission_checked_late"])
+], ids=["pending_values_sent", "late_change_of_another_device", "command_takes_too_long", "processing_not_shown", "schedule_created_without_temperature", "permission_checked_late"])
 def test_broken_page_is_reported_as_mismatch(tmp_path, case, old, new, failed):
     outcome, output = run(broken(tmp_path, old, new), tmp_path, case())
     assert outcome == TrialOutcome.PRODUCT_MISMATCH_CANDIDATE, output[-3000:]

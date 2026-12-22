@@ -101,7 +101,7 @@ QA_PRODUCT_MAP_GUIDANCE = """이 요청은 다섯 관제점(전원·모드·풍�
 3. 창은 프로그램이 알아서 열고 닫습니다. 창을 여는 조작은 연결표에 없으므로 TC 문장으로는 적어도 되지만 operations에 넣지 않습니다. 창을 여는 일만 적은 steps 문장은 만들지 말고 다음 조작 문장에 합칩니다.
 4. 조작 하나에 operations 하나입니다. value는 FILL·SELECT_OPTION·SET_MODE·SET_TEMPERATURE에만 쓰고 나머지는 null입니다. SELECT_DEVICE도 value는 null이고 번호는 매개변수에 씁니다.
 5. 관찰은 값 하나씩입니다. VALUE 계열은 expected_value(글·숫자·true/false), 글 관찰은 expected_text(포함), TOAST_VISIBLE은 기대값 없음입니다. '나머지 장비는 그대로'는 devices.unchanged_except(내부)와 cards.unchanged_except(화면)를 함께 쓰고 expected_value=true입니다.
-6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. '처리 중'처럼 잠깐 보이는 상태는 관찰할 수 없으니 그 확인이 꼭 필요하면 automation_candidate=false로 두고 사유를 적습니다.
+6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. 값 확인은 기한을 재지 않습니다. 요청이나 SRS가 '몇 초 안에'를 정했으면 command.finished_within을 별도 ER로 둡니다. '처리 중' 표시는 card.processing_shown으로 확인합니다. 그 밖에 잠깐 보였다 사라지는 상태는 관찰할 수 없으니 확인이 꼭 필요하면 최종_확인_사항에 적습니다.
 7. 준비로 만들 것(그룹, 예약, 눌러만 둔 값)은 PRECONDITION 조작으로 만들고, 시작 상태는 precondition_verifications로 확인합니다. 준비 확인의 observation_target은 관찰 이름, read_kind는 표에 적힌 것을 씁니다.
 8. 복원은 page.restore(action_type=RESTORE_SAVED_STATE, value=null) 하나입니다. 프로그램이 준비 전 저장 상태로 되돌리고 화면을 새로 연 뒤 장비·그룹·예약·이력·시계·선택 전체를 비교하므로, 준비로 만든 것까지 함께 확인됩니다. restoration.confirmations에는 NOTIFICATION이 아닌 ER을 모두 한 번씩 연결하고 precondition_indexes는 비워 둡니다.
 9. READ_ONLY는 고르기·거르기만 하는 TC입니다. API 요청을 보내는 TC는 조회 요청이라도 STATE_CHANGE 또는 BLOCKED_CHANGE로 분류합니다.
@@ -331,7 +331,8 @@ def product_interface_facts(tc) -> dict[str, Any]:
                                         **described("readers", c.observation_target)} for i, c in enumerate(spec.precondition_verifications)],
         "windows": "필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.",
         "timing": f"조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, "
-                  f"상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다.",
+                  f"상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. "
+                  "값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.",
         "notification": "연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다.",
         "unchanged_reference": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.",
         "restoration": {"planned": tc.restore_required, "capture_timing": "BEFORE_SETUP", "comparison_timing": "AFTER_RESTORE",
@@ -393,6 +394,28 @@ def _notifications(page):
     return page.evaluate('() => window.__qaNotifications || []')
 
 
+def _watch_commands(page):
+    # Time the linked operation inside the page: from the click to the last
+    # moment a command was still being processed. Short-lived marks are kept.
+    page.evaluate("() => { " + LIBRARY + """
+        window.__qaCommand = {armed: false, started: null, elapsed: 0, shown: []};
+        const command = window.__qaCommand;
+        document.addEventListener('click', () => {
+            if (!command.armed) return;
+            Object.assign(command, {armed: false, started: performance.now(), elapsed: 0, shown: []});
+        }, true);
+        setInterval(() => {
+            if (command.started === null || !(""" + COMMAND['pending'] + """)) return;
+            command.elapsed = performance.now() - command.started;
+            command.shown = [...new Set([...command.shown, ...(""" + COMMAND['shown'] + """)])];
+        }, 20);
+    }""")
+
+
+def _arm_command(page):
+    page.evaluate('() => { window.__qaCommand.armed = true; }')
+
+
 def _set_temperature(page, target, strict):
     def shown():
         match = re.search(r'-?\\d+(?:\\.\\d+)?', page.locator('#det-temp-display').inner_text())
@@ -410,8 +433,10 @@ def _set_temperature(page, target, strict):
         raise RuntimeError(f'temperature preparation stopped: target={target}, actual={shown()}')
 
 
-def _act(page, kind, selector, value=None, window=None, method=None, button=None, state=None, strict=False):
+def _act(page, kind, selector, value=None, window=None, method=None, button=None, state=None, strict=False, timed=False):
     _use_window(page, window)
+    if timed:
+        _arm_command(page)
     target = page.locator(selector)
     if method == 'toggle_button':
         if target.is_checked() != (kind == 'CHECK'):
@@ -547,7 +572,7 @@ def _runtime_source() -> str:
     from qa_pipeline_agent3 import _TYPED_VALUE_COMPARISON_HELPER
     data = product_map()
     constants = {"LIBRARY": " ".join(data["library"]), "WINDOWS": data["windows"], "READY": data["ready"], "BUSY": data["busy"],
-                 "NOTIFICATION": data["notification"], "REFERENCE": data["reference"], "SNAPSHOT": data["snapshot"],
+                 "NOTIFICATION": data["notification"], "COMMAND": data["command"], "REFERENCE": data["reference"], "SNAPSHOT": data["snapshot"],
                  "MATCH_SECONDS": _MATCH_SECONDS, "HOLD_SECONDS": _HOLD_SECONDS}
     return "\n".join(f"{name} = {value!r}" for name, value in constants.items()) + "\n" + _TYPED_VALUE_COMPARISON_HELPER + _RUNTIME
 
@@ -603,7 +628,8 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
              f"{pad}page.goto(TARGET_URL, wait_until='load')",
              f"{pad}_ready(page)",
              f"{pad}original = _baseline(page, RESTORABLE)",
-             f"{pad}_watch_notifications(page)"]
+             f"{pad}_watch_notifications(page)",
+             f"{pad}_watch_commands(page)"]
     testing = False
 
     def start_test():
@@ -629,6 +655,7 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
         checks = by_action.get(op.action_id)
         if checks:
             lines.append(f"{pad}since = len(_notifications(page))")
+            extra += ", timed=True"
         lines.append(f"{pad}_act(page, {entry['type']!r}, {_action_selector(entry, param)!r}{extra})")
         if checks:
             lines.extend(f"{pad}# EXPECTED_RESULT: {check['assertion']['result_id']}" for check in checks)
