@@ -1,0 +1,216 @@
+"""새 기능(그룹·예약·API·현장·이력) TC가 기능 연결표로 준비·시험·복원·판정까지 가는지 확인합니다."""
+
+import json
+
+import pytest
+
+from pipeline_test_support import *
+from qa_pipeline_agent3 import ControllerMapAgent3, compile_automation_candidate, evaluate_agent3_eligibility
+from qa_pipeline_feature_map import *
+
+V1 = REPO_ROOT / "product_baseline/virtual-controller.html"
+V2 = REPO_ROOT / "product_v2/virtual-controller.html"
+RESTORE, COMPARE = "준비 전 저장 상태로 되돌린다.", "장비·그룹·예약·이력이 준비 전과 같은지 확인한다."
+
+
+def tc(prepare, starts, tests, checks, *, effect="STATE_CHANGE", path="CENTRAL"):
+    """prepare/tests: (type, target, value). starts: (kind, target, expected).
+    checks: (조작 번호, layer, strategy, target, expected)."""
+    pre = [f"준비 {i}: {t} {v}" for i, (_, t, v) in enumerate(prepare, 1)]
+    known = [f"시작 상태 {i}: {t}={v}" for i, (_, t, v) in enumerate(starts, 1)]
+    steps = [f"시험 {i}: {t} {v}" for i, (_, t, v) in enumerate(tests, 1)]
+    changes = effect != "READ_ONLY"
+    phases = [("PRECONDITION", *op, text) for op, text in zip(prepare, pre)] + [("TEST", *op, text) for op, text in zip(tests, steps)]
+    if changes:
+        phases.append(("RESTORE", "RESTORE_SAVED_STATE", "page.restore", None, RESTORE))
+    operations = [dict(action_id=f"ACT-{i:03d}", phase=p, action_type=k, target=t, value=v, source_text=s)
+                  for i, (p, k, t, v, s) in enumerate(phases, 1)]
+    results, verifications = [], []
+    for i, (step, layer, strategy, target, expected) in enumerate(checks, 1):
+        rid = f"ER-{i:03d}"
+        results.append(dict(result_id=rid, statement=f"{target} 결과가 {expected}이다.", source_condition_ids=["COND-001"],
+                            verify_after_step=steps[step - 1], observation_layer=layer, observation_target=target))
+        verifications.append(dict(result_id=rid, observation_layer=layer, strategy=strategy, target=target,
+            after_action_id=f"ACT-{len(prepare) + step:03d}",
+            **({"expected_text": expected} if strategy == "UI_TEXT_CONTAINS" else {} if expected is None else {"expected_value": expected})))
+    lasting = [r["result_id"] for r in results if r["observation_layer"] != "NOTIFICATION"]
+    restoration = dict(operation_steps=[RESTORE] if changes else [], confirmations=[dict(source_text=COMPARE, result_ids=lasting,
+        comparisons=[dict(result_id=r, source_excerpt=COMPARE, basis="OBSERVED_BASELINE") for r in lasting])] if changes else [], verify_when="AFTER_RESTORE")
+    return pipeline.ProductTestCaseCandidate(
+        tc_id="TC-CAND-001", title="새 기능 시험", purpose="CHANGE_VALIDATION", test_type="NORMAL", requirement_ids=["REQ-GRP-005"],
+        source_condition_ids=["COND-001"], control_path=path, target_role="PRIMARY_TEST_DEVICE",
+        test_data={}, preconditions=pre + known or ["화면이 열려 있다."],
+        steps=steps, expected_results=results, restore_required=changes, state_effect=effect,
+        restore_steps=[RESTORE, COMPARE] if changes else [], restoration=restoration, automation_candidate=True,
+        automation_reason="기능 연결표에 있는 조작과 관찰입니다.",
+        execution_spec=dict(binding_contract="product-map-1.0", operations=operations, verifications=verifications,
+            precondition_verifications=[dict(source_text=s, read_kind=k, observation_target=t, expected_value=v)
+                                        for (k, t, v), s in zip(starts, known)]))
+
+
+def run(target, tmp_path, case):
+    assert evaluate_agent3_eligibility(case).status.value == "ELIGIBLE"
+    observation = inspect_product_ui(target, case)
+    plan = ControllerMapAgent3().plan(case, observation, {}).plan
+    code = compile_automation_candidate("RUN-LOCAL-MAP", case, plan)
+    checks = [*pipeline.evaluate_checkpoint3_plan(case, plan, observation).checks, *pipeline.evaluate_compiled_candidate(case, code)]
+    assert not [c.message for c in checks if c.status != CheckStatus.PASS]
+    code_file = tmp_path / "test_candidate.py"
+    code_file.write_text(code, encoding="utf-8")
+    trial = pipeline.run_candidate_trial(code_file, target, tmp_path / "evidence", timeout_seconds=90)
+    return trial.outcome, (tmp_path / "evidence" / trial.stdout_file).read_text(encoding="utf-8")
+
+
+def broken(tmp_path, old, new):
+    """고장 낸 화면 사본. old가 없으면 화면 끝에 new를 더합니다."""
+    text = V2.read_text(encoding="utf-8")
+    assert old is None or text.count(old) == 1
+    page = tmp_path / "broken.html"
+    page.write_text(text + new if old is None else text.replace(old, new), encoding="utf-8")
+    return page
+
+
+def group_case():
+    return tc(
+        [("CHECK", "group.member.check:1", None), ("CHECK", "group.member.check:2", None), ("FILL", "group.name", "회의실"),
+         ("CLICK", "group.save", None), ("CHECK", "selection.multiple", None),
+         ("CHECK", "selection.include:1", None), ("CHECK", "selection.include:2", None), ("UNCHECK", "selection.exclude:4", None),
+         ("CLICK", "status.stop", None), ("SET_MODE", "mode.cool", "COOL"), ("SET_TEMPERATURE", "temperature.set", 24),
+         ("APPLY_COMMANDS", "command.apply", None), ("SET_MODE", "mode.heat", "HEAT"), ("SET_TEMPERATURE", "temperature.set", 26)],
+        [("INTERNAL_VALUE", "group.members:회의실", "1,2"), ("INTERNAL_VALUE", "device.status:1", "STOP"),
+         ("INTERNAL_VALUE", "device.mode:2", "COOL"), ("UI_VALUE", "panel.mode", "HEAT"),
+         ("INTERNAL_VALUE", "device.selected:4", False)],
+        [("CLICK", "bulk.on:G:회의실", None)],
+        [(1, layer, kind, target, value) for number in (1, 2)
+         for field, value in (("status", "OPERATION"), ("mode", "COOL"), ("setTemp", 24))
+         for layer, kind, target in (("UI", "UI_VALUE_EQUALS", f"card.{field}:{number}"),
+                                     ("INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", f"device.{field}:{number}"))]
+        + [(1, "UI", "UI_VALUE_EQUALS", "cards.unchanged_except:1,2", True),
+           (1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "devices.unchanged_except:1,2", True)])
+
+
+def schedule_case(text="2-"):
+    return tc([], [("INTERNAL_VALUE", "schedule.count", 0)],
+        [("CHECK", "schedule.day.check:1", None), ("FILL", "schedule.name", "아침"), ("FILL", "schedule.time", "07:00"),
+         ("SELECT_OPTION", "schedule.power", "OPERATION"), ("FILL", "schedule.temperature", text), ("CLICK", "schedule.add", None)],
+        [(6, "NOTIFICATION", "TOAST_VISIBLE", "notification.toast", None),
+         (6, "UI", "UI_VALUE_EQUALS", "schedule.rows", 0), (6, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "schedule.count", 0)],
+        effect="BLOCKED_CHANGE")
+
+
+def api_case():
+    return tc([], [],
+        [("SELECT_OPTION", "api.method", "PATCH"), ("FILL", "api.path", "/api/devices/1"), ("SELECT_OPTION", "api.role", "VIEWER"),
+         ("FILL", "api.body", '{"setTemp": 99}'), ("CLICK", "api.send", None)],
+        [(5, "UI", "UI_VALUE_EQUALS", "api.status", 403), (5, "UI", "UI_VALUE_EQUALS", "api.error_code", "FORBIDDEN"),
+         (5, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "devices.unchanged_except:none", True)],
+        effect="BLOCKED_CHANGE", path="NOT_APPLICABLE")
+
+
+def local_case():
+    return tc([("SELECT_OPTION", "local.device", "3")], [], [("CLICK", "local.power.on", None), ("CLICK", "local.power.off", None)],
+        [(2, "UI", "UI_VALUE_EQUALS", "card.status:3", "STOP"), (2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:3", "STOP"),
+         (2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "history.contains:현장", True),
+         (2, "UI", "UI_TEXT_CONTAINS", "history.list.text", "현장")], path="LOCAL")
+
+
+def filter_case():
+    return tc([], [("INTERNAL_VALUE", "device.locked:1", False)], [("SELECT_OPTION", "filter.state", "locked")],
+              [(1, "UI", "UI_VALUE_EQUALS", "card.visible:1", False)], effect="READ_ONLY")
+
+
+@pytest.mark.parametrize("case", [group_case, schedule_case, api_case, local_case, filter_case])
+def test_new_functions_are_prepared_tested_and_restored(tmp_path, case):
+    outcome, output = run(V2, tmp_path, case())
+    assert outcome == TrialOutcome.PASS, output[-3000:]
+    assert f"RESTORE_STATUS: {'NOT_REQUIRED' if case is filter_case else 'RESTORED'}" in output
+    assert "COMMAND_SETTLE_TIMEOUT" not in output
+
+
+# 켜기 1초 뒤 고르지 않은 장비 5가 한 번 바뀌는 고장
+LATE = """<script>let once = 0; document.addEventListener('click', e => { if (e.target.closest('[data-quick]') && !once++)
+  setTimeout(() => { window.__vccs.devices[4].fanSpeed = 'HIGH'; renderGrid(); }, 1000); }, true);</script>"""
+# 화면을 다시 열면 장비 7의 온도가 달라지는 고장
+FORGETS = """<script>window.addEventListener('load', () => { if (sessionStorage.opened) window.__vccs.devices[6].setTemp += 1;
+  sessionStorage.opened = '1'; });</script>"""
+
+
+@pytest.mark.parametrize("case, old, new, failed", [
+    (group_case, "syncPanelFromSelectedDevice();   // 이미 같은 장비를 고른", "// 이미 같은 장비를 고른", "ER-003 ER-004 ER-005 ER-006 ER-009"),
+    (group_case, None, LATE, "ER-013 ER-014"),
+    (schedule_case, "if (document.getElementById('v2-sch-temp').validity.badInput)", "if (false)", "ER-002 ER-003"),
+    (api_case, "if (method !== 'GET' && role === 'VIEWER') {", "if (false) {", "ER-001 ER-002"),
+], ids=["pending_values_sent", "late_change_of_another_device", "schedule_created_without_temperature", "permission_checked_late"])
+def test_broken_page_is_reported_as_mismatch(tmp_path, case, old, new, failed):
+    outcome, output = run(broken(tmp_path, old, new), tmp_path, case())
+    assert outcome == TrialOutcome.PRODUCT_MISMATCH_CANDIDATE, output[-3000:]
+    line = next(line for line in output.splitlines() if re.match(r"E\s.*PRODUCT_MISMATCH:", line))
+    assert set(failed.split()) <= set(re.findall(r"ER-\d{3}", line))
+    assert "RESTORE_STATUS: RESTORED" in output
+
+
+def test_state_that_does_not_come_back_fails_the_trial(tmp_path):
+    outcome, output = run(broken(tmp_path, None, FORGETS), tmp_path, api_case())
+    assert outcome == TrialOutcome.AUTOMATION_ERROR
+    assert "RESTORE_STATUS: FAILED" in output and "devices differs" in output
+
+
+def test_missing_start_state_stops_before_the_test_action(tmp_path):
+    case = schedule_case()
+    case.execution_spec.precondition_verifications[0].expected_value = 1
+    outcome, output = run(V2, tmp_path, case)
+    assert outcome == TrialOutcome.AUTOMATION_ERROR and "PRECONDITION_NOT_MET" in output
+    assert "QA_ASSERTION_OBSERVED" not in output.split("Captured stdout")[-1]
+
+
+def test_page_without_the_new_functions_is_not_replaced_by_something_similar():
+    with pytest.raises(pipeline.AutomationInterfaceUnavailable):
+        inspect_product_ui(V1, api_case())
+
+
+@pytest.mark.parametrize("change", [
+    lambda s: setattr(s.operations[0], "target", "api.header"),                 # 없는 이름
+    lambda s: setattr(s.operations[0], "target", "api.method:1"),               # 쓰지 않는 매개변수
+    lambda s: setattr(s.operations[0], "value", "PUT"),                         # 고를 수 없는 값
+    lambda s: setattr(s.operations[4], "value", 1),                             # 값을 쓰지 않는 조작
+    lambda s: setattr(s.verifications[2], "target", "devices.unchanged_except:17"),
+    lambda s: setattr(s.verifications[2], "target", "card.status:1"),           # 화면을 내부값으로 표시
+    lambda s: setattr(s.operations[-1], "target", "api.send"),                  # 다른 조작을 복원으로 사용
+])
+def test_unknown_or_mixed_up_names_are_not_run(change):
+    case = api_case()
+    change(case.execution_spec)
+    result = evaluate_agent3_eligibility(case)
+    assert not result.model_call_allowed and result.missing_capabilities
+
+
+def test_selector_text_cannot_enter_through_a_name():
+    case = group_case()
+    case.execution_spec.operations[14].target = "bulk.on:G:x'],body *['"
+    assert not evaluate_agent3_eligibility(case).model_call_allowed
+
+
+def test_plan_cannot_change_the_approved_expectation():
+    case = api_case()
+    plan = ControllerMapAgent3().plan(case, inspect_product_ui(V2, case), {}).plan
+    plan.assertions[0].expected_value = 400
+    with pytest.raises(pipeline.Agent3Error):
+        compile_automation_candidate("RUN-LOCAL-MAP", case, plan)
+
+
+def test_map_is_offered_only_for_new_functions_of_the_new_srs():
+    new = pipeline.load_srs_requirements(REPO_ROOT / "product_v2/SRS_v2.md")
+    old = pipeline.load_srs_requirements(REPO_ROOT / "docs/01_PRODUCT_SRS.md")
+    assert product_map_applies("REQ-GRP-005", new) and product_map_applies("REQ-API-002", new)
+    assert not product_map_applies("REQ-TEMP-001", new) and not product_map_applies("REQ-GRP-005", old)
+    options = json.dumps(product_map_options(), ensure_ascii=False)
+    assert "#v2" not in options and "querySelector" not in options
+
+
+def test_unchanged_reference_and_restore_are_kept_to_their_own_step():
+    case = group_case()
+    case.execution_spec.precondition_verifications[0].observation_target = "devices.unchanged_except:none"
+    assert product_spec_errors(case)
+    case = filter_case()
+    case.execution_spec.operations[0].target = "command.apply"
+    assert "조회 TC에 상태 변경 조작" in pipeline.tc_execution_spec_errors(case)

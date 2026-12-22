@@ -23,6 +23,7 @@ from qa_pipeline_contracts import (
     QA_CONFIRMED_RULES, QA_REVIEW_SEVERITY_GUIDANCE, QA_LANGUAGE_RULE, foreign_script_texts,
 )
 from qa_pipeline_agent1 import _response_usage_summary
+from qa_pipeline_feature_map import product_interface_facts, uses_product_map
 
 
 REVIEW_INSTRUCTIONS = QA_EXPECTATION_SCOPE_GUIDANCE + """당신은 QA 산출물의 근거와 검사 연결을 검토합니다. 산출물을 생성/수정하지 않습니다.
@@ -400,6 +401,12 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
         for index, tc in enumerate(artifact.test_cases):
             prefix = f"TC/{index}"
             context[prefix] = tc.model_dump(mode="json")
+            if uses_product_map(tc):
+                fact = product_interface_facts(tc)
+                context.setdefault("product_interface", {})[prefix] = fact
+                doc(f"PRODUCT_INTERFACE/{index}", fact)
+                item(f"{prefix}/design", tc, "TC_DESIGN")
+                continue
             recovery = controller_recovery_tc_facts(tc, include_baseline_order=True)
             if recovery is not None:
                 fact = {"tc_id": tc.tc_id, "controller_recovery": recovery,
@@ -469,21 +476,24 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
                     "각 selector가 원래 TC의 화면/내부값 대상과 같은지, 고정 조작·reader를 실제로 지원하는지 검토합니다. "
                     "준비·복원 구현은 실행기 계약을 사용합니다. 잘못 연결된 위치·장비·필드·없는 기능 대체는 계속 반려합니다."
             })
+        product_mapped = uses_product_map(test_case)
         # Deliberately omit file paths, target HTML and target hashes from API input.
         model_input = build_agent3_model_input(test_case, observation, requirements, shared_evidence=True)
-        doc("CONTROLLER_ADAPTER", model_input["controller_evidence"])
-        context["controller_evidence"] = model_input["controller_evidence"]
+        if not product_mapped:
+            doc("CONTROLLER_ADAPTER", model_input["controller_evidence"])
+            context["controller_evidence"] = model_input["controller_evidence"]
         observed = model_input["ui_observation"]
         context["precondition_context_bindings"] = model_input["precondition_context_bindings"]
         doc("UI_INVENTORY", {k: v for k, v in observed.items()
                              if k not in {"target_file", "target_sha256", "target_path"}})
         context["plan"] = artifact.model_dump(mode="json")
-        context["execution_interface"] = execution_interface_facts(artifact, observation, contract="1.2")
+        context["execution_interface"] = (product_interface_facts(test_case) if product_mapped else
+                                          execution_interface_facts(artifact, observation, contract="1.2"))
         doc("EXECUTION_INTERFACE", context["execution_interface"])
         if artifact.planning_status == Agent3PlanningStatus.READY:
             # Facts about emitted code, not proof that the trial has succeeded.
             captures = []
-            if test_case.state_effect is not None and any(a.phase.value == "RESTORE" for a in artifact.actions):
+            if not product_mapped and test_case.state_effect is not None and any(a.phase.value == "RESTORE" for a in artifact.actions):
                 results_by_id = {r.result_id: r for r in test_case.expected_results}
                 for assertion in artifact.assertions:
                     if (assertion.result_id in results_by_id and assertion.observation_layer.value != "NOTIFICATION"
@@ -503,8 +513,12 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
                         "runtime_id_guard": True})
             context["compiler_plan_facts"] = {"automatic_baseline_captures": captures,
                 "indexed_internal_readers": indexed_readers, "trial_success_proved": False}
-            context["compiler_plan_facts"]["controller_recovery"] = controller_recovery_plan_facts(test_case, artifact)
-            context["compiler_plan_facts"]["baseline_capture_order"] = controller_baseline_order_facts(test_case, artifact)
+            if product_mapped:
+                context["compiler_plan_facts"] = {
+                    "baseline_and_restoration": context["execution_interface"]["restoration"], "trial_success_proved": False}
+            else:
+                context["compiler_plan_facts"]["controller_recovery"] = controller_recovery_plan_facts(test_case, artifact)
+                context["compiler_plan_facts"]["baseline_capture_order"] = controller_baseline_order_facts(test_case, artifact)
             doc("COMPILER_PLAN_FACTS", context["compiler_plan_facts"])
             # Enumerate from the TC, never from checks which might omit a condition.
             for index, source in enumerate(test_case.preconditions):

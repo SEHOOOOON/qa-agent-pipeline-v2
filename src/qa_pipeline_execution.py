@@ -114,8 +114,8 @@ def _prepare_agent3_plan(directory, attempt, plan, observation, test_case=None, 
 
 
 def _verify_agent3_plan_value_formats(directory, manifest, observation, final_plan, test_case=None):
-    mapped = test_case is not None and test_case.execution_spec is not None and test_case.execution_spec.binding_contract == "controller-map-1.0"
-    if manifest.get("binding_contract") != ("controller-map-1.0" if mapped else None):
+    mapped = test_case.execution_spec.binding_contract if test_case is not None and test_case.execution_spec is not None else None
+    if manifest.get("binding_contract") != mapped:
         raise ValueError("TC와 실행 기록의 화면 연결 방식이 다릅니다.")
     records = manifest.get("plan_value_formats")
     frozen = test_case is not None and test_case.execution_spec is not None
@@ -136,7 +136,7 @@ def _verify_agent3_plan_value_formats(directory, manifest, observation, final_pl
             bindings = Agent3UiBindings.model_validate(payload.get("ui_bindings"))
             if assemble_tc_bindings(test_case, bindings) != raw:
                 raise ValueError("저장된 화면 연결과 TC 조립 결과가 다릅니다.")
-            if mapped and bindings != resolve_controller_bindings(test_case, observation):
+            if mapped and bindings != resolve_tc_bindings(test_case, observation):
                 raise ValueError("저장된 화면 연결이 공통 연결표/관찰과 다릅니다.")
         normalized, changes = _normalize_agent3_plan_values(raw, observation)
         if payload.get("changes") != changes:
@@ -406,7 +406,6 @@ def _require_current_contract(manifest: dict[str, Any], contract: dict[str, str]
 
 def _current_agent3_contract(test_case) -> dict[str, str | None]:
     """Markers written by every new Agent 3 run for this TC; saved runs must match."""
-    mapped = test_case.execution_spec is not None and test_case.execution_spec.binding_contract == "controller-map-1.0"
     return {
         "contract_version": "4.10",
         "grounding_contract": "1.0",
@@ -424,7 +423,7 @@ def _current_agent3_contract(test_case) -> dict[str, str | None]:
         "task_boundary_contract": "1.3",
         "output_tolerance_contract": "1.0",
         "review_responsibility_contract": "1.0",
-        "binding_contract": "controller-map-1.0" if mapped else None,
+        "binding_contract": test_case.execution_spec.binding_contract if test_case.execution_spec is not None else None,
     }
 
 
@@ -455,7 +454,7 @@ def _current_agent2_contract() -> dict[str, str]:
         "procedure_preservation_contract": "2.0",
         "wording_policy": "STRUCTURAL_ONLY_V1",
         "input_routing_contract": "1.0",
-        "prompt_version": "agent2-2.62",
+        "prompt_version": "agent2-2.63",
         "human_judgment_examples_contract": "1.0",
         "focused_design_review_contract": "1.1",
         "design_review_contract": "1.0",
@@ -1132,7 +1131,7 @@ def run_agent3(args: argparse.Namespace) -> int:
 
     target_html = Path(args.target_html).resolve()
     try:
-        observation = inspect_target_ui(
+        observation = inspect_product_ui(target_html, test_case) if uses_product_map(test_case) else inspect_target_ui(
             target_html,
             required_selectors=set(eligibility.required_selectors),
             required_harness_keys=set(eligibility.required_harness_keys),
@@ -1141,9 +1140,9 @@ def run_agent3(args: argparse.Namespace) -> int:
         observation_file = artifact_dir / "agent3_ui_observation.json"
         _write_json(observation_file, observation.model_dump(mode="json"))
         preview_payload = build_agent3_model_input(test_case, observation, requirements, shared_evidence=True)
-        mapped = test_case.execution_spec is not None and test_case.execution_spec.binding_contract == "controller-map-1.0"
-        preview_payload["model"] = "local-controller-map-1.0" if mapped else args.model or os.getenv("OPENAI_MODEL", "gpt-6.1-sol")
-        preview_payload["binding_model_call_required"] = not mapped
+        mapped = test_case.execution_spec.binding_contract if test_case.execution_spec is not None else None
+        preview_payload["model"] = "local-" + mapped if mapped else args.model or os.getenv("OPENAI_MODEL", "gpt-6.1-sol")
+        preview_payload["binding_model_call_required"] = mapped is None
         preview_payload["semantic_review_still_required"] = True
         preview_file = artifact_dir / "agent3_model_input_preview.json"
         _write_json(preview_file, preview_payload)

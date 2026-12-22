@@ -632,6 +632,7 @@ class AutomationActionType(str, Enum):
     UNCHECK = "UNCHECK"
     RESTORE_OBSERVED_HVAC = "RESTORE_OBSERVED_HVAC"
     RESTORE_OBSERVED_CONTROLLER = "RESTORE_OBSERVED_CONTROLLER"
+    RESTORE_SAVED_STATE = "RESTORE_SAVED_STATE"
 
 
 class AssertionStrategy(str, Enum):
@@ -1009,7 +1010,7 @@ class TcExecutionSpec(StrictModel):
     operations: list[TcOperation]
     verifications: list[TcVerification]
     precondition_verifications: list[TcPreconditionVerification]
-    binding_contract: Literal["controller-map-1.0"] | None = None
+    binding_contract: Literal["controller-map-1.0", "product-map-1.0"] | None = None
 
     @model_serializer(mode="wrap")
     def serialize_binding_contract(self, handler):
@@ -1028,7 +1029,7 @@ class LiveTcVerification(TcVerification):
 
 
 class LiveTcExecutionSpec(TcExecutionSpec):
-    binding_contract: Literal["controller-map-1.0"]
+    binding_contract: Literal["controller-map-1.0", "product-map-1.0"]
     verifications: list[LiveTcVerification]
 
 
@@ -1172,7 +1173,13 @@ def tc_execution_spec_errors(tc: ProductTestCaseCandidate) -> list[str]:
                        if index == 0 or op.source_text != restore_ops[index - 1].source_text]
     if tc.restoration is not None and restore_sources != tc.restoration.operation_steps:
         errors.append("TC 복원 조작과 실행 항목 불일치")
-    if tc.state_effect == TcStateEffect.READ_ONLY and any(op.action_type != AutomationActionType.SELECT_DEVICE for op in spec.operations):
+    if spec.binding_contract == "product-map-1.0":
+        from qa_pipeline_feature_map import product_read_only_operation, product_spec_errors
+        errors.extend(product_spec_errors(tc))
+        read_only = product_read_only_operation
+    else:
+        read_only = lambda op: op.action_type == AutomationActionType.SELECT_DEVICE
+    if tc.state_effect == TcStateEffect.READ_ONLY and not all(read_only(op) for op in spec.operations):
         errors.append("조회 TC에 상태 변경 조작")
     return errors
 

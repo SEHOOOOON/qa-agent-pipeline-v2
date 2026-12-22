@@ -10,6 +10,7 @@ from openai import OpenAI
 from qa_pipeline_io import *
 from qa_pipeline_contracts import *
 from qa_pipeline_agent1 import *
+from qa_pipeline_feature_map import *
 
 
 def _contains_any(value: str, terms: tuple[str, ...]) -> bool:
@@ -335,6 +336,12 @@ class OpenAIAgent2:
             "\n[대상 선택·원래값 기록 순서]\n"
             f"{QA_CONTROLLER_BASELINE_GUIDANCE}\n"
         )
+        offers_product_map = product_map_applies(request.target_requirement_id, requirements)
+        if offers_product_map:
+            user_input += (
+                "\n[새 기능 연결표]\n"
+                f"{json.dumps(product_map_options(), ensure_ascii=False)}\n"
+            )
         if previous_design is not None:
             user_input += "\n[검사기에서 계산한 TC별 연결 오류]\n" + json.dumps([
                 {"tc_id": tc.tc_id,
@@ -359,9 +366,10 @@ class OpenAIAgent2:
                 model=self.model,
                 reasoning={"effort": "medium"},
                 store=False,
-                prompt_cache_key="qa-v2-agent2-2-62-rules-6",
+                prompt_cache_key="qa-v2-agent2-2-63-rules-6",
                 input=[
-                    {"role": "system", "content": AGENT2_SYSTEM_INSTRUCTIONS},
+                    {"role": "system", "content": AGENT2_SYSTEM_INSTRUCTIONS
+                     + ("\n" + QA_PRODUCT_MAP_GUIDANCE if offers_product_map else "")},
                     {"role": "user", "content": user_input},
                 ],
                 text_format=Agent2TransportDesign,
@@ -812,7 +820,13 @@ def evaluate_checkpoint2(
     add("CP2-007", CheckStatus.PASS, "알림 필요 여부와 누락은 필수 조건 의미 검토에서 확인합니다.")
 
     path_errors: list[str] = []
+    product_map_allowed = product_map_applies(request.target_requirement_id, requirements)
     for tc in design.test_cases:
+        if uses_product_map(tc):
+            # New product functions are not all on the central panel; the map declares them.
+            if not product_map_allowed:
+                path_errors.append(f"{tc.tc_id}:이 요청·SRS는 새 기능 연결표 대상이 아님")
+            continue
         if tc.control_path != ControlPath.CENTRAL:
             path_errors.append(f"{tc.tc_id}:현재 V2는 중앙 관제 패널(CENTRAL) 경로만 허용")
         if any(req_id.startswith("REQ-LOCAL-") for req_id in tc.requirement_ids):

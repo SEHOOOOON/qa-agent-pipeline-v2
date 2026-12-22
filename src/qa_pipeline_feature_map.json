@@ -1,0 +1,1186 @@
+{
+ "contract": "product-map-1.0",
+ "applies_when": {
+  "srs_has_all": [
+   "REQ-GRP-",
+   "REQ-SCH-",
+   "REQ-API-"
+  ],
+  "target": [
+   "REQ-GRP-",
+   "REQ-SCH-",
+   "REQ-API-",
+   "REQ-LOCAL-",
+   "REQ-HIST-",
+   "REQ-MONITOR-",
+   "REQ-BATCH-",
+   "REQ-SELECT-",
+   "REQ-OVERVIEW-",
+   "REQ-GATEWAY-"
+  ]
+ },
+ "parameters": {
+  "device": {
+   "pattern": "^(?:[1-9]|1[0-6])$",
+   "meaning": "장비 번호 1~16. 장비 1은 IDU-00입니다."
+  },
+  "devices": {
+   "pattern": "^(?:none|(?:[1-9]|1[0-6])(?:,(?:[1-9]|1[0-6]))*)$",
+   "meaning": "장비 번호를 쉼표로 이은 글. 예: 1,2. 뺄 장비가 없으면 none."
+  },
+  "scope": {
+   "pattern": "^(?:ALL|NG|G:[^'\"\\\\{}<>\\r\\n]{1,20})$",
+   "meaning": "ALL=전체, NG=그룹 밖, G:그룹이름. 예: G:회의실"
+  },
+  "weekday": {
+   "pattern": "^[0-6]$",
+   "meaning": "0=일, 1=월 … 6=토"
+  },
+  "name": {
+   "pattern": "^[^'\"\\\\{}<>\\r\\n]{1,20}$",
+   "meaning": "이름 그대로. 예: 회의실"
+  },
+  "text": {
+   "pattern": "^[^'\"\\\\{}<>\\r\\n]{1,80}$",
+   "meaning": "찾을 글"
+  }
+ },
+ "windows": {
+  "status": {
+   "open": "#v2-tab-status",
+   "opened": "#v2-status-modal:not([hidden])",
+   "close": "#v2-status-modal button:text-is('닫기')"
+  },
+  "group": {
+   "open": "#v2-tab-group",
+   "opened": "#v2-group-modal:not([hidden])",
+   "close": "#v2-group-modal button:text-is('닫기')"
+  },
+  "schedule": {
+   "open": "#v2-tab-schedule",
+   "opened": "#v2-schedule-modal:not([hidden])",
+   "close": "#v2-schedule-modal button:text-is('닫기')"
+  },
+  "history": {
+   "open": "#v2-tab-history",
+   "opened": "#v2-history-modal:not([hidden])",
+   "close": "#v2-history-modal button:text-is('닫기')"
+  },
+  "api": {
+   "open": "#v2-tab-api",
+   "opened": "#v2-api-modal:not([hidden])",
+   "close": "#v2-api-modal button:text-is('닫기')"
+  },
+  "testtools": {
+   "open": "#tab-test-panel",
+   "opened": "#qa-drawer-panel.open",
+   "close": "#qa-drawer-panel .qa-drawer-close"
+  }
+ },
+ "ready": "!!window.__v2 && !!window.__vccs && !window.__v2.renderPending && !!document.querySelector('#device-card-16')",
+ "busy": "window.__v2.processing.size > 0 || window.__v2.rebooting.size > 0 || !!window.__v2.renderPending",
+ "notification": "#global-toast",
+ "library": [
+  "const V = window.__v2;",
+  "const dev = id => window.__vccs.devices.find(d => d.id === Number(id));",
+  "const seen = e => !!e && getComputedStyle(e).visibility !== 'hidden' && e.getClientRects().length > 0;",
+  "const text = s => { const e = document.querySelector(s); return seen(e) ? e.innerText.trim() : ''; };",
+  "const cell = (r, i) => r.cells[i] ? r.cells[i].innerText.trim() : null;",
+  "const number = e => { const m = seen(e) ? e.innerText.match(/-?\\d+(?:\\.\\d+)?/) : null; return m ? Number(m[0]) : null; };",
+  "const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);",
+  "const control = id => { const d = dev(id); return {status: d.status, mode: d.mode, fanSpeed: d.fanSpeed, setTemp: d.setTemp, locked: !!d.locked}; };",
+  "const others = p => window.__vccs.devices.map(d => d.id).filter(id => !p.split(',').includes(String(id)));",
+  "const pick = (o, has) => { const k = Object.keys(o).filter(x => has(o[x])); return k.length === 1 ? k[0] : null; };",
+  "const card = id => { const c = document.getElementById('device-card-' + id), k = x => c.classList.contains(x), t = s => c.querySelector(s).innerText.trim(), n = t('.card-set-temp').match(/-?\\d+(?:\\.\\d+)?/), lock = c.querySelector('.card-lock-indicator'); return {status: pick({OPERATION: 'state-run', STOP: 'state-stop', ERROR: 'state-error', OFFLINE: 'state-offline'}, k), mode: pick({COOL: '냉방', HEAT: '난방', FAN: '송풍', DRY: '제습', AUTO: '자동'}, x => t('.card-mode-text').endsWith(x)), fanSpeed: pick({LOW: '약풍', MED: '중풍', HIGH: '강풍', AUTO: '자동'}, x => t('.fan-speed-indicator').endsWith(x)), setTemp: n ? Number(n[0]) : null, locked: k('locked') === seen(lock) ? k('locked') : null}; };",
+  "const panel = () => { const on = s => document.querySelector(s).classList.contains('active'), n = document.querySelector('#det-temp-display').innerText.match(/-?\\d+(?:\\.\\d+)?/), lock = pick({yes: '#det-lock-on-btn', no: '#det-lock-off-btn'}, on); return {status: pick({OPERATION: '#det-power-on-btn', STOP: '#det-power-off-btn'}, on), mode: pick({COOL: '#det-mode-cool', HEAT: '#det-mode-heat', FAN: '#det-mode-fan', DRY: '#det-mode-dry', AUTO: '#det-mode-auto'}, on), fanSpeed: pick({LOW: '#det-fan-low', MED: '#det-fan-med', HIGH: '#det-fan-high', AUTO: '#det-fan-auto'}, on), setTemp: n ? Number(n[0]) : null, locked: lock === null ? null : lock === 'yes'}; };"
+ ],
+ "reference": "({devices: Object.fromEntries(window.__vccs.devices.map(d => [d.id, control(d.id)])), cards: Object.fromEntries(window.__vccs.devices.map(d => [d.id, card(d.id)]))})",
+ "snapshot": "({devices: window.__vccs.devices.map(d => ({...d})), selected: window.__vccs.selectedUnitIds.slice(), multiple: document.querySelector('#chk-multi-select').checked, gateway: window.__vccs.isGatewayOnline, groups: V.groups.map(g => ({...g})), schedules: V.schedules.map(s => ({...s})), history: V.history.map(h => ({...h})), day: V.day, clock: V.clock, no_response: [...V.noResp], fail: [...V.failIds], cards: window.__vccs.devices.map(d => card(d.id))})",
+ "actions": {
+  "device.select": {
+   "type": "SELECT_DEVICE",
+   "selector": "#device-card-{param} .card-body-split",
+   "meaning": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.",
+   "window": null,
+   "param": "device",
+   "read_only": true
+  },
+  "selection.include": {
+   "type": "CHECK",
+   "selector": "#device-card-{param} .card-body-split",
+   "meaning": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.",
+   "window": null,
+   "param": "device",
+   "method": "toggle_state",
+   "state": "window.__vccs.selectedUnitIds.includes({param})",
+   "read_only": true
+  },
+  "selection.exclude": {
+   "type": "UNCHECK",
+   "selector": "#device-card-{param} .card-body-split",
+   "meaning": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.",
+   "window": null,
+   "param": "device",
+   "method": "toggle_state",
+   "state": "window.__vccs.selectedUnitIds.includes({param})",
+   "read_only": true
+  },
+  "selection.multiple": {
+   "type": "CHECK",
+   "selector": "#chk-multi-select",
+   "meaning": "복수 선택을 켭니다.",
+   "window": null,
+   "method": "toggle_button",
+   "button": "#btn-multi-select-trigger",
+   "read_only": true
+  },
+  "selection.single": {
+   "type": "UNCHECK",
+   "selector": "#chk-multi-select",
+   "meaning": "복수 선택을 끕니다.",
+   "window": null,
+   "method": "toggle_button",
+   "button": "#btn-multi-select-trigger",
+   "read_only": true
+  },
+  "group.member.check": {
+   "type": "CHECK",
+   "selector": "#v2-group-devs input[value='{param}']",
+   "meaning": "그룹에 넣을 장비를 체크합니다.",
+   "window": "group",
+   "param": "device"
+  },
+  "group.member.uncheck": {
+   "type": "UNCHECK",
+   "selector": "#v2-group-devs input[value='{param}']",
+   "meaning": "그룹에 넣을 장비 체크를 풉니다.",
+   "window": "group",
+   "param": "device"
+  },
+  "group.name": {
+   "type": "FILL",
+   "selector": "#v2-group-name",
+   "meaning": "새 그룹 이름을 적습니다.",
+   "window": "group"
+  },
+  "group.save": {
+   "type": "CLICK",
+   "selector": "#v2-group-save",
+   "meaning": "체크한 장비로 그룹을 만듭니다.",
+   "window": "group"
+  },
+  "group.delete": {
+   "type": "CLICK",
+   "selector": "#v2-group-list tr:has(td:first-child:text-is('{param}')) button",
+   "meaning": "그 이름의 그룹을 삭제합니다.",
+   "window": "group",
+   "param": "name",
+   "dynamic": true
+  },
+  "bulk.on": {
+   "type": "CLICK",
+   "selector": "[data-quick='{param}:on']",
+   "meaning": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다.",
+   "window": "status",
+   "param": "scope",
+   "dynamic": true
+  },
+  "bulk.off": {
+   "type": "CLICK",
+   "selector": "[data-quick='{param}:off']",
+   "meaning": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 전체(ALL)는 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다.",
+   "window": "status",
+   "param": "scope",
+   "dynamic": true
+  },
+  "status.pick.run": {
+   "type": "CLICK",
+   "selector": "[data-cell='{param}:run']",
+   "meaning": "운전 현황 표의 운전 대수를 눌러 그 장비들을 고릅니다. 0대이면 누를 수 없습니다.",
+   "window": "status",
+   "param": "scope",
+   "dynamic": true,
+   "read_only": true
+  },
+  "status.pick.stop": {
+   "type": "CLICK",
+   "selector": "[data-cell='{param}:stop']",
+   "meaning": "운전 현황 표의 정지 대수를 눌러 그 장비들을 고릅니다. 0대이면 누를 수 없습니다.",
+   "window": "status",
+   "param": "scope",
+   "dynamic": true,
+   "read_only": true
+  },
+  "status.pick.off": {
+   "type": "CLICK",
+   "selector": "[data-cell='{param}:off']",
+   "meaning": "운전 현황 표의 통신 불가 대수를 눌러 그 장비들을 고릅니다. 0대이면 누를 수 없습니다.",
+   "window": "status",
+   "param": "scope",
+   "dynamic": true,
+   "read_only": true
+  },
+  "status.pick.err": {
+   "type": "CLICK",
+   "selector": "[data-cell='{param}:err']",
+   "meaning": "운전 현황 표의 에러 대수를 눌러 그 장비들을 고릅니다. 0대이면 누를 수 없습니다.",
+   "window": "status",
+   "param": "scope",
+   "dynamic": true,
+   "read_only": true
+  },
+  "schedule.day.check": {
+   "type": "CHECK",
+   "selector": "#v2-sch-days input[value='{param}']",
+   "meaning": "요일을 체크합니다(0=일 … 6=토).",
+   "window": "schedule",
+   "param": "weekday"
+  },
+  "schedule.day.uncheck": {
+   "type": "UNCHECK",
+   "selector": "#v2-sch-days input[value='{param}']",
+   "meaning": "요일 체크를 풉니다(0=일 … 6=토).",
+   "window": "schedule",
+   "param": "weekday"
+  },
+  "schedule.name": {
+   "type": "FILL",
+   "selector": "#v2-sch-name",
+   "meaning": "예약 이름을 적습니다.",
+   "window": "schedule"
+  },
+  "schedule.time": {
+   "type": "FILL",
+   "selector": "#v2-sch-time",
+   "meaning": "예약 시각을 적습니다(HH:MM).",
+   "window": "schedule"
+  },
+  "schedule.target": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-sch-target",
+   "meaning": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.",
+   "window": "schedule"
+  },
+  "schedule.device.check": {
+   "type": "CHECK",
+   "selector": "#v2-sch-devs input[value='{param}']",
+   "meaning": "대상을 DEV로 고른 뒤 예약할 장비를 체크합니다.",
+   "window": "schedule",
+   "param": "device",
+   "dynamic": true
+  },
+  "schedule.power": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-sch-power",
+   "meaning": "예약 동작의 전원. 빈 값=그대로.",
+   "window": "schedule",
+   "values": [
+    "",
+    "OPERATION",
+    "STOP"
+   ]
+  },
+  "schedule.mode": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-sch-mode",
+   "meaning": "예약 동작의 모드. 빈 값=그대로.",
+   "window": "schedule",
+   "values": [
+    "",
+    "COOL",
+    "HEAT",
+    "FAN",
+    "DRY",
+    "AUTO"
+   ]
+  },
+  "schedule.fan": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-sch-fan",
+   "meaning": "예약 동작의 풍량. 빈 값=그대로.",
+   "window": "schedule",
+   "values": [
+    "",
+    "LOW",
+    "MED",
+    "HIGH",
+    "AUTO"
+   ]
+  },
+  "schedule.lock": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-sch-lock",
+   "meaning": "예약 동작의 잠금. 빈 값=그대로.",
+   "window": "schedule",
+   "values": [
+    "",
+    "true",
+    "false"
+   ]
+  },
+  "schedule.temperature": {
+   "type": "FILL",
+   "selector": "#v2-sch-temp",
+   "meaning": "예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다.",
+   "window": "schedule",
+   "method": "keys"
+  },
+  "schedule.add": {
+   "type": "CLICK",
+   "selector": "#v2-sch-add",
+   "meaning": "예약 추가를 누릅니다.",
+   "window": "schedule"
+  },
+  "schedule.enable": {
+   "type": "CHECK",
+   "selector": "#v2-sch-list tr:has(td:nth-child(2):text-is('{param}')) input[type='checkbox']",
+   "meaning": "그 이름의 예약을 켭니다.",
+   "window": "schedule",
+   "param": "name",
+   "dynamic": true
+  },
+  "schedule.disable": {
+   "type": "UNCHECK",
+   "selector": "#v2-sch-list tr:has(td:nth-child(2):text-is('{param}')) input[type='checkbox']",
+   "meaning": "그 이름의 예약을 끕니다.",
+   "window": "schedule",
+   "param": "name",
+   "dynamic": true
+  },
+  "schedule.delete": {
+   "type": "CLICK",
+   "selector": "#v2-sch-list tr:has(td:nth-child(2):text-is('{param}')) button",
+   "meaning": "그 이름의 예약을 삭제합니다.",
+   "window": "schedule",
+   "param": "name",
+   "dynamic": true
+  },
+  "history.filter": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-hist-filter",
+   "meaning": "이력을 종류로 거릅니다. 빈 값=전체.",
+   "window": "history",
+   "values": [
+    "",
+    "제어",
+    "예약",
+    "알람",
+    "현장",
+    "통신",
+    "접속"
+   ],
+   "read_only": true
+  },
+  "history.device": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-hist-dev",
+   "meaning": "이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00.",
+   "window": "history",
+   "read_only": true
+  },
+  "api.method": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-api-method",
+   "meaning": "보낼 방법.",
+   "window": "api",
+   "values": [
+    "GET",
+    "PATCH",
+    "POST",
+    "DELETE"
+   ]
+  },
+  "api.path": {
+   "type": "FILL",
+   "selector": "#v2-api-path",
+   "meaning": "보낼 경로. 예: /api/devices/1",
+   "window": "api"
+  },
+  "api.role": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-api-role",
+   "meaning": "보낼 때 쓰는 권한(X-Role 머리글).",
+   "window": "api",
+   "values": [
+    "ADMIN",
+    "VIEWER"
+   ]
+  },
+  "api.body": {
+   "type": "FILL",
+   "selector": "#v2-api-body",
+   "meaning": "보낼 본문(JSON 글). 빈 글은 본문 없음.",
+   "window": "api"
+  },
+  "api.send": {
+   "type": "CLICK",
+   "selector": "#v2-api-send",
+   "meaning": "요청을 보냅니다.",
+   "window": "api"
+  },
+  "filter.state": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-state-filter",
+   "meaning": "장비 카드를 상태로 거릅니다. 빈 값=모두.",
+   "window": null,
+   "values": [
+    "",
+    "run",
+    "stop",
+    "err",
+    "off",
+    "locked",
+    "busy",
+    "noresp"
+   ],
+   "read_only": true
+  },
+  "gateway.offline": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"setGatewayState(false)\"]",
+   "meaning": "시험 도구로 게이트웨이 통신을 끊습니다.",
+   "window": "testtools"
+  },
+  "gateway.online": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"setGatewayState(true)\"]",
+   "meaning": "시험 도구로 게이트웨이 통신을 잇습니다.",
+   "window": "testtools"
+  },
+  "fault.ch05": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]",
+   "meaning": "마지막에 고른 장비에 CH05 오류를 넣습니다.",
+   "window": "testtools"
+  },
+  "fault.clear": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"clearSelectedError()\"]",
+   "meaning": "마지막에 고른 장비의 오류를 풉니다.",
+   "window": "testtools"
+  },
+  "local.device": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-local-dev",
+   "meaning": "현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16).",
+   "window": "testtools",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ]
+  },
+  "local.temperature.increase": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2LocalTemp(1)\"]",
+   "meaning": "현장 리모컨으로 설정 온도를 1 올립니다.",
+   "window": "testtools"
+  },
+  "local.temperature.decrease": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2LocalTemp(-1)\"]",
+   "meaning": "현장 리모컨으로 설정 온도를 1 내립니다.",
+   "window": "testtools"
+  },
+  "local.power.on": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2LocalPower(true)\"]",
+   "meaning": "현장 리모컨으로 켭니다.",
+   "window": "testtools"
+  },
+  "local.power.off": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2LocalPower(false)\"]",
+   "meaning": "현장 리모컨으로 끕니다.",
+   "window": "testtools"
+  },
+  "room.temperature.increase": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2RoomTemp(1)\"]",
+   "meaning": "실내 온도를 1 올립니다.",
+   "window": "testtools"
+  },
+  "room.temperature.decrease": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2RoomTemp(-1)\"]",
+   "meaning": "실내 온도를 1 내립니다.",
+   "window": "testtools"
+  },
+  "device.reboot": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2Reboot()\"]",
+   "meaning": "고른 장비를 재부팅합니다.",
+   "window": "testtools"
+  },
+  "response.none": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2SetFail(true)\"]",
+   "meaning": "고른 장비가 명령에 응답하지 않게 합니다.",
+   "window": "testtools"
+  },
+  "response.normal": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2SetFail(false)\"]",
+   "meaning": "고른 장비의 응답을 정상으로 돌립니다.",
+   "window": "testtools"
+  },
+  "clock.advance.1": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2Advance(1)\"]",
+   "meaning": "시험 시계를 1분 앞으로 돌립니다. 사이의 예약이 실행됩니다.",
+   "window": "testtools"
+  },
+  "clock.advance.10": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2Advance(10)\"]",
+   "meaning": "시험 시계를 10분 앞으로 돌립니다. 사이의 예약이 실행됩니다.",
+   "window": "testtools"
+  },
+  "clock.advance.60": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2Advance(60)\"]",
+   "meaning": "시험 시계를 1시간 앞으로 돌립니다. 사이의 예약이 실행됩니다.",
+   "window": "testtools"
+  },
+  "clock.day": {
+   "type": "SELECT_OPTION",
+   "selector": "#v2-set-day",
+   "meaning": "맞출 요일(0=일 … 6=토).",
+   "window": "testtools",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "clock.time": {
+   "type": "FILL",
+   "selector": "#v2-set-time",
+   "meaning": "맞출 시각(HH:MM).",
+   "window": "testtools"
+  },
+  "clock.set": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2SetClock()\"]",
+   "meaning": "시험 시계를 고른 요일·시각으로 맞춥니다. 그 시각의 예약은 실행되고 사이의 예약은 실행되지 않습니다.",
+   "window": "testtools"
+  },
+  "page.restore": {
+   "type": "RESTORE_SAVED_STATE",
+   "selector": "body",
+   "meaning": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다.",
+   "window": null
+  }
+ },
+ "readers": {
+  "device.status": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param) ? dev(param).status : null",
+   "meaning": "그 장비의 내부 전원",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device",
+   "values": [
+    "OPERATION",
+    "STOP",
+    "ERROR",
+    "OFFLINE"
+   ]
+  },
+  "card.status": {
+   "layer": "UI",
+   "js": "card(param).status",
+   "meaning": "그 장비 카드에 보이는 전원",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device",
+   "values": [
+    "OPERATION",
+    "STOP",
+    "ERROR",
+    "OFFLINE"
+   ]
+  },
+  "panel.status": {
+   "layer": "UI",
+   "js": "panel().status",
+   "meaning": "제어 패널에서 고른(적용 전일 수 있는) 전원",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "values": [
+    "OPERATION",
+    "STOP"
+   ]
+  },
+  "device.mode": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param) ? dev(param).mode : null",
+   "meaning": "그 장비의 내부 모드",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device",
+   "values": [
+    "COOL",
+    "HEAT",
+    "FAN",
+    "DRY",
+    "AUTO"
+   ]
+  },
+  "card.mode": {
+   "layer": "UI",
+   "js": "card(param).mode",
+   "meaning": "그 장비 카드에 보이는 모드",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device",
+   "values": [
+    "COOL",
+    "HEAT",
+    "FAN",
+    "DRY",
+    "AUTO"
+   ]
+  },
+  "panel.mode": {
+   "layer": "UI",
+   "js": "panel().mode",
+   "meaning": "제어 패널에서 고른(적용 전일 수 있는) 모드",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "values": [
+    "COOL",
+    "HEAT",
+    "FAN",
+    "DRY",
+    "AUTO"
+   ]
+  },
+  "device.fanSpeed": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param) ? dev(param).fanSpeed : null",
+   "meaning": "그 장비의 내부 풍량",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device",
+   "values": [
+    "LOW",
+    "MED",
+    "HIGH",
+    "AUTO"
+   ]
+  },
+  "card.fanSpeed": {
+   "layer": "UI",
+   "js": "card(param).fanSpeed",
+   "meaning": "그 장비 카드에 보이는 풍량",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device",
+   "values": [
+    "LOW",
+    "MED",
+    "HIGH",
+    "AUTO"
+   ]
+  },
+  "panel.fanSpeed": {
+   "layer": "UI",
+   "js": "panel().fanSpeed",
+   "meaning": "제어 패널에서 고른(적용 전일 수 있는) 풍량",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "values": [
+    "LOW",
+    "MED",
+    "HIGH",
+    "AUTO"
+   ]
+  },
+  "device.setTemp": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param) ? dev(param).setTemp : null",
+   "meaning": "그 장비의 내부 설정 온도(숫자, °C)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "card.setTemp": {
+   "layer": "UI",
+   "js": "card(param).setTemp",
+   "meaning": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "panel.setTemp": {
+   "layer": "UI",
+   "js": "panel().setTemp",
+   "meaning": "제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "device.locked": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param) ? dev(param).locked : null",
+   "meaning": "그 장비의 내부 잠금(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "card.locked": {
+   "layer": "UI",
+   "js": "card(param).locked",
+   "meaning": "그 장비 카드에 보이는 잠금(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "panel.locked": {
+   "layer": "UI",
+   "js": "panel().locked",
+   "meaning": "제어 패널에서 고른(적용 전일 수 있는) 잠금(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "device.errorCode": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param) ? (dev(param).errorCode || 'NONE') : null",
+   "meaning": "그 장비의 내부 오류 코드. 없으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "device.selected": {
+   "layer": "INTERNAL_STATE",
+   "js": "window.__vccs.selectedUnitIds.includes(Number(param))",
+   "meaning": "그 장비가 골라져 있는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "card.selected": {
+   "layer": "UI",
+   "js": "document.getElementById('device-card-' + param).classList.contains('selected')",
+   "meaning": "그 장비 카드가 골라진 모양인지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "card.visible": {
+   "layer": "UI",
+   "js": "seen(document.getElementById('device-card-' + param))",
+   "meaning": "그 장비 카드가 화면에 보이는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "devices.unchanged_except": {
+   "layer": "INTERNAL_STATE",
+   "js": "others(param).every(id => ref && same(ref.devices[id], control(id)))",
+   "meaning": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "devices"
+  },
+  "cards.unchanged_except": {
+   "layer": "UI",
+   "js": "others(param).every(id => ref && same(ref.cards[id], card(id)))",
+   "meaning": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비 카드의 표시가 첫 시험 조작 직전과 같은지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "devices"
+  },
+  "group.exists": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.groups.some(g => g.name === param)",
+   "meaning": "그 이름의 그룹이 저장되어 있는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "group.count": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.groups.length",
+   "meaning": "저장된 그룹 수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "group.members": {
+   "layer": "INTERNAL_STATE",
+   "js": "(V.groups.find(g => g.name === param) || {ids: []}).ids.join(',') || 'NONE'",
+   "meaning": "그 그룹의 장비 번호를 작은 수부터 쉼표로 이은 글. 예: 1,2. 없으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "group.listed": {
+   "layer": "UI",
+   "js": "[...document.querySelectorAll('#v2-group-list tr')].some(r => seen(r) && cell(r, 0) === param)",
+   "meaning": "그룹 창 목록에 그 이름이 보이는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "group",
+   "param": "name"
+  },
+  "group.list.text": {
+   "layer": "UI",
+   "js": "text('#v2-group-list')",
+   "meaning": "그룹 창 목록에 보이는 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": "group"
+  },
+  "status.count.run": {
+   "layer": "UI",
+   "js": "number(document.querySelector(`[data-cell=\"${param}:run\"]`))",
+   "meaning": "운전 현황 표에 보이는 그 대상의 운전 대수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "status",
+   "param": "scope"
+  },
+  "status.count.stop": {
+   "layer": "UI",
+   "js": "number(document.querySelector(`[data-cell=\"${param}:stop\"]`))",
+   "meaning": "운전 현황 표에 보이는 그 대상의 정지 대수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "status",
+   "param": "scope"
+  },
+  "status.count.off": {
+   "layer": "UI",
+   "js": "number(document.querySelector(`[data-cell=\"${param}:off\"]`))",
+   "meaning": "운전 현황 표에 보이는 그 대상의 통신 불가 대수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "status",
+   "param": "scope"
+  },
+  "status.count.err": {
+   "layer": "UI",
+   "js": "number(document.querySelector(`[data-cell=\"${param}:err\"]`))",
+   "meaning": "운전 현황 표에 보이는 그 대상의 에러 대수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "status",
+   "param": "scope"
+  },
+  "status.today.text": {
+   "layer": "UI",
+   "js": "text('#v2-today')",
+   "meaning": "오늘의 예약에 보이는 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": "status"
+  },
+  "schedule.count": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.schedules.length",
+   "meaning": "저장된 예약 수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "schedule.rows": {
+   "layer": "UI",
+   "js": "[...document.querySelectorAll('#v2-sch-list tr')].filter(r => seen(r) && r.cells.length > 1).length",
+   "meaning": "예약 창 목록에 보이는 예약 줄 수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "schedule"
+  },
+  "schedule.exists": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.schedules.some(s => s.name === param)",
+   "meaning": "그 이름의 예약이 저장되어 있는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.listed": {
+   "layer": "UI",
+   "js": "[...document.querySelectorAll('#v2-sch-list tr')].some(r => seen(r) && cell(r, 1) === param)",
+   "meaning": "예약 창 목록에 그 이름이 보이는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "schedule",
+   "param": "name"
+  },
+  "schedule.enabled": {
+   "layer": "INTERNAL_STATE",
+   "js": "(s => s ? s.enabled : null)(V.schedules.find(s => s.name === param))",
+   "meaning": "그 예약의 저장된 켜짐 여부(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.set.status": {
+   "layer": "INTERNAL_STATE",
+   "js": "(s => s ? (s.set.status === undefined ? 'NONE' : s.set.status) : null)(V.schedules.find(s => s.name === param))",
+   "meaning": "그 예약에 저장된 전원. 정하지 않았으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.set.mode": {
+   "layer": "INTERNAL_STATE",
+   "js": "(s => s ? (s.set.mode === undefined ? 'NONE' : s.set.mode) : null)(V.schedules.find(s => s.name === param))",
+   "meaning": "그 예약에 저장된 모드. 정하지 않았으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.set.fanSpeed": {
+   "layer": "INTERNAL_STATE",
+   "js": "(s => s ? (s.set.fanSpeed === undefined ? 'NONE' : s.set.fanSpeed) : null)(V.schedules.find(s => s.name === param))",
+   "meaning": "그 예약에 저장된 풍량. 정하지 않았으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.set.setTemp": {
+   "layer": "INTERNAL_STATE",
+   "js": "(s => s ? (s.set.setTemp === undefined ? 'NONE' : s.set.setTemp) : null)(V.schedules.find(s => s.name === param))",
+   "meaning": "그 예약에 저장된 설정 온도(숫자, °C). 정하지 않았으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.set.locked": {
+   "layer": "INTERNAL_STATE",
+   "js": "(s => s ? (s.set.locked === undefined ? 'NONE' : s.set.locked) : null)(V.schedules.find(s => s.name === param))",
+   "meaning": "그 예약에 저장된 잠금(true/false). 정하지 않았으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "name"
+  },
+  "schedule.list.text": {
+   "layer": "UI",
+   "js": "text('#v2-sch-list')",
+   "meaning": "예약 창 목록에 보이는 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": "schedule"
+  },
+  "clock.minute": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.clock",
+   "meaning": "시험 시계(0시부터 지난 분)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "clock.day": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.day",
+   "meaning": "시험 시계 요일(0=일 … 6=토)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "clock.text": {
+   "layer": "UI",
+   "js": "text('#v2-clock')",
+   "meaning": "운전 현황 창에 보이는 시험 시계",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": "status"
+  },
+  "history.count": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.history.length",
+   "meaning": "저장된 이력 수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "history.contains": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.history.some(h => `${h.type} ${h.device} ${h.detail}`.includes(param))",
+   "meaning": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "text"
+  },
+  "history.list.text": {
+   "layer": "UI",
+   "js": "text('#v2-hist-list')",
+   "meaning": "이력 창에 보이는 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": "history"
+  },
+  "api.status": {
+   "layer": "UI",
+   "js": "number(document.querySelector('#v2-api-out'))",
+   "meaning": "API 창에 보이는 마지막 답의 상태 번호. 예: 403",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "api"
+  },
+  "api.error_code": {
+   "layer": "UI",
+   "js": "(m => m ? m[1] : 'NONE')(text('#v2-api-out').match(/\"code\"\\s*:\\s*\"([^\"]*)\"/))",
+   "meaning": "API 창에 보이는 마지막 답의 오류 코드. 없으면 NONE.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "api"
+  },
+  "api.response.text": {
+   "layer": "UI",
+   "js": "text('#v2-api-out')",
+   "meaning": "API 창에 보이는 마지막 답 전체",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": "api"
+  },
+  "gateway.online": {
+   "layer": "INTERNAL_STATE",
+   "js": "window.__vccs.isGatewayOnline",
+   "meaning": "게이트웨이 통신이 이어져 있는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "gateway.error.count": {
+   "layer": "UI",
+   "js": "number(document.querySelector('#hdr-net-err-cnt'))",
+   "meaning": "위쪽 막대에 보이는 네트워크 에러 수",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "filter.note.text": {
+   "layer": "UI",
+   "js": "text('#v2-filter-note')",
+   "meaning": "거르는 중임을 알리는 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": null
+  },
+  "panel.note.text": {
+   "layer": "UI",
+   "js": "text('#v2-panel-note')",
+   "meaning": "제어 패널의 처리 중·재부팅 중·응답 없음 안내 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": null
+  },
+  "notification.toast": {
+   "layer": "NOTIFICATION",
+   "js": "",
+   "meaning": "연결한 조작 뒤에 잠깐 뜬 안내. 여러 개면 모두 모아 봅니다.",
+   "strategies": [
+    "TOAST_VISIBLE",
+    "TEXT"
+   ],
+   "window": null
+  }
+ }
+}

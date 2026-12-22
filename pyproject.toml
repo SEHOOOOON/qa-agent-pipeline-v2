@@ -33,6 +33,8 @@ py-modules = [
   "qa_pipeline_agent1",
   "qa_pipeline_agent2",
   "qa_pipeline_agent3",
+  "qa_pipeline_feature_map",
+  "qa_pipeline_range_checklist",
   "qa_pipeline_execution",
   "qa_pipeline_grounding",
   "qa_pipeline_reporting",

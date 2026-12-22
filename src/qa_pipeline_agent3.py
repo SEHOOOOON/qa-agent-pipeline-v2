@@ -14,6 +14,7 @@ from qa_pipeline_io import *
 from qa_pipeline_contracts import *
 from qa_pipeline_agent1 import *
 from qa_pipeline_agent2 import *
+from qa_pipeline_feature_map import *
 
 # ---------------------------------------------------------------------------
 
@@ -201,8 +202,8 @@ def tc_plan_handoff_errors(tc: ProductTestCaseCandidate, plan: Agent3AutomationP
     errors = tc_execution_spec_errors(tc)
     if errors or plan.planning_status != Agent3PlanningStatus.READY:
         return errors
-    if tc.execution_spec.binding_contract == "controller-map-1.0":
-        mapped = resolve_controller_bindings(tc)
+    if tc.execution_spec.binding_contract is not None:
+        mapped = resolve_tc_bindings(tc)
         if mapped.planning_status != Agent3PlanningStatus.READY:
             return ["연결표에 없는 항목을 실행 계획으로 변환할 수 없습니다."]
         if (plan.target_device_id != 1
@@ -962,12 +963,19 @@ def resolve_controller_bindings(tc, observation=None):
                             preconditions=preconditions, extension_reasons=[], technical_notes=[])
 
 
+def resolve_tc_bindings(tc, observation=None):
+    """Five central controls use their adapter; every other declared function uses the product map."""
+    if uses_product_map(tc):
+        return resolve_product_bindings(tc, observation)
+    return resolve_controller_bindings(tc, observation)
+
+
 class ControllerMapAgent3:
     """Deterministic binding; semantic review remains a separate existing stage."""
     def plan(self, test_case, observation, requirements, **kwargs):
-        bindings = resolve_controller_bindings(test_case, observation)
+        bindings = resolve_tc_bindings(test_case, observation)
         return Agent3Response(plan=assemble_tc_bindings(test_case, bindings), response_id=None,
-            model="local-controller-map-1.0", usage={"input_tokens": 0, "output_tokens": 0, "total_tokens": 0},
+            model="local-" + test_case.execution_spec.binding_contract, usage={"input_tokens": 0, "output_tokens": 0, "total_tokens": 0},
             ui_bindings=bindings)
 
 
@@ -1237,6 +1245,8 @@ def evaluate_agent3_eligibility(
     test_case: ProductTestCaseCandidate,
 ) -> Agent3EligibilityResult:
     """Choose targeted inspection or generic discovery before a model call."""
+    if uses_product_map(test_case):
+        return evaluate_product_eligibility(test_case)
     if test_case.execution_spec is not None and test_case.execution_spec.binding_contract == "controller-map-1.0":
         bindings = resolve_controller_bindings(test_case)
         reasons = list(bindings.extension_reasons)
@@ -2021,6 +2031,8 @@ def evaluate_checkpoint3_plan(
         return Checkpoint3Result(status=CheckStatus.FAIL,
             candidate_status=AutomationCandidateStatus.REVISION_REQUIRED,
             checks=[CheckResult(rule_id="CP3-014", status=CheckStatus.FAIL, message=" / ".join(handoff_errors))])
+    if uses_product_map(test_case):
+        return evaluate_product_checkpoint3(test_case, plan, observation)
     if test_case.control_path != ControlPath.CENTRAL:
         return Checkpoint3Result(
             status=CheckStatus.FAIL,
@@ -2803,6 +2815,8 @@ def compile_automation_candidate(
     plan: Agent3AutomationPlan,
 ) -> str:
     """Compile a constrained plan (explicit expectations, typed values, consistent card lock)."""
+    if uses_product_map(test_case):
+        return compile_product_candidate(run_id, test_case, plan)
     def different(actual: str, expected: str) -> str:
         return f"not _qa_values_equal({actual}, {expected})"
     handoff_errors = tc_plan_handoff_errors(test_case, plan)
