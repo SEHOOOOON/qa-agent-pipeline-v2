@@ -1,0 +1,503 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "e6fc37862c85a626b6081fa87f7d38f6110cf6dd3e3a0050c5becf7a180f33a9",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-POWER-001/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "IDU-00을 운전·난방·27°C·중풍으로 준비해 적용(ACT-002~006)하고 패널·카드·내부값을 확인한 뒤, 정지만 선택·적용(ACT-008·009)합니다. ER-001~012가 모두 ACT-009 처리 뒤 같은 장비의 전원·모드·온도·풍량을 세 곳에서 확인하며 기대값이 요청과 같습니다. 근거 없는 제품 기대값 추가나 필수 검사 누락은 없습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "실제 설계 TC-CAND-001의 준비값·정지 적용·세 곳 확인(ER-001~012)과 요약이 일치합니다. 제공된 기존 TC 8건 중 운전에서 정지로의 전환과 설정 유지를 확인하는 TC는 없으며, 실행 성공을 주장하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 범위와 같으며, 단일 장비 IDU-00 시험에 필요한 검사를 빼지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 범위와 같으며, 정지 적용 결과와 설정 유지 확인은 그대로 남아 있습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "요청의 제외 범위와 같으며, TC에도 알림 문구·색상 기대결과나 요청 밖 설정 조합이 없습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-POWER-001/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "SRS/REQ-UI-001/acceptance"
+        ],
+        "reason": "SRS는 전원·패널 결과를 처리가 끝난 뒤로, 화면과 내부값 일치를 화면 갱신이 끝난 뒤로 판정하게 합니다. '정지 직후'를 이 시점으로 본 해석은 SRS와 맞고, 정지 적용과 확인 사이에 다른 조작이 없습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/3",
+          "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes"
+        ],
+        "reason": "장비 선택(ACT-001) 후 원래값 기록 → 준비 적용(ACT-002~006)과 세 곳 상태 확인 → 정지 적용(ACT-007~009) → 원래 상태 복원(ACT-010) 순서가 요청과 같습니다. 복원 뒤 전원·모드·온도·풍량의 패널·카드·내부값을 준비 전 기록값과 비교합니다. 단일 흐름이라 중간 초기화는 필요하지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-POWER-001/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "TC-CAND-001의 정지 적용 ACT-009 뒤 ER-001(패널 정지), ER-002(카드 정지), ER-003(내부 status STOP)으로 확인합니다. 정지 전 운전 상태도 세 곳에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/before_value",
+          "REQUEST/description"
+        ],
+        "reason": "준비에서 난방·27°C·중풍을 적용하고 확인한 뒤, 정지 적용 ACT-009 뒤 ER-004~006(모드), ER-007~009(설정 온도), ER-010~012(풍량)로 유지 여부를 패널·카드·내부값에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-STATE-001/acceptance",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "ACT-009 뒤 네 값을 패널·카드·내부값에서 모두 확인합니다(ER-001~012). 화면 기대결과는 정지·난방·27°C·중풍, 내부 기대결과는 STOP·HEAT·27·MED로 나누어 적었습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "TC-CAND-001의 준비 조건과 시작 전 확인이 IDU-00의 표시·연결·오류 없음·잠금 없음을 각각 확인하고, ACT-001·ACT-007이 그 장비를 선택합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/4",
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-001은 정지 전환과 설정 유지만 시험하며(ACT-009, ER-001~012), 27°C는 기존 16~30°C 범위 안이고 중풍은 기존 라벨입니다. 범위나 라벨을 바꾸는 시험이나 기대값은 없습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "ER-002(카드 정지)와 ER-003(내부 status STOP)이 ACT-009의 정지 적용 처리가 끝난 뒤 선택값과 같은지 판정합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "ER-001·ER-004·ER-007·ER-010이 ACT-009의 처리가 끝난 뒤 IDU-00 제어 패널의 전원·모드·설정 온도·풍량 표시를 확인하며, 같은 시점에 내부값도 대조합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-STATE-001/acceptance",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "ACT-009 처리 뒤 전원(ER-001~003), 모드(ER-004~006), 설정 온도(ER-007~009), 풍량(ER-010~012)의 화면과 내부값을 같은 장비에서 대조합니다. 이번 요청이 정한 네 값이 모두 포함됩니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "ER-010(패널 중풍)과 ER-011(카드 중풍)이 화면 라벨을, ER-012가 내부 코드 MED를 ACT-009 뒤 각각 확인합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "운전·난방·27°C·중풍을 준비하고 그 상태를 확인한 다음 정지를 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "IDU-00을 운전·난방·27°C·중풍으로 준비해 적용(ACT-002~006)하고 패널·카드·내부값을 확인한 뒤, 정지만 선택·적용(ACT-008·009)합니다. ER-001~012가 모두 ACT-009 처리 뒤 같은 장비의 전원·모드·온도·풍량을 세 곳에서 확인하며 기대값이 요청과 같습니다. 근거 없는 제품 기대값 추가나 필수 검사 누락은 없습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          }
+        ],
+        "reason": "실제 설계 TC-CAND-001의 준비값·정지 적용·세 곳 확인(ER-001~012)과 요약이 일치합니다. 제공된 기존 TC 8건 중 운전에서 정지로의 전환과 설정 유지를 확인하는 TC는 없으며, 실행 성공을 주장하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같으며, 단일 장비 IDU-00 시험에 필요한 검사를 빼지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "정지 이후 자동 재가동·예약 운전·전력 소비량"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같으며, 정지 적용 결과와 설정 유지 확인은 그대로 남아 있습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "알림 문구·색상과 요청하지 않은 설정 조합"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같으며, TC에도 알림 문구·색상 기대결과나 요청 밖 설정 조합이 없습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "SRS/REQ-UI-001/acceptance",
+            "quote": "`__v2.renderPending`이 켜졌다가 0.2초 안에 꺼짐. 판정은 이 표시가 꺼지고 처리 중 장비가 없을 때 합니다. 판정은 1초로 느슨하게 함: 탐색 프로그램이 상태를 읽는 동안 페이지 타이머가 늦게 돌아, 결함 없는 판에서도 0.375초가 나왔기 때문(요구사항 0.2초는 그대로). **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS는 전원·패널 결과를 처리가 끝난 뒤로, 화면과 내부값 일치를 화면 갱신이 끝난 뒤로 판정하게 합니다. '정지 직후'를 이 시점으로 본 해석은 SRS와 맞고, 정지 적용과 확인 사이에 다른 조작이 없습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "운전·난방·27°C·중풍을 준비하고 그 상태를 확인한 다음 정지를 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          }
+        ],
+        "reason": "장비 선택(ACT-001) 후 원래값 기록 → 준비 적용(ACT-002~006)과 세 곳 상태 확인 → 정지 적용(ACT-007~009) → 원래 상태 복원(ACT-010) 순서가 요청과 같습니다. 복원 뒤 전원·모드·온도·풍량의 패널·카드·내부값을 준비 전 기록값과 비교합니다. 단일 흐름이라 중간 초기화는 필요하지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "TC-CAND-001의 정지 적용 ACT-009 뒤 ER-001(패널 정지), ER-002(카드 정지), ER-003(내부 status STOP)으로 확인합니다. 정지 전 운전 상태도 세 곳에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 종료 시 전원만 정지시키고 다음 운전에 사용할 모드·설정 온도·풍량이 초기화되지 않는지 확인합니다."
+          }
+        ],
+        "reason": "준비에서 난방·27°C·중풍을 적용하고 확인한 뒤, 정지 적용 ACT-009 뒤 ER-004~006(모드), ER-007~009(설정 온도), ER-010~012(풍량)로 유지 여부를 패널·카드·내부값에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "ACT-009 뒤 네 값을 패널·카드·내부값에서 모두 확인합니다(ER-001~012). 화면 기대결과는 정지·난방·27°C·중풍, 내부 기대결과는 STOP·HEAT·27·MED로 나누어 적었습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "TC-CAND-001의 준비 조건과 시작 전 확인이 IDU-00의 표시·연결·오류 없음·잠금 없음을 각각 확인하고, ACT-001·ACT-007이 그 장비를 선택합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-001은 정지 전환과 설정 유지만 시험하며(ACT-009, ER-001~012), 27°C는 기존 16~30°C 범위 안이고 중풍은 기존 라벨입니다. 범위나 라벨을 바꾸는 시험이나 기대값은 없습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "ER-002(카드 정지)와 ER-003(내부 status STOP)이 ACT-009의 정지 적용 처리가 끝난 뒤 선택값과 같은지 판정합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "ER-001·ER-004·ER-007·ER-010이 ACT-009의 처리가 끝난 뒤 IDU-00 제어 패널의 전원·모드·설정 온도·풍량 표시를 확인하며, 같은 시점에 내부값도 대조합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          }
+        ],
+        "reason": "ACT-009 처리 뒤 전원(ER-001~003), 모드(ER-004~006), 설정 온도(ER-007~009), 풍량(ER-010~012)의 화면과 내부값을 같은 장비에서 대조합니다. 이번 요청이 정한 네 값이 모두 포함됩니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "ER-010(패널 중풍)과 ER-011(카드 중풍)이 화면 라벨을, ER-012가 내부 코드 MED를 ACT-009 뒤 각각 확인합니다."
+      }
+    ]
+  }
+}

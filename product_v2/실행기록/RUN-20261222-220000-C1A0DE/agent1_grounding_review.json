@@ -1,0 +1,1007 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "674a448e44d81f691a0d1c236e8ca4bdc5224f89c8c937037292cc5e4e0f39f9",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "운전·난방·27°C·중풍 준비 상태가 before_condition과 절차 0번에 그대로 있고, 유지 기준값으로 COND-002에도 연결됩니다. 준비값을 새 제품 기준으로 바꾸지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "정지 전환과 패널·카드·내부 status의 STOP은 COND-001에, 난방·27°C·중풍 유지는 COND-002에, 세 관찰 위치의 의미 일치는 COND-003에 빠짐없이 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value"
+        ],
+        "reason": "전원만 정지되고 모드·설정 온도·풍량이 초기화되지 않는지 본다는 목적이 COND-002에 반영됐고, 다음 운전의 실제 재가동 시험은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/4",
+          "SRS/REQ-POWER-001/statement"
+        ],
+        "reason": "요약이 요청의 정지 전환·표시·유지 조건과 같습니다. SRS가 이미 STOP 설정을 허용하므로 정책 변경이 아닌 기존 기준 안의 시험이라는 설명도 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 준비 상태 네 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 정지 전환, 정지 표시·내부 STOP, 난방·27°C·중풍 유지와 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/3",
+          "SRS/REQ-POWER-001/acceptance",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "대상 장비, 준비값, 조작, 관찰 위치별 기대값, 복원 방법이 모두 확정돼 있고 27°C는 허용 범위 안입니다. '정지 직후'의 판정 시점도 SRS의 처리 완료 기준으로 정할 수 있어 진행을 막는 부족이나 충돌이 없습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-POWER-001/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "패널·카드의 정지 표시와 내부 status STOP이 요청 문장과 같고, 연결한 전원·패널·상태 일치 기준도 해당 대상에 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/before_value",
+          "REQUEST/description"
+        ],
+        "reason": "유지 대상이 요청에 명시된 난방·27°C·중풍으로 한정돼 있고 '유지' 역할이 맞습니다. 다른 관제점의 불변은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "패널·카드·내부값 세 곳의 네 값과 화면 한글 표시·내부 코드 구분이 요청과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "연결됨·오류 없음·잠금 없음·단일 장비 IDU-00이라는 대상 조건이 요청과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/4",
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "요청이 상태 전환과 유지의 확인이며 온도 범위·풍량 라벨 변경이 아니라고 명시했고, 기존 기준을 따른다는 해석도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "처리가 끝난 뒤 카드 상태와 내부 status를 선택한 값과 비교한다는 SRS 인수 기준과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "적용 처리 후 패널이 실제 상태를 다시 표시하고, 그 시점이 처리 중이 끝난 뒤라는 SRS 내용과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-STATE-001/acceptance",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "처리 완료와 화면 갱신 뒤의 일치 기준이 SRS와 같고, 대조할 값을 전원·모드·설정 온도·풍량으로 한정한 것은 요청의 확인값과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "SRS가 MED를 중풍으로 표시한다고 정했습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-POWER-001/statement",
+          "SRS/REQ-POWER-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-001/acceptance"
+        ],
+        "reason": "SRS가 이미 허용하는 STOP 설정의 시험이므로 VERIFY가 맞습니다. 적용 직후 값은 그대로이고 처리 뒤 바뀐다는 기준이 있어 '정지 직후'를 처리 완료 뒤로 본 해석도 타당합니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-STATE-001/statement",
+          "SRS/REQ-STATE-001/acceptance"
+        ],
+        "reason": "요청이 화면과 내부값의 의미 일치를 직접 요구하며 이는 화면·내부 상태 일치 기준의 확인입니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "요청이 정지 적용 후 패널 표시를 요구하고 SRS가 처리 후 패널의 실제 상태 재표시를 정했습니다. 차단된 대기값 처리는 요청에 없다는 구분도 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-MODE-001/acceptance"
+        ],
+        "reason": "정지 후 난방 유지와 패널·카드·내부 일치 확인에 모드 표시·내부값 기준이 연결되며, 다른 모드 시험으로 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/4",
+          "SRS/REQ-TEMP-001/statement"
+        ],
+        "reason": "27°C 유지가 요청됐고 16~30°C 안의 값입니다. 범위 변경이나 경계·차단 시험을 추가하지 않아 요청 범위와 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/acceptance_notes/4",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "풍량 MED 유지와 한글 표시·내부 코드 구분을 요청했고 SRS가 MED와 중풍의 대응을 정했습니다. 라벨 변경이나 다른 풍량 시험은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/statement",
+          "SRS/REQ-CMD-001/acceptance",
+          "REQUEST/after_value",
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "요청에 지연 시간이나 '처리 중' 표시의 확인이 없습니다. 처리 완료 뒤 판정이라는 시점은 COND-006~008에 남아 있어 필요한 기준이 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/statement",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/4"
+        ],
+        "reason": "요청은 전원 전환과 설정 유지의 확인이며 보기 전용 권한의 차단 확인을 요구하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-ERROR-001/statement"
+        ],
+        "reason": "대상이 오류 없는 장비로 한정돼 오류 장비 차단 기준은 이번 시험에 적용되지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-GATEWAY-001/statement"
+        ],
+        "reason": "대상이 연결된 장비로 한정돼 오프라인 차단 기준은 이번 시험에 적용되지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCK-001/statement"
+        ],
+        "reason": "대상이 잠금 없는 장비로 한정돼 잠금 차단 기준은 이번 시험에 적용되지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/after_value",
+          "SRS/REQ-SELECT-001/statement"
+        ],
+        "reason": "단일 장비 IDU-00은 시험 대상 지정이며, 선택 기능 자체의 변경이나 확인 요구는 요청에 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0",
+          "SRS/REQ-BATCH-001/statement"
+        ],
+        "reason": "다중 장비 제어가 제외 범위에 명시돼 복수 장비 적용 기준은 이번 시험에 해당하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-NOTIFY-001/statement"
+        ],
+        "reason": "알림 문구·색상이 제외됐고, 요청의 기대결과에도 안내 표시가 없습니다. 알림 검사를 넣지 않은 판단은 요청 범위와 맞습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "준비, 준비 상태 확인, 정지 적용의 순서와 값이 요청과 같습니다."
+      },
+      {
+        "item_id": "procedure_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/3"
+        ],
+        "reason": "준비 전 기록, 준비·시험으로 바뀐 값의 복원, 화면·내부값 확인이 요청과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "운전·난방·27°C·중풍을 준비하고 그 상태를 확인한 다음 정지를 적용합니다."
+          }
+        ],
+        "reason": "운전·난방·27°C·중풍 준비 상태가 before_condition과 절차 0번에 그대로 있고, 유지 기준값으로 COND-002에도 연결됩니다. 준비값을 새 제품 기준으로 바꾸지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          }
+        ],
+        "reason": "정지 전환과 패널·카드·내부 status의 STOP은 COND-001에, 난방·27°C·중풍 유지는 COND-002에, 세 관찰 위치의 의미 일치는 COND-003에 빠짐없이 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 종료 시 전원만 정지시키고 다음 운전에 사용할 모드·설정 온도·풍량이 초기화되지 않는지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          }
+        ],
+        "reason": "전원만 정지되고 모드·설정 온도·풍량이 초기화되지 않는지 본다는 목적이 COND-002에 반영됐고, 다음 운전의 실제 재가동 시험은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 종료 시 전원만 정지시키고 다음 운전에 사용할 모드·설정 온도·풍량이 초기화되지 않는지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/statement",
+            "quote": "장비 전원을 OPERATION 또는 STOP으로 설정할 수 있어야 합니다."
+          }
+        ],
+        "reason": "요약이 요청의 정지 전환·표시·유지 조건과 같습니다. SRS가 이미 STOP 설정을 허용하므로 정책 변경이 아닌 기존 기준 안의 시험이라는 설명도 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          }
+        ],
+        "reason": "요청의 준비 상태 네 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          }
+        ],
+        "reason": "요청의 정지 전환, 정지 표시·내부 STOP, 난방·27°C·중풍 유지와 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "운전·난방·27°C·중풍을 준비하고 그 상태를 확인한 다음 정지를 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "대상 장비, 준비값, 조작, 관찰 위치별 기대값, 복원 방법이 모두 확정돼 있고 27°C는 허용 범위 안입니다. '정지 직후'의 판정 시점도 SRS의 처리 완료 기준으로 정할 수 있어 진행을 막는 부족이나 충돌이 없습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "패널·카드의 정지 표시와 내부 status STOP이 요청 문장과 같고, 연결한 전원·패널·상태 일치 기준도 해당 대상에 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "운전 종료 시 전원만 정지시키고 다음 운전에 사용할 모드·설정 온도·풍량이 초기화되지 않는지 확인합니다."
+          }
+        ],
+        "reason": "유지 대상이 요청에 명시된 난방·27°C·중풍으로 한정돼 있고 '유지' 역할이 맞습니다. 다른 관제점의 불변은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "패널·카드·내부값 세 곳의 네 값과 화면 한글 표시·내부 코드 구분이 요청과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          }
+        ],
+        "reason": "연결됨·오류 없음·잠금 없음·단일 장비 IDU-00이라는 대상 조건이 요청과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "요청이 상태 전환과 유지의 확인이며 온도 범위·풍량 라벨 변경이 아니라고 명시했고, 기존 기준을 따른다는 해석도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "처리가 끝난 뒤 카드 상태와 내부 status를 선택한 값과 비교한다는 SRS 인수 기준과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "적용 처리 후 패널이 실제 상태를 다시 표시하고, 그 시점이 처리 중이 끝난 뒤라는 SRS 내용과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          }
+        ],
+        "reason": "처리 완료와 화면 갱신 뒤의 일치 기준이 SRS와 같고, 대조할 값을 전원·모드·설정 온도·풍량으로 한정한 것은 요청의 확인값과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "SRS가 MED를 중풍으로 표시한다고 정했습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/statement",
+            "quote": "장비 전원을 OPERATION 또는 STOP으로 설정할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          }
+        ],
+        "reason": "SRS가 이미 허용하는 STOP 설정의 시험이므로 VERIFY가 맞습니다. 적용 직후 값은 그대로이고 처리 뒤 바뀐다는 기준이 있어 '정지 직후'를 처리 완료 뒤로 본 해석도 타당합니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/statement",
+            "quote": "사용자 화면과 내부 장비 상태가 일치해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          }
+        ],
+        "reason": "요청이 화면과 내부값의 의미 일치를 직접 요구하며 이는 화면·내부 상태 일치 기준의 확인입니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "요청이 정지 적용 후 패널 표시를 요구하고 SRS가 처리 후 패널의 실제 상태 재표시를 정했습니다. 차단된 대기값 처리는 요청에 없다는 구분도 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-MODE-001/acceptance",
+            "quote": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "정지 후 난방 유지와 패널·카드·내부 일치 확인에 모드 표시·내부값 기준이 연결되며, 다른 모드 시험으로 넓히지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          }
+        ],
+        "reason": "27°C 유지가 요청됐고 16~30°C 안의 값입니다. 범위 변경이나 경계·차단 시험을 추가하지 않아 요청 범위와 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "풍량 MED 유지와 한글 표시·내부 코드 구분을 요청했고 SRS가 MED와 중풍의 대응을 정했습니다. 라벨 변경이나 다른 풍량 시험은 추가하지 않았습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/statement",
+            "quote": "적용한 명령은 장비마다 0.3~1.5초 뒤에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "요청에 지연 시간이나 '처리 중' 표시의 확인이 없습니다. 처리 완료 뒤 판정이라는 시점은 COND-006~008에 남아 있어 필요한 기준이 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/statement",
+            "quote": "VIEWER 역할의 중앙 명령을 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/4",
+            "quote": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다."
+          }
+        ],
+        "reason": "요청은 전원 전환과 설정 유지의 확인이며 보기 전용 권한의 차단 확인을 요구하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/statement",
+            "quote": "오류 장비의 중앙 관제 제어를 차단해야 합니다."
+          }
+        ],
+        "reason": "대상이 오류 없는 장비로 한정돼 오류 장비 차단 기준은 이번 시험에 적용되지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/statement",
+            "quote": "게이트웨이 오프라인에서 중앙 명령을 차단해야 합니다."
+          }
+        ],
+        "reason": "대상이 연결된 장비로 한정돼 오프라인 차단 기준은 이번 시험에 적용되지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          }
+        ],
+        "reason": "대상이 잠금 없는 장비로 한정돼 잠금 차단 기준은 이번 시험에 적용되지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SELECT-001/statement",
+            "quote": "단일·복수 장비 선택을 지원해야 합니다."
+          }
+        ],
+        "reason": "단일 장비 IDU-00은 시험 대상 지정이며, 선택 기능 자체의 변경이나 확인 요구는 요청에 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-001/statement",
+            "quote": "복수 선택한 허용 장비에 공통값을 적용해야 합니다."
+          }
+        ],
+        "reason": "다중 장비 제어가 제외 범위에 명시돼 복수 장비 적용 기준은 이번 시험에 해당하지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "알림 문구·색상과 요청하지 않은 설정 조합"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다."
+          },
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/statement",
+            "quote": "주요 적용·차단·오류 결과를 사용자에게 안내해야 합니다."
+          }
+        ],
+        "reason": "알림 문구·색상이 제외됐고, 요청의 기대결과에도 안내 표시가 없습니다. 알림 검사를 넣지 않은 판단은 요청 범위와 맞습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "운전·난방·27°C·중풍을 준비하고 그 상태를 확인한 다음 정지를 적용합니다."
+          }
+        ],
+        "reason": "준비, 준비 상태 확인, 정지 적용의 순서와 값이 요청과 같습니다."
+      },
+      {
+        "item_id": "procedure_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/3",
+            "quote": "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+          }
+        ],
+        "reason": "준비 전 기록, 준비·시험으로 바뀐 값의 복원, 화면·내부값 확인이 요청과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "다중 장비 제어 및 실제 장비 통신"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "정지 이후 자동 재가동·예약 운전·전력 소비량"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "알림 문구·색상과 요청하지 않은 설정 조합"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  }
+}

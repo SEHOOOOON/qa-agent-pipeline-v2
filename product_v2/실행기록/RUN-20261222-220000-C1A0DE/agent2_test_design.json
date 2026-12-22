@@ -1,0 +1,810 @@
+{
+  "request_id": "REP-20261010-POWER",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "운전 중 정지 적용 시 정지 상태 반영과 난방·27°C·중풍 설정 유지 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-POWER-001",
+        "REQ-CONTROL-001",
+        "REQ-STATE-001",
+        "REQ-MODE-001",
+        "REQ-TEMP-001",
+        "REQ-FAN-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007",
+        "COND-008",
+        "COND-009"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "HEAT",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 27.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": "정지 적용 한 번의 결과로 전원 변경과 나머지 설정 유지를 같은 시점에 확인하므로 한 TC로 묶는다.",
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+        "준비를 위해 대상 장비 IDU-00의 카드를 선택하고, 준비 조작을 시작하기 전에 전원·운전 모드·설정 온도·풍량의 제어 패널 표시, 장비 카드 표시, 내부값을 원래 상태로 기록한다.",
+        "준비 단계로 선택한 장비의 제어 패널에서 전원을 운전(OPERATION)으로 선택한다.",
+        "준비 단계로 선택한 장비의 제어 패널에서 운전 모드를 난방(HEAT)으로 선택한다.",
+        "준비 단계로 선택한 장비의 제어 패널에서 설정 온도를 27°C로 조절한다.",
+        "준비 단계로 선택한 장비의 제어 패널에서 풍량을 중풍(MED)으로 선택한다.",
+        "준비 단계로 선택한 운전·난방·27°C·중풍을 대상 장비에 적용한다.",
+        "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다."
+      ],
+      "steps": [
+        "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+        "선택한 장비의 제어 패널에서 전원을 정지(STOP)로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 제어 패널 전원 표시는 정지 상태를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 제어 패널 전원 표시"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 장비 카드 전원 표시는 정지 상태를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003",
+            "COND-006",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 장비 카드 전원 표시"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 내부 status 값은 STOP이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003",
+            "COND-006",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 내부 status"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 제어 패널 운전 모드 표시는 정지 전과 같은 난방으로 유지된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 제어 패널 운전 모드 표시"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 장비 카드 운전 모드 표시는 정지 전과 같은 난방으로 유지된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 장비 카드 운전 모드 표시"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 내부 mode 값은 정지 전과 같은 HEAT로 유지된다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 내부 mode"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 제어 패널 설정 온도 표시는 정지 전과 같은 27°C로 유지된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-007",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 제어 패널 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 장비 카드 설정 온도 표시는 정지 전과 같은 27°C로 유지된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 장비 카드 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 내부 setTemp 값은 정지 전과 같은 27(°C)로 유지된다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-008"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 제어 패널 풍량 표시는 정지 전과 같은 중풍으로 유지된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-007",
+            "COND-008",
+            "COND-009"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 제어 패널 풍량 표시"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 장비 카드 풍량 표시는 정지 전과 같은 중풍으로 유지된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-008",
+            "COND-009"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 장비 카드 풍량 표시"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "정지 적용 처리가 끝난 뒤 대상 장비 IDU-00의 내부 fanSpeed 값은 정지 전과 같은 MED로 유지된다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-008",
+            "COND-009"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 IDU-00의 내부 fanSpeed"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-POWER-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "시작 상태를 직접 준비하고 확인한 뒤 시험하며, 종료 후 준비 전 기록한 상태로 복원한다. 다른 TC 결과에 의존하지 않는다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "정지 적용 결과와 설정 유지를 제어 패널·장비 카드 화면과 내부값에서 함께 확인해야 한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 전원·운전 모드·설정 온도·풍량을 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+        "복원 후 대상 장비 IDU-00의 제어 패널 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 장비 카드 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 내부 status 값을 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 제어 패널 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 장비 카드 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 내부 mode 값을 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 제어 패널 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 장비 카드 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 내부 setTemp 값을 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 제어 패널 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 장비 카드 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 대상 장비 IDU-00의 내부 fanSpeed 값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 전원·운전 모드·설정 온도·풍량을 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 제어 패널 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 제어 패널 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 장비 카드 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 장비 카드 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 내부 status 값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 내부 status 값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 제어 패널 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 제어 패널 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 장비 카드 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 장비 카드 운전 모드 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 내부 mode 값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 내부 mode 값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 제어 패널 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 제어 패널 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 장비 카드 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 장비 카드 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 내부 setTemp 값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 내부 setTemp 값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 제어 패널 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 제어 패널 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 장비 카드 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 장비 카드 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 대상 장비 IDU-00의 내부 fanSpeed 값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 대상 장비 IDU-00의 내부 fanSpeed 값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "단일 장비의 선택·전원·모드·온도·풍량 조작과 제어 패널·장비 카드·내부값 읽기, 준비 전 상태 복원이 모두 실행 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "준비를 위해 대상 장비 IDU-00의 카드를 선택하고, 준비 조작을 시작하기 전에 전원·운전 모드·설정 온도·풍량의 제어 패널 표시, 장비 카드 표시, 내부값을 원래 상태로 기록한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "준비 단계로 선택한 장비의 제어 패널에서 전원을 운전(OPERATION)으로 선택한다.",
+            "target": "status.operation"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "HEAT",
+            "source_text": "준비 단계로 선택한 장비의 제어 패널에서 운전 모드를 난방(HEAT)으로 선택한다.",
+            "target": "mode.heat"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 27,
+            "source_text": "준비 단계로 선택한 장비의 제어 패널에서 설정 온도를 27°C로 조절한다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "준비 단계로 선택한 장비의 제어 패널에서 풍량을 중풍(MED)으로 선택한다.",
+            "target": "fanSpeed.med"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "준비 단계로 선택한 운전·난방·27°C·중풍을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "선택한 장비의 제어 패널에서 전원을 정지(STOP)로 선택한다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 선택한 정지(STOP)를 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 전원·운전 모드·설정 온도·풍량을 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "status",
+                "expected_value": "STOP"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "panel.status"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "status",
+                "expected_value": "STOP"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "card.status"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "status",
+                "expected_value": "STOP"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "internal.status"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "HEAT"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "panel.mode"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "HEAT"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "card.mode"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "mode",
+                "expected_value": "HEAT"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "internal.mode"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 27
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 27
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 27
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "internal.setTemp"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "MED"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "panel.fanSpeed"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "MED"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "card.fanSpeed"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "MED"
+              }
+            ],
+            "after_action_id": "ACT-009",
+            "target": "internal.fanSpeed"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.target_device_visible"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.online"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.error_free"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.unlocked"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "OPERATION",
+            "observation_target": "panel.status"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "OPERATION",
+            "observation_target": "card.status"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "OPERATION",
+            "observation_target": "internal.status"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "HEAT",
+            "observation_target": "panel.mode"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "HEAT",
+            "observation_target": "card.mode"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HEAT",
+            "observation_target": "internal.mode"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": 27,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": 27,
+            "observation_target": "card.setTemp"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 27,
+            "observation_target": "internal.setTemp"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "MED",
+            "observation_target": "panel.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "MED",
+            "observation_target": "card.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용 처리가 끝난 뒤 대상 장비의 제어 패널·장비 카드·내부값이 모두 운전(OPERATION)·난방(HEAT)·설정 온도 27°C·중풍(MED)인지 확인하고 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "MED",
+            "observation_target": "internal.fanSpeed"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "운전·난방·27°C·중풍으로 준비한 단일 장비 IDU-00에 정지를 적용하고, 처리가 끝난 뒤 제어 패널·장비 카드·내부값 세 곳에서 전원 정지와 난방·27°C·중풍 유지를 각각 확인하는 후보 1건을 설계했다. 같은 전환을 검증하는 기존 TC는 없어 선택하지 않았다.",
+  "coverage_notes": [
+    "기존 TC 중 운전에서 정지로의 전원 전환과 정지 후 설정 유지를 확인하는 TC는 없다.",
+    "TC-MODE-001은 난방 적용과 24°C를 확인하고 전원 정지를 다루지 않아 선택하지 않았다.",
+    "TC-V2-001과 TC-V2-002는 약풍에서 강풍·중풍으로 풍량을 바꾸는 시험이며, 정지 후 중풍 유지를 확인하지 않아 선택하지 않았다.",
+    "TC-MODE-002, TC-MODE-003, TC-LOCK-001, TC-ERR-001, TC-TEMP-001은 온도 조작 비활성, 잠금·오류 차단, 온도 상한을 확인하는 시험으로 이번 요청과 목적이 달라 선택하지 않았다.",
+    "화면과 내부 상태의 일치는 이번 요청의 전원·모드·설정 온도·풍량 네 값만 확인한다. 현재 온도와 잠금 값의 일치는 이번 확인 범위가 아니다.",
+    "온도 허용 범위와 풍량 라벨은 기존 기준을 참고만 하며, 범위 경계나 중풍 외 라벨은 확인하지 않는다.",
+    "이번 요청은 기존 전원 기준의 시험이므로 SRS 개정 제안은 없다."
+  ],
+  "제외_범위": [
+    "다중 장비 제어 및 실제 장비 통신",
+    "정지 이후 자동 재가동·예약 운전·전력 소비량",
+    "알림 문구·색상과 요청하지 않은 설정 조합"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "요청의 '정지 직후'는 SRS 기준에 따라 적용 처리가 끝나고 화면 갱신이 끝난 뒤로 해석해 판정 시점을 정했다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": []
+}

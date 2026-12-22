@@ -1,0 +1,248 @@
+{
+  "request_id": "REP-20261010-POWER",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-POWER-001",
+  "change_summary": "운전 중인 단일 장비를 정지(STOP)로 바꿨을 때 제어 패널·장비 카드·내부 status가 정지로 일치하고, 난방 모드·설정 온도 27°C·중풍은 초기화되지 않고 유지되는지 확인하는 요청입니다. 기존 전원 기준 안의 시험이며 SRS 정책 변경은 아닙니다.",
+  "before_condition": "시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다.",
+  "after_condition": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다. 난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "운전 중인 단일 장비에 정지(STOP)를 적용하면 제어 패널과 장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "운전 중인 단일 장비를 정지(STOP)로 변경합니다. 정지 적용 후 제어 패널·장비 카드는 정지 상태를 표시하고 내부 status는 STOP이어야 합니다.",
+      "requirement_ids": [
+        "REQ-POWER-001",
+        "REQ-CONTROL-001",
+        "REQ-STATE-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "전원만 정지되고, 정지 전 설정인 난방(HEAT) 모드·설정 온도 27°C·중풍(MED)은 초기화되지 않고 그대로 유지되어야 합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "난방 모드·설정 온도 27°C·중풍은 정지 전 설정을 유지해야 합니다.|시험 준비 상태는 운전(OPERATION), 난방(HEAT), 설정 온도 27°C, 중풍(MED)입니다.|운전 종료 시 전원만 정지시키고 다음 운전에 사용할 모드·설정 온도·풍량이 초기화되지 않는지 확인합니다.",
+      "requirement_ids": [
+        "REQ-POWER-001",
+        "REQ-MODE-001",
+        "REQ-TEMP-001",
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "정지 직후 제어 패널·장비 카드·내부값 세 곳에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 서로 일치해야 하며, 화면은 한글 표시로, 내부값은 코드로 구분해 판정합니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "정지 직후 제어 패널·장비 카드·내부값에서 전원 STOP, 모드 HEAT, 설정 온도 27°C, 풍량 MED의 의미가 일치해야 합니다. 화면의 한글 표시와 내부 코드는 구분합니다.",
+      "requirement_ids": [
+        "REQ-POWER-001",
+        "REQ-STATE-001",
+        "REQ-CONTROL-001",
+        "REQ-MODE-001",
+        "REQ-TEMP-001",
+        "REQ-FAN-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "확인 대상은 연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "연결되어 있고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다.",
+      "requirement_ids": [
+        "REQ-POWER-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "이번 요청은 전원 상태 전환과 설정 유지의 확인이며, 허용 온도 범위와 풍량 라벨은 바꾸지 않고 기존 기준을 따릅니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "이번 요청은 위 상태 전환과 유지 조건의 확인이며 허용 온도 범위나 풍량 라벨을 바꾸는 요청이 아닙니다.",
+      "requirement_ids": [
+        "REQ-POWER-001",
+        "REQ-TEMP-001",
+        "REQ-FAN-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "전원 선택 결과는 처리가 끝난 뒤를 기준으로 카드 상태와 내부 status가 선택한 값과 같은지로 판정합니다.",
+      "source_type": "SRS",
+      "source_text": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다.",
+      "requirement_ids": [
+        "REQ-POWER-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "제어 패널은 적용 처리 후, 즉 처리 중이 끝난 뒤에 표시 기준 장비의 실제 상태를 다시 표시합니다.",
+      "source_type": "SRS",
+      "source_text": "적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고|'적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다",
+      "requirement_ids": [
+        "REQ-CONTROL-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001) 화면과 내부 상태의 공통 값이 일치하고, fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다. 이번 요청에서 대조할 값은 전원·모드·설정 온도·풍량입니다.",
+      "source_type": "SRS",
+      "source_text": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다.",
+      "requirement_ids": [
+        "REQ-STATE-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-009",
+      "statement": "내부 풍량 코드 MED의 화면 표시 라벨은 중풍입니다.",
+      "source_type": "SRS",
+      "source_text": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-POWER-001",
+      "relation": "VERIFY",
+      "reason": "기존 SRS가 허용하는 OPERATION·STOP 설정 중 운전에서 정지로의 전환을 확인하는 시험입니다. 전원 정책이나 선택지를 바꾸지 않으므로 SRS 개정 대상이 아닙니다. 요청의 '정지 직후'는 이 기준의 '처리가 끝난 뒤' 시점으로 해석합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-STATE-001",
+      "relation": "VERIFY",
+      "reason": "요청이 정지 후 화면과 내부값의 전원·모드·설정 온도·풍량 의미 일치를 직접 요구하므로 화면·내부 상태 일치 기준과 연결됩니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-001",
+          "COND-003"
+        ],
+        "srs_source_text": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "VERIFY",
+      "reason": "요청이 정지 적용 후 제어 패널의 정지 표시와 설정값 표시를 요구하며, 적용 처리 후 패널이 장비의 실제 상태를 다시 표시한다는 기준이 그 근거입니다. 차단된 대기값 처리는 이번 요청에 없습니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-001",
+          "COND-003"
+        ],
+        "srs_source_text": "적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고"
+      }
+    },
+    {
+      "requirement_id": "REQ-MODE-001",
+      "relation": "VERIFY",
+      "reason": "정지 후에도 난방(HEAT) 모드가 패널·카드·내부 mode에 유지되는지 요청했으므로 모드 표시·내부값 기준을 연결합니다. 다른 모드 선택 시험을 추가하는 뜻은 아닙니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-002",
+          "COND-003"
+        ],
+        "srs_source_text": "처리가 끝난 뒤 제어 패널·카드·내부 mode가 선택한 값과 같습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-TEMP-001",
+      "relation": "VERIFY",
+      "reason": "정지 후 설정 온도 27°C 유지를 요청했고 이 값은 기존 허용 범위 안입니다. 범위 자체는 바뀌지 않으며 범위 경계·차단 시험을 추가하는 뜻은 아닙니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-002",
+          "COND-003",
+          "COND-005"
+        ],
+        "srs_source_text": "섭씨 설정 범위는 16~30°C여야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-FAN-001",
+      "relation": "VERIFY",
+      "reason": "정지 후 풍량 MED 유지를 요청했고 화면의 중풍 표시와 내부 코드 MED를 구분해 대조할 기준이 필요합니다. 라벨 변경이나 다른 풍량 시험을 추가하는 뜻은 아닙니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-002",
+          "COND-003",
+          "COND-005"
+        ],
+        "srs_source_text": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍"
+      }
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "정지 명령도 처리 지연을 거치지만, 요청은 지연 시간이나 '처리 중' 표시의 검증을 요구하지 않습니다. 처리가 끝난 뒤 판정한다는 시점은 REQ-POWER-001·REQ-CONTROL-001·REQ-STATE-001 조건으로 전달합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-AUTH-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청에 권한 변경이나 보기 전용 차단 확인이 없으며 권한 정책에 영향을 주지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-ERROR-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상이 오류 없는 장비로 한정되어 오류 장비의 제어 차단은 이번 변경과 무관합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GATEWAY-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상이 연결된 장비로 한정되어 오프라인 명령 차단은 이번 변경과 무관합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상이 잠금 없는 장비로 한정되어 잠금 차단은 이번 변경과 무관합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SELECT-001",
+      "relation": "NO_IMPACT",
+      "reason": "단일 장비를 대상으로 쓰지만 선택 기능의 동작을 바꾸거나 확인해 달라는 요청은 아닙니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "다중 장비 제어는 요청의 제외 범위에 명시되어 있습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-NOTIFY-001",
+      "relation": "NO_IMPACT",
+      "reason": "알림 문구·색상은 요청의 제외 범위이며, 요청에 안내 표시에 대한 기대 결과가 없습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "다중 장비 제어 및 실제 장비 통신",
+    "정지 이후 자동 재가동·예약 운전·전력 소비량",
+    "알림 문구·색상과 요청하지 않은 설정 조합"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [
+    "운전·난방·27°C·중풍을 준비하고 그 상태를 확인한 다음 정지를 적용합니다.",
+    "준비 전에 원래 상태를 기록하고, 시험 후 준비와 시험으로 바뀐 값을 준비 전 상태로 복원하여 화면·내부값을 확인합니다."
+  ],
+  "decision": "PROCEED"
+}
