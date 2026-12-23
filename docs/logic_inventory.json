@@ -44383,11 +44383,11 @@
       }
     },
     "src/qa_pipeline_feature_map.py": {
-      "sha256": "ae5b62d1cd9faf396f03c69a048499771e86c457a8a26e0ea0a2788e49de6dff",
+      "sha256": "c18d29c47f685e927facfe83eef198c3f96a482b69a95c2137adc3785e3b8a5f",
       "definitions": [
         {
-          "line": 50,
-          "end_line": 62,
+          "line": 49,
+          "end_line": 61,
           "scope": "<module>",
           "name": "product_map",
           "kind": "FunctionDef",
@@ -44396,184 +44396,184 @@
           ]
         },
         {
-          "line": 65,
-          "end_line": 67,
+          "line": 64,
+          "end_line": 66,
           "scope": "<module>",
           "name": "uses_product_map",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 70,
-          "end_line": 75,
+          "line": 69,
+          "end_line": 74,
           "scope": "<module>",
           "name": "product_map_applies",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 78,
-          "end_line": 96,
+          "line": 77,
+          "end_line": 95,
           "scope": "<module>",
           "name": "product_map_options",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 82,
-          "end_line": 86,
+          "line": 81,
+          "end_line": 85,
           "scope": "product_map_options",
           "name": "product_map_options.row",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 113,
-          "end_line": 115,
+          "line": 112,
+          "end_line": 114,
           "scope": "<module>",
           "name": "_split_target",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 118,
-          "end_line": 130,
+          "line": 117,
+          "end_line": 129,
           "scope": "<module>",
           "name": "_resolve",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 133,
-          "end_line": 134,
+          "line": 132,
+          "end_line": 133,
           "scope": "<module>",
           "name": "_action_selector",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 137,
-          "end_line": 152,
+          "line": 136,
+          "end_line": 151,
           "scope": "<module>",
           "name": "_value_error",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 155,
-          "end_line": 157,
+          "line": 154,
+          "end_line": 156,
           "scope": "<module>",
           "name": "_reader_shape",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 160,
-          "end_line": 200,
+          "line": 159,
+          "end_line": 199,
           "scope": "<module>",
           "name": "resolve_product_bindings",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 203,
-          "end_line": 205,
+          "line": 202,
+          "end_line": 204,
           "scope": "<module>",
           "name": "product_read_only_operation",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 208,
-          "end_line": 232,
+          "line": 207,
+          "end_line": 231,
           "scope": "<module>",
           "name": "product_spec_errors",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 235,
-          "end_line": 245,
+          "line": 234,
+          "end_line": 244,
           "scope": "<module>",
           "name": "evaluate_product_eligibility",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 248,
-          "end_line": 280,
+          "line": 247,
+          "end_line": 279,
           "scope": "<module>",
           "name": "evaluate_product_checkpoint3",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 252,
-          "end_line": 254,
+          "line": 251,
+          "end_line": 253,
           "scope": "evaluate_product_checkpoint3",
           "name": "evaluate_product_checkpoint3.add",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 285,
-          "end_line": 329,
+          "line": 284,
+          "end_line": 328,
           "scope": "<module>",
           "name": "inspect_product_ui",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 307,
-          "end_line": 307,
+          "line": 306,
+          "end_line": 306,
           "scope": "inspect_product_ui",
-          "name": "inspect_product_ui.<lambda:307>",
+          "name": "inspect_product_ui.<lambda:306>",
           "kind": "Lambda",
           "decorators": []
         },
         {
-          "line": 334,
-          "end_line": 359,
+          "line": 333,
+          "end_line": 358,
           "scope": "<module>",
           "name": "product_interface_facts",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 335,
-          "end_line": 337,
+          "line": 334,
+          "end_line": 336,
           "scope": "product_interface_facts",
           "name": "product_interface_facts.described",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 612,
-          "end_line": 618,
+          "line": 614,
+          "end_line": 620,
           "scope": "<module>",
           "name": "_runtime_source",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 621,
-          "end_line": 626,
+          "line": 623,
+          "end_line": 628,
           "scope": "<module>",
           "name": "_reader_literal",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 629,
-          "end_line": 765,
+          "line": 631,
+          "end_line": 754,
           "scope": "<module>",
           "name": "compile_product_candidate",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 680,
-          "end_line": 685,
+          "line": 681,
+          "end_line": 686,
           "scope": "compile_product_candidate",
           "name": "compile_product_candidate.start_test",
           "kind": "FunctionDef",
@@ -44582,35 +44582,47 @@
       ],
       "control_nodes": [
         {
-          "line": 52,
-          "end_line": 53,
+          "line": 51,
+          "end_line": 52,
           "scope": "product_map",
           "kind": "If",
           "condition_or_value": "data.get('contract') != PRODUCT_MAP_CONTRACT",
           "guards": [],
           "body_lines": [
-            53
+            52
           ],
           "else_lines": []
         },
         {
-          "line": 53,
-          "end_line": 53,
+          "line": 52,
+          "end_line": 52,
           "scope": "product_map",
           "kind": "Raise",
           "condition_or_value": "ValueError('기능 연결표의 계약 이름이 다릅니다.')",
           "guards": [
-            "L52 TRUE: data.get('contract') != PRODUCT_MAP_CONTRACT"
+            "L51 TRUE: data.get('contract') != PRODUCT_MAP_CONTRACT"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 57,
-          "end_line": 61,
+          "line": 56,
+          "end_line": 60,
           "scope": "product_map",
           "kind": "For",
           "condition_or_value": "(name, (kind, selector)) in controller_connection_catalog()['actions'].items()",
+          "guards": [],
+          "body_lines": [
+            57
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 57,
+          "end_line": 60,
+          "scope": "product_map",
+          "kind": "If",
+          "condition_or_value": "name not in {'device.select', 'controller.restore'}",
           "guards": [],
           "body_lines": [
             58
@@ -44618,32 +44630,20 @@
           "else_lines": []
         },
         {
-          "line": 58,
-          "end_line": 61,
-          "scope": "product_map",
-          "kind": "If",
-          "condition_or_value": "name not in {'device.select', 'controller.restore'}",
-          "guards": [],
-          "body_lines": [
-            59
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 61,
-          "end_line": 61,
+          "line": 60,
+          "end_line": 60,
           "scope": "product_map",
           "kind": "IfExp",
           "condition_or_value": "kind == 'SET_MODE'",
           "guards": [
-            "L58 TRUE: name not in {'device.select', 'controller.restore'}"
+            "L57 TRUE: name not in {'device.select', 'controller.restore'}"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 62,
-          "end_line": 62,
+          "line": 61,
+          "end_line": 61,
           "scope": "product_map",
           "kind": "Return",
           "condition_or_value": "{**data, 'actions': actions}",
@@ -44652,8 +44652,8 @@
           "else_lines": []
         },
         {
-          "line": 67,
-          "end_line": 67,
+          "line": 66,
+          "end_line": 66,
           "scope": "uses_product_map",
           "kind": "Return",
           "condition_or_value": "spec is not None and spec.binding_contract == PRODUCT_MAP_CONTRACT",
@@ -44662,11 +44662,43 @@
           "else_lines": []
         },
         {
-          "line": 67,
-          "end_line": 67,
+          "line": 66,
+          "end_line": 66,
           "scope": "uses_product_map",
           "kind": "BoolOp",
           "condition_or_value": "spec is not None and spec.binding_contract == PRODUCT_MAP_CONTRACT",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 72,
+          "end_line": 72,
+          "scope": "product_map_applies",
+          "kind": "comprehension",
+          "condition_or_value": {
+            "target": "key",
+            "iter": "requirements",
+            "filters": []
+          },
+          "guards": []
+        },
+        {
+          "line": 73,
+          "end_line": 74,
+          "scope": "product_map_applies",
+          "kind": "Return",
+          "condition_or_value": "all((any((key.startswith(prefix) for key in ids)) for prefix in rule['srs_has_all'])) and any((target_requirement_id.startswith(prefix) for prefix in rule['target']))",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 73,
+          "end_line": 74,
+          "scope": "product_map_applies",
+          "kind": "BoolOp",
+          "condition_or_value": "all((any((key.startswith(prefix) for key in ids)) for prefix in rule['srs_has_all'])) and any((target_requirement_id.startswith(prefix) for prefix in rule['target']))",
           "guards": [],
           "body_lines": [],
           "else_lines": []
@@ -44678,46 +44710,14 @@
           "kind": "comprehension",
           "condition_or_value": {
             "target": "key",
-            "iter": "requirements",
-            "filters": []
-          },
-          "guards": []
-        },
-        {
-          "line": 74,
-          "end_line": 75,
-          "scope": "product_map_applies",
-          "kind": "Return",
-          "condition_or_value": "all((any((key.startswith(prefix) for key in ids)) for prefix in rule['srs_has_all'])) and any((target_requirement_id.startswith(prefix) for prefix in rule['target']))",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 74,
-          "end_line": 75,
-          "scope": "product_map_applies",
-          "kind": "BoolOp",
-          "condition_or_value": "all((any((key.startswith(prefix) for key in ids)) for prefix in rule['srs_has_all'])) and any((target_requirement_id.startswith(prefix) for prefix in rule['target']))",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 74,
-          "end_line": 74,
-          "scope": "product_map_applies",
-          "kind": "comprehension",
-          "condition_or_value": {
-            "target": "key",
             "iter": "ids",
             "filters": []
           },
           "guards": []
         },
         {
-          "line": 74,
-          "end_line": 74,
+          "line": 73,
+          "end_line": 73,
           "scope": "product_map_applies",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44728,8 +44728,8 @@
           "guards": []
         },
         {
-          "line": 75,
-          "end_line": 75,
+          "line": 74,
+          "end_line": 74,
           "scope": "product_map_applies",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44740,8 +44740,8 @@
           "guards": []
         },
         {
-          "line": 83,
-          "end_line": 83,
+          "line": 82,
+          "end_line": 82,
           "scope": "product_map_options.row",
           "kind": "IfExp",
           "condition_or_value": "entry.get('param')",
@@ -44750,20 +44750,20 @@
           "else_lines": []
         },
         {
-          "line": 84,
-          "end_line": 85,
+          "line": 83,
+          "end_line": 84,
           "scope": "product_map_options.row",
           "kind": "If",
           "condition_or_value": "entry.get('values') is not None",
           "guards": [],
           "body_lines": [
-            85
+            84
           ],
           "else_lines": []
         },
         {
-          "line": 86,
-          "end_line": 86,
+          "line": 85,
+          "end_line": 85,
           "scope": "product_map_options.row",
           "kind": "Return",
           "condition_or_value": "result",
@@ -44772,8 +44772,8 @@
           "else_lines": []
         },
         {
-          "line": 88,
-          "end_line": 96,
+          "line": 87,
+          "end_line": 95,
           "scope": "product_map_options",
           "kind": "Return",
           "condition_or_value": "{'매개변수': {name: rule['meaning'] for name, rule in data['parameters'].items()}, '조작': [row(name, entry, {'action_type': entry['type']}) for name, entry in data['actions'].items()], '관찰': [row(name, entry, {'observation_layer': entry['layer'], 'strategy': sorted((kind.value for shape in entry['strategies'] for kind in _READER_STRATEGIES[shape, entry['layer']])), **({'준비 확인 read_kind': [_PRECONDITION_KIND[shape, entry['layer']].value for shape in entry['strategies']]} if entry['layer'] != 'NOTIFICATION' else {})}) for name, entry in data['readers'].items()]}",
@@ -44782,8 +44782,8 @@
           "else_lines": []
         },
         {
-          "line": 89,
-          "end_line": 89,
+          "line": 88,
+          "end_line": 88,
           "scope": "product_map_options",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44794,8 +44794,8 @@
           "guards": []
         },
         {
-          "line": 90,
-          "end_line": 90,
+          "line": 89,
+          "end_line": 89,
           "scope": "product_map_options",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44806,8 +44806,8 @@
           "guards": []
         },
         {
-          "line": 93,
-          "end_line": 93,
+          "line": 92,
+          "end_line": 92,
           "scope": "product_map_options",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44818,8 +44818,8 @@
           "guards": []
         },
         {
-          "line": 93,
-          "end_line": 93,
+          "line": 92,
+          "end_line": 92,
           "scope": "product_map_options",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44830,8 +44830,8 @@
           "guards": []
         },
         {
-          "line": 94,
-          "end_line": 95,
+          "line": 93,
+          "end_line": 94,
           "scope": "product_map_options",
           "kind": "IfExp",
           "condition_or_value": "entry['layer'] != 'NOTIFICATION'",
@@ -44840,8 +44840,8 @@
           "else_lines": []
         },
         {
-          "line": 94,
-          "end_line": 94,
+          "line": 93,
+          "end_line": 93,
           "scope": "product_map_options",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44850,12 +44850,12 @@
             "filters": []
           },
           "guards": [
-            "L94 TRUE: entry['layer'] != 'NOTIFICATION'"
+            "L93 TRUE: entry['layer'] != 'NOTIFICATION'"
           ]
         },
         {
-          "line": 95,
-          "end_line": 95,
+          "line": 94,
+          "end_line": 94,
           "scope": "product_map_options",
           "kind": "comprehension",
           "condition_or_value": {
@@ -44866,8 +44866,8 @@
           "guards": []
         },
         {
-          "line": 114,
-          "end_line": 114,
+          "line": 113,
+          "end_line": 113,
           "scope": "_split_target",
           "kind": "BoolOp",
           "condition_or_value": "target or ''",
@@ -44876,8 +44876,8 @@
           "else_lines": []
         },
         {
-          "line": 115,
-          "end_line": 115,
+          "line": 114,
+          "end_line": 114,
           "scope": "_split_target",
           "kind": "Return",
           "condition_or_value": "(name, param if separator else None)",
@@ -44886,8 +44886,8 @@
           "else_lines": []
         },
         {
-          "line": 115,
-          "end_line": 115,
+          "line": 114,
+          "end_line": 114,
           "scope": "_split_target",
           "kind": "IfExp",
           "condition_or_value": "separator",
@@ -44896,38 +44896,62 @@
           "else_lines": []
         },
         {
-          "line": 123,
-          "end_line": 124,
+          "line": 122,
+          "end_line": 123,
           "scope": "_resolve",
           "kind": "If",
           "condition_or_value": "entry is None",
           "guards": [],
           "body_lines": [
-            124
+            123
           ],
           "else_lines": []
         },
         {
-          "line": 124,
-          "end_line": 124,
+          "line": 123,
+          "end_line": 123,
           "scope": "_resolve",
           "kind": "Return",
           "condition_or_value": "(None, None, f'연결표에 없는 이름 ({target})')",
           "guards": [
-            "L123 TRUE: entry is None"
+            "L122 TRUE: entry is None"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 126,
-          "end_line": 127,
+          "line": 125,
+          "end_line": 126,
           "scope": "_resolve",
           "kind": "If",
           "condition_or_value": "(param is not None) != (rule is not None)",
           "guards": [],
           "body_lines": [
-            127
+            126
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 126,
+          "end_line": 126,
+          "scope": "_resolve",
+          "kind": "Return",
+          "condition_or_value": "(None, None, f'매개변수 유무가 다름 ({target})')",
+          "guards": [
+            "L125 TRUE: (param is not None) != (rule is not None)"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 127,
+          "end_line": 128,
+          "scope": "_resolve",
+          "kind": "If",
+          "condition_or_value": "rule is not None and (not re.fullmatch(data['parameters'][rule]['pattern'], param))",
+          "guards": [],
+          "body_lines": [
+            128
           ],
           "else_lines": []
         },
@@ -44935,33 +44959,21 @@
           "line": 127,
           "end_line": 127,
           "scope": "_resolve",
-          "kind": "Return",
-          "condition_or_value": "(None, None, f'매개변수 유무가 다름 ({target})')",
-          "guards": [
-            "L126 TRUE: (param is not None) != (rule is not None)"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 128,
-          "end_line": 129,
-          "scope": "_resolve",
-          "kind": "If",
+          "kind": "BoolOp",
           "condition_or_value": "rule is not None and (not re.fullmatch(data['parameters'][rule]['pattern'], param))",
           "guards": [],
-          "body_lines": [
-            129
-          ],
+          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 128,
           "end_line": 128,
           "scope": "_resolve",
-          "kind": "BoolOp",
-          "condition_or_value": "rule is not None and (not re.fullmatch(data['parameters'][rule]['pattern'], param))",
-          "guards": [],
+          "kind": "Return",
+          "condition_or_value": "(None, None, f'매개변수 값을 쓸 수 없음 ({target})')",
+          "guards": [
+            "L127 TRUE: rule is not None and (not re.fullmatch(data['parameters'][rule]['pattern'], param))"
+          ],
           "body_lines": [],
           "else_lines": []
         },
@@ -44970,26 +44982,14 @@
           "end_line": 129,
           "scope": "_resolve",
           "kind": "Return",
-          "condition_or_value": "(None, None, f'매개변수 값을 쓸 수 없음 ({target})')",
-          "guards": [
-            "L128 TRUE: rule is not None and (not re.fullmatch(data['parameters'][rule]['pattern'], param))"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 130,
-          "end_line": 130,
-          "scope": "_resolve",
-          "kind": "Return",
           "condition_or_value": "(entry, param, None)",
           "guards": [],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 134,
-          "end_line": 134,
+          "line": 133,
+          "end_line": 133,
           "scope": "_action_selector",
           "kind": "Return",
           "condition_or_value": "entry['selector'].replace('{param}', param or '')",
@@ -44998,8 +44998,8 @@
           "else_lines": []
         },
         {
-          "line": 134,
-          "end_line": 134,
+          "line": 133,
+          "end_line": 133,
           "scope": "_action_selector",
           "kind": "BoolOp",
           "condition_or_value": "param or ''",
@@ -45008,183 +45008,196 @@
           "else_lines": []
         },
         {
-          "line": 139,
-          "end_line": 141,
+          "line": 138,
+          "end_line": 140,
           "scope": "_value_error",
           "kind": "If",
           "condition_or_value": "kind == 'SET_MODE'",
           "guards": [],
           "body_lines": [
-            140,
-            141
+            139,
+            140
           ],
           "else_lines": []
         },
         {
-          "line": 141,
-          "end_line": 141,
+          "line": 140,
+          "end_line": 140,
           "scope": "_value_error",
           "kind": "Return",
           "condition_or_value": "None if _MODE_SELECTOR.get(value) == entry['selector'] else '모드 값과 조작 이름이 다름'",
           "guards": [
-            "L139 TRUE: kind == 'SET_MODE'"
+            "L138 TRUE: kind == 'SET_MODE'"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 140,
+          "end_line": 140,
+          "scope": "_value_error",
+          "kind": "IfExp",
+          "condition_or_value": "_MODE_SELECTOR.get(value) == entry['selector']",
+          "guards": [
+            "L138 TRUE: kind == 'SET_MODE'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
           "line": 141,
-          "end_line": 141,
+          "end_line": 142,
           "scope": "_value_error",
-          "kind": "IfExp",
-          "condition_or_value": "_MODE_SELECTOR.get(value) == entry['selector']",
+          "kind": "If",
+          "condition_or_value": "kind == 'SET_TEMPERATURE'",
+          "guards": [],
+          "body_lines": [
+            142
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 142,
+          "end_line": 142,
+          "scope": "_value_error",
+          "kind": "Return",
+          "condition_or_value": "None if type(value) in (int, float) else '온도 숫자가 없음'",
           "guards": [
-            "L139 TRUE: kind == 'SET_MODE'"
+            "L141 TRUE: kind == 'SET_TEMPERATURE'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
           "line": 142,
-          "end_line": 143,
-          "scope": "_value_error",
-          "kind": "If",
-          "condition_or_value": "kind == 'SET_TEMPERATURE'",
-          "guards": [],
-          "body_lines": [
-            143
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 143,
-          "end_line": 143,
-          "scope": "_value_error",
-          "kind": "Return",
-          "condition_or_value": "None if type(value) in (int, float) else '온도 숫자가 없음'",
-          "guards": [
-            "L142 TRUE: kind == 'SET_TEMPERATURE'"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 143,
-          "end_line": 143,
+          "end_line": 142,
           "scope": "_value_error",
           "kind": "IfExp",
           "condition_or_value": "type(value) in (int, float)",
           "guards": [
-            "L142 TRUE: kind == 'SET_TEMPERATURE'"
+            "L141 TRUE: kind == 'SET_TEMPERATURE'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 144,
-          "end_line": 151,
+          "line": 143,
+          "end_line": 150,
           "scope": "_value_error",
           "kind": "If",
           "condition_or_value": "kind in {'FILL', 'SELECT_OPTION'}",
           "guards": [],
           "body_lines": [
-            145,
-            147,
-            149,
-            151
+            144,
+            146,
+            148,
+            150
           ],
           "else_lines": []
         },
         {
-          "line": 145,
-          "end_line": 146,
+          "line": 144,
+          "end_line": 145,
           "scope": "_value_error",
           "kind": "If",
           "condition_or_value": "value is None or type(value) is bool",
           "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
           ],
           "body_lines": [
-            146
+            145
           ],
+          "else_lines": []
+        },
+        {
+          "line": 144,
+          "end_line": 144,
+          "scope": "_value_error",
+          "kind": "BoolOp",
+          "condition_or_value": "value is None or type(value) is bool",
+          "guards": [
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+          ],
+          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 145,
           "end_line": 145,
           "scope": "_value_error",
-          "kind": "BoolOp",
-          "condition_or_value": "value is None or type(value) is bool",
+          "kind": "Return",
+          "condition_or_value": "'넣을 값이 없음'",
           "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}",
+            "L144 TRUE: value is None or type(value) is bool"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
           "line": 146,
-          "end_line": 146,
-          "scope": "_value_error",
-          "kind": "Return",
-          "condition_or_value": "'넣을 값이 없음'",
-          "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}",
-            "L145 TRUE: value is None or type(value) is bool"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 147,
-          "end_line": 148,
+          "end_line": 147,
           "scope": "_value_error",
           "kind": "If",
           "condition_or_value": "entry.get('values') is not None and str(value) not in entry['values']",
           "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
           ],
           "body_lines": [
-            148
+            147
           ],
+          "else_lines": []
+        },
+        {
+          "line": 146,
+          "end_line": 146,
+          "scope": "_value_error",
+          "kind": "BoolOp",
+          "condition_or_value": "entry.get('values') is not None and str(value) not in entry['values']",
+          "guards": [
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+          ],
+          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 147,
           "end_line": 147,
           "scope": "_value_error",
-          "kind": "BoolOp",
-          "condition_or_value": "entry.get('values') is not None and str(value) not in entry['values']",
+          "kind": "Return",
+          "condition_or_value": "'고를 수 없는 값'",
           "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}",
+            "L146 TRUE: entry.get('values') is not None and str(value) not in entry['values']"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
           "line": 148,
-          "end_line": 148,
-          "scope": "_value_error",
-          "kind": "Return",
-          "condition_or_value": "'고를 수 없는 값'",
-          "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}",
-            "L147 TRUE: entry.get('values') is not None and str(value) not in entry['values']"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 149,
-          "end_line": 150,
+          "end_line": 149,
           "scope": "_value_error",
           "kind": "If",
           "condition_or_value": "not re.fullmatch(entry.get('value_pattern', '.*'), str(value), re.DOTALL)",
           "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
           ],
           "body_lines": [
-            150
+            149
           ],
+          "else_lines": []
+        },
+        {
+          "line": 149,
+          "end_line": 149,
+          "scope": "_value_error",
+          "kind": "Return",
+          "condition_or_value": "'이 칸에 들어가지 않는 값'",
+          "guards": [
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}",
+            "L148 TRUE: not re.fullmatch(entry.get('value_pattern', '.*'), str(value), re.DOTALL)"
+          ],
+          "body_lines": [],
           "else_lines": []
         },
         {
@@ -45192,10 +45205,9 @@
           "end_line": 150,
           "scope": "_value_error",
           "kind": "Return",
-          "condition_or_value": "'이 칸에 들어가지 않는 값'",
+          "condition_or_value": "None",
           "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}",
-            "L149 TRUE: not re.fullmatch(entry.get('value_pattern', '.*'), str(value), re.DOTALL)"
+            "L143 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
           ],
           "body_lines": [],
           "else_lines": []
@@ -45205,26 +45217,14 @@
           "end_line": 151,
           "scope": "_value_error",
           "kind": "Return",
-          "condition_or_value": "None",
-          "guards": [
-            "L144 TRUE: kind in {'FILL', 'SELECT_OPTION'}"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 152,
-          "end_line": 152,
-          "scope": "_value_error",
-          "kind": "Return",
           "condition_or_value": "None if value is None else '값을 쓰지 않는 조작'",
           "guards": [],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 152,
-          "end_line": 152,
+          "line": 151,
+          "end_line": 151,
           "scope": "_value_error",
           "kind": "IfExp",
           "condition_or_value": "value is None",
@@ -45233,8 +45233,8 @@
           "else_lines": []
         },
         {
-          "line": 156,
-          "end_line": 157,
+          "line": 155,
+          "end_line": 156,
           "scope": "_reader_shape",
           "kind": "Return",
           "condition_or_value": "next((shape for shape in entry['strategies'] if wanted in (table.get((shape, entry['layer'])) or ())), None)",
@@ -45243,8 +45243,8 @@
           "else_lines": []
         },
         {
-          "line": 156,
-          "end_line": 156,
+          "line": 155,
+          "end_line": 155,
           "scope": "_reader_shape",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45257,8 +45257,8 @@
           "guards": []
         },
         {
-          "line": 157,
-          "end_line": 157,
+          "line": 156,
+          "end_line": 156,
           "scope": "_reader_shape",
           "kind": "BoolOp",
           "condition_or_value": "table.get((shape, entry['layer'])) or ()",
@@ -45267,8 +45267,8 @@
           "else_lines": []
         },
         {
-          "line": 164,
-          "end_line": 164,
+          "line": 163,
+          "end_line": 163,
           "scope": "resolve_product_bindings",
           "kind": "IfExp",
           "condition_or_value": "observation is not None",
@@ -45277,8 +45277,8 @@
           "else_lines": []
         },
         {
-          "line": 164,
-          "end_line": 164,
+          "line": 163,
+          "end_line": 163,
           "scope": "resolve_product_bindings",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45289,189 +45289,189 @@
             ]
           },
           "guards": [
-            "L164 TRUE: observation is not None"
+            "L163 TRUE: observation is not None"
           ]
         },
         {
-          "line": 165,
-          "end_line": 175,
+          "line": 164,
+          "end_line": 174,
           "scope": "resolve_product_bindings",
           "kind": "For",
           "condition_or_value": "op in spec.operations",
           "guards": [],
           "body_lines": [
+            165,
             166,
-            167,
-            172
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 167,
-          "end_line": 171,
-          "scope": "resolve_product_bindings",
-          "kind": "If",
-          "condition_or_value": "entry is not None",
-          "guards": [],
-          "body_lines": [
-            168,
-            169,
-            170
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 168,
-          "end_line": 168,
-          "scope": "resolve_product_bindings",
-          "kind": "IfExp",
-          "condition_or_value": "op.action_type.value != entry['type']",
-          "guards": [
-            "L167 TRUE: entry is not None"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 170,
-          "end_line": 171,
-          "scope": "resolve_product_bindings",
-          "kind": "If",
-          "condition_or_value": "problem is None and observed is not None and (not entry.get('dynamic')) and (selector not in observed)",
-          "guards": [
-            "L167 TRUE: entry is not None"
-          ],
-          "body_lines": [
             171
           ],
           "else_lines": []
         },
         {
-          "line": 170,
+          "line": 166,
           "end_line": 170,
-          "scope": "resolve_product_bindings",
-          "kind": "BoolOp",
-          "condition_or_value": "problem is None and observed is not None and (not entry.get('dynamic')) and (selector not in observed)",
-          "guards": [
-            "L167 TRUE: entry is not None"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 172,
-          "end_line": 175,
-          "scope": "resolve_product_bindings",
-          "kind": "If",
-          "condition_or_value": "problem",
-          "guards": [],
-          "body_lines": [
-            173
-          ],
-          "else_lines": [
-            175
-          ]
-        },
-        {
-          "line": 176,
-          "end_line": 186,
-          "scope": "resolve_product_bindings",
-          "kind": "For",
-          "condition_or_value": "check in spec.verifications",
-          "guards": [],
-          "body_lines": [
-            177,
-            178,
-            183
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 178,
-          "end_line": 182,
           "scope": "resolve_product_bindings",
           "kind": "If",
           "condition_or_value": "entry is not None",
           "guards": [],
           "body_lines": [
-            179
+            167,
+            168,
+            169
           ],
           "else_lines": []
         },
         {
-          "line": 179,
-          "end_line": 182,
+          "line": 167,
+          "end_line": 167,
           "scope": "resolve_product_bindings",
-          "kind": "If",
-          "condition_or_value": "check.observation_layer.value != entry['layer']",
+          "kind": "IfExp",
+          "condition_or_value": "op.action_type.value != entry['type']",
           "guards": [
-            "L178 TRUE: entry is not None"
+            "L166 TRUE: entry is not None"
           ],
-          "body_lines": [
-            180
-          ],
-          "else_lines": [
-            181
-          ]
+          "body_lines": [],
+          "else_lines": []
         },
         {
-          "line": 181,
-          "end_line": 182,
+          "line": 169,
+          "end_line": 170,
           "scope": "resolve_product_bindings",
           "kind": "If",
-          "condition_or_value": "_reader_shape(entry, check.strategy, _READER_STRATEGIES) is None",
+          "condition_or_value": "problem is None and observed is not None and (not entry.get('dynamic')) and (selector not in observed)",
           "guards": [
-            "L178 TRUE: entry is not None",
-            "L179 FALSE: check.observation_layer.value != entry['layer']"
+            "L166 TRUE: entry is not None"
           ],
           "body_lines": [
-            182
+            170
           ],
           "else_lines": []
         },
         {
-          "line": 183,
-          "end_line": 186,
+          "line": 169,
+          "end_line": 169,
+          "scope": "resolve_product_bindings",
+          "kind": "BoolOp",
+          "condition_or_value": "problem is None and observed is not None and (not entry.get('dynamic')) and (selector not in observed)",
+          "guards": [
+            "L166 TRUE: entry is not None"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 171,
+          "end_line": 174,
           "scope": "resolve_product_bindings",
           "kind": "If",
           "condition_or_value": "problem",
           "guards": [],
           "body_lines": [
-            184
+            172
           ],
           "else_lines": [
-            186
+            174
           ]
         },
         {
-          "line": 187,
-          "end_line": 195,
+          "line": 175,
+          "end_line": 185,
+          "scope": "resolve_product_bindings",
+          "kind": "For",
+          "condition_or_value": "check in spec.verifications",
+          "guards": [],
+          "body_lines": [
+            176,
+            177,
+            182
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 177,
+          "end_line": 181,
+          "scope": "resolve_product_bindings",
+          "kind": "If",
+          "condition_or_value": "entry is not None",
+          "guards": [],
+          "body_lines": [
+            178
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 178,
+          "end_line": 181,
+          "scope": "resolve_product_bindings",
+          "kind": "If",
+          "condition_or_value": "check.observation_layer.value != entry['layer']",
+          "guards": [
+            "L177 TRUE: entry is not None"
+          ],
+          "body_lines": [
+            179
+          ],
+          "else_lines": [
+            180
+          ]
+        },
+        {
+          "line": 180,
+          "end_line": 181,
+          "scope": "resolve_product_bindings",
+          "kind": "If",
+          "condition_or_value": "_reader_shape(entry, check.strategy, _READER_STRATEGIES) is None",
+          "guards": [
+            "L177 TRUE: entry is not None",
+            "L178 FALSE: check.observation_layer.value != entry['layer']"
+          ],
+          "body_lines": [
+            181
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 182,
+          "end_line": 185,
+          "scope": "resolve_product_bindings",
+          "kind": "If",
+          "condition_or_value": "problem",
+          "guards": [],
+          "body_lines": [
+            183
+          ],
+          "else_lines": [
+            185
+          ]
+        },
+        {
+          "line": 186,
+          "end_line": 194,
           "scope": "resolve_product_bindings",
           "kind": "For",
           "condition_or_value": "(index, check) in enumerate(spec.precondition_verifications)",
           "guards": [],
           "body_lines": [
+            187,
             188,
-            189,
-            192
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 189,
-          "end_line": 191,
-          "scope": "resolve_product_bindings",
-          "kind": "If",
-          "condition_or_value": "entry is not None and check.read_kind not in {_PRECONDITION_KIND.get((shape, entry['layer'])) for shape in entry['strategies']}",
-          "guards": [],
-          "body_lines": [
             191
           ],
           "else_lines": []
         },
         {
-          "line": 189,
+          "line": 188,
           "end_line": 190,
+          "scope": "resolve_product_bindings",
+          "kind": "If",
+          "condition_or_value": "entry is not None and check.read_kind not in {_PRECONDITION_KIND.get((shape, entry['layer'])) for shape in entry['strategies']}",
+          "guards": [],
+          "body_lines": [
+            190
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 188,
+          "end_line": 189,
           "scope": "resolve_product_bindings",
           "kind": "BoolOp",
           "condition_or_value": "entry is not None and check.read_kind not in {_PRECONDITION_KIND.get((shape, entry['layer'])) for shape in entry['strategies']}",
@@ -45480,8 +45480,8 @@
           "else_lines": []
         },
         {
-          "line": 190,
-          "end_line": 190,
+          "line": 189,
+          "end_line": 189,
           "scope": "resolve_product_bindings",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45492,46 +45492,46 @@
           "guards": []
         },
         {
-          "line": 192,
-          "end_line": 195,
+          "line": 191,
+          "end_line": 194,
           "scope": "resolve_product_bindings",
           "kind": "If",
           "condition_or_value": "problem",
           "guards": [],
           "body_lines": [
-            193
+            192
           ],
           "else_lines": [
-            195
+            194
           ]
         },
         {
-          "line": 196,
-          "end_line": 198,
+          "line": 195,
+          "end_line": 197,
           "scope": "resolve_product_bindings",
           "kind": "If",
           "condition_or_value": "reasons",
           "guards": [],
           "body_lines": [
-            197
+            196
           ],
           "else_lines": []
         },
         {
-          "line": 197,
-          "end_line": 198,
+          "line": 196,
+          "end_line": 197,
           "scope": "resolve_product_bindings",
           "kind": "Return",
           "condition_or_value": "Agent3UiBindings(planning_status='AUTOMATION_SUPPORT_EXTENSION_REQUIRED', operations=[], verifications=[], preconditions=[], extension_reasons=reasons, technical_notes=[])",
           "guards": [
-            "L196 TRUE: reasons"
+            "L195 TRUE: reasons"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 199,
-          "end_line": 200,
+          "line": 198,
+          "end_line": 199,
           "scope": "resolve_product_bindings",
           "kind": "Return",
           "condition_or_value": "Agent3UiBindings(planning_status='READY', operations=operations, verifications=verifications, preconditions=preconditions, extension_reasons=[], technical_notes=[])",
@@ -45540,8 +45540,8 @@
           "else_lines": []
         },
         {
-          "line": 205,
-          "end_line": 205,
+          "line": 204,
+          "end_line": 204,
           "scope": "product_read_only_operation",
           "kind": "Return",
           "condition_or_value": "problem is None and bool(entry.get('read_only'))",
@@ -45550,8 +45550,8 @@
           "else_lines": []
         },
         {
-          "line": 205,
-          "end_line": 205,
+          "line": 204,
+          "end_line": 204,
           "scope": "product_read_only_operation",
           "kind": "BoolOp",
           "condition_or_value": "problem is None and bool(entry.get('read_only'))",
@@ -45560,8 +45560,8 @@
           "else_lines": []
         },
         {
-          "line": 211,
-          "end_line": 211,
+          "line": 210,
+          "end_line": 210,
           "scope": "product_spec_errors",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45574,20 +45574,20 @@
           "guards": []
         },
         {
-          "line": 212,
-          "end_line": 213,
+          "line": 211,
+          "end_line": 212,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "tc.restore_required and (len(restores) != 1 or restores[0].target != _RESTORE_TARGET)",
           "guards": [],
           "body_lines": [
-            213
+            212
           ],
           "else_lines": []
         },
         {
-          "line": 212,
-          "end_line": 212,
+          "line": 211,
+          "end_line": 211,
           "scope": "product_spec_errors",
           "kind": "BoolOp",
           "condition_or_value": "tc.restore_required and (len(restores) != 1 or restores[0].target != _RESTORE_TARGET)",
@@ -45596,8 +45596,8 @@
           "else_lines": []
         },
         {
-          "line": 212,
-          "end_line": 212,
+          "line": 211,
+          "end_line": 211,
           "scope": "product_spec_errors",
           "kind": "BoolOp",
           "condition_or_value": "len(restores) != 1 or restores[0].target != _RESTORE_TARGET",
@@ -45606,20 +45606,20 @@
           "else_lines": []
         },
         {
-          "line": 214,
-          "end_line": 215,
+          "line": 213,
+          "end_line": 214,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "any((op.target == _RESTORE_TARGET and op.phase != AutomationPhase.RESTORE for op in tc.execution_spec.operations))",
           "guards": [],
           "body_lines": [
-            215
+            214
           ],
           "else_lines": []
         },
         {
-          "line": 214,
-          "end_line": 214,
+          "line": 213,
+          "end_line": 213,
           "scope": "product_spec_errors",
           "kind": "BoolOp",
           "condition_or_value": "op.target == _RESTORE_TARGET and op.phase != AutomationPhase.RESTORE",
@@ -45628,8 +45628,8 @@
           "else_lines": []
         },
         {
-          "line": 214,
-          "end_line": 214,
+          "line": 213,
+          "end_line": 213,
           "scope": "product_spec_errors",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45640,33 +45640,33 @@
           "guards": []
         },
         {
-          "line": 217,
-          "end_line": 220,
+          "line": 216,
+          "end_line": 219,
           "scope": "product_spec_errors",
           "kind": "For",
           "condition_or_value": "op in operations",
           "guards": [],
           "body_lines": [
-            218,
-            219
+            217,
+            218
           ],
           "else_lines": []
         },
         {
-          "line": 219,
-          "end_line": 220,
+          "line": 218,
+          "end_line": 219,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "entry is not None and entry.get('value_pattern') and (problem := _value_error(entry, op.value))",
           "guards": [],
           "body_lines": [
-            220
+            219
           ],
           "else_lines": []
         },
         {
-          "line": 219,
-          "end_line": 219,
+          "line": 218,
+          "end_line": 218,
           "scope": "product_spec_errors",
           "kind": "BoolOp",
           "condition_or_value": "entry is not None and entry.get('value_pattern') and (problem := _value_error(entry, op.value))",
@@ -45675,34 +45675,34 @@
           "else_lines": []
         },
         {
-          "line": 221,
-          "end_line": 227,
+          "line": 220,
+          "end_line": 226,
           "scope": "product_spec_errors",
           "kind": "For",
           "condition_or_value": "(op, following) in zip(operations, [*operations[1:], None])",
           "guards": [],
           "body_lines": [
-            222,
-            224,
-            226
+            221,
+            223,
+            225
           ],
           "else_lines": []
         },
         {
-          "line": 222,
-          "end_line": 223,
+          "line": 221,
+          "end_line": 222,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "not (_resolve('actions', op.target)[0] or {}).get('no_wait')",
           "guards": [],
           "body_lines": [
-            223
+            222
           ],
           "else_lines": []
         },
         {
-          "line": 222,
-          "end_line": 222,
+          "line": 221,
+          "end_line": 221,
           "scope": "product_spec_errors",
           "kind": "BoolOp",
           "condition_or_value": "_resolve('actions', op.target)[0] or {}",
@@ -45711,32 +45711,32 @@
           "else_lines": []
         },
         {
-          "line": 223,
-          "end_line": 223,
+          "line": 222,
+          "end_line": 222,
           "scope": "product_spec_errors",
           "kind": "Continue",
           "condition_or_value": null,
           "guards": [
-            "L222 TRUE: not (_resolve('actions', op.target)[0] or {}).get('no_wait')"
+            "L221 TRUE: not (_resolve('actions', op.target)[0] or {}).get('no_wait')"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 224,
-          "end_line": 225,
+          "line": 223,
+          "end_line": 224,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "op.phase != AutomationPhase.TEST or following is None or following.phase != AutomationPhase.TEST",
           "guards": [],
           "body_lines": [
-            225
+            224
           ],
           "else_lines": []
         },
         {
-          "line": 224,
-          "end_line": 224,
+          "line": 223,
+          "end_line": 223,
           "scope": "product_spec_errors",
           "kind": "BoolOp",
           "condition_or_value": "op.phase != AutomationPhase.TEST or following is None or following.phase != AutomationPhase.TEST",
@@ -45745,20 +45745,20 @@
           "else_lines": []
         },
         {
-          "line": 226,
-          "end_line": 227,
+          "line": 225,
+          "end_line": 226,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "any((check.after_action_id == op.action_id for check in tc.execution_spec.verifications))",
           "guards": [],
           "body_lines": [
-            227
+            226
           ],
           "else_lines": []
         },
         {
-          "line": 226,
-          "end_line": 226,
+          "line": 225,
+          "end_line": 225,
           "scope": "product_spec_errors",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45769,33 +45769,33 @@
           "guards": []
         },
         {
-          "line": 228,
-          "end_line": 231,
+          "line": 227,
+          "end_line": 230,
           "scope": "product_spec_errors",
           "kind": "For",
           "condition_or_value": "check in tc.execution_spec.precondition_verifications",
           "guards": [],
           "body_lines": [
-            229,
-            230
+            228,
+            229
           ],
           "else_lines": []
         },
         {
-          "line": 230,
-          "end_line": 231,
+          "line": 229,
+          "end_line": 230,
           "scope": "product_spec_errors",
           "kind": "If",
           "condition_or_value": "name.endswith('.unchanged_except')",
           "guards": [],
           "body_lines": [
-            231
+            230
           ],
           "else_lines": []
         },
         {
-          "line": 232,
-          "end_line": 232,
+          "line": 231,
+          "end_line": 231,
           "scope": "product_spec_errors",
           "kind": "Return",
           "condition_or_value": "errors",
@@ -45804,23 +45804,33 @@
           "else_lines": []
         },
         {
-          "line": 238,
-          "end_line": 239,
+          "line": 237,
+          "end_line": 238,
           "scope": "evaluate_product_eligibility",
           "kind": "If",
           "condition_or_value": "not tc.automation_candidate",
           "guards": [],
           "body_lines": [
-            239
+            238
           ],
           "else_lines": []
         },
         {
-          "line": 240,
-          "end_line": 245,
+          "line": 239,
+          "end_line": 244,
           "scope": "evaluate_product_eligibility",
           "kind": "Return",
           "condition_or_value": "Agent3EligibilityResult(tc_id=tc.tc_id, status=Agent3EligibilityStatus.NOT_AUTOMATABLE if reasons else Agent3EligibilityStatus.ELIGIBLE, candidate_status=AutomationCandidateStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED if reasons else None, required_capabilities=['PRODUCT_MAP_1'], missing_capabilities=reasons, required_selectors=sorted({b.selector for b in bindings.operations}), required_harness_keys=['devices'], model_call_allowed=not reasons, extension_reasons=reasons)",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 240,
+          "end_line": 240,
+          "scope": "evaluate_product_eligibility",
+          "kind": "IfExp",
+          "condition_or_value": "reasons",
           "guards": [],
           "body_lines": [],
           "else_lines": []
@@ -45836,18 +45846,8 @@
           "else_lines": []
         },
         {
-          "line": 242,
-          "end_line": 242,
-          "scope": "evaluate_product_eligibility",
-          "kind": "IfExp",
-          "condition_or_value": "reasons",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 244,
-          "end_line": 244,
+          "line": 243,
+          "end_line": 243,
           "scope": "evaluate_product_eligibility",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45856,6 +45856,16 @@
             "filters": []
           },
           "guards": []
+        },
+        {
+          "line": 252,
+          "end_line": 252,
+          "scope": "evaluate_product_checkpoint3.add",
+          "kind": "IfExp",
+          "condition_or_value": "problems",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
         },
         {
           "line": 253,
@@ -45868,42 +45878,32 @@
           "else_lines": []
         },
         {
-          "line": 254,
-          "end_line": 254,
-          "scope": "evaluate_product_checkpoint3.add",
-          "kind": "IfExp",
-          "condition_or_value": "problems",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 256,
-          "end_line": 260,
+          "line": 255,
+          "end_line": 259,
           "scope": "evaluate_product_checkpoint3",
           "kind": "If",
           "condition_or_value": "plan.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED",
           "guards": [],
           "body_lines": [
-            257
+            256
           ],
           "else_lines": []
         },
         {
-          "line": 257,
-          "end_line": 260,
+          "line": 256,
+          "end_line": 259,
           "scope": "evaluate_product_checkpoint3",
           "kind": "Return",
           "condition_or_value": "Checkpoint3Result(status=CheckStatus.REVIEW, candidate_status=AutomationCandidateStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED, checks=[CheckResult(rule_id='CP3-000', status=CheckStatus.REVIEW, message='기능 연결표 또는 실제 화면에 없는 항목이 있어 지원 범위 확장이 필요합니다: ' + ' / '.join(plan.extension_reasons))])",
           "guards": [
-            "L256 TRUE: plan.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED"
+            "L255 TRUE: plan.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 261,
-          "end_line": 261,
+          "line": 260,
+          "end_line": 260,
           "scope": "evaluate_product_checkpoint3",
           "kind": "IfExp",
           "condition_or_value": "plan.tc_id == tc.tc_id",
@@ -45912,8 +45912,8 @@
           "else_lines": []
         },
         {
-          "line": 264,
-          "end_line": 264,
+          "line": 263,
+          "end_line": 263,
           "scope": "evaluate_product_checkpoint3",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45924,8 +45924,8 @@
           "guards": []
         },
         {
-          "line": 265,
-          "end_line": 265,
+          "line": 264,
+          "end_line": 264,
           "scope": "evaluate_product_checkpoint3",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45936,8 +45936,8 @@
           "guards": []
         },
         {
-          "line": 266,
-          "end_line": 266,
+          "line": 265,
+          "end_line": 265,
           "scope": "evaluate_product_checkpoint3",
           "kind": "IfExp",
           "condition_or_value": "sorted(expected) == sorted(mapped)",
@@ -45946,8 +45946,8 @@
           "else_lines": []
         },
         {
-          "line": 268,
-          "end_line": 268,
+          "line": 267,
+          "end_line": 267,
           "scope": "evaluate_product_checkpoint3",
           "kind": "IfExp",
           "condition_or_value": "any((a.phase == AutomationPhase.TEST for a in plan.actions))",
@@ -45956,8 +45956,8 @@
           "else_lines": []
         },
         {
-          "line": 268,
-          "end_line": 268,
+          "line": 267,
+          "end_line": 267,
           "scope": "evaluate_product_checkpoint3",
           "kind": "comprehension",
           "condition_or_value": {
@@ -45968,8 +45968,8 @@
           "guards": []
         },
         {
-          "line": 270,
-          "end_line": 270,
+          "line": 269,
+          "end_line": 269,
           "scope": "evaluate_product_checkpoint3",
           "kind": "IfExp",
           "condition_or_value": "tc.restoration is not None",
@@ -45978,21 +45978,21 @@
           "else_lines": []
         },
         {
-          "line": 271,
-          "end_line": 272,
-          "scope": "evaluate_product_checkpoint3",
-          "kind": "If",
-          "condition_or_value": "tc.state_effect is None or tc.restore_required != (tc.state_effect != TcStateEffect.READ_ONLY)",
-          "guards": [],
-          "body_lines": [
-            272
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 271,
+          "line": 270,
           "end_line": 271,
           "scope": "evaluate_product_checkpoint3",
+          "kind": "If",
+          "condition_or_value": "tc.state_effect is None or tc.restore_required != (tc.state_effect != TcStateEffect.READ_ONLY)",
+          "guards": [],
+          "body_lines": [
+            271
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 270,
+          "end_line": 270,
+          "scope": "evaluate_product_checkpoint3",
           "kind": "BoolOp",
           "condition_or_value": "tc.state_effect is None or tc.restore_required != (tc.state_effect != TcStateEffect.READ_ONLY)",
           "guards": [],
@@ -46000,20 +46000,20 @@
           "else_lines": []
         },
         {
-          "line": 273,
-          "end_line": 275,
+          "line": 272,
+          "end_line": 274,
           "scope": "evaluate_product_checkpoint3",
           "kind": "If",
           "condition_or_value": "tc.state_effect == TcStateEffect.BLOCKED_CHANGE and (not any((a.observation_layer == ObservationLayer.INTERNAL_STATE for a in plan.assertions)))",
           "guards": [],
           "body_lines": [
-            275
+            274
           ],
           "else_lines": []
         },
         {
-          "line": 273,
-          "end_line": 274,
+          "line": 272,
+          "end_line": 273,
           "scope": "evaluate_product_checkpoint3",
           "kind": "BoolOp",
           "condition_or_value": "tc.state_effect == TcStateEffect.BLOCKED_CHANGE and (not any((a.observation_layer == ObservationLayer.INTERNAL_STATE for a in plan.assertions)))",
@@ -46022,8 +46022,8 @@
           "else_lines": []
         },
         {
-          "line": 274,
-          "end_line": 274,
+          "line": 273,
+          "end_line": 273,
           "scope": "evaluate_product_checkpoint3",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46034,8 +46034,8 @@
           "guards": []
         },
         {
-          "line": 277,
-          "end_line": 277,
+          "line": 276,
+          "end_line": 276,
           "scope": "evaluate_product_checkpoint3",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46046,11 +46046,21 @@
           "guards": []
         },
         {
-          "line": 278,
-          "end_line": 280,
+          "line": 277,
+          "end_line": 279,
           "scope": "evaluate_product_checkpoint3",
           "kind": "Return",
           "condition_or_value": "Checkpoint3Result(status=CheckStatus.FAIL if failed else CheckStatus.PASS, candidate_status=AutomationCandidateStatus.REVISION_REQUIRED if failed else AutomationCandidateStatus.READY_FOR_EXECUTION, checks=checks)",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 277,
+          "end_line": 277,
+          "scope": "evaluate_product_checkpoint3",
+          "kind": "IfExp",
+          "condition_or_value": "failed",
           "guards": [],
           "body_lines": [],
           "else_lines": []
@@ -46066,77 +46076,67 @@
           "else_lines": []
         },
         {
-          "line": 279,
-          "end_line": 279,
-          "scope": "evaluate_product_checkpoint3",
-          "kind": "IfExp",
-          "condition_or_value": "failed",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 289,
-          "end_line": 290,
+          "line": 288,
+          "end_line": 289,
           "scope": "inspect_product_ui",
           "kind": "If",
           "condition_or_value": "not target.is_file() or target.suffix.casefold() != '.html'",
           "guards": [],
           "body_lines": [
-            290
+            289
           ],
+          "else_lines": []
+        },
+        {
+          "line": 288,
+          "end_line": 288,
+          "scope": "inspect_product_ui",
+          "kind": "BoolOp",
+          "condition_or_value": "not target.is_file() or target.suffix.casefold() != '.html'",
+          "guards": [],
+          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 289,
           "end_line": 289,
           "scope": "inspect_product_ui",
-          "kind": "BoolOp",
-          "condition_or_value": "not target.is_file() or target.suffix.casefold() != '.html'",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 290,
-          "end_line": 290,
-          "scope": "inspect_product_ui",
           "kind": "Raise",
           "condition_or_value": "Agent3Error('--target-html must point to an existing local HTML file.')",
           "guards": [
-            "L289 TRUE: not target.is_file() or target.suffix.casefold() != '.html'"
+            "L288 TRUE: not target.is_file() or target.suffix.casefold() != '.html'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 293,
-          "end_line": 296,
+          "line": 292,
+          "end_line": 295,
           "scope": "inspect_product_ui",
           "kind": "For",
           "condition_or_value": "op in tc.execution_spec.operations",
           "guards": [],
           "body_lines": [
-            294,
-            295
+            293,
+            294
           ],
           "else_lines": []
         },
         {
-          "line": 295,
-          "end_line": 296,
+          "line": 294,
+          "end_line": 295,
           "scope": "inspect_product_ui",
           "kind": "If",
           "condition_or_value": "problem is None and (not entry.get('dynamic'))",
           "guards": [],
           "body_lines": [
-            296
+            295
           ],
           "else_lines": []
         },
         {
-          "line": 295,
-          "end_line": 295,
+          "line": 294,
+          "end_line": 294,
           "scope": "inspect_product_ui",
           "kind": "BoolOp",
           "condition_or_value": "problem is None and (not entry.get('dynamic'))",
@@ -46145,8 +46145,8 @@
           "else_lines": []
         },
         {
-          "line": 298,
-          "end_line": 325,
+          "line": 297,
+          "end_line": 324,
           "scope": "inspect_product_ui",
           "kind": "With",
           "condition_or_value": [
@@ -46154,54 +46154,54 @@
           ],
           "guards": [],
           "body_lines": [
-            299,
-            300
+            298,
+            299
           ],
           "else_lines": []
         },
         {
-          "line": 300,
-          "end_line": 325,
+          "line": 299,
+          "end_line": 324,
           "scope": "inspect_product_ui",
           "kind": "Try",
           "condition_or_value": null,
           "guards": [],
           "body_lines": [
+            300,
             301,
             302,
-            303,
-            307,
-            323
+            306,
+            322
           ],
           "else_lines": []
         },
         {
-          "line": 303,
-          "end_line": 306,
+          "line": 302,
+          "end_line": 305,
           "scope": "inspect_product_ui",
           "kind": "Try",
           "condition_or_value": null,
           "guards": [],
           "body_lines": [
-            304
+            303
           ],
           "else_lines": []
         },
         {
-          "line": 305,
-          "end_line": 306,
+          "line": 304,
+          "end_line": 305,
           "scope": "inspect_product_ui",
           "kind": "ExceptHandler",
           "condition_or_value": "PlaywrightTimeoutError",
           "guards": [],
           "body_lines": [
-            306
+            305
           ],
           "else_lines": []
         },
         {
-          "line": 306,
-          "end_line": 306,
+          "line": 305,
+          "end_line": 305,
           "scope": "inspect_product_ui",
           "kind": "Raise",
           "condition_or_value": "AutomationInterfaceUnavailable('이 화면에는 새 기능 연결표가 쓰는 내부 읽기 창구(window.__v2)가 없습니다.')",
@@ -46210,26 +46210,26 @@
           "else_lines": []
         },
         {
-          "line": 307,
-          "end_line": 322,
+          "line": 306,
+          "end_line": 321,
           "scope": "inspect_product_ui",
           "kind": "For",
           "condition_or_value": "(selector, entry) in sorted(wanted.items(), key=lambda item: item[1]['window'] or '')",
           "guards": [],
           "body_lines": [
+            307,
             308,
             309,
-            310,
-            313,
-            318,
-            320
+            312,
+            317,
+            319
           ],
           "else_lines": []
         },
         {
-          "line": 307,
-          "end_line": 307,
-          "scope": "inspect_product_ui.<lambda:307>",
+          "line": 306,
+          "end_line": 306,
+          "scope": "inspect_product_ui.<lambda:306>",
           "kind": "BoolOp",
           "condition_or_value": "item[1]['window'] or ''",
           "guards": [],
@@ -46237,61 +46237,61 @@
           "else_lines": []
         },
         {
-          "line": 310,
-          "end_line": 312,
+          "line": 309,
+          "end_line": 311,
           "scope": "inspect_product_ui",
           "kind": "If",
           "condition_or_value": "count != 1",
           "guards": [],
           "body_lines": [
-            311,
-            312
+            310,
+            311
           ],
           "else_lines": []
         },
         {
-          "line": 312,
-          "end_line": 312,
+          "line": 311,
+          "end_line": 311,
           "scope": "inspect_product_ui",
           "kind": "Continue",
           "condition_or_value": null,
           "guards": [
-            "L310 TRUE: count != 1"
+            "L309 TRUE: count != 1"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 313,
-          "end_line": 317,
+          "line": 312,
+          "end_line": 316,
           "scope": "inspect_product_ui",
           "kind": "If",
           "condition_or_value": "entry['window'] != shown",
           "guards": [],
           "body_lines": [
-            314,
-            316,
-            317
+            313,
+            315,
+            316
           ],
           "else_lines": []
         },
         {
-          "line": 314,
-          "end_line": 315,
+          "line": 313,
+          "end_line": 314,
           "scope": "inspect_product_ui",
           "kind": "If",
           "condition_or_value": "shown",
           "guards": [
-            "L313 TRUE: entry['window'] != shown"
+            "L312 TRUE: entry['window'] != shown"
           ],
           "body_lines": [
-            315
+            314
           ],
           "else_lines": []
         },
         {
-          "line": 321,
-          "end_line": 321,
+          "line": 320,
+          "end_line": 320,
           "scope": "inspect_product_ui",
           "kind": "BoolOp",
           "condition_or_value": "locator.inner_text() or ''",
@@ -46300,32 +46300,32 @@
           "else_lines": []
         },
         {
-          "line": 326,
-          "end_line": 327,
+          "line": 325,
+          "end_line": 326,
           "scope": "inspect_product_ui",
           "kind": "If",
           "condition_or_value": "missing",
           "guards": [],
           "body_lines": [
-            327
+            326
           ],
           "else_lines": []
         },
         {
-          "line": 327,
-          "end_line": 327,
+          "line": 326,
+          "end_line": 326,
           "scope": "inspect_product_ui",
           "kind": "Raise",
           "condition_or_value": "AutomationInterfaceUnavailable('실제 화면에서 하나로 정해지지 않는 위치: ' + ', '.join(missing))",
           "guards": [
-            "L326 TRUE: missing"
+            "L325 TRUE: missing"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 328,
-          "end_line": 329,
+          "line": 327,
+          "end_line": 328,
           "scope": "inspect_product_ui",
           "kind": "Return",
           "condition_or_value": "UiObservation(target_file=target.name, target_sha256=_sha256_file(target), page_title=title, elements=elements, harness_keys=['devices'], observed_at=datetime.now(timezone.utc).isoformat())",
@@ -46334,8 +46334,8 @@
           "else_lines": []
         },
         {
-          "line": 337,
-          "end_line": 337,
+          "line": 336,
+          "end_line": 336,
           "scope": "product_interface_facts.described",
           "kind": "Return",
           "condition_or_value": "{'target': target, 'meaning': entry['meaning'] if entry else None, 'supported': problem is None}",
@@ -46344,8 +46344,8 @@
           "else_lines": []
         },
         {
-          "line": 337,
-          "end_line": 337,
+          "line": 336,
+          "end_line": 336,
           "scope": "product_interface_facts.described",
           "kind": "IfExp",
           "condition_or_value": "entry",
@@ -46354,18 +46354,18 @@
           "else_lines": []
         },
         {
-          "line": 339,
-          "end_line": 359,
+          "line": 338,
+          "end_line": 358,
           "scope": "product_interface_facts",
           "kind": "Return",
-          "condition_or_value": "{'contract': PRODUCT_MAP_CONTRACT, 'trial_success_proved': False, 'applies_instead_of': '이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.', 'operations': [{'action_id': op.action_id, 'phase': op.phase.value, 'value': op.value, **described('actions', op.target)} for op in spec.operations], 'verifications': [{'result_id': v.result_id, 'observation_layer': v.observation_layer.value, 'after_action_id': v.after_action_id, **described('readers', v.target)} for v in spec.verifications], 'precondition_verifications': [{'index': i, 'source_text': c.source_text, 'expected_value': c.expected_value, **described('readers', c.observation_target)} for i, c in enumerate(spec.precondition_verifications)], 'no_wait': '.no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 화면이 그 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 이미 끝났으면 제품 판정 없이 새 브라우저로 처음부터 다시 합니다(모두 3번까지, 그래도 늦으면 실행 오류). 불일치나 준비 실패는 다시 하지 않습니다.', 'windows': '필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.', 'timing': f'조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.', 'notification': '연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.', 'unchanged_reference': \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", 'restoration': {'planned': tc.restore_required, 'capture_timing': 'BEFORE_SETUP', 'comparison_timing': 'AFTER_RESTORE', 'behavior': '준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.'}}",
+          "condition_or_value": "{'contract': PRODUCT_MAP_CONTRACT, 'trial_success_proved': False, 'applies_instead_of': '이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.', 'operations': [{'action_id': op.action_id, 'phase': op.phase.value, 'value': op.value, **described('actions', op.target)} for op in spec.operations], 'verifications': [{'result_id': v.result_id, 'observation_layer': v.observation_layer.value, 'after_action_id': v.after_action_id, **described('readers', v.target)} for v in spec.verifications], 'precondition_verifications': [{'index': i, 'source_text': c.source_text, 'expected_value': c.expected_value, **described('readers', c.observation_target)} for i, c in enumerate(spec.precondition_verifications)], 'no_wait': '.no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.', 'windows': '필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.', 'timing': f'조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.', 'notification': '연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.', 'unchanged_reference': \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", 'restoration': {'planned': tc.restore_required, 'capture_timing': 'BEFORE_SETUP', 'comparison_timing': 'AFTER_RESTORE', 'behavior': '준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.'}}",
           "guards": [],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 342,
-          "end_line": 342,
+          "line": 341,
+          "end_line": 341,
           "scope": "product_interface_facts",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46376,8 +46376,8 @@
           "guards": []
         },
         {
-          "line": 344,
-          "end_line": 344,
+          "line": 343,
+          "end_line": 343,
           "scope": "product_interface_facts",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46388,8 +46388,8 @@
           "guards": []
         },
         {
-          "line": 346,
-          "end_line": 346,
+          "line": 345,
+          "end_line": 345,
           "scope": "product_interface_facts",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46400,8 +46400,8 @@
           "guards": []
         },
         {
-          "line": 618,
-          "end_line": 618,
+          "line": 620,
+          "end_line": 620,
           "scope": "_runtime_source",
           "kind": "Return",
           "condition_or_value": "'\\n'.join((f'{name} = {value!r}' for name, value in constants.items())) + '\\n' + _TYPED_VALUE_COMPARISON_HELPER + _RUNTIME",
@@ -46410,8 +46410,8 @@
           "else_lines": []
         },
         {
-          "line": 618,
-          "end_line": 618,
+          "line": 620,
+          "end_line": 620,
           "scope": "_runtime_source",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46422,32 +46422,32 @@
           "guards": []
         },
         {
-          "line": 623,
-          "end_line": 624,
+          "line": 625,
+          "end_line": 626,
           "scope": "_reader_literal",
           "kind": "If",
           "condition_or_value": "problem",
           "guards": [],
           "body_lines": [
-            624
+            626
           ],
           "else_lines": []
         },
         {
-          "line": 624,
-          "end_line": 624,
+          "line": 626,
+          "end_line": 626,
           "scope": "_reader_literal",
           "kind": "Raise",
           "condition_or_value": "ValueError(problem)",
           "guards": [
-            "L623 TRUE: problem"
+            "L625 TRUE: problem"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 625,
-          "end_line": 626,
+          "line": 627,
+          "end_line": 628,
           "scope": "_reader_literal",
           "kind": "Return",
           "condition_or_value": "{'kind': 'NOTIFICATION' if entry['layer'] == 'NOTIFICATION' else 'READ', 'js': entry['js'], 'param': param, 'window': entry['window'], 'compare': compare, 'only_class': entry.get('only_class')}",
@@ -46456,8 +46456,8 @@
           "else_lines": []
         },
         {
-          "line": 625,
-          "end_line": 625,
+          "line": 627,
+          "end_line": 627,
           "scope": "_reader_literal",
           "kind": "IfExp",
           "condition_or_value": "entry['layer'] == 'NOTIFICATION'",
@@ -46466,20 +46466,20 @@
           "else_lines": []
         },
         {
-          "line": 633,
-          "end_line": 634,
+          "line": 635,
+          "end_line": 636,
           "scope": "compile_product_candidate",
           "kind": "If",
           "condition_or_value": "problems or plan.planning_status != Agent3PlanningStatus.READY",
           "guards": [],
           "body_lines": [
-            634
+            636
           ],
           "else_lines": []
         },
         {
-          "line": 633,
-          "end_line": 633,
+          "line": 635,
+          "end_line": 635,
           "scope": "compile_product_candidate",
           "kind": "BoolOp",
           "condition_or_value": "problems or plan.planning_status != Agent3PlanningStatus.READY",
@@ -46488,32 +46488,32 @@
           "else_lines": []
         },
         {
-          "line": 634,
-          "end_line": 634,
+          "line": 636,
+          "end_line": 636,
           "scope": "compile_product_candidate",
           "kind": "Raise",
           "condition_or_value": "Agent3Error('TC 실행 정의 인계 오류: ' + ' / '.join(problems or ['실행할 수 없는 계획']))",
           "guards": [
-            "L633 TRUE: problems or plan.planning_status != Agent3PlanningStatus.READY"
+            "L635 TRUE: problems or plan.planning_status != Agent3PlanningStatus.READY"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 634,
-          "end_line": 634,
+          "line": 636,
+          "end_line": 636,
           "scope": "compile_product_candidate",
           "kind": "BoolOp",
           "condition_or_value": "problems or ['실행할 수 없는 계획']",
           "guards": [
-            "L633 TRUE: problems or plan.planning_status != Agent3PlanningStatus.READY"
+            "L635 TRUE: problems or plan.planning_status != Agent3PlanningStatus.READY"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 637,
-          "end_line": 637,
+          "line": 639,
+          "end_line": 639,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46524,21 +46524,21 @@
           "guards": []
         },
         {
-          "line": 638,
-          "end_line": 645,
+          "line": 640,
+          "end_line": 647,
           "scope": "compile_product_candidate",
           "kind": "For",
           "condition_or_value": "check in spec.verifications",
           "guards": [],
           "body_lines": [
-            639,
-            643
+            641,
+            645
           ],
           "else_lines": []
         },
         {
-          "line": 646,
-          "end_line": 646,
+          "line": 648,
+          "end_line": 648,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46551,8 +46551,8 @@
           "guards": []
         },
         {
-          "line": 648,
-          "end_line": 648,
+          "line": 650,
+          "end_line": 650,
           "scope": "compile_product_candidate",
           "kind": "IfExp",
           "condition_or_value": "c.read_kind == PreconditionReadKind.UI_TEXT",
@@ -46561,8 +46561,8 @@
           "else_lines": []
         },
         {
-          "line": 649,
-          "end_line": 649,
+          "line": 651,
+          "end_line": 651,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46573,8 +46573,8 @@
           "guards": []
         },
         {
-          "line": 654,
-          "end_line": 654,
+          "line": 655,
+          "end_line": 655,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46585,104 +46585,104 @@
           "guards": []
         },
         {
-          "line": 655,
-          "end_line": 655,
+          "line": 673,
+          "end_line": 673,
           "scope": "compile_product_candidate",
           "kind": "IfExp",
-          "condition_or_value": "retried",
+          "condition_or_value": "held",
           "guards": [],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 681,
-          "end_line": 682,
+          "line": 682,
+          "end_line": 683,
           "scope": "compile_product_candidate.start_test",
           "kind": "For",
           "condition_or_value": "(check, source) in zip(preconditions, spec.precondition_verifications)",
           "guards": [],
           "body_lines": [
-            682
+            683
           ],
           "else_lines": []
         },
         {
-          "line": 683,
-          "end_line": 684,
+          "line": 684,
+          "end_line": 685,
           "scope": "compile_product_candidate.start_test",
           "kind": "If",
           "condition_or_value": "preconditions",
           "guards": [],
           "body_lines": [
-            684
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 687,
-          "end_line": 712,
-          "scope": "compile_product_candidate",
-          "kind": "For",
-          "condition_or_value": "op in spec.operations",
-          "guards": [],
-          "body_lines": [
-            688,
-            690,
-            693,
-            694,
-            696,
-            697,
-            699,
-            700,
-            701,
-            704,
-            706,
-            707,
-            709,
-            710
+            685
           ],
           "else_lines": []
         },
         {
           "line": 688,
-          "end_line": 689,
+          "end_line": 713,
           "scope": "compile_product_candidate",
-          "kind": "If",
-          "condition_or_value": "op.phase == AutomationPhase.RESTORE",
+          "kind": "For",
+          "condition_or_value": "op in spec.operations",
           "guards": [],
           "body_lines": [
-            689
+            689,
+            691,
+            694,
+            695,
+            697,
+            698,
+            700,
+            701,
+            702,
+            705,
+            707,
+            708,
+            710,
+            711
           ],
           "else_lines": []
         },
         {
           "line": 689,
-          "end_line": 689,
-          "scope": "compile_product_candidate",
-          "kind": "Continue",
-          "condition_or_value": null,
-          "guards": [
-            "L688 TRUE: op.phase == AutomationPhase.RESTORE"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 690,
-          "end_line": 692,
+          "end_line": 690,
           "scope": "compile_product_candidate",
           "kind": "If",
-          "condition_or_value": "op.phase == AutomationPhase.TEST and (not testing)",
+          "condition_or_value": "op.phase == AutomationPhase.RESTORE",
           "guards": [],
           "body_lines": [
-            691,
-            692
+            690
           ],
           "else_lines": []
         },
         {
           "line": 690,
           "end_line": 690,
+          "scope": "compile_product_candidate",
+          "kind": "Continue",
+          "condition_or_value": null,
+          "guards": [
+            "L689 TRUE: op.phase == AutomationPhase.RESTORE"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 691,
+          "end_line": 693,
+          "scope": "compile_product_candidate",
+          "kind": "If",
+          "condition_or_value": "op.phase == AutomationPhase.TEST and (not testing)",
+          "guards": [],
+          "body_lines": [
+            692,
+            693
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 691,
+          "end_line": 691,
           "scope": "compile_product_candidate",
           "kind": "BoolOp",
           "condition_or_value": "op.phase == AutomationPhase.TEST and (not testing)",
@@ -46691,8 +46691,8 @@
           "else_lines": []
         },
         {
-          "line": 695,
-          "end_line": 695,
+          "line": 696,
+          "end_line": 696,
           "scope": "compile_product_candidate",
           "kind": "IfExp",
           "condition_or_value": "entry.get('state')",
@@ -46701,8 +46701,8 @@
           "else_lines": []
         },
         {
-          "line": 696,
-          "end_line": 696,
+          "line": 697,
+          "end_line": 697,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46715,20 +46715,20 @@
           "guards": []
         },
         {
-          "line": 697,
-          "end_line": 698,
+          "line": 698,
+          "end_line": 699,
           "scope": "compile_product_candidate",
           "kind": "If",
           "condition_or_value": "op.phase == AutomationPhase.PRECONDITION and entry['type'] == 'SET_TEMPERATURE'",
           "guards": [],
           "body_lines": [
-            698
+            699
           ],
           "else_lines": []
         },
         {
-          "line": 697,
-          "end_line": 697,
+          "line": 698,
+          "end_line": 698,
           "scope": "compile_product_candidate",
           "kind": "BoolOp",
           "condition_or_value": "op.phase == AutomationPhase.PRECONDITION and entry['type'] == 'SET_TEMPERATURE'",
@@ -46737,58 +46737,58 @@
           "else_lines": []
         },
         {
-          "line": 701,
-          "end_line": 703,
+          "line": 702,
+          "end_line": 704,
           "scope": "compile_product_candidate",
           "kind": "If",
           "condition_or_value": "checks",
           "guards": [],
           "body_lines": [
-            702,
-            703
+            703,
+            704
           ],
           "else_lines": []
         },
         {
-          "line": 704,
-          "end_line": 705,
+          "line": 705,
+          "end_line": 706,
           "scope": "compile_product_candidate",
           "kind": "If",
           "condition_or_value": "during",
           "guards": [],
           "body_lines": [
-            705
+            706
           ],
           "else_lines": []
         },
         {
-          "line": 707,
-          "end_line": 708,
+          "line": 708,
+          "end_line": 709,
           "scope": "compile_product_candidate",
           "kind": "If",
           "condition_or_value": "during",
           "guards": [],
           "body_lines": [
-            708
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 710,
-          "end_line": 712,
-          "scope": "compile_product_candidate",
-          "kind": "If",
-          "condition_or_value": "checks",
-          "guards": [],
-          "body_lines": [
-            711,
-            712
+            709
           ],
           "else_lines": []
         },
         {
           "line": 711,
-          "end_line": 711,
+          "end_line": 713,
+          "scope": "compile_product_candidate",
+          "kind": "If",
+          "condition_or_value": "checks",
+          "guards": [],
+          "body_lines": [
+            712,
+            713
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 712,
+          "end_line": 712,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46797,28 +46797,28 @@
             "filters": []
           },
           "guards": [
-            "L710 TRUE: checks"
+            "L711 TRUE: checks"
           ]
         },
         {
-          "line": 729,
-          "end_line": 744,
+          "line": 728,
+          "end_line": 743,
           "scope": "compile_product_candidate",
           "kind": "If",
           "condition_or_value": "tc.restore_required",
           "guards": [],
           "body_lines": [
+            729,
             730,
-            731,
-            732
+            731
           ],
           "else_lines": [
-            744
+            743
           ]
         },
         {
-          "line": 730,
-          "end_line": 730,
+          "line": 729,
+          "end_line": 729,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46829,12 +46829,12 @@
             ]
           },
           "guards": [
-            "L729 TRUE: tc.restore_required"
+            "L728 TRUE: tc.restore_required"
           ]
         },
         {
-          "line": 731,
-          "end_line": 731,
+          "line": 730,
+          "end_line": 730,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46843,12 +46843,12 @@
             "filters": []
           },
           "guards": [
-            "L729 TRUE: tc.restore_required"
+            "L728 TRUE: tc.restore_required"
           ]
         },
         {
-          "line": 731,
-          "end_line": 731,
+          "line": 730,
+          "end_line": 730,
           "scope": "compile_product_candidate",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46857,24 +46857,12 @@
             "filters": []
           },
           "guards": [
-            "L729 TRUE: tc.restore_required"
+            "L728 TRUE: tc.restore_required"
           ]
         },
         {
-          "line": 755,
-          "end_line": 764,
-          "scope": "compile_product_candidate",
-          "kind": "If",
-          "condition_or_value": "retried",
-          "guards": [],
-          "body_lines": [
-            756
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 765,
-          "end_line": 765,
+          "line": 754,
+          "end_line": 754,
           "scope": "compile_product_candidate",
           "kind": "Return",
           "condition_or_value": "'\\n'.join(lines)",
@@ -46883,8 +46871,8 @@
           "else_lines": []
         },
         {
-          "line": 768,
-          "end_line": 768,
+          "line": 757,
+          "end_line": 757,
           "scope": "<module>",
           "kind": "comprehension",
           "condition_or_value": {
@@ -46899,50 +46887,50 @@
       ],
       "checkpoint_occurrences": [
         {
-          "line": 259,
-          "end_line": 260,
+          "line": 258,
+          "end_line": 259,
           "scope": "evaluate_product_checkpoint3",
           "rule_id": "CP3-000",
           "guards": [
-            "L256 TRUE: plan.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED"
+            "L255 TRUE: plan.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED"
           ],
           "call": "CheckResult(rule_id='CP3-000', status=CheckStatus.REVIEW, message='기능 연결표 또는 실제 화면에 없는 항목이 있어 지원 범위 확장이 필요합니다: ' + ' / '.join(plan.extension_reasons))"
         },
         {
-          "line": 261,
-          "end_line": 261,
+          "line": 260,
+          "end_line": 260,
           "scope": "evaluate_product_checkpoint3",
           "rule_id": "CP3-001",
           "guards": [],
           "call": "add('CP3-001', [] if plan.tc_id == tc.tc_id else ['승인된 TC와 계획의 ID가 다릅니다.'], '승인된 TC ID를 유지합니다.')"
         },
         {
-          "line": 263,
-          "end_line": 263,
+          "line": 262,
+          "end_line": 262,
           "scope": "evaluate_product_checkpoint3",
           "rule_id": "CP3-002",
           "guards": [],
           "call": "add('CP3-002', list(bindings.extension_reasons), '모든 조작·관찰 이름이 기능 연결표와 실제 화면에 있습니다.')"
         },
         {
-          "line": 266,
-          "end_line": 267,
+          "line": 265,
+          "end_line": 266,
           "scope": "evaluate_product_checkpoint3",
           "rule_id": "CP3-003",
           "guards": [],
           "call": "add('CP3-003', [] if sorted(expected) == sorted(mapped) else ['기대결과와 확인이 하나씩 연결되지 않았습니다.'], '기대결과마다 확인이 하나씩 있습니다.')"
         },
         {
-          "line": 268,
-          "end_line": 269,
+          "line": 267,
+          "end_line": 268,
           "scope": "evaluate_product_checkpoint3",
           "rule_id": "CP3-006A",
           "guards": [],
           "call": "add('CP3-006A', [] if any((a.phase == AutomationPhase.TEST for a in plan.actions)) else ['시험 조작이 없습니다.'], '준비·시험·복원 조작이 승인된 순서대로 있습니다.')"
         },
         {
-          "line": 276,
-          "end_line": 276,
+          "line": 275,
+          "end_line": 275,
           "scope": "evaluate_product_checkpoint3",
           "rule_id": "CP3-006C",
           "guards": [],
@@ -46993,148 +46981,141 @@
           "declaration": "_HOLD_SECONDS = 1.7"
         },
         {
-          "line": 33,
-          "end_line": 33,
-          "scope": "<module>",
-          "kind": "Assign",
-          "declaration": "_STATE_ATTEMPTS = 3"
-        },
-        {
-          "line": 35,
-          "end_line": 41,
+          "line": 34,
+          "end_line": 40,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "_READER_STRATEGIES = {('VALUE', 'INTERNAL_STATE'): {AssertionStrategy.INTERNAL_VALUE_EQUALS}, ('VALUE', 'UI'): {AssertionStrategy.UI_VALUE_EQUALS}, ('TEXT', 'UI'): {AssertionStrategy.UI_TEXT_CONTAINS}, ('TEXT', 'NOTIFICATION'): {AssertionStrategy.UI_TEXT_CONTAINS}, ('TOAST_VISIBLE', 'NOTIFICATION'): {AssertionStrategy.TOAST_VISIBLE}}"
         },
         {
-          "line": 42,
-          "end_line": 46,
+          "line": 41,
+          "end_line": 45,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "_PRECONDITION_KIND = {('VALUE', 'INTERNAL_STATE'): PreconditionReadKind.INTERNAL_VALUE, ('VALUE', 'UI'): PreconditionReadKind.UI_VALUE, ('TEXT', 'UI'): PreconditionReadKind.UI_TEXT}"
         },
         {
-          "line": 59,
-          "end_line": 61,
+          "line": 58,
+          "end_line": 60,
           "scope": "product_map",
           "kind": "Assign",
           "declaration": "actions[name] = {'type': kind, 'selector': selector, 'window': None, 'meaning': '제어 패널 조작. 고른 장비 모두에 해당합니다.' + (' value에 모드 값을 씁니다.' if kind == 'SET_MODE' else '')}"
         },
         {
-          "line": 83,
-          "end_line": 83,
+          "line": 82,
+          "end_line": 82,
           "scope": "product_map_options.row",
           "kind": "Assign",
           "declaration": "result = {'사용법': name + (f\":<{entry['param']}>\" if entry.get('param') else ''), '뜻': entry['meaning'], **kinds}"
         },
         {
-          "line": 99,
-          "end_line": 110,
+          "line": 98,
+          "end_line": 109,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "See source span (long text/template)."
         },
         {
-          "line": 163,
-          "end_line": 163,
+          "line": 162,
+          "end_line": 162,
           "scope": "resolve_product_bindings",
           "kind": "Assign",
           "declaration": "reasons, operations, verifications, preconditions = ([], [], [], [])"
         },
         {
-          "line": 210,
-          "end_line": 210,
+          "line": 209,
+          "end_line": 209,
           "scope": "product_spec_errors",
           "kind": "Assign",
           "declaration": "errors = []"
         },
         {
-          "line": 237,
-          "end_line": 237,
+          "line": 236,
+          "end_line": 236,
           "scope": "evaluate_product_eligibility",
           "kind": "Assign",
           "declaration": "reasons = [*product_spec_errors(tc), *bindings.extension_reasons]"
         },
         {
-          "line": 250,
-          "end_line": 250,
+          "line": 249,
+          "end_line": 249,
           "scope": "evaluate_product_checkpoint3",
           "kind": "Assign",
           "declaration": "checks = []"
         },
         {
-          "line": 270,
-          "end_line": 270,
+          "line": 269,
+          "end_line": 269,
           "scope": "evaluate_product_checkpoint3",
           "kind": "Assign",
           "declaration": "restore_errors = [*product_spec_errors(tc), *(_structured_restoration_errors(tc) if tc.restoration is not None else [])]"
         },
         {
-          "line": 292,
-          "end_line": 292,
+          "line": 291,
+          "end_line": 291,
           "scope": "inspect_product_ui",
           "kind": "Assign",
           "declaration": "data, wanted = (product_map(), {})"
         },
         {
-          "line": 297,
-          "end_line": 297,
+          "line": 296,
+          "end_line": 296,
           "scope": "inspect_product_ui",
           "kind": "Assign",
           "declaration": "elements, missing, shown = ([], [], None)"
         },
         {
-          "line": 364,
-          "end_line": 609,
+          "line": 363,
+          "end_line": 611,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "See source span (long text/template)."
         },
         {
-          "line": 615,
-          "end_line": 617,
+          "line": 617,
+          "end_line": 619,
           "scope": "_runtime_source",
           "kind": "Assign",
           "declaration": "constants = {'LIBRARY': ' '.join(data['library']), 'WINDOWS': data['windows'], 'READY': data['ready'], 'BUSY': data['busy'], 'NOTIFICATION': data['notification'], 'COMMAND': data['command'], 'REFERENCE': data['reference'], 'SNAPSHOT': data['snapshot'], 'MATCH_SECONDS': _MATCH_SECONDS, 'HOLD_SECONDS': _HOLD_SECONDS}"
         },
         {
-          "line": 632,
-          "end_line": 632,
+          "line": 634,
+          "end_line": 634,
           "scope": "compile_product_candidate",
           "kind": "Assign",
           "declaration": "problems = [*tc_plan_handoff_errors(tc, plan), *product_spec_errors(tc)]"
         },
         {
-          "line": 636,
-          "end_line": 636,
+          "line": 638,
+          "end_line": 638,
           "scope": "compile_product_candidate",
           "kind": "AnnAssign",
           "declaration": "by_action: dict[str, list[dict[str, Any]]] = {}"
         },
         {
           "line": 656,
-          "end_line": 677,
+          "end_line": 678,
           "scope": "compile_product_candidate",
           "kind": "Assign",
-          "declaration": "lines = ['from __future__ import annotations', '', 'import json', 'import os', 'import re', 'from pathlib import Path', 'from time import monotonic', '', 'from playwright.sync_api import sync_playwright', '', f'# RUN_ID: {run_id}', f'# SOURCE_TC: {tc.tc_id}', f'RUN_ID = {run_id!r}', f'TC_ID = {tc.tc_id!r}', \"TARGET_URL = os.environ['QA_TARGET_URL']\", \"EVIDENCE_DIR = Path(os.environ['QA_EVIDENCE_DIR'])\", '', *_runtime_source().splitlines(), '', f'RESTORABLE = {restorable!r}', '', '', f'def {trial}():', '    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)', '    mismatches, restore_problems = [], []', '    original, completed, captured = None, False, False', '    with sync_playwright() as playwright:', '        browser = playwright.chromium.launch(headless=True)', '        context = browser.new_context()', '        context.tracing.start(screenshots=True, snapshots=True, sources=True)', '        page = context.new_page()', '        page.set_default_timeout(5000)', '        try:', f\"{pad}page.goto(TARGET_URL, wait_until='load')\", f'{pad}_ready(page)', f'{pad}original = _baseline(page, RESTORABLE)', f'{pad}_watch_notifications(page)', f'{pad}_watch_commands(page)']"
+          "declaration": "lines = ['from __future__ import annotations', '', 'import json', 'import os', 'import re', 'from pathlib import Path', 'from time import monotonic', '', 'from playwright.sync_api import sync_playwright', '', f'# RUN_ID: {run_id}', f'# SOURCE_TC: {tc.tc_id}', f'RUN_ID = {run_id!r}', f'TC_ID = {tc.tc_id!r}', \"TARGET_URL = os.environ['QA_TARGET_URL']\", \"EVIDENCE_DIR = Path(os.environ['QA_EVIDENCE_DIR'])\", '', *_runtime_source().splitlines(), '', f'RESTORABLE = {restorable!r}', '', '', f'def {test_name}():', '    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)', '    mismatches, restore_problems = [], []', '    original, completed, captured = None, False, False', '    with sync_playwright() as playwright:', '        browser = playwright.chromium.launch(headless=True)', '        context = browser.new_context()', '        context.tracing.start(screenshots=True, snapshots=True, sources=True)', '        page = context.new_page()', '        page.set_default_timeout(5000)', '        try:', *([f'{pad}page.clock.install()'] if held else []), f\"{pad}page.goto(TARGET_URL, wait_until='load')\", f'{pad}_ready(page)', f'{pad}original = _baseline(page, RESTORABLE)', f'{pad}_watch_notifications(page)', f'{pad}_watch_commands(page)']"
         },
         {
-          "line": 678,
-          "end_line": 678,
+          "line": 679,
+          "end_line": 679,
           "scope": "compile_product_candidate",
           "kind": "Assign",
           "declaration": "testing, during = (False, None)"
         },
         {
-          "line": 694,
-          "end_line": 695,
+          "line": 695,
+          "end_line": 696,
           "scope": "compile_product_candidate",
           "kind": "Assign",
           "declaration": "arguments = {'value': op.value, 'window': entry['window'], 'method': entry.get('method'), 'button': entry.get('button'), 'state': entry['state'].replace('{param}', param) if entry.get('state') else None}"
         },
         {
-          "line": 768,
-          "end_line": 768,
+          "line": 757,
+          "end_line": 757,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "__all__ = [name for name in globals() if not name.startswith('__')]"
@@ -47149,49 +47130,49 @@
           "sha256": "3a8be0154554b60099c9f6938f8eb5781b54dc9ee24247983326531ce6bb74a3"
         },
         {
-          "line": 99,
-          "end_line": 110,
+          "line": 98,
+          "end_line": 109,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "a9abab3d2615b837b8ddcd3152a7cae7311ca314b6757b5e09dca1533c01883a"
         },
         {
-          "line": 318,
-          "end_line": 319,
+          "line": 317,
+          "end_line": 318,
           "scope": "inspect_product_ui",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "329683d87b76c7946a119da52a5018a931e9eb9dea604e72ff400a24217fd4dd"
         },
         {
-          "line": 349,
-          "end_line": 351,
+          "line": 348,
+          "end_line": 350,
           "scope": "product_interface_facts",
           "kind": "formatted_text_or_code_template"
         },
         {
-          "line": 364,
-          "end_line": 609,
+          "line": 363,
+          "end_line": 611,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
-          "sha256": "dfa2f6353e594b5472ac835bcc549752b52593fe4d503ecea141b3fed2138c72"
+          "sha256": "20958bfb6b4bbbfe863fbb9d4f483fa144ca55a328b16a16672ee4827a1a2111"
         },
         {
-          "line": 618,
-          "end_line": 618,
+          "line": 620,
+          "end_line": 620,
           "scope": "_runtime_source",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
         },
         {
-          "line": 618,
-          "end_line": 618,
+          "line": 620,
+          "end_line": 620,
           "scope": "_runtime_source",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
         },
         {
-          "line": 765,
-          "end_line": 765,
+          "line": 754,
+          "end_line": 754,
           "scope": "compile_product_candidate",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
@@ -47202,7 +47183,7 @@
         "Continue": 3,
         "ExceptHandler": 1,
         "For": 12,
-        "If": 51,
+        "If": 50,
         "IfExp": 24,
         "Raise": 6,
         "Return": 32,

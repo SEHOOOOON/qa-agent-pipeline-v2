@@ -237,15 +237,13 @@ def busy_case():
 @pytest.mark.parametrize("old, new, expected", [
     (None, "", TrialOutcome.PASS),
     ("const busy = ids.filter(id => V2.processing.has(id) || V2.rebooting.has(id));", "const busy = [];", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),
-    ("const delay = 300 + ((j.id * 7919 + seq * 104729) % 1200);", "const delay = 20;", TrialOutcome.AUTOMATION_ERROR),
-], ids=["busy_device_left_out", "busy_device_not_left_out", "too_late_to_judge"])
+    ("const delay = 300 + ((j.id * 7919 + seq * 104729) % 1200);", "const delay = 20;", TrialOutcome.PASS),
+    ("        V2.processing.add(j.id);", "", TrialOutcome.AUTOMATION_ERROR),
+], ids=["busy_device_left_out", "busy_device_not_left_out", "timer_held_between_the_two_operations", "state_never_seen"])
 def test_operation_during_processing_is_judged_only_while_processing(tmp_path, old, new, expected):
     outcome, output = run(broken(tmp_path, old, new), tmp_path, busy_case())
     assert outcome == expected, output[-3000:]
     assert ("STATE_ALREADY_FINISHED" in output) == (expected == TrialOutcome.AUTOMATION_ERROR)
-    assert ("STATE_RETRY: 2" in output) == (expected == TrialOutcome.AUTOMATION_ERROR)
-    if expected == TrialOutcome.PRODUCT_MISMATCH_CANDIDATE:
-        assert "STATE_RETRY" not in output  # a mismatch is never tried again
     assert "RESTORE_STATUS: RESTORED" in output
 
 

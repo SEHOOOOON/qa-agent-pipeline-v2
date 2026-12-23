@@ -73,7 +73,7 @@ python src/qa_pipeline_v2.py agent4 --run-id "RUN-..."
 
 대표 요청 5개(온도·모드·전원·풍량·잠금)는 `examples/change_request.representative-*.json`에 있습니다.
 
-그룹·예약·이력·페이지 안 API가 더해진 새 화면(`product_v2/`)은 요구사항 문서와 화면을 함께 지정합니다. 요청 예시 5개는 `product_v2/변경요청_초안/시나리오*.json`에 있습니다.
+그룹·예약·이력·페이지 안 API가 더해진 새 화면(`product_v2/`)은 요구사항 문서와 화면을 함께 지정합니다. 요청 예시 6개는 `product_v2/변경요청_초안/시나리오*.json`에 있습니다.
 
 ```powershell
 python src/qa_pipeline_v2.py pipeline --request "product_v2/변경요청_초안/시나리오2_예약_입력거부.json" --srs "product_v2/SRS_v2.md" --target-html "product_v2/virtual-controller.html"
