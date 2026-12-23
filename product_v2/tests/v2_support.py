@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """새 기능 시험이 함께 쓰는 도구. 기대값은 여기 두지 않고 각 시험에 적는다."""
 import os
+import time
 from pathlib import Path
 
 import pytest
@@ -210,11 +211,14 @@ class Screen:
         return r[0], r[1]
 
     def command_result(self, command_id):
-        for _ in range(60):
+        # 횟수로 세면 빠른 컴퓨터일수록 먼저 포기하므로 시간으로 기다린다. 1.7초 규칙은 각 시험이 durationMs로 본다.
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
             status, body = self.api("GET", f"/api/commands/{command_id}")
             assert status == 200
             if body["status"] != "PENDING":
                 return body
+            self.page.wait_for_timeout(50)
         raise AssertionError(f"명령 {command_id}이 끝나지 않음")
 
     def make_group(self, name, *ids):
