@@ -1,0 +1,456 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "9e8400430510a3308c5296dec094d62cccf69680e352cf6baef6b6b6d94eecda",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_017",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/0",
+          "PRODUCT_INTERFACE/readers/schedule.count"
+        ],
+        "reason": "준비를 마친 뒤 schedule.count=0 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/precondition_verifications/1",
+          "PRODUCT_INTERFACE/readers/schedule.rows"
+        ],
+        "reason": "준비를 마친 뒤 schedule.rows=0 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "APPROVED_TC/execution_spec/verifications/0",
+          "PRODUCT_INTERFACE/readers/api.status"
+        ],
+        "reason": "ER-035는 ACT-005 직후 api.status 관찰로 기대값 400을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1",
+          "APPROVED_TC/execution_spec/verifications/1",
+          "PRODUCT_INTERFACE/readers/schedule.rows"
+        ],
+        "reason": "ER-036는 ACT-005 직후 schedule.rows 관찰로 기대값 0을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2",
+          "APPROVED_TC/execution_spec/verifications/2",
+          "PRODUCT_INTERFACE/readers/schedule.count"
+        ],
+        "reason": "ER-037는 ACT-005 직후 schedule.count 관찰로 기대값 0을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0",
+          "UI_INVENTORY/elements/1",
+          "PRODUCT_INTERFACE/actions/api.method"
+        ],
+        "reason": "ACT-001의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-method는 화면에서 하나로 관찰된 api.method 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1",
+          "UI_INVENTORY/elements/2",
+          "PRODUCT_INTERFACE/actions/api.path"
+        ],
+        "reason": "ACT-002의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-path는 화면에서 하나로 관찰된 api.path 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2",
+          "UI_INVENTORY/elements/3",
+          "PRODUCT_INTERFACE/actions/api.role"
+        ],
+        "reason": "ACT-003의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-role는 화면에서 하나로 관찰된 api.role 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3",
+          "UI_INVENTORY/elements/4",
+          "PRODUCT_INTERFACE/actions/api.body"
+        ],
+        "reason": "ACT-004의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-body는 화면에서 하나로 관찰된 api.body 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4",
+          "UI_INVENTORY/elements/5",
+          "PRODUCT_INTERFACE/actions/api.send"
+        ],
+        "reason": "ACT-005의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-send는 화면에서 하나로 관찰된 api.send 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5",
+          "UI_INVENTORY/elements/0",
+          "PRODUCT_INTERFACE/actions/page.restore"
+        ],
+        "reason": "ACT-006의 단계·조작·값이 승인된 TC와 같고 위치 body는 화면에서 하나로 관찰된 page.restore 조작 대상입니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0",
+          "APPROVED_TC/restore_steps/1",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-035와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1",
+          "APPROVED_TC/restore_steps/2",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-036와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2",
+          "APPROVED_TC/restore_steps/3",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-037와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0",
+            "quote": "{\"source_text\": \"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작한다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": 0, \"observation_target\": \"schedule.count\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.count",
+            "quote": "{\"meaning\": \"저장된 예약 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비를 마친 뒤 schedule.count=0 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1",
+            "quote": "{\"source_text\": \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작한다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": 0, \"observation_target\": \"schedule.rows\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.rows",
+            "quote": "{\"meaning\": \"예약 창 목록에 보이는 예약 줄 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비를 마친 뒤 schedule.rows=0 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-035\", \"statement\": \"API 창에 보이는 답의 상태 번호는 400이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-014\"], \"verify_after_step\": \"API 창에서 보내기 버튼을 누른다.\", \"observation_target\": \"API 창의 마지막 답 상태 번호\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0",
+            "quote": "{\"result_id\": \"ER-035\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 400, \"expected_fields\": [], \"after_action_id\": \"ACT-005\", \"target\": \"api.status\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/api.status",
+            "quote": "{\"meaning\": \"API 창에 보이는 마지막 답의 상태 번호. 예: 403\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-035는 ACT-005 직후 api.status 관찰로 기대값 400을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1",
+            "quote": "{\"result_id\": \"ER-036\", \"statement\": \"예약 창의 예약 목록은 그대로 0줄이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-014\"], \"verify_after_step\": \"API 창에서 보내기 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1",
+            "quote": "{\"result_id\": \"ER-036\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 0, \"expected_fields\": [], \"after_action_id\": \"ACT-005\", \"target\": \"schedule.rows\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.rows",
+            "quote": "{\"meaning\": \"예약 창 목록에 보이는 예약 줄 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-036는 ACT-005 직후 schedule.rows 관찰로 기대값 0을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2",
+            "quote": "{\"result_id\": \"ER-037\", \"statement\": \"내부에 저장된 예약 수는 그대로 0이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-014\"], \"verify_after_step\": \"API 창에서 보내기 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2",
+            "quote": "{\"result_id\": \"ER-037\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 0, \"expected_fields\": [], \"after_action_id\": \"ACT-005\", \"target\": \"schedule.count\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.count",
+            "quote": "{\"meaning\": \"저장된 예약 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-037는 ACT-005 직후 schedule.count 관찰로 기대값 0을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"POST\", \"source_text\": \"API 창에서 방법 POST를 고른다.\", \"target\": \"api.method\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1",
+            "quote": "{\"selector\": \"#v2-api-method\", \"tag\": \"select\", \"text\": \"GET\\nPATCH\\nPOST\\nDELETE\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.method",
+            "quote": "{\"meaning\": \"보낼 방법.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-001의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-method는 화면에서 하나로 관찰된 api.method 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"/api/schedules\", \"source_text\": \"API 창의 경로 칸에 '/api/schedules'를 적는다.\", \"target\": \"api.path\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#v2-api-path\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.path",
+            "quote": "{\"meaning\": \"보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-002의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-path는 화면에서 하나로 관찰된 api.path 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ADMIN\", \"source_text\": \"API 창에서 권한을 관리자(ADMIN)로 고른다.\", \"target\": \"api.role\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#v2-api-role\", \"tag\": \"select\", \"text\": \"ADMIN\\nVIEWER\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.role",
+            "quote": "{\"meaning\": \"보낼 때 쓰는 권한(X-Role 머리글).\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-003의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-role는 화면에서 하나로 관찰된 api.role 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"{\\\"name\\\": \\\"\\\", \\\"days\\\": [1], \\\"time\\\": \\\"09:00\\\", \\\"set\\\": {\\\"status\\\": \\\"OPERATION\\\"}, \\\"target\\\": \\\"ALL\\\"}\", \"source_text\": \"API 창의 본문 칸에 이름만 빈 이름이고 요일 월, 시각 09:00, 대상 전체, 동작 켜기는 올바른 예약 내용을 적는다.\", \"target\": \"api.body\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#v2-api-body\", \"tag\": \"textarea\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-004의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-body는 화면에서 하나로 관찰된 api.body 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"API 창에서 보내기 버튼을 누른다.\", \"target\": \"api.send\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#v2-api-send\", \"tag\": \"button\", \"text\": \"보내기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.send",
+            "quote": "{\"meaning\": \"요청을 보냅니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-005의 단계·조작·값이 승인된 TC와 같고 위치 #v2-api-send는 화면에서 하나로 관찰된 api.send 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0",
+            "quote": "{\"selector\": \"body\", \"tag\": \"body\", \"text\": \"중앙제어 시스템\\n장치 에러 0\\n네트워크 에러 0\\n2023-08-02 12:27:00\\n도움말\\n현황\\n제어\\n그룹\\n예약\\n이력\\nAPI\\n테스트\\n시뮬레이터\\n자율 QA\\n🤖 AI QA CONTROL TOWER\\nAutonomous 4-Agent Governance Pipeline\\n▲ QA ARCHITECT · Oh Se-hun\\n팀장\\n요구사항 정제\\nTC 설계\\n자동화 실행\\n결과 분석·보고\\n컨트롤러 상태\\n● 정상 변경 데모 · PASS\\n자동화 가드레일\\n● 활성화\\n장치 제어 > 중앙제어 시스템\\n🌡️ 단위\\n°C\\n°F\\n현재 운전 현황\\n운전 (0)\\n정지 (16)\", \"visible\": true, \"enabled\": true, \"action_hint\": \"READ_STATE\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-006의 단계·조작·값이 승인된 TC와 같고 위치 body는 화면에서 하나로 관찰된 page.restore 조작 대상입니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0",
+            "quote": "{\"source_text\": \"복원 후 'API 창의 마지막 답 상태 번호' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-035\"], \"comparisons\": [{\"result_id\": \"ER-035\", \"source_excerpt\": \"복원 후 'API 창의 마지막 답 상태 번호' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "\"복원 후 'API 창의 마지막 답 상태 번호' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-035와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1",
+            "quote": "{\"source_text\": \"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-036\"], \"comparisons\": [{\"result_id\": \"ER-036\", \"source_excerpt\": \"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "\"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-036와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2",
+            "quote": "{\"source_text\": \"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-037\"], \"comparisons\": [{\"result_id\": \"ER-037\", \"source_excerpt\": \"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "\"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-037와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      }
+    ]
+  }
+}

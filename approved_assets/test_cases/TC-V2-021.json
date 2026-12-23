@@ -1,0 +1,249 @@
+{
+  "contract_version": "1.0",
+  "official_tc_id": "TC-V2-021",
+  "source_run_id": "RUN-20261224-021500-E50005",
+  "source_tc_id": "TC-CAND-004",
+  "reviewer": "프로젝트 사용자(대화 지시, 작업자 대행)",
+  "approval_note": "2026-12-23 사용자가 '허락할게, 내 허락이 필요한건 너 추천안대로 진행하고 나중에 보고하도록해'라고 지시. 추천안은 새 코드로 다시 통과한 예약 TC의 등록이며, 작업자가 정식 등록 절차로 대신 실행. TC 정답을 사람이 하나씩 검수하지는 않음.",
+  "approved_at": "2026-12-23T17:27:42.194146+00:00",
+  "srs_revision_applied": false,
+  "srs_revision_file": null,
+  "test_case": {
+    "tc_id": "TC-CAND-004",
+    "title": "장비 고르기에서 고른 장비가 없는 예약은 만들지 않음",
+    "purpose": "CHANGE_VALIDATION",
+    "test_type": "EXCEPTION",
+    "requirement_ids": [
+      "REQ-SCH-002"
+    ],
+    "source_condition_ids": [
+      "COND-007"
+    ],
+    "control_path": "CENTRAL",
+    "target_role": "PRIMARY_TEST_DEVICE",
+    "test_data": {
+      "initial_mode": null,
+      "requested_mode": null,
+      "requested_modes": [],
+      "initial_temperature_c": null,
+      "requested_temperature_c": null,
+      "requested_temperatures_c": [],
+      "restore_observed_hvac_state": false
+    },
+    "condition_execution": "SINGLE_FLOW",
+    "grouping_reason": null,
+    "intermediate_reset_steps": [],
+    "preconditions": [
+      "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작한다.",
+      "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작한다.",
+      "예약 창의 대상에서 '장비 고르기'를 고르고, 예약할 장비로 체크된 장비가 없는 상태(0대)로 둔다."
+    ],
+    "steps": [
+      "예약 창에서 요일 '월'을 체크한다.",
+      "예약 창의 시각 칸에 '09:00'을 적는다.",
+      "예약 창의 이름 칸에 '장비없음'라고 적는다.",
+      "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+      "예약 창에서 예약 추가 버튼을 누른다."
+    ],
+    "expected_results": [
+      {
+        "result_id": "ER-010",
+        "statement": "예약 추가를 누른 뒤 예약을 만들지 못했다는 거부 안내가 표시된다.",
+        "observation_layer": "NOTIFICATION",
+        "source_condition_ids": [
+          "COND-007"
+        ],
+        "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+        "observation_target": "예약 추가 뒤에 뜬 거부 안내"
+      },
+      {
+        "result_id": "ER-011",
+        "statement": "예약 창의 예약 목록은 그대로 0줄이다.",
+        "observation_layer": "UI",
+        "source_condition_ids": [
+          "COND-007"
+        ],
+        "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+        "observation_target": "예약 창 목록에 보이는 예약 줄 수"
+      },
+      {
+        "result_id": "ER-012",
+        "statement": "내부에 저장된 예약 수는 그대로 0이다.",
+        "observation_layer": "INTERNAL_STATE",
+        "source_condition_ids": [
+          "COND-007"
+        ],
+        "verify_after_step": "예약 창에서 예약 추가 버튼을 누른다.",
+        "observation_target": "내부에 저장된 예약 수"
+      }
+    ],
+    "common_qa_criteria": [],
+    "domain_qa_criteria": [],
+    "feature_requirement_ids": [
+      "REQ-SCH-002"
+    ],
+    "independent_execution": true,
+    "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+    "double_assert_policy": "REQUIRED",
+    "double_assert_reason": "화면에 보이는 결과와 내부에 저장된 값을 같은 조작 직후에 함께 확인합니다.",
+    "restore_required": true,
+    "state_effect": "BLOCKED_CHANGE",
+    "restore_steps": [
+      "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+      "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+      "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다."
+    ],
+    "restoration": {
+      "operation_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+      ],
+      "confirmations": [
+        {
+          "source_text": "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+          "result_ids": [
+            "ER-011"
+          ],
+          "comparisons": [
+            {
+              "result_id": "ER-011",
+              "source_excerpt": "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+              "basis": "OBSERVED_BASELINE"
+            }
+          ]
+        },
+        {
+          "source_text": "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.",
+          "result_ids": [
+            "ER-012"
+          ],
+          "comparisons": [
+            {
+              "result_id": "ER-012",
+              "source_excerpt": "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.",
+              "basis": "OBSERVED_BASELINE"
+            }
+          ]
+        }
+      ],
+      "verify_when": "AFTER_RESTORE"
+    },
+    "automation_candidate": true,
+    "automation_reason": "필요한 조작과 관찰이 모두 새 기능 연결표에 있고 준비 전 저장 상태로 되돌릴 수 있습니다.",
+    "execution_spec": {
+      "operations": [
+        {
+          "action_id": "ACT-001",
+          "phase": "PRECONDITION",
+          "action_type": "SELECT_OPTION",
+          "value": "DEV",
+          "source_text": "예약 창의 대상에서 '장비 고르기'를 고르고, 예약할 장비로 체크된 장비가 없는 상태(0대)로 둔다.",
+          "target": "schedule.target"
+        },
+        {
+          "action_id": "ACT-002",
+          "phase": "TEST",
+          "action_type": "CHECK",
+          "value": null,
+          "source_text": "예약 창에서 요일 '월'을 체크한다.",
+          "target": "schedule.day.check:1"
+        },
+        {
+          "action_id": "ACT-003",
+          "phase": "TEST",
+          "action_type": "FILL",
+          "value": "09:00",
+          "source_text": "예약 창의 시각 칸에 '09:00'을 적는다.",
+          "target": "schedule.time"
+        },
+        {
+          "action_id": "ACT-004",
+          "phase": "TEST",
+          "action_type": "FILL",
+          "value": "장비없음",
+          "source_text": "예약 창의 이름 칸에 '장비없음'라고 적는다.",
+          "target": "schedule.name"
+        },
+        {
+          "action_id": "ACT-005",
+          "phase": "TEST",
+          "action_type": "SELECT_OPTION",
+          "value": "OPERATION",
+          "source_text": "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+          "target": "schedule.power"
+        },
+        {
+          "action_id": "ACT-006",
+          "phase": "TEST",
+          "action_type": "CLICK",
+          "value": null,
+          "source_text": "예약 창에서 예약 추가 버튼을 누른다.",
+          "target": "schedule.add"
+        },
+        {
+          "action_id": "ACT-007",
+          "phase": "RESTORE",
+          "action_type": "RESTORE_SAVED_STATE",
+          "value": null,
+          "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+          "target": "page.restore"
+        }
+      ],
+      "verifications": [
+        {
+          "result_id": "ER-010",
+          "observation_layer": "NOTIFICATION",
+          "strategy": "TOAST_VISIBLE",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": null,
+          "expected_fields": [],
+          "after_action_id": "ACT-006",
+          "target": "notification.toast.warning"
+        },
+        {
+          "result_id": "ER-011",
+          "observation_layer": "UI",
+          "strategy": "UI_VALUE_EQUALS",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": 0,
+          "expected_fields": [],
+          "after_action_id": "ACT-006",
+          "target": "schedule.rows"
+        },
+        {
+          "result_id": "ER-012",
+          "observation_layer": "INTERNAL_STATE",
+          "strategy": "INTERNAL_VALUE_EQUALS",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": 0,
+          "expected_fields": [],
+          "after_action_id": "ACT-006",
+          "target": "schedule.count"
+        }
+      ],
+      "precondition_verifications": [
+        {
+          "source_text": "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작한다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": 0,
+          "observation_target": "schedule.count"
+        },
+        {
+          "source_text": "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작한다.",
+          "read_kind": "UI_VALUE",
+          "expected_value": 0,
+          "observation_target": "schedule.rows"
+        },
+        {
+          "source_text": "예약 창의 대상에서 '장비 고르기'를 고르고, 예약할 장비로 체크된 장비가 없는 상태(0대)로 둔다.",
+          "read_kind": "UI_VALUE",
+          "expected_value": 0,
+          "observation_target": "schedule.device.checked.count"
+        }
+      ],
+      "binding_contract": "product-map-1.0"
+    }
+  }
+}

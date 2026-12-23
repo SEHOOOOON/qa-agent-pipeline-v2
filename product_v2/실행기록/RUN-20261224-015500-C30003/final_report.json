@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-015500-C30003",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "c8644ca3667041339d6a2816dacaaa287394bfcf08cbb776629c1ace9eb59938",
+  "checkpoint4_sha256": "b9039c510b79ffa4d89b6e2508ee1497a4bb2c176023ca575d4b0bc8f8d49fa9",
+  "total_results": 13,
+  "status_counts": {
+    "PASSED": 13,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 12,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "서버 모드",
+    "안내 글의 정확한 문구"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [],
+  "recommendation": "PASS",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-23T17:02:29.245223+00:00"
+}

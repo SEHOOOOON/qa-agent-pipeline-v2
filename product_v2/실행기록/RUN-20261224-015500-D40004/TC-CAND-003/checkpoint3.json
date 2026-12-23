@@ -1,0 +1,82 @@
+{
+  "checkpoint": "CP3",
+  "status": "PASS",
+  "candidate_status": "READY_FOR_EXECUTION",
+  "checks": [
+    {
+      "rule_id": "CP3-006D",
+      "status": "PASS",
+      "message": "Provided runtime checks are structurally valid; complete precondition coverage requires semantic review."
+    },
+    {
+      "rule_id": "CP3-001",
+      "status": "PASS",
+      "message": "The plan preserves the approved TC ID and MVP target device."
+    },
+    {
+      "rule_id": "CP3-002",
+      "status": "PASS",
+      "message": "Action IDs are unique and every selector was observed."
+    },
+    {
+      "rule_id": "CP3-003",
+      "status": "PASS",
+      "message": "Every Expected Result maps to exactly one assertion."
+    },
+    {
+      "rule_id": "CP3-003A",
+      "status": "PASS",
+      "message": "Condition-specific assertions are anchored to the approved execution order."
+    },
+    {
+      "rule_id": "CP3-004",
+      "status": "PASS",
+      "message": "Observation layers, available readers and grounded values checked; target semantics are not proved by wording."
+    },
+    {
+      "rule_id": "CP3-005",
+      "status": "PASS",
+      "message": "Mode and temperature values are unchanged from the TC."
+    },
+    {
+      "rule_id": "CP3-006B",
+      "status": "PASS",
+      "message": "복원 대상별 원문·비교 기준·실제 비교 연결을 확인했습니다."
+    },
+    {
+      "rule_id": "CP3-006A",
+      "status": "PASS",
+      "message": "Action sequence implements the approved setup and test steps."
+    },
+    {
+      "rule_id": "CP3-006",
+      "status": "PASS",
+      "message": "Restore actions preserve the TC initial state contract."
+    },
+    {
+      "rule_id": "CP3-006C",
+      "status": "PASS",
+      "message": "유형별 상태 복원·관찰 계획 확인"
+    },
+    {
+      "rule_id": "AGENT3-GROUNDING",
+      "status": "PASS",
+      "message": "전체 항목의 모델 근거 검토·인용 존재·연결 검사를 통과했습니다. 의미 정확성의 보장은 아닙니다."
+    },
+    {
+      "rule_id": "CP3-007",
+      "status": "PASS",
+      "message": "Python syntax and the test function are valid."
+    },
+    {
+      "rule_id": "CP3-008",
+      "status": "PASS",
+      "message": "No shell, file mutation, external call, or assertion bypass was found."
+    },
+    {
+      "rule_id": "CP3-009",
+      "status": "PASS",
+      "message": "Every Expected Result is traceable to a code assertion."
+    }
+  ]
+}

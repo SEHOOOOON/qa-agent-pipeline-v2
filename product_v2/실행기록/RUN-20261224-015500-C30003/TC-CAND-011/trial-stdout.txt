@@ -1,0 +1,19 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_011 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 'STOP'
+PRECONDITION_OBSERVED: 3 'STOP'
+PRECONDITION_OBSERVED: 4 False
+PRECONDITION_OBSERVED: 5 'NONE'
+PRECONDITION_OBSERVED: 6 24
+PRECONDITION_OBSERVED: 7 24
+PRECONDITIONS_VERIFIED: 7
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-015500-C30003", "tc_id": "TC-CAND-011", "target_device_id": 1, "assertion": {"result_id": "ER-047", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.setTemp", "expected_number": null, "expected_text": null, "expected_value": 25, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": 25, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-015500-C30003", "tc_id": "TC-CAND-011", "target_device_id": 1, "assertion": {"result_id": "ER-048", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 25, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": 25, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-015500-C30003", "tc_id": "TC-CAND-011", "target_device_id": 1, "assertion": {"result_id": "ER-049", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 25, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": 25, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-015500-C30003", "tc_id": "TC-CAND-011"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-047,ER-048,ER-049
+1 passed in 9.74s

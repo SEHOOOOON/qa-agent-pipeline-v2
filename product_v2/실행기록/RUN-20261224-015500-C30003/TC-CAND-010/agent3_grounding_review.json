@@ -1,0 +1,715 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "7ca158b08594d24cc0ee60f29657e5f94f29b7dc4993732ac673e5c457244a8a",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_014",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "기록만 요구한 문장이며, 준비 전 화면 저장 상태를 기록하는 실행기 동작이 계획돼 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0"
+        ],
+        "reason": "준비 조작 문장이며 ACT-001로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/1",
+          "APPROVED_TC/execution_spec/operations/2",
+          "APPROVED_TC/execution_spec/operations/3",
+          "APPROVED_TC/execution_spec/operations/4",
+          "APPROVED_TC/execution_spec/operations/5"
+        ],
+        "reason": "준비 조작 문장이며 ACT-002, ACT-003, ACT-004, ACT-005, ACT-006로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/6"
+        ],
+        "reason": "준비 조작 문장이며 ACT-007로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/7"
+        ],
+        "reason": "준비 조작 문장이며 ACT-008로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5"
+        ],
+        "reason": "문장이 말한 상태를 gateway.online, device.status:1, card.status:1, device.locked:1, device.errorCode:1, device.setTemp:1 등 확인 7개로 준비 뒤에 검사합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "PRODUCT_INTERFACE/readers/panel.status"
+        ],
+        "reason": "ACT-010 직후 panel.status에서 \"STOP\" 값인지 확인하므로 ER-044의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1",
+          "PRODUCT_INTERFACE/readers/card.status:1"
+        ],
+        "reason": "ACT-010 직후 card.status:1에서 \"STOP\" 값인지 확인하므로 ER-045의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2",
+          "PRODUCT_INTERFACE/readers/device.status:1"
+        ],
+        "reason": "ACT-010 직후 device.status:1에서 \"STOP\" 값인지 확인하므로 ER-046의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0",
+          "APPROVED_TC/preconditions/1",
+          "PRODUCT_INTERFACE/actions/selection.single"
+        ],
+        "reason": "selection.single 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1",
+          "APPROVED_TC/preconditions/2",
+          "PRODUCT_INTERFACE/actions/device.select:1"
+        ],
+        "reason": "device.select:1 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2",
+          "APPROVED_TC/preconditions/2",
+          "PRODUCT_INTERFACE/actions/status.stop"
+        ],
+        "reason": "status.stop 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3",
+          "APPROVED_TC/preconditions/2",
+          "PRODUCT_INTERFACE/actions/mode.cool"
+        ],
+        "reason": "mode.cool 조작, 값 \"COOL\"이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4",
+          "APPROVED_TC/preconditions/2",
+          "PRODUCT_INTERFACE/actions/temperature.set"
+        ],
+        "reason": "temperature.set 조작, 값 24이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5",
+          "APPROVED_TC/preconditions/2",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "command.apply 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6",
+          "APPROVED_TC/preconditions/3",
+          "PRODUCT_INTERFACE/actions/local.device"
+        ],
+        "reason": "local.device 조작, 값 \"1\"이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7",
+          "APPROVED_TC/preconditions/4",
+          "PRODUCT_INTERFACE/actions/gateway.offline"
+        ],
+        "reason": "gateway.offline 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8",
+          "APPROVED_TC/steps/0",
+          "PRODUCT_INTERFACE/actions/local.power.on"
+        ],
+        "reason": "local.power.on 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9",
+          "APPROVED_TC/steps/1",
+          "PRODUCT_INTERFACE/actions/gateway.online"
+        ],
+        "reason": "gateway.online 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10",
+          "APPROVED_TC/restoration/operation_steps/0",
+          "PRODUCT_INTERFACE/actions/page.restore"
+        ],
+        "reason": "page.restore 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ACT-011 복원 뒤 ER-044 1개를 같은 위치의 준비 전 관찰값과 비교하도록 연결됐고 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ACT-011 복원 뒤 ER-045 1개를 같은 위치의 준비 전 관찰값과 비교하도록 연결됐고 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ACT-011 복원 뒤 ER-046 1개를 같은 위치의 준비 전 관찰값과 비교하도록 연결됐고 TC의 복원 문장과 맞습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"준비를 시작하기 전에 장비·이력·선택을 포함한 화면 저장 상태를 기록한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "기록만 요구한 문장이며, 준비 전 화면 저장 상태를 기록하는 실행기 동작이 계획돼 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 꺼서 장비를 한 대만 고를 수 있게 한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 꺼서 장비를 한 대만 고를 수 있게 한다.\", \"target\": \"selection.single\"}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-001로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"status.stop\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_MODE\", \"value\": \"COOL\", \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"mode.cool\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_TEMPERATURE\", \"value\": 24, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"temperature.set\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"command.apply\"}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-002, ACT-003, ACT-004, ACT-005, ACT-006로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"현장 조작과 재부팅 도구의 대상 장비를 1번으로 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"1\", \"source_text\": \"현장 조작과 재부팅 도구의 대상 장비를 1번으로 고른다.\", \"target\": \"local.device\"}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-007로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"시험 도구로 게이트웨이 통신을 끊는다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊는다.\", \"target\": \"gateway.offline\"}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-008로 그대로 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"통신이 끊겨 1번 장비가 통신 불가이고 잠금과 오류가 없으며 설정 온도가 24°C인지 확인한다.\""
+          }
+        ],
+        "reason": "문장이 말한 상태를 gateway.online, device.status:1, card.status:1, device.locked:1, device.errorCode:1, device.setTemp:1 등 확인 7개로 준비 뒤에 검사합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-044\", \"statement\": \"통신이 다시 연결된 뒤에도 1번 장비를 고른 제어 패널의 전원은 그대로 정지이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-007\"], \"verify_after_step\": \"시험 도구로 게이트웨이 통신을 다시 잇는다.\", \"observation_target\": \"1번 장비를 고른 제어 패널의 전원\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/panel.status",
+            "quote": "{\"meaning\": \"제어 패널에서 고른(적용 전일 수 있는) 전원\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010 직후 panel.status에서 \"STOP\" 값인지 확인하므로 ER-044의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1",
+            "quote": "{\"result_id\": \"ER-045\", \"statement\": \"통신이 다시 연결된 뒤에도 1번 장비(IDU-00) 카드의 전원 표시는 그대로 정지이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-007\"], \"verify_after_step\": \"시험 도구로 게이트웨이 통신을 다시 잇는다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.status:1",
+            "quote": "{\"meaning\": \"그 장비 카드에 보이는 전원\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010 직후 card.status:1에서 \"STOP\" 값인지 확인하므로 ER-045의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2",
+            "quote": "{\"result_id\": \"ER-046\", \"statement\": \"통신이 다시 연결된 뒤에도 1번 장비(IDU-00)의 내부 status는 그대로 STOP이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-007\"], \"verify_after_step\": \"시험 도구로 게이트웨이 통신을 다시 잇는다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.status:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 전원\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010 직후 device.status:1에서 \"STOP\" 값인지 확인하므로 ER-046의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 꺼서 장비를 한 대만 고를 수 있게 한다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 꺼서 장비를 한 대만 고를 수 있게 한다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.single",
+            "quote": "{\"meaning\": \"복수 선택을 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "selection.single 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "device.select:1 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"status.stop\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/status.stop",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "status.stop 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_MODE\", \"value\": \"COOL\", \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"mode.cool\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/mode.cool",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "mode.cool 조작, 값 \"COOL\"이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_TEMPERATURE\", \"value\": 24, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"temperature.set\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/temperature.set",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "temperature.set 조작, 값 24이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"1번 장비(IDU-00)를 고르고 전원 정지, 냉방 모드, 설정 온도 24°C를 적용한다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "command.apply 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"1\", \"source_text\": \"현장 조작과 재부팅 도구의 대상 장비를 1번으로 고른다.\", \"target\": \"local.device\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"현장 조작과 재부팅 도구의 대상 장비를 1번으로 고른다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.device",
+            "quote": "{\"meaning\": \"현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16).\", \"supported\": true}"
+          }
+        ],
+        "reason": "local.device 조작, 값 \"1\"이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊는다.\", \"target\": \"gateway.offline\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"시험 도구로 게이트웨이 통신을 끊는다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.offline",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 끊습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "gateway.offline 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"통신이 끊긴 동안 현장 리모컨으로 1번 장비를 켠다.\", \"target\": \"local.power.on\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "\"통신이 끊긴 동안 현장 리모컨으로 1번 장비를 켠다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.power.on",
+            "quote": "{\"meaning\": \"현장 리모컨으로 켭니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "local.power.on 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 다시 잇는다.\", \"target\": \"gateway.online\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "\"시험 도구로 게이트웨이 통신을 다시 잇는다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.online",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 잇습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "gateway.online 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "page.restore 조작이 TC 문장의 대상·값·순서와 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "\"1번 장비를 고른 제어 패널의 전원을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ACT-011 복원 뒤 ER-044 1개를 같은 위치의 준비 전 관찰값과 비교하도록 연결됐고 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "\"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ACT-011 복원 뒤 ER-045 1개를 같은 위치의 준비 전 관찰값과 비교하도록 연결됐고 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "\"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/planned",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ACT-011 복원 뒤 ER-046 1개를 같은 위치의 준비 전 관찰값과 비교하도록 연결됐고 TC의 복원 문장과 맞습니다."
+      }
+    ]
+  }
+}

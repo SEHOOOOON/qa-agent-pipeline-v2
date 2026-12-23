@@ -1,0 +1,14 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_014 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 0
+PRECONDITION_OBSERVED: 2 0
+PRECONDITIONS_VERIFIED: 2
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-021500-E50005", "tc_id": "TC-CAND-014", "target_device_id": 1, "assertion": {"result_id": "ER-041", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.listed:\uac00\ub098\ub2e4\ub77c\ub9c8\ubc14\uc0ac\uc544\uc790\ucc28\uce74\ud0c0", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-006"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-021500-E50005", "tc_id": "TC-CAND-014", "target_device_id": 1, "assertion": {"result_id": "ER-042", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.exists:\uac00\ub098\ub2e4\ub77c\ub9c8\ubc14\uc0ac\uc544\uc790\ucc28\uce74\ud0c0", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-006"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-021500-E50005", "tc_id": "TC-CAND-014", "target_device_id": 1, "assertion": {"result_id": "ER-043", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.count", "expected_number": null, "expected_text": null, "expected_value": 1, "expected_fields": [], "after_action_id": "ACT-006"}, "actual": 1, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-021500-E50005", "tc_id": "TC-CAND-014"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-041,ER-042,ER-043
+1 passed in 7.77s

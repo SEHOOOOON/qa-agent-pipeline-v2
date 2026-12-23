@@ -1,0 +1,146 @@
+{
+  "request_id": "V2-S3-LOCAL",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-LOCAL-002",
+  "change_summary": "현장 리모컨 조작을 받지 않아야 하는 때에 장비 값이 그대로인지와 이력이 기준대로 남는지 현재 요구사항(REQ-LOCAL-002) 기준으로 다시 확인합니다. 잠긴 장비의 온도 올리기를 중심으로 하며, 요구사항을 바꾸는 요청이 아닙니다.",
+  "before_condition": "현장 리모컨은 평소에 설정 온도와 전원을 바꿀 수 있습니다.",
+  "after_condition": "잠긴 장비는 현장 리모컨으로 온도를 올려도 값이 그대로이고, 이력에 '무시'가 남습니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "현장 리모컨은 평소에 설정 온도와 전원을 바꿀 수 있습니다. 아래 조건에서 말하는 현장 조작은 이 설정 온도 조작과 전원 조작입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "현장 리모컨은 평소에 설정 온도와 전원을 바꿀 수 있습니다.",
+      "requirement_ids": [
+        "REQ-LOCAL-002",
+        "REQ-LOCAL-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "잠긴 장비 1대에서 현장 리모컨으로 온도를 1 올려도 카드와 내부 설정 온도가 그대로이고, 이력에 '무시'가 남습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "잠긴 장비는 현장 리모컨으로 온도를 올려도 값이 그대로이고, 이력에 '무시'가 남습니다. | 잠긴 장비 1대에서 현장 리모컨으로 온도를 1 올립니다. 카드와 내부 설정 온도가 그대로인지 봅니다.",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "잠긴 장비는 현장 조작을 받지 않아 값이 그대로이고, 이력에 '무시'가 남습니다. 요청이 말한 온도 올리기뿐 아니라 전원 조작도 받지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고 | 잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'.",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "오류 상태인 장비는 현장 조작을 받지 않아 값이 그대로이고, 이력에 '무시'가 남습니다.",
+      "source_type": "SRS",
+      "source_text": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고 | 잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'.",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "재부팅 중인 장비는 현장 조작을 받지 않아 값이 그대로이고, 이력에 '무시'가 남습니다.",
+      "source_type": "SRS",
+      "source_text": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고 | 잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'.",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "통신이 끊긴 동안 현장 조작을 해도 중앙의 값은 그대로이고, 이력에도 남지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다. | 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함)",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "통신이 끊긴 동안 한 현장 조작은 통신이 다시 연결돼도 중앙의 값에 반영되지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다. | 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함)",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "change_role": "유지"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-LOCAL-002",
+      "relation": "VERIFY",
+      "reason": "요청은 현장 조작을 받지 않아야 하는 때에 정말 받지 않는지 다시 확인하는 시험이며, 요구사항을 바꾸지 않는다고 밝혔습니다. 잠긴 장비의 값이 그대로이고 이력에 '무시'가 남는 결과는 이 요구사항의 인수 기준과 같습니다. 같은 요구사항의 다른 경우인 오류, 재부팅 중, 통신이 끊긴 동안과 다시 연결된 뒤도 함께 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCAL-001",
+      "relation": "VERIFY",
+      "reason": "요청의 변경 전 문장이 말한 현장 리모컨의 설정 온도·전원 조작이 정해진 기준입니다. 막혀야 하는 현장 조작이 무엇인지 알기 위한 참고로 연결하며, 평소의 현장 조작 전체를 새로 시험한다는 뜻은 아닙니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "현장 리모컨의 설정 온도·전원 조작이 중앙 화면에 반영되어야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "NO_IMPACT",
+      "reason": "잠긴 장비의 중앙 제어를 막는 기준입니다. 요청은 현장 리모컨 조작을 다루며, 잠금은 이 시험의 준비 상태입니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-ERROR-001",
+      "relation": "NO_IMPACT",
+      "reason": "오류 장비의 중앙 제어를 막는 기준입니다. 오류 장비가 현장 조작을 받지 않는 결과는 대상 요구사항의 조건으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GATEWAY-001",
+      "relation": "NO_IMPACT",
+      "reason": "통신이 끊긴 동안 중앙 명령을 막는 기준입니다. 통신이 끊긴 동안의 현장 조작은 대상 요구사항의 조건으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-HIST-001",
+      "relation": "NO_IMPACT",
+      "reason": "이력에 남길 종류를 정한 기준입니다. '무시' 이력이 남는지와 통신이 끊긴 동안 이력이 남지 않는지는 대상 요구사항의 조건으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-004",
+      "relation": "NO_IMPACT",
+      "reason": "응답하지 않은 장비의 '응답 없음' 표시 기준입니다. 요청은 응답 없음 장비를 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCAL-004",
+      "relation": "NO_IMPACT",
+      "reason": "재부팅의 시간과 재부팅 뒤 상태의 기준입니다. 재부팅 중 현장 조작을 받지 않는 결과는 대상 요구사항의 조건으로 확인하며, 재부팅 시간은 이번 요청이 다루지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "서버 모드",
+    "안내 글의 정확한 문구"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

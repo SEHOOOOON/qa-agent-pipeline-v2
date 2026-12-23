@@ -1,0 +1,54 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-021500-A10005",
+  "stage": "AGENT_4_ANALYSIS",
+  "validation_execution_sha256": "0094980f036398204b52dd7d36e96a759ccd886797c4733b8b1353c58554e96a",
+  "total_results": 10,
+  "status_counts": {
+    "PASSED": 9,
+    "ASSERTION_FAILED": 1,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 9,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [
+    {
+      "finding_id": "FIND-001",
+      "category": "PRODUCT_MISMATCH_CANDIDATE",
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "status": "ASSERTION_FAILED",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "rationale": "기대 결과와 관찰 결과가 달라 제품 불일치 후보로 분류합니다. 제품 결함 확정은 아닙니다."
+    }
+  ],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: '처리 중' 거르기는 상태가 최대 1.5초 만에 끝나 자동으로 읽을 수 없습니다. 사람이 적용 직후 거르기를 골라 카드와 알림을 직접 확인해야 합니다."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-006",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "'처리 중'은 0.3~1.5초 뒤 끝나고 프로그램은 명령이 끝난 뒤에 값을 읽으므로, 처리 중인 동안의 카드와 알림을 읽는 관찰이 연결표에 없습니다. 사람이 직접 봐야 합니다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "created_at": "2026-12-23T17:18:36.273797+00:00"
+}

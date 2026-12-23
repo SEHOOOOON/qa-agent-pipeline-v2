@@ -1,0 +1,949 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "34b835e4347834004b618946c808147a5bb90be5e51a96a0e60581bcc42397bd",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "고치기 전 화면의 동작이라 before_condition에만 두고 기대값으로 쓰지 않은 것이 맞습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "만들지 않는다는 결과는 COND-001, 온도 범위 안내는 COND-002에 있습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description"
+        ],
+        "reason": "틀린 입력을 막는 기능의 확인으로 보고 VERIFY와 유지 조건으로 나타냈습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/statement",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "틀린 입력마다 만들지 않는다는 조건이 COND-003~010과 012~014에 있습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/acceptance",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "나열된 거부 사유 여덟 가지와 온도 칸 비움 허용, 빈 이름·빈칸 이름 거부, API 400, 앞뒤 빈칸 처리가 조건에 하나씩 있습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "기존 기준의 확인이며 같은 요구사항의 다른 규칙도 본다는 설명이 원문과 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 변경 전 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "입력 예시와 목록·안내의 기대결과가 정해져 있고 충돌이 없어 진행할 수 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "'2-' 입력과 추가 조작, 목록 유지가 요청과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "보여야 할 안내가 요청과 같고 정확한 문구를 지어내지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "거부·목록 유지·범위 안내가 SRS와 같습니다. 요청 조건의 보조 근거로 둔 것도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "요일 없음의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "시각 형식 틀림의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "동작 없음의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance",
+          "SRS/REQ-SCH-001/statement"
+        ],
+        "reason": "고른 장비 없음의 결과가 SRS와 같습니다. 대상을 장비 고르기로 둔다는 말은 예약 대상 종류에 맞는 상황 설명입니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "16~30 정수 밖을 낮음·높음·정수 아님으로 푼 것은 같은 뜻이고 결과도 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "이름 12자 초과의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "21번째 예약의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "온도 칸을 비우면 '그대로'이고 다른 입력이 맞으면 만든다는 허용 규칙이 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "빈 이름 거부가 SRS와 같고, 빈칸뿐인 경우와 나눈 것도 범위 규칙에 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "빈칸뿐인 이름의 거부가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "SRS/REQ-PERF-003/statement"
+        ],
+        "reason": "API 400 거부가 SRS와 같습니다. 페이지 안 API도 있으므로 요청이 뺀 서버 모드를 끌어들인 것이 아닙니다."
+      },
+      {
+        "item_id": "confirmed_conditions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "앞뒤 빈칸을 지우고 12자라는 규칙을 판정과 저장 결과로 풀어 쓴 것으로 뜻이 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "요청의 기대결과가 현재 인수 기준에 이미 있어 요구사항을 바꾸지 않는 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/acceptance",
+          "REQUEST/description"
+        ],
+        "reason": "권한별 차단은 요청이 다루지 않고 기준도 바뀌지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/statement",
+          "REQUEST/description"
+        ],
+        "reason": "제어 패널 반영 기준이라 예약 입력 판정과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-003/statement",
+          "REQUEST/description"
+        ],
+        "reason": "그룹 삭제 기준이라 이번 확인이 닿지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-005/statement",
+          "REQUEST/description"
+        ],
+        "reason": "그룹 일괄 조작 기준이라 이번 확인이 닿지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-001/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 기대결과는 목록과 안내뿐이고 이력은 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-LOCK-001/statement",
+          "REQUEST/description"
+        ],
+        "reason": "잠긴 장비 제어 기준이라 예약 입력 판정과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-MODE-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "제어 패널의 온도 입력 기준이고, 예약 창의 온도 칸은 대상 조건으로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/acceptance",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "범위 값은 바뀌지 않고, 예약의 범위 밖 온도는 COND-008로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-001/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "예약 만들기 기준은 바뀌지 않고, 이번에 닿는 허용 규칙은 COND-011로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-005/acceptance",
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "시계와 실행은 요청이 뺐고, 21번째 예약 거부는 COND-010으로 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "고치기 전 화면은 온도 칸에 '2-'처럼 숫자가 아닌 글이 있어도 예약을 만들었습니다."
+          }
+        ],
+        "reason": "고치기 전 화면의 동작이라 before_condition에만 두고 기대값으로 쓰지 않은 것이 맞습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          }
+        ],
+        "reason": "만들지 않는다는 결과는 COND-001, 온도 범위 안내는 COND-002에 있습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          }
+        ],
+        "reason": "틀린 입력을 막는 기능의 확인으로 보고 VERIFY와 유지 조건으로 나타냈습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/statement",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "틀린 입력마다 만들지 않는다는 조건이 COND-003~010과 012~014에 있습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/acceptance",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "나열된 거부 사유 여덟 가지와 온도 칸 비움 허용, 빈 이름·빈칸 이름 거부, API 400, 앞뒤 빈칸 처리가 조건에 하나씩 있습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "기존 기준의 확인이며 같은 요구사항의 다른 규칙도 본다는 설명이 원문과 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "고치기 전 화면은 온도 칸에 '2-'처럼 숫자가 아닌 글이 있어도 예약을 만들었습니다."
+          }
+        ],
+        "reason": "요청의 변경 전 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "온도 칸에 '2-'를 적고 추가를 누르면 예약 목록이 그대로입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "입력 예시와 목록·안내의 기대결과가 정해져 있고 충돌이 없어 진행할 수 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "온도 칸에 '2-'를 적고 추가를 누르면 예약 목록이 그대로입니다."
+          }
+        ],
+        "reason": "'2-' 입력과 추가 조작, 목록 유지가 요청과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          }
+        ],
+        "reason": "보여야 할 안내가 요청과 같고 정확한 문구를 지어내지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "거부·목록 유지·범위 안내가 SRS와 같습니다. 요청 조건의 보조 근거로 둔 것도 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "요일 없음의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "시각 형식 틀림의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "동작 없음의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "SRS/REQ-SCH-001/statement",
+            "quote": "요일·시각·대상(전체·그룹·고른 장비)·동작(제어 패널 항목 중 고른 것)·이름으로 예약을 만들 수 있어야 합니다."
+          }
+        ],
+        "reason": "고른 장비 없음의 결과가 SRS와 같습니다. 대상을 장비 고르기로 둔다는 말은 예약 대상 종류에 맞는 상황 설명입니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "16~30 정수 밖을 낮음·높음·정수 아님으로 푼 것은 같은 뜻이고 결과도 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "이름 12자 초과의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "21번째 예약의 거부 안내와 목록 유지가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "온도 칸을 비우면 '그대로'이고 다른 입력이 맞으면 만든다는 허용 규칙이 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "빈 이름 거부가 SRS와 같고, 빈칸뿐인 경우와 나눈 것도 범위 규칙에 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "빈칸뿐인 이름의 거부가 SRS와 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "SRS/REQ-PERF-003/statement",
+            "quote": "페이지 안 API 응답 p95가 장비 128대에서 130ms 안이어야 합니다."
+          }
+        ],
+        "reason": "API 400 거부가 SRS와 같습니다. 페이지 안 API도 있으므로 요청이 뺀 서버 모드를 끌어들인 것이 아닙니다."
+      },
+      {
+        "item_id": "confirmed_conditions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "앞뒤 빈칸을 지우고 12자라는 규칙을 판정과 저장 결과로 풀어 쓴 것으로 뜻이 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "요청의 기대결과가 현재 인수 기준에 이미 있어 요구사항을 바꾸지 않는 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          }
+        ],
+        "reason": "권한별 차단은 요청이 다루지 않고 기준도 바뀌지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/statement",
+            "quote": "제어 패널 대기값은 적용 후 허용 장비에 반영되어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          }
+        ],
+        "reason": "제어 패널 반영 기준이라 예약 입력 판정과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-003/statement",
+            "quote": "켜진 예약에 쓰이는 그룹은 지울 수 없어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          }
+        ],
+        "reason": "그룹 삭제 기준이라 이번 확인이 닿지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/statement",
+            "quote": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          }
+        ],
+        "reason": "그룹 일괄 조작 기준이라 이번 확인이 닿지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          }
+        ],
+        "reason": "요청의 기대결과는 목록과 안내뿐이고 이력은 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCK-001/statement",
+            "quote": "잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "예약 창에서 틀린 입력을 막는 기능이 요구사항대로인지 확인합니다."
+          }
+        ],
+        "reason": "잠긴 장비 제어 기준이라 예약 입력 판정과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-MODE-002/statement",
+            "quote": "FAN·DRY에서 설정 온도 입력을 비활성화해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "제어 패널의 온도 입력 기준이고, 예약 창의 온도 칸은 대상 조건으로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "범위 값은 바뀌지 않고, 예약의 범위 밖 온도는 COND-008로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-001/statement",
+            "quote": "요일·시각·대상(전체·그룹·고른 장비)·동작(제어 패널 항목 중 고른 것)·이름으로 예약을 만들 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "예약 만들기 기준은 바뀌지 않고, 이번에 닿는 허용 규칙은 COND-011로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-005/acceptance",
+            "quote": "+N분(하루 미만) → 출발 시각은 빼고 도착 시각은 넣어 그 사이 예약 실행(08:00에서 +1분 → 08:01 예약만, 08:00 예약은 안 함). 시각 맞춤·하루 이상 → 실행 안 함(이력 '사이의 예약은 실행 안 함'). API로 21번째 예약을 만들면 409 LIMIT. **(답 15·2차 답 5)** 시각 맞춤은 사이의 예약은 실행 안 하고 도착한 그 시각의 예약은 실행. **(3차 답 7)**"
+          },
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "예약 실행 결과"
+          }
+        ],
+        "reason": "시계와 실행은 요청이 뺐고, 21번째 예약 거부는 COND-010으로 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "예약 실행 결과"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  }
+}

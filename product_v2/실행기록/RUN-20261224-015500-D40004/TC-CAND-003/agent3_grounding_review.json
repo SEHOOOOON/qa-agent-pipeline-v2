@@ -1,0 +1,498 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "62066e938807984635fd65b9ad113143f65a5c71c726e2e6384fa560a4b8761e",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_007",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0"
+        ],
+        "reason": "target_device_visible=True, online=True, error_free=True, unlocked=True 검사가 문장이 요구한 상태를 모두 다루며 마지막 준비 적용 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "COMPILER_PLAN_FACTS/baseline_capture_order/before_action_id",
+          "COMPILER_PLAN_FACTS/controller_recovery/capture_timing"
+        ],
+        "reason": "장비 선택은 ACT-001이 하고, 원래 패널·카드·내부 풍량은 실행기가 선택 뒤 ACT-002 전에 기록합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2"
+        ],
+        "reason": "card.fanSpeed=LOW, window.__vccs.devices[0].fanSpeed=LOW 검사가 문장이 요구한 상태를 모두 다루며 마지막 준비 적용 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "APPROVED_TC/execution_spec/verifications/0/expected_fields/0/expected_value",
+          "EXECUTION_INTERFACE/readers/0/behavior"
+        ],
+        "reason": "ACT-006 적용 처리 뒤 IDU-00의 panel.fanSpeed가 HIGH인지 .detail-panel에서 읽으므로 ER-007의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "APPROVED_TC/execution_spec/verifications/1/expected_fields/0/expected_value",
+          "EXECUTION_INTERFACE/readers/1/behavior"
+        ],
+        "reason": "ACT-006 적용 처리 뒤 IDU-00의 card.fanSpeed가 HIGH인지 #device-card-1에서 읽으므로 ER-008의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "APPROVED_TC/execution_spec/verifications/2/expected_fields/0/expected_value",
+          "EXECUTION_INTERFACE/readers/2/behavior"
+        ],
+        "reason": "ACT-006 적용 처리 뒤 IDU-00의 internal.fanSpeed가 HIGH인지 window.__vccs.devices에서 읽으므로 ER-009의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "APPROVED_TC/execution_spec/operations/0/source_text"
+        ],
+        "reason": "IDU-00 카드의 선택 영역을 눌러 대상 장비를 고르며 TC 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/0/selector"
+        ],
+        "reason": "#det-fan-low는 LOW 풍량 버튼이며 TC 문장이 고르라고 한 값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "APPROVED_TC/execution_spec/operations/2/source_text"
+        ],
+        "reason": "앞에서 고른 풍량을 적용 버튼으로 반영하는 조작이며 TC의 순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "APPROVED_TC/execution_spec/operations/3/source_text"
+        ],
+        "reason": "IDU-00 카드의 선택 영역을 눌러 대상 장비를 고르며 TC 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "CONTROLLER_ADAPTER/fanSpeed/buttons/2/selector"
+        ],
+        "reason": "#det-fan-high는 HIGH 풍량 버튼이며 TC 문장이 고르라고 한 값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "APPROVED_TC/execution_spec/operations/5/source_text"
+        ],
+        "reason": "앞에서 고른 풍량을 적용 버튼으로 반영하는 조작이며 TC의 순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "COMPILER_PLAN_FACTS/controller_recovery/includes_preparation_changes",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison"
+        ],
+        "reason": "준비 전 기록으로 IDU-00을 되돌려 적용하는 고정 복원 조작이며 준비에서 바꾼 풍량도 포함합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+          "APPROVED_TC/expected_results/0/observation_target"
+        ],
+        "reason": "복원 뒤 ER-007의 위치(IDU-00을 선택한 제어 패널의 풍량 표시)를 준비 전 관찰값과 비교하므로 TC 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+          "APPROVED_TC/expected_results/1/observation_target"
+        ],
+        "reason": "복원 뒤 ER-008의 위치(IDU-00 장비 카드의 풍량 표시)를 준비 전 관찰값과 비교하므로 TC 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+          "APPROVED_TC/expected_results/2/observation_target"
+        ],
+        "reason": "복원 뒤 ER-009의 위치(IDU-00의 내부 fanSpeed)를 준비 전 관찰값과 비교하므로 TC 복원 문장과 맞습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 관제 패널에서 온라인이고 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다."
+          }
+        ],
+        "reason": "target_device_visible=True, online=True, error_free=True, unlocked=True 검사가 문장이 요구한 상태를 모두 다루며 마지막 준비 적용 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "IDU-00을 선택하고 준비를 시작하기 전에 패널·카드·내부의 원래 풍량을 기록한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_capture_order/before_action_id",
+            "quote": "ACT-002"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          }
+        ],
+        "reason": "장비 선택은 ACT-001이 하고, 원래 패널·카드·내부 풍량은 실행기가 선택 뒤 ACT-002 전에 기록합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "IDU-00에 LOW 풍량을 선택하고 적용한 뒤 장비 카드와 내부 fanSpeed가 LOW인지 확인한다."
+          }
+        ],
+        "reason": "card.fanSpeed=LOW, window.__vccs.devices[0].fanSpeed=LOW 검사가 문장이 요구한 상태를 모두 다루며 마지막 준비 적용 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "처리가 끝난 뒤 제어 패널의 풍량 표시는 적용한 HIGH 풍량이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "panel.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_fields/0/expected_value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/behavior",
+            "quote": "패널은 버튼 선택 상태와 온도 표시를, 카드는 상태 클래스·모드/풍량/온도·잠금 표시를 읽습니다. 내부값이 아닌 DOM 필드를 expected_fields와 비교합니다."
+          }
+        ],
+        "reason": "ACT-006 적용 처리 뒤 IDU-00의 panel.fanSpeed가 HIGH인지 .detail-panel에서 읽으므로 ER-007의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "처리가 끝난 뒤 IDU-00 장비 카드의 풍량 표시에 강풍이 표시된다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "card.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_fields/0/expected_value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/behavior",
+            "quote": "패널은 버튼 선택 상태와 온도 표시를, 카드는 상태 클래스·모드/풍량/온도·잠금 표시를 읽습니다. 내부값이 아닌 DOM 필드를 expected_fields와 비교합니다."
+          }
+        ],
+        "reason": "ACT-006 적용 처리 뒤 IDU-00의 card.fanSpeed가 HIGH인지 #device-card-1에서 읽으므로 ER-008의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "처리가 끝난 뒤 IDU-00의 내부 fanSpeed는 HIGH이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "internal.fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_fields/0/expected_value",
+            "quote": "HIGH"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/behavior",
+            "quote": "대상 장비 ID의 지정 내부 필드를 expected_fields와 비교합니다."
+          }
+        ],
+        "reason": "ACT-006 적용 처리 뒤 IDU-00의 internal.fanSpeed가 HIGH인지 window.__vccs.devices에서 읽으므로 ER-009의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "device.select"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "IDU-00을 선택하고 준비를 시작하기 전에 패널·카드·내부의 원래 풍량을 기록한다."
+          }
+        ],
+        "reason": "IDU-00 카드의 선택 영역을 눌러 대상 장비를 고르며 TC 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "fanSpeed.low"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "IDU-00에 LOW 풍량을 선택하고 적용한 뒤 장비 카드와 내부 fanSpeed가 LOW인지 확인한다."
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/0/selector",
+            "quote": "#det-fan-low"
+          }
+        ],
+        "reason": "#det-fan-low는 LOW 풍량 버튼이며 TC 문장이 고르라고 한 값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "IDU-00에 LOW 풍량을 선택하고 적용한 뒤 장비 카드와 내부 fanSpeed가 LOW인지 확인한다."
+          }
+        ],
+        "reason": "앞에서 고른 풍량을 적용 버튼으로 반영하는 조작이며 TC의 순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "device.select"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "중앙 관제 화면에서 IDU-00 장비 카드를 선택한다."
+          }
+        ],
+        "reason": "IDU-00 카드의 선택 영역을 눌러 대상 장비를 고르며 TC 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "fanSpeed.high"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "선택한 장비의 제어 패널에서 풍량을 HIGH로 선택한다."
+          },
+          {
+            "source_id": "CONTROLLER_ADAPTER/fanSpeed/buttons/2/selector",
+            "quote": "#det-fan-high"
+          }
+        ],
+        "reason": "#det-fan-high는 HIGH 풍량 버튼이며 TC 문장이 고르라고 한 값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 IDU-00에 적용한다."
+          }
+        ],
+        "reason": "앞에서 고른 풍량을 적용 버튼으로 반영하는 조작이며 TC의 순서와 맞습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "controller.restore"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "준비와 시험으로 바뀐 풍량을 준비 전 관찰한 원래 상태로 복원하고 적용한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          }
+        ],
+        "reason": "준비 전 기록으로 IDU-00을 되돌려 적용하는 고정 복원 조작이며 준비에서 바꾼 풍량도 포함합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 IDU-00을 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "IDU-00을 선택한 제어 패널의 풍량 표시"
+          }
+        ],
+        "reason": "복원 뒤 ER-007의 위치(IDU-00을 선택한 제어 패널의 풍량 표시)를 준비 전 관찰값과 비교하므로 TC 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 IDU-00 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "IDU-00 장비 카드의 풍량 표시"
+          }
+        ],
+        "reason": "복원 뒤 ER-008의 위치(IDU-00 장비 카드의 풍량 표시)를 준비 전 관찰값과 비교하므로 TC 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "복원 후 IDU-00의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "IDU-00의 내부 fanSpeed"
+          }
+        ],
+        "reason": "복원 뒤 ER-009의 위치(IDU-00의 내부 fanSpeed)를 준비 전 관찰값과 비교하므로 TC 복원 문장과 맞습니다."
+      }
+    ]
+  }
+}

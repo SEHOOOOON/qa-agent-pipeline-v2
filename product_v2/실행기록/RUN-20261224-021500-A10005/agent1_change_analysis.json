@@ -1,0 +1,198 @@
+{
+  "request_id": "V2-S5-FILTER",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-GRP-007",
+  "change_summary": "장비 카드를 상태로 거르는 기능이 현재 요구사항(REQ-GRP-007)대로 동작하는지 다시 확인합니다. 요구사항을 바꾸는 요청이 아니며, '운전' 거르기의 카드와 대수 알림을 중심으로 같은 요구사항의 나머지 거르기 규칙도 확인합니다.",
+  "before_condition": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다.",
+  "after_condition": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "상태로 거르지 않은 시작 상태에서는 장비 카드 16개가 모두 보입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다.",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "'운전'으로 거르면 운전 중인 장비 카드만 보입니다. 장비 1대만 운전으로 만든 상태라면 그 장비의 카드 1개만 보입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다. | 장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다.",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "'운전'으로 거르는 동안 '운전' 장비만 보는 중이라는 알림이 보이고, 그 알림에 운전 장비 대수가 나옵니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다.",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "'운전'으로 거르는 동안의 알림은 ''운전' 장비만 보는 중(N대)' 형식이며, 보이는 카드는 운전 조건을 만족하는 장비와 같습니다. COND-002·COND-003의 SRS 근거입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)'",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "'정지'(으)로 거르면 '정지' 조건을 만족하는 장비의 카드만 보이고, 거르는 동안 ''정지' 장비만 보는 중(N대)' 알림이 보입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)'",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "통신이 끊기지 않은 동안 '에러'(으)로 거르면 '에러' 조건을 만족하는 장비의 카드만 보이고, 거르는 동안 ''에러' 장비만 보는 중(N대)' 알림이 보입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)' | 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "'통신 불가'(으)로 거르면 '통신 불가' 조건을 만족하는 장비의 카드만 보이고, 거르는 동안 ''통신 불가' 장비만 보는 중(N대)' 알림이 보입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)'",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "'잠김'(으)로 거르면 '잠김' 조건을 만족하는 장비의 카드만 보이고, 거르는 동안 ''잠김' 장비만 보는 중(N대)' 알림이 보입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)'",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-009",
+      "statement": "'처리 중'(으)로 거르면 '처리 중' 조건을 만족하는 장비의 카드만 보이고, 거르는 동안 ''처리 중' 장비만 보는 중(N대)' 알림이 보입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)'",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-010",
+      "statement": "'응답 없음'(으)로 거르면 '응답 없음' 조건을 만족하는 장비의 카드만 보이고, 거르는 동안 ''응답 없음' 장비만 보는 중(N대)' 알림이 보입니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)'",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-011",
+      "statement": "상태로 거르는 동안, 선택 중인 장비 가운데 걸러져서 안 보이는 장비의 수가 표시됩니다.",
+      "source_type": "SRS",
+      "source_text": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다. | 선택 중 안 보이는 장비 수 표시",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-012",
+      "statement": "통신이 끊긴 동안(OFFLINE) '통신 불가'로 거르면 고장 코드가 있는 장비의 카드도 보입니다.",
+      "source_type": "SRS",
+      "source_text": "통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-013",
+      "statement": "통신이 끊긴 동안(OFFLINE) '에러'로 거르면 고장 코드가 있는 장비는 빠져 그 카드가 보이지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "change_role": "유지"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-GRP-007",
+      "relation": "VERIFY",
+      "reason": "요청은 상태로 거르는 기능이 현재 요구사항대로인지 다시 확인하는 시험이며, 요구사항을 바꾸지 않는다고 밝혔습니다. 요청의 '운전' 거르기 결과와 대수 알림은 이 요구사항의 '보이는 카드 = 조건을 만족하는 장비', ''상태' 장비만 보는 중(N대)' 기준 안에 있습니다. 대상 요구사항의 나머지 규칙(다른 상태 여섯 가지, 선택 중 안 보이는 장비 수, 통신이 끊긴 동안의 고장 장비 처리)도 기존 기준으로 함께 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-AUTH-001",
+      "relation": "NO_IMPACT",
+      "reason": "보기 전용 권한의 명령 차단 기준입니다. 카드 거르기는 중앙 명령이 아니고, 요청에 권한별 결과가 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "여러 장비에 공통값을 적용하는 기준입니다. 거르기는 장비 값을 바꾸지 않으므로 이번 확인이 이 기준에 영향을 주지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "명령이 반영되는 시간과 '처리 중' 표시 기준입니다. '처리 중' 장비를 거르는 결과는 대상 요구사항의 조건으로 확인하며, 명령 반영 시간 기준 자체는 이번 요청으로 영향받지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "예약 만들기 기준입니다. 상태로 카드를 거르는 기능과 관련된 요청 내용이 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SELECT-001",
+      "relation": "NO_IMPACT",
+      "reason": "장비 선택 기준입니다. 선택 중 안 보이는 장비 수는 대상 요구사항의 조건으로 확인하며, 단일·복수 선택 방식은 이번 요청으로 영향받지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-ENV-001",
+      "relation": "NO_IMPACT",
+      "reason": "장비 16대를 불러오는 기준입니다. 요청의 카드 16개는 거르기 전 시작 상태를 설명하는 값이고, 장비를 불러오는 동작은 이번 요청으로 영향받지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-008",
+      "relation": "NO_IMPACT",
+      "reason": "그룹별 운전 현황 수의 기준입니다. 통신이 끊긴 동안의 분류 방식은 비슷하지만, 요청은 카드 거르기만 다루고 현황판 수를 다루지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "서버 모드"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

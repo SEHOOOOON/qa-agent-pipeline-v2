@@ -1,0 +1,28 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-015500-D40004",
+  "stage": "AGENT_4_ANALYSIS",
+  "validation_execution_sha256": "8964c74c09452ebf3c4808e7a32ed6cb4c0599dfd310a60853c952a3432c6116",
+  "total_results": 5,
+  "status_counts": {
+    "PASSED": 5,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 4,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "여러 장비 동시 제어",
+    "안내 문구와 색상"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [],
+  "recommendation": "PASS",
+  "created_at": "2026-12-23T16:59:26.987582+00:00"
+}

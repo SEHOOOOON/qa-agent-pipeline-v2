@@ -1,0 +1,2731 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "476175af5ec94bc1c2dfc209d9eaa16aa1ccefe08a2af75dc87c21cdfa851200",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_009",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/0",
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/readers/session.role"
+        ],
+        "reason": "ACT-001~ACT-001 준비 조작으로 수행하고 준비를 마친 뒤 session.role=\"ADMIN\" 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다. '통신이 이어져 있다'는 직접 읽는 확인이 없습니다. 다만 통신이 끊기면 통신 불가가 되는 장비 상태를 다른 준비 문장에서 정지·운전 등으로 확인하므로 끊긴 채 시험이 시작되지는 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/1",
+          "APPROVED_TC/execution_spec/operations/2",
+          "APPROVED_TC/execution_spec/operations/3",
+          "APPROVED_TC/execution_spec/operations/4",
+          "APPROVED_TC/execution_spec/operations/5",
+          "APPROVED_TC/execution_spec/operations/6",
+          "APPROVED_TC/execution_spec/operations/7",
+          "APPROVED_TC/execution_spec/operations/8"
+        ],
+        "reason": "준비 조작 문장입니다. ACT-002~ACT-020 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/20"
+        ],
+        "reason": "준비 조작 문장입니다. ACT-021~ACT-021 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/21",
+          "APPROVED_TC/execution_spec/operations/22",
+          "APPROVED_TC/execution_spec/operations/23"
+        ],
+        "reason": "준비 조작 문장입니다. ACT-022~ACT-024 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/24",
+          "APPROVED_TC/execution_spec/operations/25",
+          "APPROVED_TC/execution_spec/operations/26"
+        ],
+        "reason": "준비 조작 문장입니다. ACT-025~ACT-027 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/27",
+          "APPROVED_TC/execution_spec/operations/28",
+          "APPROVED_TC/execution_spec/operations/29",
+          "APPROVED_TC/execution_spec/operations/30",
+          "APPROVED_TC/execution_spec/operations/31"
+        ],
+        "reason": "준비 조작 문장입니다. ACT-028~ACT-032 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/32",
+          "APPROVED_TC/execution_spec/operations/33"
+        ],
+        "reason": "준비 조작 문장입니다. ACT-033~ACT-034 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/precondition_verifications/1",
+          "APPROVED_TC/execution_spec/precondition_verifications/2",
+          "APPROVED_TC/execution_spec/precondition_verifications/3",
+          "APPROVED_TC/execution_spec/precondition_verifications/4",
+          "APPROVED_TC/execution_spec/precondition_verifications/5",
+          "APPROVED_TC/execution_spec/precondition_verifications/6",
+          "APPROVED_TC/execution_spec/precondition_verifications/7",
+          "APPROVED_TC/execution_spec/precondition_verifications/8",
+          "PRODUCT_INTERFACE/readers/card.visible:1",
+          "PRODUCT_INTERFACE/readers/card.visible:2",
+          "PRODUCT_INTERFACE/readers/card.visible:3",
+          "PRODUCT_INTERFACE/readers/card.visible:4"
+        ],
+        "reason": "준비를 마친 뒤 card.visible:1=true, card.visible:2=true, card.visible:3=true, card.visible:4=true, card.visible:5=true, device.status:1=\"OPERATION\" 등 43개 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "APPROVED_TC/execution_spec/verifications/0",
+          "PRODUCT_INTERFACE/readers/card.visible:4"
+        ],
+        "reason": "ER-084는 ACT-035 직후 card.visible:4 관찰로 기대값 true을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1",
+          "APPROVED_TC/execution_spec/verifications/1",
+          "PRODUCT_INTERFACE/readers/card.visible:1"
+        ],
+        "reason": "ER-085는 ACT-035 직후 card.visible:1 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2",
+          "APPROVED_TC/execution_spec/verifications/2",
+          "PRODUCT_INTERFACE/readers/card.visible:2"
+        ],
+        "reason": "ER-086는 ACT-035 직후 card.visible:2 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3",
+          "APPROVED_TC/execution_spec/verifications/3",
+          "PRODUCT_INTERFACE/readers/card.visible:3"
+        ],
+        "reason": "ER-087는 ACT-035 직후 card.visible:3 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4",
+          "APPROVED_TC/execution_spec/verifications/4",
+          "PRODUCT_INTERFACE/readers/card.visible:5"
+        ],
+        "reason": "ER-088는 ACT-035 직후 card.visible:5 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5",
+          "APPROVED_TC/execution_spec/verifications/5",
+          "PRODUCT_INTERFACE/readers/card.visible:6"
+        ],
+        "reason": "ER-089는 ACT-035 직후 card.visible:6 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6",
+          "APPROVED_TC/execution_spec/verifications/6",
+          "PRODUCT_INTERFACE/readers/card.visible:7"
+        ],
+        "reason": "ER-090는 ACT-035 직후 card.visible:7 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7",
+          "APPROVED_TC/execution_spec/verifications/7",
+          "PRODUCT_INTERFACE/readers/card.visible:8"
+        ],
+        "reason": "ER-091는 ACT-035 직후 card.visible:8 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8",
+          "APPROVED_TC/execution_spec/verifications/8",
+          "PRODUCT_INTERFACE/readers/card.visible:9"
+        ],
+        "reason": "ER-092는 ACT-035 직후 card.visible:9 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9",
+          "APPROVED_TC/execution_spec/verifications/9",
+          "PRODUCT_INTERFACE/readers/card.visible:10"
+        ],
+        "reason": "ER-093는 ACT-035 직후 card.visible:10 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10",
+          "APPROVED_TC/execution_spec/verifications/10",
+          "PRODUCT_INTERFACE/readers/card.visible:11"
+        ],
+        "reason": "ER-094는 ACT-035 직후 card.visible:11 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11",
+          "APPROVED_TC/execution_spec/verifications/11",
+          "PRODUCT_INTERFACE/readers/card.visible:12"
+        ],
+        "reason": "ER-095는 ACT-035 직후 card.visible:12 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12",
+          "APPROVED_TC/execution_spec/verifications/12",
+          "PRODUCT_INTERFACE/readers/card.visible:13"
+        ],
+        "reason": "ER-096는 ACT-035 직후 card.visible:13 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13",
+          "APPROVED_TC/execution_spec/verifications/13",
+          "PRODUCT_INTERFACE/readers/card.visible:14"
+        ],
+        "reason": "ER-097는 ACT-035 직후 card.visible:14 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/14",
+          "APPROVED_TC/execution_spec/verifications/14",
+          "PRODUCT_INTERFACE/readers/card.visible:15"
+        ],
+        "reason": "ER-098는 ACT-035 직후 card.visible:15 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/15",
+          "APPROVED_TC/execution_spec/verifications/15",
+          "PRODUCT_INTERFACE/readers/card.visible:16"
+        ],
+        "reason": "ER-099는 ACT-035 직후 card.visible:16 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/16",
+          "APPROVED_TC/execution_spec/verifications/16",
+          "PRODUCT_INTERFACE/readers/filter.note.text"
+        ],
+        "reason": "ER-100는 ACT-035 직후 filter.note.text 관찰로 기대값 \"'잠김' 장비만 보는 중\"을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/17",
+          "APPROVED_TC/execution_spec/verifications/17",
+          "PRODUCT_INTERFACE/readers/filter.shown.count"
+        ],
+        "reason": "ER-101는 ACT-035 직후 filter.shown.count 관찰로 기대값 1을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/18",
+          "APPROVED_TC/execution_spec/verifications/18",
+          "PRODUCT_INTERFACE/readers/device.locked:4"
+        ],
+        "reason": "ER-102는 ACT-035 직후 device.locked:4 관찰로 기대값 true을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/19",
+          "APPROVED_TC/execution_spec/verifications/19",
+          "PRODUCT_INTERFACE/readers/device.locked:2"
+        ],
+        "reason": "ER-103는 ACT-035 직후 device.locked:2 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0",
+          "UI_INVENTORY/elements/0",
+          "PRODUCT_INTERFACE/actions/filter.state"
+        ],
+        "reason": "ACT-001의 단계·조작·값이 승인된 TC와 같고 위치 #v2-state-filter는 화면에서 하나로 관찰된 filter.state 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1",
+          "UI_INVENTORY/elements/1",
+          "PRODUCT_INTERFACE/actions/selection.multiple"
+        ],
+        "reason": "ACT-002의 단계·조작·값이 승인된 TC와 같고 위치 #chk-multi-select는 화면에서 하나로 관찰된 selection.multiple 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2",
+          "UI_INVENTORY/elements/2",
+          "PRODUCT_INTERFACE/actions/selection.include:1"
+        ],
+        "reason": "ACT-003의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-1 .card-body-split는 화면에서 하나로 관찰된 selection.include:1 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3",
+          "UI_INVENTORY/elements/3",
+          "PRODUCT_INTERFACE/actions/selection.include:2"
+        ],
+        "reason": "ACT-004의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-2 .card-body-split는 화면에서 하나로 관찰된 selection.include:2 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4",
+          "UI_INVENTORY/elements/4",
+          "PRODUCT_INTERFACE/actions/selection.include:3"
+        ],
+        "reason": "ACT-005의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-3 .card-body-split는 화면에서 하나로 관찰된 selection.include:3 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5",
+          "UI_INVENTORY/elements/5",
+          "PRODUCT_INTERFACE/actions/selection.include:4"
+        ],
+        "reason": "ACT-006의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-4 .card-body-split는 화면에서 하나로 관찰된 selection.include:4 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6",
+          "UI_INVENTORY/elements/6",
+          "PRODUCT_INTERFACE/actions/selection.include:5"
+        ],
+        "reason": "ACT-007의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-5 .card-body-split는 화면에서 하나로 관찰된 selection.include:5 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7",
+          "UI_INVENTORY/elements/7",
+          "PRODUCT_INTERFACE/actions/selection.include:6"
+        ],
+        "reason": "ACT-008의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-6 .card-body-split는 화면에서 하나로 관찰된 selection.include:6 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8",
+          "UI_INVENTORY/elements/8",
+          "PRODUCT_INTERFACE/actions/selection.include:7"
+        ],
+        "reason": "ACT-009의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-7 .card-body-split는 화면에서 하나로 관찰된 selection.include:7 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9",
+          "UI_INVENTORY/elements/9",
+          "PRODUCT_INTERFACE/actions/selection.include:8"
+        ],
+        "reason": "ACT-010의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-8 .card-body-split는 화면에서 하나로 관찰된 selection.include:8 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10",
+          "UI_INVENTORY/elements/10",
+          "PRODUCT_INTERFACE/actions/selection.include:9"
+        ],
+        "reason": "ACT-011의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-9 .card-body-split는 화면에서 하나로 관찰된 selection.include:9 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/11",
+          "UI_INVENTORY/elements/11",
+          "PRODUCT_INTERFACE/actions/selection.include:10"
+        ],
+        "reason": "ACT-012의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-10 .card-body-split는 화면에서 하나로 관찰된 selection.include:10 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/12",
+          "UI_INVENTORY/elements/12",
+          "PRODUCT_INTERFACE/actions/selection.include:11"
+        ],
+        "reason": "ACT-013의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-11 .card-body-split는 화면에서 하나로 관찰된 selection.include:11 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/13",
+          "UI_INVENTORY/elements/13",
+          "PRODUCT_INTERFACE/actions/selection.include:12"
+        ],
+        "reason": "ACT-014의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-12 .card-body-split는 화면에서 하나로 관찰된 selection.include:12 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/14",
+          "UI_INVENTORY/elements/14",
+          "PRODUCT_INTERFACE/actions/selection.include:13"
+        ],
+        "reason": "ACT-015의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-13 .card-body-split는 화면에서 하나로 관찰된 selection.include:13 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/15",
+          "UI_INVENTORY/elements/15",
+          "PRODUCT_INTERFACE/actions/selection.include:14"
+        ],
+        "reason": "ACT-016의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-14 .card-body-split는 화면에서 하나로 관찰된 selection.include:14 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/16",
+          "UI_INVENTORY/elements/16",
+          "PRODUCT_INTERFACE/actions/selection.include:15"
+        ],
+        "reason": "ACT-017의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-15 .card-body-split는 화면에서 하나로 관찰된 selection.include:15 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/17",
+          "UI_INVENTORY/elements/17",
+          "PRODUCT_INTERFACE/actions/selection.include:16"
+        ],
+        "reason": "ACT-018의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-16 .card-body-split는 화면에서 하나로 관찰된 selection.include:16 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/18",
+          "UI_INVENTORY/elements/18",
+          "PRODUCT_INTERFACE/actions/status.stop"
+        ],
+        "reason": "ACT-019의 단계·조작·값이 승인된 TC와 같고 위치 #det-power-off-btn는 화면에서 하나로 관찰된 status.stop 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/19",
+          "UI_INVENTORY/elements/19",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "ACT-020의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/20",
+          "UI_INVENTORY/elements/1",
+          "PRODUCT_INTERFACE/actions/selection.single"
+        ],
+        "reason": "ACT-021의 단계·조작·값이 승인된 TC와 같고 위치 #chk-multi-select는 화면에서 하나로 관찰된 selection.single 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/21",
+          "UI_INVENTORY/elements/2",
+          "PRODUCT_INTERFACE/actions/device.select:1"
+        ],
+        "reason": "ACT-022의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-1 .card-body-split는 화면에서 하나로 관찰된 device.select:1 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/22",
+          "UI_INVENTORY/elements/20",
+          "PRODUCT_INTERFACE/actions/status.operation"
+        ],
+        "reason": "ACT-023의 단계·조작·값이 승인된 TC와 같고 위치 #det-power-on-btn는 화면에서 하나로 관찰된 status.operation 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/23",
+          "UI_INVENTORY/elements/19",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "ACT-024의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/24",
+          "UI_INVENTORY/elements/5",
+          "PRODUCT_INTERFACE/actions/device.select:4"
+        ],
+        "reason": "ACT-025의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-4 .card-body-split는 화면에서 하나로 관찰된 device.select:4 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/25",
+          "UI_INVENTORY/elements/21",
+          "PRODUCT_INTERFACE/actions/locked.on"
+        ],
+        "reason": "ACT-026의 단계·조작·값이 승인된 TC와 같고 위치 #det-lock-on-btn는 화면에서 하나로 관찰된 locked.on 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/26",
+          "UI_INVENTORY/elements/19",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "ACT-027의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/27",
+          "UI_INVENTORY/elements/6",
+          "PRODUCT_INTERFACE/actions/device.select:5"
+        ],
+        "reason": "ACT-028의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-5 .card-body-split는 화면에서 하나로 관찰된 device.select:5 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/28",
+          "UI_INVENTORY/elements/23",
+          "PRODUCT_INTERFACE/actions/local.device"
+        ],
+        "reason": "ACT-029의 단계·조작·값이 승인된 TC와 같고 위치 #v2-local-dev는 화면에서 하나로 관찰된 local.device 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/29",
+          "UI_INVENTORY/elements/24",
+          "PRODUCT_INTERFACE/actions/response.none"
+        ],
+        "reason": "ACT-030의 단계·조작·값이 승인된 TC와 같고 위치 #qa-drawer-panel button[onclick=\"v2SetFail(true)\"]는 화면에서 하나로 관찰된 response.none 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/30",
+          "UI_INVENTORY/elements/20",
+          "PRODUCT_INTERFACE/actions/status.operation"
+        ],
+        "reason": "ACT-031의 단계·조작·값이 승인된 TC와 같고 위치 #det-power-on-btn는 화면에서 하나로 관찰된 status.operation 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/31",
+          "UI_INVENTORY/elements/19",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "ACT-032의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/32",
+          "UI_INVENTORY/elements/4",
+          "PRODUCT_INTERFACE/actions/device.select:3"
+        ],
+        "reason": "ACT-033의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-3 .card-body-split는 화면에서 하나로 관찰된 device.select:3 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/33",
+          "UI_INVENTORY/elements/25",
+          "PRODUCT_INTERFACE/actions/fault.ch05"
+        ],
+        "reason": "ACT-034의 단계·조작·값이 승인된 TC와 같고 위치 #qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]는 화면에서 하나로 관찰된 fault.ch05 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/34",
+          "UI_INVENTORY/elements/0",
+          "PRODUCT_INTERFACE/actions/filter.state"
+        ],
+        "reason": "ACT-035의 단계·조작·값이 승인된 TC와 같고 위치 #v2-state-filter는 화면에서 하나로 관찰된 filter.state 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/35",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/35",
+          "UI_INVENTORY/elements/22",
+          "PRODUCT_INTERFACE/actions/page.restore"
+        ],
+        "reason": "ACT-036의 단계·조작·값이 승인된 TC와 같고 위치 body는 화면에서 하나로 관찰된 page.restore 조작 대상입니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0",
+          "APPROVED_TC/restore_steps/1",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-084와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1",
+          "APPROVED_TC/restore_steps/2",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-085와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2",
+          "APPROVED_TC/restore_steps/3",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-086와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3",
+          "APPROVED_TC/restore_steps/4",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-087와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4",
+          "APPROVED_TC/restore_steps/5",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-088와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5",
+          "APPROVED_TC/restore_steps/6",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-089와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6",
+          "APPROVED_TC/restore_steps/7",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-090와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/7",
+          "APPROVED_TC/restore_steps/8",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-091와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/8",
+          "APPROVED_TC/restore_steps/9",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-092와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/9",
+          "APPROVED_TC/restore_steps/10",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-093와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/10",
+          "APPROVED_TC/restore_steps/11",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-094와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/11",
+          "APPROVED_TC/restore_steps/12",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-095와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/12",
+          "APPROVED_TC/restore_steps/13",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-096와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/13",
+          "APPROVED_TC/restore_steps/14",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-097와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/14",
+          "APPROVED_TC/restore_steps/15",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-098와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/15",
+          "APPROVED_TC/restore_steps/16",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-099와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/16",
+          "APPROVED_TC/restore_steps/17",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-100와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/17",
+          "APPROVED_TC/restore_steps/18",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-101와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/18",
+          "APPROVED_TC/restore_steps/19",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-102와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/19",
+          "APPROVED_TC/restore_steps/20",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-103와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"게이트웨이 통신이 이어져 있고 화면 권한이 관리자인 상태에서 시험한다. 장비 카드는 거르지 않은 상태로 둔다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0",
+            "quote": "{\"source_text\": \"게이트웨이 통신이 이어져 있고 화면 권한이 관리자인 상태에서 시험한다. 장비 카드는 거르지 않은 상태로 둔다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"ADMIN\", \"observation_target\": \"session.role\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"\", \"source_text\": \"게이트웨이 통신이 이어져 있고 화면 권한이 관리자인 상태에서 시험한다. 장비 카드는 거르지 않은 상태로 둔다.\", \"target\": \"filter.state\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/session.role",
+            "quote": "{\"meaning\": \"지금 화면의 사용 권한. ADMIN=관리자, VIEWER=보기 전용\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-001~ACT-001 준비 조작으로 수행하고 준비를 마친 뒤 session.role=\"ADMIN\" 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다. '통신이 이어져 있다'는 직접 읽는 확인이 없습니다. 다만 통신이 끊기면 통신 불가가 되는 장비 상태를 다른 준비 문장에서 정지·운전 등으로 확인하므로 끊긴 채 시험이 시작되지는 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.multiple\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:2\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:3\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:4\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:5\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:6\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:7\"}"
+          }
+        ],
+        "reason": "준비 조작 문장입니다. ACT-002~ACT-020 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"복수 선택을 끈다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끈다.\", \"target\": \"selection.single\"}"
+          }
+        ],
+        "reason": "준비 조작 문장입니다. ACT-021~ACT-021 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22",
+            "quote": "{\"action_id\": \"ACT-023\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\", \"target\": \"status.operation\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23",
+            "quote": "{\"action_id\": \"ACT-024\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\", \"target\": \"command.apply\"}"
+          }
+        ],
+        "reason": "준비 조작 문장입니다. ACT-022~ACT-024 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/24",
+            "quote": "{\"action_id\": \"ACT-025\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\", \"target\": \"device.select:4\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/25",
+            "quote": "{\"action_id\": \"ACT-026\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\", \"target\": \"locked.on\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/26",
+            "quote": "{\"action_id\": \"ACT-027\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\", \"target\": \"command.apply\"}"
+          }
+        ],
+        "reason": "준비 조작 문장입니다. ACT-025~ACT-027 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/27",
+            "quote": "{\"action_id\": \"ACT-028\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"device.select:5\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/28",
+            "quote": "{\"action_id\": \"ACT-029\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"5\", \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"local.device\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/29",
+            "quote": "{\"action_id\": \"ACT-030\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"response.none\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/30",
+            "quote": "{\"action_id\": \"ACT-031\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"status.operation\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/31",
+            "quote": "{\"action_id\": \"ACT-032\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"command.apply\"}"
+          }
+        ],
+        "reason": "준비 조작 문장입니다. ACT-028~ACT-032 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "\"장비 3(IDU-02)만 고르고 시험 도구로 CH05 오류를 넣는다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/32",
+            "quote": "{\"action_id\": \"ACT-033\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 3(IDU-02)만 고르고 시험 도구로 CH05 오류를 넣는다.\", \"target\": \"device.select:3\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/33",
+            "quote": "{\"action_id\": \"ACT-034\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 3(IDU-02)만 고르고 시험 도구로 CH05 오류를 넣는다.\", \"target\": \"fault.ch05\"}"
+          }
+        ],
+        "reason": "준비 조작 문장입니다. ACT-033~ACT-034 준비 조작으로 수행하며 그 결과는 다른 준비 문장의 실행 확인으로 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "\"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": true, \"observation_target\": \"card.visible:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": true, \"observation_target\": \"card.visible:2\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": true, \"observation_target\": \"card.visible:3\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": true, \"observation_target\": \"card.visible:4\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": true, \"observation_target\": \"card.visible:5\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"OPERATION\", \"observation_target\": \"device.status:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"STOP\", \"observation_target\": \"device.status:2\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8",
+            "quote": "{\"source_text\": \"시험 시작 때의 상태를 확인한다. 거르기 전에는 아래 장비의 카드가 모두 보인다, 장비 2는 정지, 장비 1은 운전, 장비 3은 에러(CH05), 장비 4는 잠긴 정지, 장비 5는 '응답 없음'이 표시된 정지, 장비 6~16은 정지이다. 잠긴 장비는 장비 4뿐이고 '응답 없음' 표시는 장비 5에만 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"ERROR\", \"observation_target\": \"device.status:3\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:1",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:2",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:3",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:4",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비를 마친 뒤 card.visible:1=true, card.visible:2=true, card.visible:3=true, card.visible:4=true, card.visible:5=true, device.status:1=\"OPERATION\" 등 43개 값을 실제로 확인합니다. 승인된 TC의 준비 확인과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-084\", \"statement\": \"장비 4(IDU-03)의 카드가 보인다(잠김).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 4(IDU-03) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0",
+            "quote": "{\"result_id\": \"ER-084\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": true, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:4\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:4",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-084는 ACT-035 직후 card.visible:4 관찰로 기대값 true을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1",
+            "quote": "{\"result_id\": \"ER-085\", \"statement\": \"장비 1(IDU-00)의 카드가 보이지 않는다(운전).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 1(IDU-00) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1",
+            "quote": "{\"result_id\": \"ER-085\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:1",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-085는 ACT-035 직후 card.visible:1 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2",
+            "quote": "{\"result_id\": \"ER-086\", \"statement\": \"장비 2(IDU-01)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 2(IDU-01) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2",
+            "quote": "{\"result_id\": \"ER-086\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:2\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:2",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-086는 ACT-035 직후 card.visible:2 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3",
+            "quote": "{\"result_id\": \"ER-087\", \"statement\": \"장비 3(IDU-02)의 카드가 보이지 않는다(에러).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 3(IDU-02) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3",
+            "quote": "{\"result_id\": \"ER-087\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:3\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:3",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-087는 ACT-035 직후 card.visible:3 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4",
+            "quote": "{\"result_id\": \"ER-088\", \"statement\": \"장비 5(IDU-04)의 카드가 보이지 않는다(응답 없음).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 5(IDU-04) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4",
+            "quote": "{\"result_id\": \"ER-088\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:5\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:5",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-088는 ACT-035 직후 card.visible:5 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5",
+            "quote": "{\"result_id\": \"ER-089\", \"statement\": \"장비 6(IDU-05)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 6(IDU-05) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5",
+            "quote": "{\"result_id\": \"ER-089\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:6\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:6",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-089는 ACT-035 직후 card.visible:6 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6",
+            "quote": "{\"result_id\": \"ER-090\", \"statement\": \"장비 7(IDU-06)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 7(IDU-06) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6",
+            "quote": "{\"result_id\": \"ER-090\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:7\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:7",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-090는 ACT-035 직후 card.visible:7 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7",
+            "quote": "{\"result_id\": \"ER-091\", \"statement\": \"장비 8(IDU-07)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 8(IDU-07) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7",
+            "quote": "{\"result_id\": \"ER-091\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:8\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:8",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-091는 ACT-035 직후 card.visible:8 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8",
+            "quote": "{\"result_id\": \"ER-092\", \"statement\": \"장비 9(IDU-08)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 9(IDU-08) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8",
+            "quote": "{\"result_id\": \"ER-092\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:9\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:9",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-092는 ACT-035 직후 card.visible:9 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9",
+            "quote": "{\"result_id\": \"ER-093\", \"statement\": \"장비 10(IDU-09)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 10(IDU-09) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9",
+            "quote": "{\"result_id\": \"ER-093\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:10\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:10",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-093는 ACT-035 직후 card.visible:10 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10",
+            "quote": "{\"result_id\": \"ER-094\", \"statement\": \"장비 11(IDU-10)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 11(IDU-10) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10",
+            "quote": "{\"result_id\": \"ER-094\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:11\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:11",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-094는 ACT-035 직후 card.visible:11 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11",
+            "quote": "{\"result_id\": \"ER-095\", \"statement\": \"장비 12(IDU-11)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 12(IDU-11) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11",
+            "quote": "{\"result_id\": \"ER-095\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:12\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:12",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-095는 ACT-035 직후 card.visible:12 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12",
+            "quote": "{\"result_id\": \"ER-096\", \"statement\": \"장비 13(IDU-12)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 13(IDU-12) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/12",
+            "quote": "{\"result_id\": \"ER-096\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:13\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:13",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-096는 ACT-035 직후 card.visible:13 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13",
+            "quote": "{\"result_id\": \"ER-097\", \"statement\": \"장비 14(IDU-13)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 14(IDU-13) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/13",
+            "quote": "{\"result_id\": \"ER-097\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:14\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:14",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-097는 ACT-035 직후 card.visible:14 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/14",
+            "quote": "{\"result_id\": \"ER-098\", \"statement\": \"장비 15(IDU-14)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 15(IDU-14) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/14",
+            "quote": "{\"result_id\": \"ER-098\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:15\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:15",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-098는 ACT-035 직후 card.visible:15 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/15",
+            "quote": "{\"result_id\": \"ER-099\", \"statement\": \"장비 16(IDU-15)의 카드가 보이지 않는다(정지).\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 16(IDU-15) 카드가 화면에 보이는지\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/15",
+            "quote": "{\"result_id\": \"ER-099\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"card.visible:16\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.visible:16",
+            "quote": "{\"meaning\": \"그 장비 카드가 화면에 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-099는 ACT-035 직후 card.visible:16 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/16",
+            "quote": "{\"result_id\": \"ER-100\", \"statement\": \"거르는 동안 \\\"'잠김' 장비만 보는 중\\\"이라는 알림이 보인다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"거르는 중임을 알리는 글\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/16",
+            "quote": "{\"result_id\": \"ER-100\", \"observation_layer\": \"UI\", \"strategy\": \"UI_TEXT_CONTAINS\", \"expected_number\": null, \"expected_text\": \"'잠김' 장비만 보는 중\", \"expected_value\": null, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"filter.note.text\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/filter.note.text",
+            "quote": "{\"meaning\": \"거르는 중임을 알리는 글\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-100는 ACT-035 직후 filter.note.text 관찰로 기대값 \"'잠김' 장비만 보는 중\"을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/17",
+            "quote": "{\"result_id\": \"ER-101\", \"statement\": \"거르는 중 알림에 적힌 보이는 장비 수는 1대이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"거르는 중 알림에 적힌 보이는 장비 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/17",
+            "quote": "{\"result_id\": \"ER-101\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 1, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"filter.shown.count\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/filter.shown.count",
+            "quote": "{\"meaning\": \"거르는 중임을 알리는 글에 적힌, 보이는 장비 수(숫자). 글이 없거나 수가 없으면 읽지 못합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-101는 ACT-035 직후 filter.shown.count 관찰로 기대값 1을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/18",
+            "quote": "{\"result_id\": \"ER-102\", \"statement\": \"장비 4(IDU-03)의 내부 locked 값은 true이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 4(IDU-03)의 내부 locked\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/18",
+            "quote": "{\"result_id\": \"ER-102\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": true, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"device.locked:4\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.locked:4",
+            "quote": "{\"meaning\": \"그 장비의 내부 잠금(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-102는 ACT-035 직후 device.locked:4 관찰로 기대값 true을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/19",
+            "quote": "{\"result_id\": \"ER-103\", \"statement\": \"장비 2(IDU-01)의 내부 locked 값은 false이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-008\"], \"verify_after_step\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"observation_target\": \"장비 2(IDU-01)의 내부 locked\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/19",
+            "quote": "{\"result_id\": \"ER-103\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-035\", \"target\": \"device.locked:2\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.locked:2",
+            "quote": "{\"meaning\": \"그 장비의 내부 잠금(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ER-103는 ACT-035 직후 device.locked:2 관찰로 기대값 false을(를) 판정하며 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"\", \"source_text\": \"게이트웨이 통신이 이어져 있고 화면 권한이 관리자인 상태에서 시험한다. 장비 카드는 거르지 않은 상태로 둔다.\", \"target\": \"filter.state\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0",
+            "quote": "{\"selector\": \"#v2-state-filter\", \"tag\": \"select\", \"text\": \"모든 장치/상태\\n운전 중\\n정지\\n에러\\n통신 불가\\n잠김\\n처리 중\\n응답 없음\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/filter.state",
+            "quote": "{\"meaning\": \"장비 카드를 상태로 거릅니다. 빈 값=모두.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-001의 단계·조작·값이 승인된 TC와 같고 위치 #v2-state-filter는 화면에서 하나로 관찰된 filter.state 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.multiple\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1",
+            "quote": "{\"selector\": \"#chk-multi-select\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.multiple",
+            "quote": "{\"meaning\": \"복수 선택을 켭니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-002의 단계·조작·값이 승인된 TC와 같고 위치 #chk-multi-select는 화면에서 하나로 관찰된 selection.multiple 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:1\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#device-card-1 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:1",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-003의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-1 .card-body-split는 화면에서 하나로 관찰된 selection.include:1 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:2\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#device-card-2 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:2",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-004의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-2 .card-body-split는 화면에서 하나로 관찰된 selection.include:2 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:3\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#device-card-3 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:3",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-005의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-3 .card-body-split는 화면에서 하나로 관찰된 selection.include:3 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:4\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#device-card-4 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:4",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-006의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-4 .card-body-split는 화면에서 하나로 관찰된 selection.include:4 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:5\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#device-card-5 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:5",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-007의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-5 .card-body-split는 화면에서 하나로 관찰된 selection.include:5 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:6\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#device-card-6 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:6",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-008의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-6 .card-body-split는 화면에서 하나로 관찰된 selection.include:6 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:7\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#device-card-7 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:7",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-009의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-7 .card-body-split는 화면에서 하나로 관찰된 selection.include:7 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:8\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9",
+            "quote": "{\"selector\": \"#device-card-8 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:8",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-8 .card-body-split는 화면에서 하나로 관찰된 selection.include:8 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:9\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10",
+            "quote": "{\"selector\": \"#device-card-9 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:9",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-011의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-9 .card-body-split는 화면에서 하나로 관찰된 selection.include:9 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11",
+            "quote": "{\"action_id\": \"ACT-012\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:10\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11",
+            "quote": "{\"selector\": \"#device-card-10 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:10",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-012의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-10 .card-body-split는 화면에서 하나로 관찰된 selection.include:10 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12",
+            "quote": "{\"action_id\": \"ACT-013\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:11\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/12",
+            "quote": "{\"selector\": \"#device-card-11 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:11",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-013의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-11 .card-body-split는 화면에서 하나로 관찰된 selection.include:11 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13",
+            "quote": "{\"action_id\": \"ACT-014\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:12\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/13",
+            "quote": "{\"selector\": \"#device-card-12 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:12",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-014의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-12 .card-body-split는 화면에서 하나로 관찰된 selection.include:12 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14",
+            "quote": "{\"action_id\": \"ACT-015\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:13\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/14",
+            "quote": "{\"selector\": \"#device-card-13 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:13",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-13 .card-body-split는 화면에서 하나로 관찰된 selection.include:13 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15",
+            "quote": "{\"action_id\": \"ACT-016\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:14\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/15",
+            "quote": "{\"selector\": \"#device-card-14 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:14",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-016의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-14 .card-body-split는 화면에서 하나로 관찰된 selection.include:14 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16",
+            "quote": "{\"action_id\": \"ACT-017\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:15\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/16",
+            "quote": "{\"selector\": \"#device-card-15 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:15",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-017의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-15 .card-body-split는 화면에서 하나로 관찰된 selection.include:15 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17",
+            "quote": "{\"action_id\": \"ACT-018\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"selection.include:16\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/17",
+            "quote": "{\"selector\": \"#device-card-16 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.include:16",
+            "quote": "{\"meaning\": \"복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-018의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-16 .card-body-split는 화면에서 하나로 관찰된 selection.include:16 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18",
+            "quote": "{\"action_id\": \"ACT-019\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"status.stop\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/18",
+            "quote": "{\"selector\": \"#det-power-off-btn\", \"tag\": \"button\", \"text\": \"정지\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/status.stop",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-019의 단계·조작·값이 승인된 TC와 같고 위치 #det-power-off-btn는 화면에서 하나로 관찰된 status.stop 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19",
+            "quote": "{\"action_id\": \"ACT-020\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"복수 선택을 켜고 장비 1부터 16까지 모두 고른 뒤, 제어 패널에서 정지를 누르고 적용한다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/19",
+            "quote": "{\"selector\": \".btn-apply-cmd\", \"tag\": \"button\", \"text\": \"적용\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-020의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끈다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1",
+            "quote": "{\"selector\": \"#chk-multi-select\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.single",
+            "quote": "{\"meaning\": \"복수 선택을 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-021의 단계·조작·값이 승인된 TC와 같고 위치 #chk-multi-select는 화면에서 하나로 관찰된 selection.single 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#device-card-1 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-022의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-1 .card-body-split는 화면에서 하나로 관찰된 device.select:1 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22",
+            "quote": "{\"action_id\": \"ACT-023\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\", \"target\": \"status.operation\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20",
+            "quote": "{\"selector\": \"#det-power-on-btn\", \"tag\": \"button\", \"text\": \"운전\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/status.operation",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-023의 단계·조작·값이 승인된 TC와 같고 위치 #det-power-on-btn는 화면에서 하나로 관찰된 status.operation 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23",
+            "quote": "{\"action_id\": \"ACT-024\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"장비 1(IDU-00)만 골라 제어 패널에서 운전을 누르고 적용한다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/19",
+            "quote": "{\"selector\": \".btn-apply-cmd\", \"tag\": \"button\", \"text\": \"적용\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-024의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/24",
+            "quote": "{\"action_id\": \"ACT-025\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\", \"target\": \"device.select:4\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#device-card-4 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:4",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-025의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-4 .card-body-split는 화면에서 하나로 관찰된 device.select:4 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/25",
+            "quote": "{\"action_id\": \"ACT-026\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\", \"target\": \"locked.on\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/21",
+            "quote": "{\"selector\": \"#det-lock-on-btn\", \"tag\": \"button\", \"text\": \"설정\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/locked.on",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-026의 단계·조작·값이 승인된 TC와 같고 위치 #det-lock-on-btn는 화면에서 하나로 관찰된 locked.on 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/26",
+            "quote": "{\"action_id\": \"ACT-027\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"장비 4(IDU-03)만 골라 제어 패널에서 잠금을 누르고 적용한다. 장비 4는 정지 상태로 잠겨 있다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/19",
+            "quote": "{\"selector\": \".btn-apply-cmd\", \"tag\": \"button\", \"text\": \"적용\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-027의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/27",
+            "quote": "{\"action_id\": \"ACT-028\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"device.select:5\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#device-card-5 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:5",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-028의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-5 .card-body-split는 화면에서 하나로 관찰된 device.select:5 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/28",
+            "quote": "{\"action_id\": \"ACT-029\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"5\", \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"local.device\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/23",
+            "quote": "{\"selector\": \"#v2-local-dev\", \"tag\": \"select\", \"text\": \"1번 IDU-00\\n2번 IDU-01\\n3번 IDU-02\\n4번 IDU-03\\n5번 IDU-04\\n6번 IDU-05\\n7번 IDU-06\\n8번 IDU-07\\n9번 IDU-08\\n10번 IDU-09\\n11번 IDU-10\\n12번 IDU-11\\n13번 IDU-12\\n14번 IDU-13\\n15번 IDU-14\\n16번 IDU-15\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.device",
+            "quote": "{\"meaning\": \"현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16).\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-029의 단계·조작·값이 승인된 TC와 같고 위치 #v2-local-dev는 화면에서 하나로 관찰된 local.device 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/29",
+            "quote": "{\"action_id\": \"ACT-030\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"response.none\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/24",
+            "quote": "{\"selector\": \"#qa-drawer-panel button[onclick=\\\"v2SetFail(true)\\\"]\", \"tag\": \"button\", \"text\": \"응답 없음으로\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/response.none",
+            "quote": "{\"meaning\": \"local.device로 고른 장비가 명령에 응답하지 않게 합니다. 카드에서 고른 장비가 아닙니다. 걸렸는지는 device.no_response로 준비 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-030의 단계·조작·값이 승인된 TC와 같고 위치 #qa-drawer-panel button[onclick=\"v2SetFail(true)\"]는 화면에서 하나로 관찰된 response.none 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/30",
+            "quote": "{\"action_id\": \"ACT-031\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"status.operation\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20",
+            "quote": "{\"selector\": \"#det-power-on-btn\", \"tag\": \"button\", \"text\": \"운전\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/status.operation",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-031의 단계·조작·값이 승인된 TC와 같고 위치 #det-power-on-btn는 화면에서 하나로 관찰된 status.operation 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/31",
+            "quote": "{\"action_id\": \"ACT-032\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"장비 5(IDU-04)만 골라 시험 도구로 장비 5가 명령에 응답하지 않게 하고, 제어 패널에서 운전을 누르고 적용한다. 장비 5는 정지 그대로이고 카드에 '응답 없음'이 표시된다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/19",
+            "quote": "{\"selector\": \".btn-apply-cmd\", \"tag\": \"button\", \"text\": \"적용\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-032의 단계·조작·값이 승인된 TC와 같고 위치 .btn-apply-cmd는 화면에서 하나로 관찰된 command.apply 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/32",
+            "quote": "{\"action_id\": \"ACT-033\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 3(IDU-02)만 고르고 시험 도구로 CH05 오류를 넣는다.\", \"target\": \"device.select:3\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#device-card-3 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:3",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-033의 단계·조작·값이 승인된 TC와 같고 위치 #device-card-3 .card-body-split는 화면에서 하나로 관찰된 device.select:3 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/33",
+            "quote": "{\"action_id\": \"ACT-034\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 3(IDU-02)만 고르고 시험 도구로 CH05 오류를 넣는다.\", \"target\": \"fault.ch05\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/25",
+            "quote": "{\"selector\": \"#qa-drawer-panel button[onclick=\\\"injectSelectedError('CH05')\\\"]\", \"tag\": \"button\", \"text\": \"CH05 과열 에러\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fault.ch05",
+            "quote": "{\"meaning\": \"마지막에 고른 장비에 CH05 오류를 넣습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-034의 단계·조작·값이 승인된 TC와 같고 위치 #qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]는 화면에서 하나로 관찰된 fault.ch05 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/34",
+            "quote": "{\"action_id\": \"ACT-035\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"locked\", \"source_text\": \"장비 카드 거르기에서 상태 '잠김'을 고른다.\", \"target\": \"filter.state\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0",
+            "quote": "{\"selector\": \"#v2-state-filter\", \"tag\": \"select\", \"text\": \"모든 장치/상태\\n운전 중\\n정지\\n에러\\n통신 불가\\n잠김\\n처리 중\\n응답 없음\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/filter.state",
+            "quote": "{\"meaning\": \"장비 카드를 상태로 거릅니다. 빈 값=모두.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-035의 단계·조작·값이 승인된 TC와 같고 위치 #v2-state-filter는 화면에서 하나로 관찰된 filter.state 조작 대상입니다."
+      },
+      {
+        "item_id": "actions/35",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/35",
+            "quote": "{\"action_id\": \"ACT-036\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/22",
+            "quote": "{\"selector\": \"body\", \"tag\": \"body\", \"text\": \"중앙제어 시스템\\n장치 에러 0\\n네트워크 에러 0\\n2026-12-23 17:15:42\\n도움말\\n현황\\n제어\\n그룹\\n예약\\n이력\\nAPI\\n테스트\\n시뮬레이터\\n자율 QA\\n🤖 AI QA CONTROL TOWER\\nAutonomous 4-Agent Governance Pipeline\\n▲ QA ARCHITECT · Oh Se-hun\\n팀장\\n요구사항 정제\\nTC 설계\\n자동화 실행\\n결과 분석·보고\\n컨트롤러 상태\\n● 정상 변경 데모 · PASS\\n자동화 가드레일\\n● 활성화\\n장치 제어 > 중앙제어 시스템\\n🌡️ 단위\\n°C\\n°F\\n현재 운전 현황\\n운전 (0)\\n정지 (16)\", \"visible\": true, \"enabled\": true, \"action_hint\": \"READ_STATE\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-036의 단계·조작·값이 승인된 TC와 같고 위치 body는 화면에서 하나로 관찰된 page.restore 조작 대상입니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0",
+            "quote": "{\"source_text\": \"복원 후 '장비 4(IDU-03) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-084\"], \"comparisons\": [{\"result_id\": \"ER-084\", \"source_excerpt\": \"복원 후 '장비 4(IDU-03) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "\"복원 후 '장비 4(IDU-03) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-084와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1",
+            "quote": "{\"source_text\": \"복원 후 '장비 1(IDU-00) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-085\"], \"comparisons\": [{\"result_id\": \"ER-085\", \"source_excerpt\": \"복원 후 '장비 1(IDU-00) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "\"복원 후 '장비 1(IDU-00) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-085와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2",
+            "quote": "{\"source_text\": \"복원 후 '장비 2(IDU-01) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-086\"], \"comparisons\": [{\"result_id\": \"ER-086\", \"source_excerpt\": \"복원 후 '장비 2(IDU-01) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "\"복원 후 '장비 2(IDU-01) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-086와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3",
+            "quote": "{\"source_text\": \"복원 후 '장비 3(IDU-02) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-087\"], \"comparisons\": [{\"result_id\": \"ER-087\", \"source_excerpt\": \"복원 후 '장비 3(IDU-02) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "\"복원 후 '장비 3(IDU-02) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-087와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4",
+            "quote": "{\"source_text\": \"복원 후 '장비 5(IDU-04) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-088\"], \"comparisons\": [{\"result_id\": \"ER-088\", \"source_excerpt\": \"복원 후 '장비 5(IDU-04) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/5",
+            "quote": "\"복원 후 '장비 5(IDU-04) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-088와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5",
+            "quote": "{\"source_text\": \"복원 후 '장비 6(IDU-05) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-089\"], \"comparisons\": [{\"result_id\": \"ER-089\", \"source_excerpt\": \"복원 후 '장비 6(IDU-05) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/6",
+            "quote": "\"복원 후 '장비 6(IDU-05) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-089와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6",
+            "quote": "{\"source_text\": \"복원 후 '장비 7(IDU-06) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-090\"], \"comparisons\": [{\"result_id\": \"ER-090\", \"source_excerpt\": \"복원 후 '장비 7(IDU-06) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/7",
+            "quote": "\"복원 후 '장비 7(IDU-06) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-090와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7",
+            "quote": "{\"source_text\": \"복원 후 '장비 8(IDU-07) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-091\"], \"comparisons\": [{\"result_id\": \"ER-091\", \"source_excerpt\": \"복원 후 '장비 8(IDU-07) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/8",
+            "quote": "\"복원 후 '장비 8(IDU-07) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-091와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8",
+            "quote": "{\"source_text\": \"복원 후 '장비 9(IDU-08) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-092\"], \"comparisons\": [{\"result_id\": \"ER-092\", \"source_excerpt\": \"복원 후 '장비 9(IDU-08) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/9",
+            "quote": "\"복원 후 '장비 9(IDU-08) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-092와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/9",
+            "quote": "{\"source_text\": \"복원 후 '장비 10(IDU-09) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-093\"], \"comparisons\": [{\"result_id\": \"ER-093\", \"source_excerpt\": \"복원 후 '장비 10(IDU-09) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/10",
+            "quote": "\"복원 후 '장비 10(IDU-09) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-093와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/10",
+            "quote": "{\"source_text\": \"복원 후 '장비 11(IDU-10) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-094\"], \"comparisons\": [{\"result_id\": \"ER-094\", \"source_excerpt\": \"복원 후 '장비 11(IDU-10) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/11",
+            "quote": "\"복원 후 '장비 11(IDU-10) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-094와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/11",
+            "quote": "{\"source_text\": \"복원 후 '장비 12(IDU-11) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-095\"], \"comparisons\": [{\"result_id\": \"ER-095\", \"source_excerpt\": \"복원 후 '장비 12(IDU-11) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/12",
+            "quote": "\"복원 후 '장비 12(IDU-11) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-095와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/12",
+            "quote": "{\"source_text\": \"복원 후 '장비 13(IDU-12) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-096\"], \"comparisons\": [{\"result_id\": \"ER-096\", \"source_excerpt\": \"복원 후 '장비 13(IDU-12) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/13",
+            "quote": "\"복원 후 '장비 13(IDU-12) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-096와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/13",
+            "quote": "{\"source_text\": \"복원 후 '장비 14(IDU-13) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-097\"], \"comparisons\": [{\"result_id\": \"ER-097\", \"source_excerpt\": \"복원 후 '장비 14(IDU-13) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/14",
+            "quote": "\"복원 후 '장비 14(IDU-13) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-097와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/14",
+            "quote": "{\"source_text\": \"복원 후 '장비 15(IDU-14) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-098\"], \"comparisons\": [{\"result_id\": \"ER-098\", \"source_excerpt\": \"복원 후 '장비 15(IDU-14) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/15",
+            "quote": "\"복원 후 '장비 15(IDU-14) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-098와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/15",
+            "quote": "{\"source_text\": \"복원 후 '장비 16(IDU-15) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-099\"], \"comparisons\": [{\"result_id\": \"ER-099\", \"source_excerpt\": \"복원 후 '장비 16(IDU-15) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/16",
+            "quote": "\"복원 후 '장비 16(IDU-15) 카드가 화면에 보이는지' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-099와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/16",
+            "quote": "{\"source_text\": \"복원 후 '거르는 중임을 알리는 글' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-100\"], \"comparisons\": [{\"result_id\": \"ER-100\", \"source_excerpt\": \"복원 후 '거르는 중임을 알리는 글' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/17",
+            "quote": "\"복원 후 '거르는 중임을 알리는 글' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-100와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/17",
+            "quote": "{\"source_text\": \"복원 후 '거르는 중 알림에 적힌 보이는 장비 수' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-101\"], \"comparisons\": [{\"result_id\": \"ER-101\", \"source_excerpt\": \"복원 후 '거르는 중 알림에 적힌 보이는 장비 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/18",
+            "quote": "\"복원 후 '거르는 중 알림에 적힌 보이는 장비 수' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-101와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/18",
+            "quote": "{\"source_text\": \"복원 후 '장비 4(IDU-03)의 내부 locked' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-102\"], \"comparisons\": [{\"result_id\": \"ER-102\", \"source_excerpt\": \"복원 후 '장비 4(IDU-03)의 내부 locked' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/19",
+            "quote": "\"복원 후 '장비 4(IDU-03)의 내부 locked' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-102와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/19",
+            "quote": "{\"source_text\": \"복원 후 '장비 2(IDU-01)의 내부 locked' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-103\"], \"comparisons\": [{\"result_id\": \"ER-103\", \"source_excerpt\": \"복원 후 '장비 2(IDU-01)의 내부 locked' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/20",
+            "quote": "\"복원 후 '장비 2(IDU-01)의 내부 locked' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-103와 같은 관찰 대상을 준비 전 실제 기록값과 복원 뒤 비교하며 승인된 복원 절차와 같습니다."
+      }
+    ]
+  }
+}

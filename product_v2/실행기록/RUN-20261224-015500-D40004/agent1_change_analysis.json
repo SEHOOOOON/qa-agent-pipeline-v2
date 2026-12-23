@@ -1,0 +1,107 @@
+{
+  "request_id": "V2-S4-FAN",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-FAN-001",
+  "change_summary": "화면이 새로 바뀐 뒤 단일 장비 IDU-00에 적용한 풍량이 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영되는지 현재 요구사항(REQ-FAN-001) 기준으로 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다.",
+  "before_condition": "명령 처리 방식이 바뀌기 전에는 적용을 누르면 풍량이 바로 바뀌었습니다.",
+  "after_condition": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "오류와 잠금이 없는 단일 장비 IDU-00에 적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다. | 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "LOW 풍량을 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드 LOW와 같습니다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "MED 풍량을 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드 MED와 같습니다. MED는 중풍으로 표시됩니다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "HIGH 풍량을 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드 HIGH와 같습니다. HIGH는 강풍으로 표시됩니다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "AUTO 풍량을 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드 AUTO와 같습니다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-FAN-001",
+      "relation": "VERIFY",
+      "reason": "요청은 화면이 바뀐 뒤 풍량 선택이 현재 요구사항대로 되는지 다시 확인하는 시험이며, 요구사항을 바꾸지 않는다고 밝혔습니다. 적용한 풍량이 처리가 끝난 뒤 카드와 내부 fanSpeed에 반영된다는 요청 결과는 이 요구사항의 인수 기준 안에 있습니다. 고를 수 있는 풍량 LOW·MED·HIGH·AUTO 네 가지를 각각 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "명령이 반영되는 시간과 '처리 중' 표시의 기준입니다. 요청의 '처리가 끝난 뒤'는 풍량을 판정하는 시점으로, 대상 요구사항에도 같은 말이 있습니다. 반영 시간 자체를 새로 정하거나 확인하라는 요청은 아닙니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-STATE-001",
+      "relation": "NO_IMPACT",
+      "reason": "화면과 내부 장비 상태가 일치해야 한다는 공통 기준입니다. 카드와 내부 fanSpeed가 함께 반영되는지는 대상 요구사항의 조건으로 확인하며, 다른 공통 값은 이번 요청이 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "NO_IMPACT",
+      "reason": "제어 패널 대기값을 장비에 반영하는 공통 기준입니다. 풍량이 적용된 결과는 대상 요구사항의 조건으로 확인하며, 이 기준의 문장은 이번 요청으로 바뀌지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "여러 장비에 공통값을 적용하는 기준입니다. 요청은 단일 장비 IDU-00만 대상으로 하고 여러 장비 동시 제어를 제외했습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-NOTIFY-001",
+      "relation": "NO_IMPACT",
+      "reason": "적용 결과를 안내하는 기준입니다. 요청은 안내 문구를 시험 범위에서 제외했습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "여러 장비 동시 제어",
+    "안내 문구와 색상"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

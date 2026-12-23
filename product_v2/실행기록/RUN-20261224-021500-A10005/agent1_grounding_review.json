@@ -1,0 +1,828 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "750b165c88dbae294e172783a2097ecb6d6639f5c7d823388c4380d9a7694542",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "거르지 않을 때 카드 16개가 COND-001과 before_condition에 시작 상태로 그대로 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "운전 카드만 보임은 COND-002, 알림과 대수는 COND-003에 유지 조건으로 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description"
+        ],
+        "reason": "요구사항을 바꾸지 않는 재확인으로 해석해 VERIFY와 유지 조건으로 분류했습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/statement",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "상태 일곱 가지가 COND-002·003(운전)과 COND-005~010(나머지 여섯)으로 나뉘어 모두 유지 조건에 있습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/acceptance",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "보이는 카드·대수 알림은 상태별 조건, 안 보이는 선택 장비 수는 COND-011, 통신 끊김 때의 두 규칙은 COND-012·013에 각각 있습니다. 날짜 표기만 빠졌습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-007/statement",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "재확인 요청이라는 성격과 대상 요구사항의 나머지 규칙까지 포함하는 범위가 원문과 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 변경 전 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "거르기 결과와 알림, 통신 끊김 때의 처리까지 시험 조건이 원문에 정해져 있고 서로 충돌하지 않아 설계로 진행할 수 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "거르기 전 시작 상태를 설명하는 값이라 보조 근거로 둔 것이 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "운전 카드만 보임과 1대만 운전일 때 카드 1개라는 요청의 두 문장을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "운전 알림과 대수 표시가 요청과 SRS에 모두 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "알림 형식과 카드 기준이 SRS와 같습니다. 같은 규칙이 COND-002·003에서 유지 조건으로 시험되므로 보조 근거 분류로 빠지는 검사가 없습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "SRS가 나열한 '정지' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "에러 거르기 규칙이며, 통신이 끊긴 동안은 다르게 처리한다는 SRS 단서에 맞춰 시점을 한정했습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "SRS가 나열한 '통신 불가' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "SRS가 나열한 '잠김' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "SRS가 나열한 '처리 중' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "SRS가 나열한 '응답 없음' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "선택 중 안 보이는 장비 수 표시를 거르는 동안의 규칙으로 옮겼고 없는 문구를 만들지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "통신이 끊긴 동안 고장 장비도 '통신 불가'로 거른다는 규칙과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "통신이 끊긴 동안 고장 장비를 '에러'에서 뺀다는 규칙과 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "요구사항을 바꾸지 않는다고 밝힌 기존 기능 확인이고 요청 값이 현재 기준 안에 있어 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-AUTH-001/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "보기 전용 권한의 명령 차단 기준이며 요청은 카드 거르기만 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-BATCH-001/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "여러 장비에 값을 적용하는 기준이라 카드 거르기 확인으로 달라지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/statement",
+          "SRS/REQ-CMD-001/acceptance",
+          "SRS/REQ-GRP-007/statement"
+        ],
+        "reason": "명령 반영 시간 기준은 그대로이고, '처리 중' 거르기는 COND-009로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-001/statement",
+          "REQUEST/description"
+        ],
+        "reason": "예약 만들기 기준은 상태로 거르는 확인과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SELECT-001/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "선택 방식 기준은 그대로이고, 안 보이는 선택 장비 수는 COND-011로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-ENV-001/statement",
+          "SRS/REQ-ENV-001/acceptance",
+          "REQUEST/before_value"
+        ],
+        "reason": "카드 16개는 시작 상태를 설명하는 값이며 장비를 불러오는 기준은 바뀌지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-008/statement",
+          "SRS/REQ-GRP-008/acceptance",
+          "REQUEST/after_value"
+        ],
+        "reason": "현황 수 기준이며 요청은 카드 거르기만 다룹니다. 통신이 끊긴 동안의 거르기는 대상 요구사항 조건으로 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 범위 밖으로 적은 서버 모드와 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다."
+          }
+        ],
+        "reason": "거르지 않을 때 카드 16개가 COND-001과 before_condition에 시작 상태로 그대로 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "운전 카드만 보임은 COND-002, 알림과 대수는 COND-003에 유지 조건으로 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "장비 카드를 상태로 거르는 기능이 요구사항대로인지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          }
+        ],
+        "reason": "요구사항을 바꾸지 않는 재확인으로 해석해 VERIFY와 유지 조건으로 분류했습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/statement",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "상태 일곱 가지가 COND-002·003(운전)과 COND-005~010(나머지 여섯)으로 나뉘어 모두 유지 조건에 있습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/acceptance",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "보이는 카드·대수 알림은 상태별 조건, 안 보이는 선택 장비 수는 COND-011, 통신 끊김 때의 두 규칙은 COND-012·013에 각각 있습니다. 날짜 표기만 빠졌습니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "장비 카드를 상태로 거르는 기능이 요구사항대로인지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "재확인 요청이라는 성격과 대상 요구사항의 나머지 규칙까지 포함하는 범위가 원문과 맞습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다."
+          }
+        ],
+        "reason": "요청의 변경 전 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "거르기 결과와 알림, 통신 끊김 때의 처리까지 시험 조건이 원문에 정해져 있고 서로 충돌하지 않아 설계로 진행할 수 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다."
+          }
+        ],
+        "reason": "거르기 전 시작 상태를 설명하는 값이라 보조 근거로 둔 것이 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다."
+          }
+        ],
+        "reason": "운전 카드만 보임과 1대만 운전일 때 카드 1개라는 요청의 두 문장을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "운전 알림과 대수 표시가 요청과 SRS에 모두 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "알림 형식과 카드 기준이 SRS와 같습니다. 같은 규칙이 COND-002·003에서 유지 조건으로 시험되므로 보조 근거 분류로 빠지는 검사가 없습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS가 나열한 '정지' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "에러 거르기 규칙이며, 통신이 끊긴 동안은 다르게 처리한다는 SRS 단서에 맞춰 시점을 한정했습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS가 나열한 '통신 불가' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS가 나열한 '잠김' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS가 나열한 '처리 중' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS가 나열한 '응답 없음' 상태의 카드 기준과 대수 알림 형식을 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "선택 중 안 보이는 장비 수 표시를 거르는 동안의 규칙으로 옮겼고 없는 문구를 만들지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "통신이 끊긴 동안 고장 장비도 '통신 불가'로 거른다는 규칙과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "통신이 끊긴 동안 고장 장비를 '에러'에서 뺀다는 규칙과 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "장비 카드를 상태로 거르는 기능이 요구사항대로인지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "요구사항을 바꾸지 않는다고 밝힌 기존 기능 확인이고 요청 값이 현재 기준 안에 있어 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-AUTH-001/statement",
+            "quote": "VIEWER 역할의 중앙 명령을 차단해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          }
+        ],
+        "reason": "보기 전용 권한의 명령 차단 기준이며 요청은 카드 거르기만 다룹니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-BATCH-001/statement",
+            "quote": "복수 선택한 허용 장비에 공통값을 적용해야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          }
+        ],
+        "reason": "여러 장비에 값을 적용하는 기준이라 카드 거르기 확인으로 달라지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/statement",
+            "quote": "적용한 명령은 장비마다 0.3~1.5초 뒤에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          }
+        ],
+        "reason": "명령 반영 시간 기준은 그대로이고, '처리 중' 거르기는 COND-009로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-001/statement",
+            "quote": "요일·시각·대상(전체·그룹·고른 장비)·동작(제어 패널 항목 중 고른 것)·이름으로 예약을 만들 수 있어야 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "장비 카드를 상태로 거르는 기능이 요구사항대로인지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          }
+        ],
+        "reason": "예약 만들기 기준은 상태로 거르는 확인과 관련이 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SELECT-001/statement",
+            "quote": "단일·복수 장비 선택을 지원해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "선택 방식 기준은 그대로이고, 안 보이는 선택 장비 수는 COND-011로 확인합니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-ENV-001/statement",
+            "quote": "장비 16대를 로드해야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-ENV-001/acceptance",
+            "quote": "화면에 IDU-00~IDU-15 카드 16개가 표시되고 내부 장비 수도 16입니다. **(v2 바뀜)** 그룹에 든 장비 카드에 그룹 이름이 표시됩니다."
+          },
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다."
+          }
+        ],
+        "reason": "카드 16개는 시작 상태를 설명하는 값이며 장비를 불러오는 기준은 바뀌지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-008/statement",
+            "quote": "그룹별 운전 현황(전체·그룹마다·그룹 밖의 운전·정지·통신 불가·에러 수)이 장비 상태와 같아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-008/acceptance",
+            "quote": "현황판 수 = 장비 상태로 센 수(화면 갱신 뒤), 그룹마다 + 그룹 밖 = 전체. 통신이 끊긴 동안은 고장 장비도 '통신 불가'로 셈(에러 0). 상태별 고르기와 API 상태 수(GET /api/status)도 같음. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          }
+        ],
+        "reason": "현황 수 기준이며 요청은 카드 거르기만 다룹니다. 통신이 끊긴 동안의 거르기는 대상 요구사항 조건으로 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청이 범위 밖으로 적은 서버 모드와 같습니다."
+      }
+    ]
+  }
+}
