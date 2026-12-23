@@ -1142,6 +1142,33 @@
    ],
    "window": "history"
   },
+  "history.list.count": {
+   "layer": "UI",
+   "js": "(t => { if (!seen(t)) return null; const rows = [...t.rows].filter(r => r.cells.length === 5); return rows.length; })(document.querySelector('#v2-hist-list'))",
+   "meaning": "이력 창에 지금 보이는 줄 수(숫자). 거른 결과의 줄 수이며 이력이 없으면 0입니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "history"
+  },
+  "history.list.types": {
+   "layer": "UI",
+   "js": "(t => { if (!seen(t)) return null; const rows = [...t.rows].filter(r => r.cells.length === 5); return [...new Set(rows.map(r => cell(r, 2)))].sort().join(','); })(document.querySelector('#v2-hist-list'))",
+   "meaning": "이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "history"
+  },
+  "history.list.devices": {
+   "layer": "UI",
+   "js": "(t => { if (!seen(t)) return null; const rows = [...t.rows].filter(r => r.cells.length === 5); return [...new Set(rows.map(r => cell(r, 3)))].sort().join(','); })(document.querySelector('#v2-hist-list'))",
+   "meaning": "이력 창에 지금 보이는 모든 줄의 장비 칸을 겹치지 않게 차례로 쉼표로 이은 글. 예: 한 장비만 보이면 'IDU-00'. 보이는 줄이 없으면 빈 글입니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "history"
+  },
   "api.status": {
    "layer": "UI",
    "js": "number(document.querySelector('#v2-api-out'))",
@@ -1193,6 +1220,24 @@
    "meaning": "거르는 중임을 알리는 글",
    "strategies": [
     "TEXT"
+   ],
+   "window": null
+  },
+  "filter.shown.count": {
+   "layer": "UI",
+   "js": "(e => { if (!seen(e)) return null; const m = e.innerText.match(/\\((\\d+)대\\)/); return m ? Number(m[1]) : null; })(document.querySelector('#v2-filter-note'))",
+   "meaning": "거르는 중임을 알리는 글에 적힌, 보이는 장비 수(숫자). 글이 없거나 수가 없으면 읽지 못합니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "filter.hidden_selected.count": {
+   "layer": "UI",
+   "js": "(e => { if (!seen(e)) return null; const m = e.innerText.match(/안 보이는 장비 (\\d+)대/); return m ? Number(m[1]) : 0; })(document.querySelector('#v2-filter-note'))",
+   "meaning": "거르는 중임을 알리는 글에 적힌, 고른 장비 중 안 보이는 장비 수(숫자). 글에 그 말이 없으면 0, 거르는 중이 아니면 읽지 못합니다.",
+   "strategies": [
+    "VALUE"
    ],
    "window": null
   },

@@ -1,7 +1,8 @@
 """TC가 문제를 정말 잡는지 봅니다: 화면 사본을 하나씩 고장 내고, 이미 만든 시험 코드를 그대로 돌립니다.
 
 고장 목록과 '잡아야 하는 TC'는 돌리기 전에 `product_v2/일부러_고장낸_화면.json`에 적어 둡니다.
-화면 원본은 바꾸지 않습니다. 잡아야 하는 TC는 불일치, 나머지는 통과여야 맞습니다.
+화면 원본은 바꾸지 않습니다. 잡아야 하는 TC는 불일치, 나머지는 통과여야 맞습니다. 고장 때문에 준비를
+마치지 못한 나머지 TC는 '실행 오류'(제품 판정 없음)로 따로 셉니다.
 
     python product_v2/tools/broken_screen_check.py --runs-root <폴더> --run-id RUN-... --set 현장
 """
@@ -54,16 +55,20 @@ def main() -> int:
 
         with ThreadPoolExecutor(args.jobs) as pool:
             outcomes = list(pool.map(trial, jobs))
-    wrong = 0
+    caught = missed = false_alarm = no_verdict = 0
     print("| 고장 | TC | 기대 | 실제 |\n|---|---|---|---|")
     for (_, fault, tc_id, _, _), outcome in zip(jobs, outcomes):
         expected = "PRODUCT_MISMATCH_CANDIDATE" if re.search(fault["잡아야 하는 TC 제목"], titles[tc_id]) else "PASS"
-        wrong += outcome != expected
+        must_catch = expected != "PASS"
+        caught += must_catch and outcome == expected
+        missed += must_catch and outcome != expected
+        no_verdict += not must_catch and outcome == "AUTOMATION_ERROR"
+        false_alarm += not must_catch and outcome not in ("PASS", "AUTOMATION_ERROR")
         if expected != "PASS" or outcome != expected:
-            mark = "" if outcome == expected else " ← 기대와 다름"
+            mark = "" if outcome == expected else " (준비를 못 마침, 판정 없음)" if not must_catch and outcome == "AUTOMATION_ERROR" else " ← 기대와 다름"
             print(f"| {fault['고장']} | {tc_id} {titles[tc_id]} | {'불일치' if expected != 'PASS' else '통과'} | {outcome}{mark} |")
-    print(f"\n고장 {len(faults)}개 × TC {len(codes)}개 = {len(jobs)}번, 기대와 다름 {wrong}번")
-    return 1 if wrong else 0
+    print(f"\n고장 {len(faults)}개 × TC {len(codes)}개 = {len(jobs)}번: 잡음 {caught}, 놓침 {missed}, 잘못 잡음 {false_alarm}, 판정 없음 {no_verdict}")
+    return 1 if missed or false_alarm else 0
 
 
 if __name__ == "__main__":

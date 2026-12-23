@@ -243,6 +243,9 @@ def test_operation_during_processing_is_judged_only_while_processing(tmp_path, o
     outcome, output = run(broken(tmp_path, old, new), tmp_path, busy_case())
     assert outcome == expected, output[-3000:]
     assert ("STATE_ALREADY_FINISHED" in output) == (expected == TrialOutcome.AUTOMATION_ERROR)
+    assert ("STATE_RETRY: 2" in output) == (expected == TrialOutcome.AUTOMATION_ERROR)
+    if expected == TrialOutcome.PRODUCT_MISMATCH_CANDIDATE:
+        assert "STATE_RETRY" not in output  # a mismatch is never tried again
     assert "RESTORE_STATUS: RESTORED" in output
 
 
@@ -318,3 +321,31 @@ def test_text_that_cannot_enter_the_field_is_returned_to_the_designer():
     errors = product_spec_errors(rejected_schedule_case("9시"))
     assert len(errors) == 1 and "schedule.time" in errors[0] and "비운" in errors[0]
     assert not product_spec_errors(rejected_schedule_case("07:30"))
+
+
+@pytest.mark.parametrize("hidden, expected", [(1, TrialOutcome.PASS), (11, TrialOutcome.PRODUCT_MISMATCH_CANDIDATE)])
+def test_count_of_hidden_selected_devices_is_read_as_a_number(tmp_path, hidden, expected):
+    """글자 '1'만 찾으면 '11대'나 '보는 중(1대)'도 통과한다."""
+    case = tc([("CLICK", "bulk.off:ALL", None), ("CLICK", "bulk.off:ALL", None), ("SELECT_DEVICE", "device.select:3", None)],
+              [("INTERNAL_VALUE", "device.status:3", "STOP")],
+              [("SELECT_OPTION", "filter.state", "err")],
+              [(1, "UI", "UI_VALUE_EQUALS", "filter.hidden_selected.count", hidden),
+               (1, "UI", "UI_VALUE_EQUALS", "filter.shown.count", 0)])
+    outcome, output = run(V2, tmp_path, case)
+    assert outcome == expected, output[-3000:]
+
+
+@pytest.mark.parametrize("old, new, expected", [
+    (None, "", TrialOutcome.PASS),
+    ("(!f || h.type === f) && (!dv || h.device === dv)", "(!f || h.type === f || h.type === '제어') && (!dv || h.device === dv)", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),
+    ("(!f || h.type === f) && (!dv || h.device === dv)", "(!f || h.type === f)", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),
+], ids=["filtered", "other_type_left", "other_device_left"])
+def test_filtered_history_holds_only_that_type_and_device(tmp_path, old, new, expected):
+    """그 글이 '들어 있다'만 보면 다른 종류가 섞여 있어도 통과한다."""
+    case = tc([("CLICK", "bulk.on:ALL", None), ("UNCHECK", "selection.single", None), ("SELECT_DEVICE", "device.select:3", None), ("CLICK", "fault.ch05", None),
+               ("SELECT_DEVICE", "device.select:5", None), ("CLICK", "fault.ch05", None)],
+              [("INTERNAL_VALUE", "device.errorCode:3", "CH05"), ("INTERNAL_VALUE", "device.errorCode:5", "CH05")],
+              [("SELECT_OPTION", "history.filter", "알람"), ("SELECT_OPTION", "history.device", "IDU-02")],
+              [(2, "UI", "UI_VALUE_EQUALS", "history.list.types", "알람"), (2, "UI", "UI_VALUE_EQUALS", "history.list.devices", "IDU-02")])
+    outcome, output = run(broken(tmp_path, old, new), tmp_path, case)
+    assert outcome == expected, output[-3000:]

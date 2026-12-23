@@ -48,21 +48,117 @@
  "거르기": [
   {
    "고장": "'정지' 거르기에 고장 장비도 나옴",
-   "전": "stop: d => d.status !== 'OPERATION' && d.status !== 'OFFLINE' && !d.errorCode,",
-   "후": "stop: d => d.status !== 'OPERATION' && d.status !== 'OFFLINE',",
+   "전": "&& !d.errorCode, stop: d => d.status === 'STOP' && !d.errorCode,",
+   "후": "&& !d.errorCode, stop: d => d.status === 'STOP' || !!d.errorCode,",
    "잡아야 하는 TC 제목": "'정지'"
   },
   {
    "고장": "'운전' 거르기에 정지 장비도 나옴",
-   "전": "run: d => d.status === 'OPERATION' && !d.errorCode,",
-   "후": "run: d => !d.errorCode,",
-   "잡아야 하는 TC 제목": "'운전'으로"
+   "전": "const FILTER = {\n      run: d => d.status === 'OPERATION' && !d.errorCode,",
+   "후": "const FILTER = {\n      run: d => !d.errorCode,",
+   "잡아야 하는 TC 제목": "'운전'"
   },
   {
-   "고장": "통신이 끊긴 고장 장비를 '에러'로 셈",
-   "전": "err: d => !!d.errorCode && d.status !== 'OFFLINE',",
-   "후": "err: d => !!d.errorCode,",
-   "잡아야 하는 TC 제목": "통신이 끊긴 동안 '에러'"
+   "고장": "통신이 끊긴 고장 장비를 '에러'로 거름",
+   "전": "err: d => !!d.errorCode && d.status !== 'OFFLINE', off:",
+   "후": "err: d => !!d.errorCode, off:",
+   "잡아야 하는 TC 제목": "끊긴.*'에러'"
+  },
+  {
+   "고장": "고른 장비 중 안 보이는 수를 하나 적게 셈",
+   "전": "const hidden = sel.filter(id => !shown(id)).length;\n      const fn",
+   "후": "const hidden = Math.max(0, sel.filter(id => !shown(id)).length - 1);\n      const fn",
+   "잡아야 하는 TC 제목": "고른 장비"
+  }
+ ],
+ "예약": [
+  {
+   "고장": "요일이 없어도 예약을 만듦",
+   "전": "      if (!days.length) return { error: '요일을 하나 이상 고르세요.' };\n      if (!/^",
+   "후": "      if (!/^",
+   "잡아야 하는 TC 제목": "요일"
+  },
+  {
+   "고장": "동작이 없어도 예약을 만듦",
+   "전": "if (!Object.keys(set).length) return { error: '바꿀 동작(전원·모드·설정 온도·풍량·잠금)을 하나 이상 고르세요.' };",
+   "후": "",
+   "잡아야 하는 TC 제목": "동작을"
+  },
+  {
+   "고장": "고른 장비가 없어도 예약을 만듦",
+   "전": "if (!ids.length) return { error: '예약할 장비를 하나 이상 체크하세요.' }; target",
+   "후": "target",
+   "잡아야 하는 TC 제목": "장비를 고르지"
+  },
+  {
+   "고장": "설정 온도의 범위와 소수를 보지 않음",
+   "전": "if ('setTemp' in set && !(Number.isInteger(set.setTemp) && set.setTemp >= 16 && set.setTemp <= 30)) return { error: '설정 온도는 16~30 사이 정수(°C)입니다.' };\n      return { days",
+   "후": "return { days",
+   "잡아야 하는 TC 제목": "설정 온도"
+  },
+  {
+   "고장": "이름 길이를 앞뒤 빈칸까지 세어 봄",
+   "전": "if (nm.length > 12) return showToast('예약 이름은 12자 이하입니다.', true);",
+   "후": "if (document.getElementById('v2-sch-name').value.length > 12) return showToast('예약 이름은 12자 이하입니다.', true);",
+   "잡아야 하는 TC 제목": "지우면 12자"
+  },
+  {
+   "고장": "13자 이름도 받음",
+   "전": "if (nm.length > 12) return showToast('예약 이름은 12자 이하입니다.', true);",
+   "후": "if (nm.length > 13) return showToast('예약 이름은 12자 이하입니다.', true);",
+   "잡아야 하는 TC 제목": "13자"
+  },
+  {
+   "고장": "21번째 예약도 만듦",
+   "전": "if (V2.schedules.length >= 20) return showToast('예약은 20개까지 만들 수 있습니다.', true);",
+   "후": "if (V2.schedules.length > 20) return showToast('예약은 20개까지 만들 수 있습니다.', true);",
+   "잡아야 하는 TC 제목": "21번째"
+  },
+  {
+   "고장": "거부하면서 성공이라고 안내함",
+   "전": "      const f = v2ReadScheduleForm();\n      if (f.error) return showToast(f.error, true);\n      const nm",
+   "후": "      const f = v2ReadScheduleForm();\n      if (f.error) return showToast('예약을 추가했습니다.');\n      const nm",
+   "잡아야 하는 TC 제목": "요일|시각|동작을|장비를 고르지|설정 온도"
+  }
+ ],
+ "그룹": [
+  {
+   "고장": "잠긴 장비에도 일괄 명령이 적용됨",
+   "전": "        if (device.locked) {\n          if (req.includes('locked') && pendingState.locked === false) {",
+   "후": "        if (device.locked && req.includes('locked')) {\n          if (req.includes('locked') && pendingState.locked === false) {",
+   "잡아야 하는 TC 제목": "잠긴"
+  },
+  {
+   "고장": "응답하지 않는 장비에도 적용됨",
+   "전": "if (!d || V2.failIds.has(j.id) || V2.rebooting.has(j.id)",
+   "후": "if (!d || V2.rebooting.has(j.id)",
+   "잡아야 하는 TC 제목": "응답하지"
+  },
+  {
+   "고장": "일괄 끄기가 그룹 밖 장비까지 끔",
+   "전": "      const ids = v2PickGroup(key, true);\n      if (!ids || !ids.length) return;",
+   "후": "      const ids = on ? v2PickGroup(key, true) : (selectExactly(devices.map(d => d.id)), [1]);\n      if (!ids || !ids.length) return;",
+   "잡아야 하는 TC 제목": "끄기"
+  },
+  {
+   "고장": "처리 중인 장비도 빼지 않고 보냄",
+   "전": "const busy = ids.filter(id => V2.processing.has(id) || V2.rebooting.has(id));",
+   "후": "const busy = [];",
+   "잡아야 하는 TC 제목": "처리 중"
+  }
+ ],
+ "이력": [
+  {
+   "고장": "고른 종류 말고 '제어' 이력도 섞여 나옴",
+   "전": "(!f || h.type === f) && (!dv || h.device === dv)",
+   "후": "(!f || h.type === f || h.type === '제어') && (!dv || h.device === dv)",
+   "잡아야 하는 TC 제목": "종류|알람|제어|예약|현장|통신|접속"
+  },
+  {
+   "고장": "장비로 거르지 않음",
+   "전": "(!f || h.type === f) && (!dv || h.device === dv)",
+   "후": "(!f || h.type === f)",
+   "잡아야 하는 TC 제목": "장비"
   }
  ]
 }

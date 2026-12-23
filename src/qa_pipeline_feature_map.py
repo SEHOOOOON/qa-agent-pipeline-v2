@@ -30,6 +30,7 @@ _TOAST_TARGET = "notification.toast"
 # How long a delayed command may take and how long a matched value must stay.
 _MATCH_SECONDS = 3.0
 _HOLD_SECONDS = 1.7
+_STATE_ATTEMPTS = 3
 
 _READER_STRATEGIES = {
     ("VALUE", "INTERNAL_STATE"): {AssertionStrategy.INTERNAL_VALUE_EQUALS},
@@ -343,7 +344,7 @@ def product_interface_facts(tc) -> dict[str, Any]:
                            **described("readers", v.target)} for v in spec.verifications],
         "precondition_verifications": [{"index": i, "source_text": c.source_text, "expected_value": c.expected_value,
                                         **described("readers", c.observation_target)} for i, c in enumerate(spec.precondition_verifications)],
-        "no_wait": ".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 누르기 직전에 처리 중·재부팅 중인지 확인하며, 이미 끝났으면 제품 판정 없이 실행 오류로 멈춥니다.",
+        "no_wait": ".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 화면이 그 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 이미 끝났으면 제품 판정 없이 새 브라우저로 처음부터 다시 합니다(모두 3번까지, 그래도 늦으면 실행 오류). 불일치나 준비 실패는 다시 하지 않습니다.",
         "windows": "필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.",
         "timing": f"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, "
                   f"상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. "
@@ -368,11 +369,13 @@ def _read(page, expression, param=None, ref=None):
 
 def _use_window(page, name):
     # Only one pop-up is open at a time: an open one covers the cards behind it.
-    for other, window in WINDOWS.items():
-        if other != name and page.locator(window['opened']).count():
-            page.locator(window['close']).click()
-            page.wait_for_selector(window['opened'], state='detached')
-    if name and not page.locator(WINDOWS[name]['opened']).count():
+    # One question for all of them: a short state must not end while we ask.
+    opened = page.evaluate('windows => Object.keys(windows).filter(name => document.querySelector(windows[name].opened))', WINDOWS)
+    for other in opened:
+        if other != name:
+            page.locator(WINDOWS[other]['close']).click()
+            page.wait_for_selector(WINDOWS[other]['opened'], state='detached')
+    if name and name not in opened:
         page.locator(WINDOWS[name]['open']).click()
         page.wait_for_selector(WINDOWS[name]['opened'])
 
@@ -451,12 +454,24 @@ def _set_temperature(page, target, strict):
         raise RuntimeError(f'temperature preparation stopped: target={target}, actual={shown()}')
 
 
+class StateFinished(RuntimeError):
+    pass
+
+
+def _watch_state(page, expression):
+    # Record the state at the moment the page receives the operation, not before it.
+    page.evaluate("""() => {
+        const read = () => { window.__qaStateDuring = !!(%s); };
+        read();
+        for (const type of ['click', 'input', 'change']) window.addEventListener(type, read, true);
+    }""" % expression)
+
+
 def _act(page, kind, selector, value=None, window=None, method=None, button=None, state=None, strict=False, timed=False,
          wait=True, during=None):
     _use_window(page, window)
-    if during and not _read(page, during):
-        # The state under test is gone: this run says nothing about the product.
-        raise RuntimeError('STATE_ALREADY_FINISHED: the state under test ended before this operation')
+    if during:
+        _watch_state(page, during)
     if timed:
         _arm_command(page)
     target = page.locator(selector)
@@ -483,6 +498,9 @@ def _act(page, kind, selector, value=None, window=None, method=None, button=None
         target.uncheck()
     else:
         target.click()
+    if during and not page.evaluate('() => window.__qaStateDuring'):
+        # The state under test was gone: this run says nothing about the product.
+        raise StateFinished('STATE_ALREADY_FINISHED: the state under test ended before this operation')
     if wait:
         _settle(page)
 
@@ -631,16 +649,20 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
                       "expected": c.expected_value} for c in spec.precondition_verifications]
     hold = tc.state_effect != TcStateEffect.READ_ONLY
     pad = "            "
+    test_name = f"test_{tc.tc_id.lower().replace('-', '_')}"
+    # Only a state that ended too early is tried again; a mismatch or a failed preparation never is.
+    retried = any(_resolve("actions", op.target)[0].get("no_wait") for op in spec.operations)
+    trial = "_trial" if retried else test_name
     lines = ["from __future__ import annotations", "", "import json", "import os", "import re", "from pathlib import Path",
              "from time import monotonic", "", "from playwright.sync_api import sync_playwright", "",
              f"# RUN_ID: {run_id}", f"# SOURCE_TC: {tc.tc_id}", f"RUN_ID = {run_id!r}", f"TC_ID = {tc.tc_id!r}",
              "TARGET_URL = os.environ['QA_TARGET_URL']", "EVIDENCE_DIR = Path(os.environ['QA_EVIDENCE_DIR'])", "",
              *_runtime_source().splitlines(), "",
              f"RESTORABLE = {restorable!r}", "", "",
-             f"def test_{tc.tc_id.lower().replace('-', '_')}():",
+             f"def {trial}():",
              "    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)",
              "    mismatches, restore_problems = [], []",
-             "    original, completed = None, False",
+             "    original, completed, captured = None, False, False",
              "    with sync_playwright() as playwright:",
              "        browser = playwright.chromium.launch(headless=True)",
              "        context = browser.new_context()",
@@ -689,11 +711,14 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
             lines.extend(f"{pad}# EXPECTED_RESULT: {check['assertion']['result_id']}" for check in checks)
             lines.append(f"{pad}mismatches += _check(page, {checks!r}, reference, since, hold={hold})")
     lines += [f"{pad}page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)",
+              f"{pad}captured = True",
               f"{pad}print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({{'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}}))",
               f"{pad}assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)",
               f"{pad}completed = True",
-              "        except Exception:",
-              f"{pad}if not (EVIDENCE_DIR / 'trial-final.png').exists():",
+              "        except Exception as error:",
+              f"{pad}# After an early end a failed restoration must stop the next attempt.",
+              f"{pad}completed = isinstance(error, StateFinished)",
+              f"{pad}if not captured:",
               f"{pad}    try:",
               f"{pad}        page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)",
               f"{pad}    except Exception:",
@@ -727,6 +752,16 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
               f"{pad}    if completed:",
               f"{pad}        raise AssertionError('RESTORE_MISMATCH: ' + ' | '.join(restore_problems))",
               ""]
+    if retried:
+        lines += ["", f"def {test_name}():",
+                  f"    for attempt in range(1, {_STATE_ATTEMPTS + 1}):",
+                  "        try:",
+                  "            return _trial()",
+                  "        except StateFinished:",
+                  f"            if attempt == {_STATE_ATTEMPTS}:",
+                  "                raise",
+                  "            print('STATE_RETRY: ' + str(attempt))",
+                  ""]
     return "\n".join(lines)
 
 
