@@ -349,6 +349,26 @@ def test_filtered_history_holds_only_that_type_and_device(tmp_path, old, new, ex
     assert outcome == expected, output[-3000:]
 
 
+def test_every_choice_field_declares_the_choices_the_screen_offers():
+    """고를 값이 연결표에 없으면 '1'처럼 화면에 없는 값을 시험을 돌릴 때까지 알지 못한다."""
+    from playwright.sync_api import sync_playwright
+    from qa_pipeline_feature_map import _value_error, product_map
+    choices = {name: entry for name, entry in product_map()["actions"].items() if entry["type"] == "SELECT_OPTION"}
+    assert all("values" in entry or "value_pattern" in entry for entry in choices.values())
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(V2.as_uri())
+        shown = {name: page.eval_on_selector(entry["selector"], "e => [...e.options].map(o => o.value)") for name, entry in choices.items() if entry["selector"].startswith("#")}
+        browser.close()
+    for name, entry in ((name, choices[name]) for name in shown):
+        assert all(_value_error(entry, value) is None for value in shown[name]), name
+        if "values" in entry:
+            assert sorted(entry["values"]) == sorted(shown[name]), name
+    assert _value_error(choices["history.device"], "1") == "고를 수 없는 값"
+    assert _value_error(choices["schedule.target"], "G:회의실") is None and _value_error(choices["schedule.target"], "2")
+
+
 @pytest.mark.parametrize("text,found", [
     ("복원 도구(page.restore)는 화면 역할을 비교하지 않습니다.", None),
     ("page.restore로 되돌립니다.", None),

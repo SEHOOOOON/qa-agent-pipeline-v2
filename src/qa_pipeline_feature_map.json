@@ -277,6 +277,7 @@
    "type": "SELECT_OPTION",
    "selector": "#v2-sch-target",
    "meaning": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.",
+   "value_pattern": "ALL|DEV|G:[^'\"\\\\{}<>\\r\\n]{1,20}",
    "window": "schedule"
   },
   "schedule.device.check": {
@@ -394,6 +395,25 @@
    "selector": "#v2-hist-dev",
    "meaning": "이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00.",
    "window": "history",
+   "values": [
+    "",
+    "IDU-00",
+    "IDU-01",
+    "IDU-02",
+    "IDU-03",
+    "IDU-04",
+    "IDU-05",
+    "IDU-06",
+    "IDU-07",
+    "IDU-08",
+    "IDU-09",
+    "IDU-10",
+    "IDU-11",
+    "IDU-12",
+    "IDU-13",
+    "IDU-14",
+    "IDU-15"
+   ],
    "read_only": true
   },
   "api.method": {
