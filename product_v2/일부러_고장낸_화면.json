@@ -88,7 +88,7 @@
    "고장": "고른 장비가 없어도 예약을 만듦",
    "전": "if (!ids.length) return { error: '예약할 장비를 하나 이상 체크하세요.' }; target",
    "후": "target",
-   "잡아야 하는 TC 제목": "장비를 고르지"
+   "잡아야 하는 TC 제목": "장비를 고르지|고른 장비가 없는"
   },
   {
    "고장": "설정 온도의 범위와 소수를 보지 않음",
@@ -118,7 +118,7 @@
    "고장": "거부하면서 성공이라고 안내함",
    "전": "      const f = v2ReadScheduleForm();\n      if (f.error) return showToast(f.error, true);\n      const nm",
    "후": "      const f = v2ReadScheduleForm();\n      if (f.error) return showToast('예약을 추가했습니다.');\n      const nm",
-   "잡아야 하는 TC 제목": "요일|시각|동작을|장비를 고르지|설정 온도"
+   "잡아야 하는 TC 제목": "요일|시각|동작을|장비를 고르지|고른 장비가 없는|설정 온도"
   }
  ],
  "그룹": [
@@ -159,6 +159,38 @@
    "전": "(!f || h.type === f) && (!dv || h.device === dv)",
    "후": "(!f || h.type === f)",
    "잡아야 하는 TC 제목": "장비"
+  }
+ ],
+ "명령": [
+  {
+   "고장": "응답하지 않은 장비에도 값이 적용됨",
+   "전": "if (!d || V2.failIds.has(j.id) || V2.rebooting",
+   "후": "if (!d || V2.rebooting",
+   "잡아야 하는 TC 제목": "응답"
+  },
+  {
+   "고장": "안내에 응답하지 않은 장비 이름이 없음",
+   "전": "if (failed.every(id => why(id) === 'noresp')) return `${jobs.length}대 중 ${failed.length}대가 응답하지 않아 ${verb}(${failed.map(name).join(', ')}).`;",
+   "후": "if (failed.every(id => why(id) === 'noresp')) return `${jobs.length}대 중 ${failed.length}대가 응답하지 않아 ${verb}.`;",
+   "잡아야 하는 TC 제목": "응답"
+  },
+  {
+   "고장": "안내의 보낸 대수에 고른 장비를 모두 셈",
+   "전": "if (failed.every(id => why(id) === 'noresp')) return `${jobs.length}대 중 ${failed.length}대가 응답하지 않아 ${verb}(${failed.map(name).join(', ')}).`;",
+   "후": "if (failed.every(id => why(id) === 'noresp')) return `${window.__vccs.selectedUnitIds.length}대 중 ${failed.length}대가 응답하지 않아 ${verb}(${failed.map(name).join(', ')}).`;",
+   "잡아야 하는 TC 제목": "잠긴|처리 중"
+  },
+  {
+   "고장": "한 대가 응답하지 않으면 뒤에 끝나는 장비도 적용되지 않음",
+   "전": "if (!d || V2.failIds.has(j.id)",
+   "후": "if (!d || failed.length || V2.failIds.has(j.id)",
+   "잡아야 하는 TC 제목": "응답"
+  },
+  {
+   "고장": "응답하지 않은 장비가 있어도 모두 적용했다고 안내함",
+   "전": "if (failed.length) realToast(`${failText(failed, jobs, '적용되지 않았습니다')}",
+   "후": "if (failed.length) realToast(`${jobs.length}대 적용 완료",
+   "잡아야 하는 TC 제목": "응답"
   }
  ]
 }
