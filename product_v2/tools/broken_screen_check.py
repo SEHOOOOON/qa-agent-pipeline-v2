@@ -39,10 +39,13 @@ def main() -> int:
     clean = {r["test_id"] for r in json.loads((run / "validation_execution.json").read_text(encoding="utf-8"))["candidate_results"]
              if r["status"] == "PASSED"}
     codes = {}
-    for folder in sorted((run / "agent3_candidates").glob("TC-*")):
+    # 저장소에 남긴 실행기록은 TC 폴더가 실행 폴더 바로 아래에 있다.
+    for folder in sorted((run / "agent3_candidates" if (run / "agent3_candidates").is_dir() else run).glob("TC-*")):
         found = [*folder.glob("candidates/*.py"), *folder.glob("*.py")]
         if found:
             codes[folder.name] = found[0]
+    if not codes:
+        raise SystemExit(f"시험 코드가 있는 TC를 찾지 못했습니다: {args.run_id}")
     source = SCREEN.read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as temp:
         jobs = []
