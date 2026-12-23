@@ -369,6 +369,24 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
         # a label per value once made up most of a large review input.
         documents.append({"source_id": source_id, "text": json.dumps(value, ensure_ascii=False)})
 
+    def rows(source_id, value):
+        # One document per listed row: a finding can still point at one operation or check.
+        for key, part in value.items():
+            if isinstance(part, dict):
+                rows(f"{source_id}/{key}", part)
+            elif isinstance(part, list) and part:
+                for index, row in enumerate(part):
+                    whole(f"{source_id}/{key}/{index}", row)
+            elif part is not None:
+                whole(f"{source_id}/{key}", part)
+
+    def interface_names(facts):
+        if facts["common"]:
+            whole("PRODUCT_INTERFACE/common", facts["common"])
+        for kind in ("actions", "readers"):
+            for name, fact in facts[kind].items():
+                whole(f"PRODUCT_INTERFACE/{kind}/{name}", fact)
+
     def item(item_id, value, kind="CLAIM"):
         items.append({"item_id": item_id, "kind": kind,
                       "content": value if isinstance(value, str) else value.model_dump(mode="json")
@@ -429,12 +447,7 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
             # Review the complete TC once, not its prose/ERs as detached claims.
             # Conditions and procedure coverage remain independent reverse checks.
             item(f"{prefix}/design", tc, "TC_DESIGN")
-        interface = product_interface_review_facts([tc for tc in artifact.test_cases if uses_product_map(tc)])
-        if interface["common"]:
-            whole("PRODUCT_INTERFACE/common", interface["common"])
-            for kind in ("actions", "readers"):
-                for name, fact in interface[kind].items():
-                    whole(f"PRODUCT_INTERFACE/{kind}/{name}", fact)
+        interface_names(product_interface_review_facts([tc for tc in artifact.test_cases if uses_product_map(tc)]))
         # Include reuse-only designs and revisions; no candidate TC is not a bypass.
         data = artifact.model_dump(mode="json")
         for key, value in data.items():
@@ -482,8 +495,13 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
         from qa_pipeline_agent3 import (build_agent3_model_input, controller_baseline_order_facts,
                                         controller_recovery_plan_facts, execution_interface_facts,
                                         tc_plan_handoff_errors, _restoration_read_expression)
-        doc("APPROVED_TC", test_case.model_dump(mode="json"))
-        context["approved_tc"] = test_case.model_dump(mode="json")
+        product_mapped = uses_product_map(test_case)
+        if product_mapped:
+            # The TC is sent once: as sources, without a second copy in the context.
+            rows("APPROVED_TC", test_case.model_dump(mode="json"))
+        else:
+            doc("APPROVED_TC", test_case.model_dump(mode="json"))
+            context["approved_tc"] = test_case.model_dump(mode="json")
         if test_case.execution_spec is not None:
             doc("TC_EXECUTION_HANDOFF", {
                 "contract": "1.0",
@@ -493,20 +511,21 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
                     "각 selector가 원래 TC의 화면/내부값 대상과 같은지, 고정 조작·reader를 실제로 지원하는지 검토합니다. "
                     "준비·복원 구현은 실행기 계약을 사용합니다. 잘못 연결된 위치·장비·필드·없는 기능 대체는 계속 반려합니다."
             })
-        product_mapped = uses_product_map(test_case)
         # Deliberately omit file paths, target HTML and target hashes from API input.
         model_input = build_agent3_model_input(test_case, observation, requirements, shared_evidence=True)
         if not product_mapped:
             doc("CONTROLLER_ADAPTER", model_input["controller_evidence"])
             context["controller_evidence"] = model_input["controller_evidence"]
         observed = model_input["ui_observation"]
-        context["precondition_context_bindings"] = model_input["precondition_context_bindings"]
-        doc("UI_INVENTORY", {k: v for k, v in observed.items()
-                             if k not in {"target_file", "target_sha256", "target_path"}})
+        (rows if product_mapped else doc)("UI_INVENTORY", {
+            k: v for k, v in observed.items() if k not in {"target_file", "target_sha256", "target_path"}})
         context["plan"] = artifact.model_dump(mode="json")
-        context["execution_interface"] = (product_interface_facts(test_case) if product_mapped else
-                                          execution_interface_facts(artifact, observation, contract="1.2"))
-        doc("EXECUTION_INTERFACE", context["execution_interface"])
+        if product_mapped:
+            interface_names(product_interface_review_facts([test_case]))
+        else:
+            context["precondition_context_bindings"] = model_input["precondition_context_bindings"]
+            context["execution_interface"] = execution_interface_facts(artifact, observation, contract="1.2")
+            doc("EXECUTION_INTERFACE", context["execution_interface"])
         if artifact.planning_status == Agent3PlanningStatus.READY:
             # Facts about emitted code, not proof that the trial has succeeded.
             captures = []
@@ -532,7 +551,7 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
                 "indexed_internal_readers": indexed_readers, "trial_success_proved": False}
             if product_mapped:
                 context["compiler_plan_facts"] = {
-                    "baseline_and_restoration": context["execution_interface"]["restoration"], "trial_success_proved": False}
+                    "baseline_and_restoration": product_interface_facts(test_case)["restoration"], "trial_success_proved": False}
             else:
                 context["compiler_plan_facts"]["controller_recovery"] = controller_recovery_plan_facts(test_case, artifact)
                 context["compiler_plan_facts"]["baseline_capture_order"] = controller_baseline_order_facts(test_case, artifact)

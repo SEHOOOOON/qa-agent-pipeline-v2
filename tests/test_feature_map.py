@@ -450,3 +450,25 @@ def test_review_facts_still_show_an_unknown_name():
     case.execution_spec.operations[-1].target = "bulk.does_not_exist"
     facts = product_interface_review_facts([case])
     assert facts["actions"]["bulk.does_not_exist"] == {"meaning": None, "supported": False}
+
+
+@pytest.mark.parametrize("case", [group_case, busy_case])
+def test_code_review_gets_the_tc_once_and_can_still_point_at_one_step(case):
+    case = case()
+    observation = inspect_product_ui(V2, case)
+    plan = ControllerMapAgent3().plan(case, observation, {}).plan
+    payload = pipeline.build_grounding_input("AGENT3", None, {}, plan, test_case=case, observation=observation)
+    texts = {d["source_id"]: d["text"] for d in payload["source_documents"]}
+    saved = case.model_dump(mode="json")
+    # Every operation and check is its own source, word for word.
+    for key in ("operations", "verifications", "precondition_verifications"):
+        for index, row in enumerate(saved["execution_spec"][key]):
+            assert json.loads(texts[f"APPROVED_TC/execution_spec/{key}/{index}"]) == row
+    for key in ("preconditions", "steps", "expected_results", "restore_steps"):
+        assert [json.loads(texts[f"APPROVED_TC/{key}/{index}"]) for index in range(len(saved[key]))] == saved[key]
+    assert json.loads(texts["APPROVED_TC/restore_required"]) is saved["restore_required"]
+    # What each connected name means is still there, and nothing is sent a second time.
+    for op in case.execution_spec.operations:
+        assert json.loads(texts[f"PRODUCT_INTERFACE/actions/{op.target}"])["supported"] is True
+    assert not {"approved_tc", "execution_interface", "precondition_context_bindings"} & set(payload["context"])
+    assert payload["context"]["plan"] == plan.model_dump(mode="json")

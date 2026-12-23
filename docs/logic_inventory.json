@@ -27501,7 +27501,7 @@
       }
     },
     "src/qa_pipeline_contracts.py": {
-      "sha256": "f3acc2a276bd03a5827821a8021390f6fcc65fb24a13f0dd17a2ef41ddfb19d9",
+      "sha256": "d32b4430f91d6efe155f1d600a35a11bbab5c055d27a66c9ebe44eac703c0584",
       "definitions": [
         {
           "line": 32,
@@ -36754,7 +36754,7 @@
           "end_line": 855,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
-          "sha256": "b8e36d82ed482674af8e6fd453b77c637301e2837cadef134cf3c764d3db907d"
+          "sha256": "9d8ca58db1750055f00c95dda7d7b90ed20fee7f25aa3fcca9fe71617fdd609f"
         },
         {
           "line": 857,
@@ -47401,7 +47401,7 @@
       }
     },
     "src/qa_pipeline_grounding.py": {
-      "sha256": "a57a3ca5e1d56ea6fa73ecee8983170fac81cde5267168e63e58783a69c1fcc3",
+      "sha256": "53d40aa8f673d99038ba8094fd50855964aabe98b7fa47023b831203fc9e73c7",
       "definitions": [
         {
           "line": 123,
@@ -47568,7 +47568,7 @@
         },
         {
           "line": 344,
-          "end_line": 621,
+          "end_line": 640,
           "scope": "<module>",
           "name": "build_grounding_input",
           "kind": "FunctionDef",
@@ -47592,55 +47592,71 @@
         },
         {
           "line": 372,
-          "end_line": 375,
+          "end_line": 381,
+          "scope": "build_grounding_input",
+          "name": "build_grounding_input.rows",
+          "kind": "FunctionDef",
+          "decorators": []
+        },
+        {
+          "line": 383,
+          "end_line": 388,
+          "scope": "build_grounding_input",
+          "name": "build_grounding_input.interface_names",
+          "kind": "FunctionDef",
+          "decorators": []
+        },
+        {
+          "line": 390,
+          "end_line": 393,
           "scope": "build_grounding_input",
           "name": "build_grounding_input.item",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 624,
-          "end_line": 683,
+          "line": 643,
+          "end_line": 702,
           "scope": "<module>",
           "name": "evaluate_grounding_review",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 686,
-          "end_line": 698,
+          "line": 705,
+          "end_line": 717,
           "scope": "<module>",
           "name": "attach_grounding_check",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 701,
-          "end_line": 759,
+          "line": 720,
+          "end_line": 778,
           "scope": "<module>",
           "name": "OpenAIGroundingReviewer",
           "kind": "ClassDef",
           "decorators": []
         },
         {
-          "line": 702,
-          "end_line": 708,
+          "line": 721,
+          "end_line": 727,
           "scope": "OpenAIGroundingReviewer",
           "name": "OpenAIGroundingReviewer.__init__",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 710,
-          "end_line": 759,
+          "line": 729,
+          "end_line": 778,
           "scope": "OpenAIGroundingReviewer",
           "name": "OpenAIGroundingReviewer.review",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 762,
-          "end_line": 792,
+          "line": 781,
+          "end_line": 811,
           "scope": "<module>",
           "name": "check_review_record",
           "kind": "FunctionDef",
@@ -48696,61 +48712,67 @@
         },
         {
           "line": 374,
-          "end_line": 375,
-          "scope": "build_grounding_input.item",
-          "kind": "IfExp",
-          "condition_or_value": "isinstance(value, str)",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 374,
-          "end_line": 375,
-          "scope": "build_grounding_input.item",
-          "kind": "IfExp",
-          "condition_or_value": "hasattr(value, 'model_dump')",
-          "guards": [
-            "L374 FALSE: isinstance(value, str)"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 376,
-          "end_line": 382,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "stage in {'AGENT1', 'AGENT2'}",
+          "end_line": 381,
+          "scope": "build_grounding_input.rows",
+          "kind": "For",
+          "condition_or_value": "(key, part) in value.items()",
           "guards": [],
           "body_lines": [
-            377,
-            380
+            375
           ],
           "else_lines": []
+        },
+        {
+          "line": 375,
+          "end_line": 381,
+          "scope": "build_grounding_input.rows",
+          "kind": "If",
+          "condition_or_value": "isinstance(part, dict)",
+          "guards": [],
+          "body_lines": [
+            376
+          ],
+          "else_lines": [
+            377
+          ]
         },
         {
           "line": 377,
-          "end_line": 379,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(key, value) in request.model_dump(mode='json').items()",
+          "end_line": 381,
+          "scope": "build_grounding_input.rows",
+          "kind": "If",
+          "condition_or_value": "isinstance(part, list) and part",
           "guards": [
-            "L376 TRUE: stage in {'AGENT1', 'AGENT2'}"
+            "L375 FALSE: isinstance(part, dict)"
           ],
           "body_lines": [
             378
           ],
+          "else_lines": [
+            380
+          ]
+        },
+        {
+          "line": 377,
+          "end_line": 377,
+          "scope": "build_grounding_input.rows",
+          "kind": "BoolOp",
+          "condition_or_value": "isinstance(part, list) and part",
+          "guards": [
+            "L375 FALSE: isinstance(part, dict)"
+          ],
+          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 378,
           "end_line": 379,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "key not in {'request_id', 'change_type', 'target_requirement_id'}",
+          "scope": "build_grounding_input.rows",
+          "kind": "For",
+          "condition_or_value": "(index, row) in enumerate(part)",
           "guards": [
-            "L376 TRUE: stage in {'AGENT1', 'AGENT2'}"
+            "L375 FALSE: isinstance(part, dict)",
+            "L377 TRUE: isinstance(part, list) and part"
           ],
           "body_lines": [
             379
@@ -48759,207 +48781,317 @@
         },
         {
           "line": 380,
-          "end_line": 382,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(req_id, req) in sorted(requirements.items())",
+          "end_line": 381,
+          "scope": "build_grounding_input.rows",
+          "kind": "If",
+          "condition_or_value": "part is not None",
           "guards": [
-            "L376 TRUE: stage in {'AGENT1', 'AGENT2'}"
+            "L375 FALSE: isinstance(part, dict)",
+            "L377 FALSE: isinstance(part, list) and part"
           ],
           "body_lines": [
-            381,
-            382
+            381
           ],
           "else_lines": []
         },
         {
-          "line": 385,
-          "end_line": 387,
-          "scope": "build_grounding_input",
+          "line": 384,
+          "end_line": 385,
+          "scope": "build_grounding_input.interface_names",
           "kind": "If",
-          "condition_or_value": "stage in {'AGENT2', 'AGENT3'}",
+          "condition_or_value": "facts['common']",
           "guards": [],
           "body_lines": [
-            386,
+            385
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 386,
+          "end_line": 388,
+          "scope": "build_grounding_input.interface_names",
+          "kind": "For",
+          "condition_or_value": "kind in ('actions', 'readers')",
+          "guards": [],
+          "body_lines": [
             387
           ],
           "else_lines": []
         },
         {
-          "line": 388,
-          "end_line": 390,
+          "line": 387,
+          "end_line": 388,
+          "scope": "build_grounding_input.interface_names",
+          "kind": "For",
+          "condition_or_value": "(name, fact) in facts[kind].items()",
+          "guards": [],
+          "body_lines": [
+            388
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 392,
+          "end_line": 393,
+          "scope": "build_grounding_input.item",
+          "kind": "IfExp",
+          "condition_or_value": "isinstance(value, str)",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 392,
+          "end_line": 393,
+          "scope": "build_grounding_input.item",
+          "kind": "IfExp",
+          "condition_or_value": "hasattr(value, 'model_dump')",
+          "guards": [
+            "L392 FALSE: isinstance(value, str)"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 394,
+          "end_line": 400,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "stage in {'AGENT1', 'AGENT2'}",
           "guards": [],
           "body_lines": [
-            389
+            395,
+            398
           ],
           "else_lines": []
         },
         {
-          "line": 391,
-          "end_line": 558,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "stage == 'AGENT1'",
-          "guards": [],
-          "body_lines": [
-            394,
-            398,
-            399,
-            402,
-            404
-          ],
-          "else_lines": [
-            408
-          ]
-        },
-        {
-          "line": 394,
+          "line": 395,
           "end_line": 397,
           "scope": "build_grounding_input",
           "kind": "For",
-          "condition_or_value": "key in ('before_value', 'after_value', 'description')",
+          "condition_or_value": "(key, value) in request.model_dump(mode='json').items()",
           "guards": [
-            "L391 TRUE: stage == 'AGENT1'"
+            "L394 TRUE: stage in {'AGENT1', 'AGENT2'}"
           ],
           "body_lines": [
-            395
+            396
           ],
           "else_lines": []
         },
         {
-          "line": 399,
-          "end_line": 401,
+          "line": 396,
+          "end_line": 397,
           "scope": "build_grounding_input",
           "kind": "If",
-          "condition_or_value": "target is not None",
+          "condition_or_value": "key not in {'request_id', 'change_type', 'target_requirement_id'}",
           "guards": [
-            "L391 TRUE: stage == 'AGENT1'"
+            "L394 TRUE: stage in {'AGENT1', 'AGENT2'}"
           ],
           "body_lines": [
+            397
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 398,
+          "end_line": 400,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "(req_id, req) in sorted(requirements.items())",
+          "guards": [
+            "L394 TRUE: stage in {'AGENT1', 'AGENT2'}"
+          ],
+          "body_lines": [
+            399,
             400
           ],
           "else_lines": []
         },
         {
-          "line": 400,
-          "end_line": 401,
+          "line": 403,
+          "end_line": 405,
           "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(key, text) in (('statement', target.statement), ('acceptance', target.acceptance_criteria))",
-          "guards": [
-            "L391 TRUE: stage == 'AGENT1'",
-            "L399 TRUE: target is not None"
-          ],
+          "kind": "If",
+          "condition_or_value": "stage in {'AGENT2', 'AGENT3'}",
+          "guards": [],
           "body_lines": [
-            401
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 402,
-          "end_line": 403,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "key in ('change_summary', 'before_condition', 'after_condition', 'decision')",
-          "guards": [
-            "L391 TRUE: stage == 'AGENT1'"
-          ],
-          "body_lines": [
-            403
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 404,
-          "end_line": 407,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "key in ('confirmed_conditions', 'requirement_effects', 'procedure_notes', 'excluded_scope', 'information_gaps', 'excluded_information_gaps', 'user_questions')",
-          "guards": [
-            "L391 TRUE: stage == 'AGENT1'"
-          ],
-          "body_lines": [
-            406
+            404,
+            405
           ],
           "else_lines": []
         },
         {
           "line": 406,
-          "end_line": 407,
+          "end_line": 408,
           "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(index, value) in enumerate(getattr(artifact, key))",
-          "guards": [
-            "L391 TRUE: stage == 'AGENT1'"
-          ],
+          "kind": "If",
+          "condition_or_value": "stage in {'AGENT1', 'AGENT2'}",
+          "guards": [],
           "body_lines": [
             407
           ],
           "else_lines": []
         },
         {
-          "line": 408,
-          "end_line": 558,
+          "line": 409,
+          "end_line": 577,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "stage == 'AGENT1'",
+          "guards": [],
+          "body_lines": [
+            412,
+            416,
+            417,
+            420,
+            422
+          ],
+          "else_lines": [
+            426
+          ]
+        },
+        {
+          "line": 412,
+          "end_line": 415,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "key in ('before_value', 'after_value', 'description')",
+          "guards": [
+            "L409 TRUE: stage == 'AGENT1'"
+          ],
+          "body_lines": [
+            413
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 417,
+          "end_line": 419,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "target is not None",
+          "guards": [
+            "L409 TRUE: stage == 'AGENT1'"
+          ],
+          "body_lines": [
+            418
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 418,
+          "end_line": 419,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "(key, text) in (('statement', target.statement), ('acceptance', target.acceptance_criteria))",
+          "guards": [
+            "L409 TRUE: stage == 'AGENT1'",
+            "L417 TRUE: target is not None"
+          ],
+          "body_lines": [
+            419
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 420,
+          "end_line": 421,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "key in ('change_summary', 'before_condition', 'after_condition', 'decision')",
+          "guards": [
+            "L409 TRUE: stage == 'AGENT1'"
+          ],
+          "body_lines": [
+            421
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 422,
+          "end_line": 425,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "key in ('confirmed_conditions', 'requirement_effects', 'procedure_notes', 'excluded_scope', 'information_gaps', 'excluded_information_gaps', 'user_questions')",
+          "guards": [
+            "L409 TRUE: stage == 'AGENT1'"
+          ],
+          "body_lines": [
+            424
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 424,
+          "end_line": 425,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "(index, value) in enumerate(getattr(artifact, key))",
+          "guards": [
+            "L409 TRUE: stage == 'AGENT1'"
+          ],
+          "body_lines": [
+            425
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 426,
+          "end_line": 577,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "stage == 'AGENT2'",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'"
+            "L409 FALSE: stage == 'AGENT1'"
           ],
           "body_lines": [
-            409,
-            410,
-            411,
-            415,
-            432,
+            427,
+            428,
+            429,
             433,
-            439,
-            440,
-            451,
-            455,
-            457,
-            470
+            450,
+            452,
+            453,
+            464,
+            468,
+            470,
+            483
           ],
           "else_lines": [
-            482,
-            485,
-            486,
-            487,
-            496,
+            495,
             498,
             499,
-            502,
-            503,
-            504,
-            506,
-            507,
-            509,
-            510,
-            545,
-            546,
-            550,
-            556
+            505,
+            515,
+            516,
+            519,
+            520,
+            522,
+            523,
+            529,
+            564,
+            565,
+            569,
+            575
           ]
         },
         {
-          "line": 413,
-          "end_line": 413,
+          "line": 431,
+          "end_line": 431,
           "scope": "build_grounding_input",
           "kind": "IfExp",
           "condition_or_value": "c.reuse_context_json",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 414,
-          "end_line": 414,
+          "line": 432,
+          "end_line": 432,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -48968,80 +49100,80 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 415,
-          "end_line": 431,
+          "line": 433,
+          "end_line": 449,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "(index, tc) in enumerate(artifact.test_cases)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            416,
-            417,
-            418,
-            421,
-            422,
-            431
+            434,
+            435,
+            436,
+            439,
+            440,
+            449
           ],
           "else_lines": []
         },
         {
-          "line": 418,
-          "end_line": 420,
+          "line": 436,
+          "end_line": 438,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "uses_product_map(tc)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            419,
-            420
+            437,
+            438
           ],
           "else_lines": []
         },
         {
-          "line": 420,
-          "end_line": 420,
+          "line": 438,
+          "end_line": 438,
           "scope": "build_grounding_input",
           "kind": "Continue",
           "condition_or_value": null,
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'",
-            "L418 TRUE: uses_product_map(tc)"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'",
+            "L436 TRUE: uses_product_map(tc)"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 422,
-          "end_line": 428,
+          "line": 440,
+          "end_line": 446,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "recovery is not None",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            423,
-            427,
-            428
+            441,
+            445,
+            446
           ],
           "else_lines": []
         },
         {
-          "line": 432,
-          "end_line": 432,
+          "line": 450,
+          "end_line": 450,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49052,200 +49184,152 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 433,
-          "end_line": 437,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "interface['common']",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
-          ],
-          "body_lines": [
-            434,
-            435
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 435,
-          "end_line": 437,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "kind in ('actions', 'readers')",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'",
-            "L433 TRUE: interface['common']"
-          ],
-          "body_lines": [
-            436
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 436,
-          "end_line": 437,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(name, fact) in interface[kind].items()",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'",
-            "L433 TRUE: interface['common']"
-          ],
-          "body_lines": [
-            437
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 440,
-          "end_line": 449,
+          "line": 453,
+          "end_line": 462,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "(key, value) in data.items()",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            441,
-            444
+            454,
+            457
           ],
           "else_lines": []
         },
         {
-          "line": 441,
-          "end_line": 443,
+          "line": 454,
+          "end_line": 456,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "key == 'coverage_notes'",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            442,
-            443
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 443,
-          "end_line": 443,
-          "scope": "build_grounding_input",
-          "kind": "Continue",
-          "condition_or_value": null,
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'",
-            "L441 TRUE: key == 'coverage_notes'"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 444,
-          "end_line": 449,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "key not in {'test_cases', 'request_id', 'existing_tc_comparison_completed'}",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
-          ],
-          "body_lines": [
-            445
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 445,
-          "end_line": 449,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "isinstance(value, list)",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'",
-            "L444 TRUE: key not in {'test_cases', 'request_id', 'existing_tc_comparison_completed'}"
-          ],
-          "body_lines": [
-            446
-          ],
-          "else_lines": [
-            449
-          ]
-        },
-        {
-          "line": 446,
-          "end_line": 447,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(n, part) in enumerate(value)",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'",
-            "L444 TRUE: key not in {'test_cases', 'request_id', 'existing_tc_comparison_completed'}",
-            "L445 TRUE: isinstance(value, list)"
-          ],
-          "body_lines": [
-            447
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 451,
-          "end_line": 452,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "entry in existing_tests",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
-          ],
-          "body_lines": [
-            452
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 455,
-          "end_line": 456,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(index, note) in enumerate(analysis.procedure_notes)",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
-          ],
-          "body_lines": [
+            455,
             456
           ],
           "else_lines": []
         },
         {
-          "line": 463,
-          "end_line": 463,
+          "line": 456,
+          "end_line": 456,
           "scope": "build_grounding_input",
-          "kind": "IfExp",
-          "condition_or_value": "tc.restoration",
+          "kind": "Continue",
+          "condition_or_value": null,
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'",
+            "L454 TRUE: key == 'coverage_notes'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 466,
-          "end_line": 466,
+          "line": 457,
+          "end_line": 462,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "key not in {'test_cases', 'request_id', 'existing_tc_comparison_completed'}",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
+          ],
+          "body_lines": [
+            458
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 458,
+          "end_line": 462,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "isinstance(value, list)",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'",
+            "L457 TRUE: key not in {'test_cases', 'request_id', 'existing_tc_comparison_completed'}"
+          ],
+          "body_lines": [
+            459
+          ],
+          "else_lines": [
+            462
+          ]
+        },
+        {
+          "line": 459,
+          "end_line": 460,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "(n, part) in enumerate(value)",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'",
+            "L457 TRUE: key not in {'test_cases', 'request_id', 'existing_tc_comparison_completed'}",
+            "L458 TRUE: isinstance(value, list)"
+          ],
+          "body_lines": [
+            460
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 464,
+          "end_line": 465,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "entry in existing_tests",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
+          ],
+          "body_lines": [
+            465
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 468,
+          "end_line": 469,
+          "scope": "build_grounding_input",
+          "kind": "For",
+          "condition_or_value": "(index, note) in enumerate(analysis.procedure_notes)",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
+          ],
+          "body_lines": [
+            469
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 476,
+          "end_line": 476,
+          "scope": "build_grounding_input",
+          "kind": "IfExp",
+          "condition_or_value": "tc.restoration",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 479,
+          "end_line": 479,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49254,13 +49338,13 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 467,
-          "end_line": 467,
+          "line": 480,
+          "end_line": 480,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49269,31 +49353,31 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 470,
-          "end_line": 480,
+          "line": 483,
+          "end_line": 493,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "condition in analysis.confirmed_conditions",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            471,
-            472,
-            473,
-            474
+            484,
+            485,
+            486,
+            487
           ],
           "else_lines": []
         },
         {
-          "line": 472,
-          "end_line": 472,
+          "line": 485,
+          "end_line": 485,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49304,13 +49388,13 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 473,
-          "end_line": 473,
+          "line": 486,
+          "end_line": 486,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49319,13 +49403,13 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 476,
-          "end_line": 476,
+          "line": 489,
+          "end_line": 489,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49336,13 +49420,13 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 478,
-          "end_line": 478,
+          "line": 491,
+          "end_line": 491,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49351,13 +49435,13 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 479,
-          "end_line": 479,
+          "line": 492,
+          "end_line": 492,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49368,58 +49452,89 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 TRUE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 TRUE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 487,
-          "end_line": 495,
+          "line": 499,
+          "end_line": 504,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "product_mapped",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
+          ],
+          "body_lines": [
+            501
+          ],
+          "else_lines": [
+            503,
+            504
+          ]
+        },
+        {
+          "line": 505,
+          "end_line": 513,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "test_case.execution_spec is not None",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            488
+            506
           ],
           "else_lines": []
         },
         {
-          "line": 490,
-          "end_line": 490,
+          "line": 508,
+          "end_line": 508,
           "scope": "build_grounding_input",
           "kind": "BoolOp",
           "condition_or_value": "artifact.planning_status == Agent3PlanningStatus.READY and (not tc_plan_handoff_errors(test_case, artifact))",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L487 TRUE: test_case.execution_spec is not None"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L505 TRUE: test_case.execution_spec is not None"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 499,
-          "end_line": 501,
+          "line": 516,
+          "end_line": 518,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "not product_mapped",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            500,
-            501
+            517,
+            518
           ],
           "else_lines": []
         },
         {
-          "line": 504,
-          "end_line": 504,
+          "line": 520,
+          "end_line": 520,
+          "scope": "build_grounding_input",
+          "kind": "IfExp",
+          "condition_or_value": "product_mapped",
+          "guards": [
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 521,
+          "end_line": 521,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49430,79 +49545,85 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 507,
-          "end_line": 508,
+          "line": 523,
+          "end_line": 528,
           "scope": "build_grounding_input",
-          "kind": "IfExp",
+          "kind": "If",
           "condition_or_value": "product_mapped",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
-          "body_lines": [],
-          "else_lines": []
+          "body_lines": [
+            524
+          ],
+          "else_lines": [
+            526,
+            527,
+            528
+          ]
         },
         {
-          "line": 510,
-          "end_line": 544,
+          "line": 529,
+          "end_line": 563,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "artifact.planning_status == Agent3PlanningStatus.READY",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            512,
-            513,
-            523,
-            524,
             531,
-            533,
-            539,
-            541
+            532,
+            542,
+            543,
+            550,
+            552,
+            558,
+            560
           ],
           "else_lines": []
         },
         {
-          "line": 513,
-          "end_line": 522,
+          "line": 532,
+          "end_line": 541,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [
-            514,
-            515
+            533,
+            534
           ],
           "else_lines": []
         },
         {
-          "line": 513,
-          "end_line": 513,
+          "line": 532,
+          "end_line": 532,
           "scope": "build_grounding_input",
           "kind": "BoolOp",
           "condition_or_value": "not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 513,
-          "end_line": 513,
+          "line": 532,
+          "end_line": 532,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49511,14 +49632,14 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ]
         },
         {
-          "line": 514,
-          "end_line": 514,
+          "line": 533,
+          "end_line": 533,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49527,64 +49648,64 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
-            "L513 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
+            "L532 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
           ]
         },
         {
-          "line": 515,
-          "end_line": 522,
+          "line": 534,
+          "end_line": 541,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "assertion in artifact.assertions",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
-            "L513 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
+            "L532 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
           ],
           "body_lines": [
-            516
+            535
           ],
           "else_lines": []
         },
         {
-          "line": 516,
-          "end_line": 522,
+          "line": 535,
+          "end_line": 541,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "assertion.result_id in results_by_id and assertion.observation_layer.value != 'NOTIFICATION' and _restoration_read_expression(assertion, artifact.target_device_id)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
-            "L513 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
+            "L532 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
           ],
           "body_lines": [
-            518
+            537
           ],
           "else_lines": []
         },
         {
-          "line": 516,
-          "end_line": 517,
+          "line": 535,
+          "end_line": 536,
           "scope": "build_grounding_input",
           "kind": "BoolOp",
           "condition_or_value": "assertion.result_id in results_by_id and assertion.observation_layer.value != 'NOTIFICATION' and _restoration_read_expression(assertion, artifact.target_device_id)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
-            "L513 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
+            "L532 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 522,
-          "end_line": 522,
+          "line": 541,
+          "end_line": 541,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49593,98 +49714,98 @@
             "filters": []
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
-            "L513 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))",
-            "L516 TRUE: assertion.result_id in results_by_id and assertion.observation_layer.value != 'NOTIFICATION' and _restoration_read_expression(assertion, artifact.target_device_id)"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY",
+            "L532 TRUE: not product_mapped and test_case.state_effect is not None and any((a.phase.value == 'RESTORE' for a in artifact.actions))",
+            "L535 TRUE: assertion.result_id in results_by_id and assertion.observation_layer.value != 'NOTIFICATION' and _restoration_read_expression(assertion, artifact.target_device_id)"
           ]
         },
         {
-          "line": 524,
-          "end_line": 530,
+          "line": 543,
+          "end_line": 549,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "check in artifact.precondition_checks",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [
-            525,
-            526
+            544,
+            545
           ],
           "else_lines": []
         },
         {
-          "line": 526,
-          "end_line": 530,
+          "line": 545,
+          "end_line": 549,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "check.read_kind.value == 'INTERNAL_VALUE' and prefix",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [
-            527
+            546
           ],
           "else_lines": []
         },
         {
-          "line": 526,
-          "end_line": 526,
+          "line": 545,
+          "end_line": 545,
           "scope": "build_grounding_input",
           "kind": "BoolOp",
           "condition_or_value": "check.read_kind.value == 'INTERNAL_VALUE' and prefix",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 533,
-          "end_line": 538,
+          "line": 552,
+          "end_line": 557,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "product_mapped",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [
-            534
+            553
           ],
           "else_lines": [
-            537,
-            538
+            556,
+            557
           ]
         },
         {
-          "line": 541,
-          "end_line": 544,
+          "line": 560,
+          "end_line": 563,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "(index, source) in enumerate(test_case.preconditions)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ],
           "body_lines": [
-            542
+            561
           ],
           "else_lines": []
         },
         {
-          "line": 543,
-          "end_line": 543,
+          "line": 562,
+          "end_line": 562,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49695,61 +49816,61 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L510 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L529 TRUE: artifact.planning_status == Agent3PlanningStatus.READY"
           ]
         },
         {
-          "line": 546,
-          "end_line": 549,
+          "line": 565,
+          "end_line": 568,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "artifact.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            547,
-            548
+            566,
+            567
           ],
           "else_lines": []
         },
         {
-          "line": 548,
-          "end_line": 549,
+          "line": 567,
+          "end_line": 568,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "(index, reason) in enumerate(artifact.extension_reasons)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'",
-            "L546 TRUE: artifact.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'",
+            "L565 TRUE: artifact.planning_status == Agent3PlanningStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED"
           ],
           "body_lines": [
-            549
+            568
           ],
           "else_lines": []
         },
         {
-          "line": 550,
-          "end_line": 553,
+          "line": 569,
+          "end_line": 572,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "(index, result) in enumerate(results)",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            551
+            570
           ],
           "else_lines": []
         },
         {
-          "line": 552,
-          "end_line": 552,
+          "line": 571,
+          "end_line": 571,
           "scope": "build_grounding_input",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49760,159 +49881,159 @@
             ]
           },
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ]
         },
         {
-          "line": 556,
-          "end_line": 558,
+          "line": 575,
+          "end_line": 577,
           "scope": "build_grounding_input",
           "kind": "For",
           "condition_or_value": "key in ('actions', 'restore_confirmations')",
           "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            557
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 557,
-          "end_line": 558,
-          "scope": "build_grounding_input",
-          "kind": "For",
-          "condition_or_value": "(index, value) in enumerate(getattr(artifact, key))",
-          "guards": [
-            "L391 FALSE: stage == 'AGENT1'",
-            "L408 FALSE: stage == 'AGENT2'"
-          ],
-          "body_lines": [
-            558
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 563,
-          "end_line": 567,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "stage == 'AGENT2'",
-          "guards": [],
-          "body_lines": [
-            564,
-            565,
-            566,
-            567
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 568,
-          "end_line": 576,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "stage in {'AGENT1', 'AGENT2'}",
-          "guards": [],
-          "body_lines": [
-            570,
-            573,
-            575,
             576
           ],
           "else_lines": []
         },
         {
-          "line": 573,
-          "end_line": 574,
+          "line": 576,
+          "end_line": 577,
           "scope": "build_grounding_input",
-          "kind": "IfExp",
-          "condition_or_value": "stage == 'AGENT2'",
+          "kind": "For",
+          "condition_or_value": "(index, value) in enumerate(getattr(artifact, key))",
           "guards": [
-            "L568 TRUE: stage in {'AGENT1', 'AGENT2'}"
+            "L409 FALSE: stage == 'AGENT1'",
+            "L426 FALSE: stage == 'AGENT2'"
           ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 577,
-          "end_line": 580,
-          "scope": "build_grounding_input",
-          "kind": "If",
-          "condition_or_value": "stage == 'AGENT3'",
-          "guards": [],
           "body_lines": [
-            578,
-            579,
-            580
+            577
           ],
           "else_lines": []
         },
         {
-          "line": 581,
-          "end_line": 611,
+          "line": 582,
+          "end_line": 586,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "stage == 'AGENT2'",
           "guards": [],
           "body_lines": [
-            582,
             583,
-            588,
-            589,
-            590,
-            591,
-            593,
-            594,
-            595,
-            596,
-            603,
-            604
+            584,
+            585,
+            586
           ],
           "else_lines": []
         },
         {
-          "line": 614,
-          "end_line": 615,
+          "line": 587,
+          "end_line": 595,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "stage in {'AGENT1', 'AGENT2'}",
           "guards": [],
           "body_lines": [
-            615
+            589,
+            592,
+            594,
+            595
           ],
           "else_lines": []
         },
         {
-          "line": 616,
-          "end_line": 617,
+          "line": 592,
+          "end_line": 593,
+          "scope": "build_grounding_input",
+          "kind": "IfExp",
+          "condition_or_value": "stage == 'AGENT2'",
+          "guards": [
+            "L587 TRUE: stage in {'AGENT1', 'AGENT2'}"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 596,
+          "end_line": 599,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "stage == 'AGENT3'",
           "guards": [],
           "body_lines": [
-            617
+            597,
+            598,
+            599
           ],
           "else_lines": []
         },
         {
-          "line": 618,
-          "end_line": 620,
+          "line": 600,
+          "end_line": 630,
           "scope": "build_grounding_input",
           "kind": "If",
           "condition_or_value": "stage == 'AGENT2'",
           "guards": [],
           "body_lines": [
-            619,
-            620
+            601,
+            602,
+            607,
+            608,
+            609,
+            610,
+            612,
+            613,
+            614,
+            615,
+            622,
+            623
           ],
           "else_lines": []
         },
         {
-          "line": 621,
-          "end_line": 621,
+          "line": 633,
+          "end_line": 634,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "stage in {'AGENT1', 'AGENT2'}",
+          "guards": [],
+          "body_lines": [
+            634
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 635,
+          "end_line": 636,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "stage == 'AGENT3'",
+          "guards": [],
+          "body_lines": [
+            636
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 637,
+          "end_line": 639,
+          "scope": "build_grounding_input",
+          "kind": "If",
+          "condition_or_value": "stage == 'AGENT2'",
+          "guards": [],
+          "body_lines": [
+            638,
+            639
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 640,
+          "end_line": 640,
           "scope": "build_grounding_input",
           "kind": "Return",
           "condition_or_value": "payload",
@@ -49921,8 +50042,8 @@
           "else_lines": []
         },
         {
-          "line": 627,
-          "end_line": 627,
+          "line": 646,
+          "end_line": 646,
           "scope": "evaluate_grounding_review",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49933,8 +50054,8 @@
           "guards": []
         },
         {
-          "line": 628,
-          "end_line": 628,
+          "line": 647,
+          "end_line": 647,
           "scope": "evaluate_grounding_review",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49945,8 +50066,8 @@
           "guards": []
         },
         {
-          "line": 630,
-          "end_line": 630,
+          "line": 649,
+          "end_line": 649,
           "scope": "evaluate_grounding_review",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49957,20 +50078,20 @@
           "guards": []
         },
         {
-          "line": 631,
-          "end_line": 632,
+          "line": 650,
+          "end_line": 651,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "set(actual) != set(expected) or len(set(actual)) != len(actual)",
           "guards": [],
           "body_lines": [
-            632
+            651
           ],
           "else_lines": []
         },
         {
-          "line": 631,
-          "end_line": 631,
+          "line": 650,
+          "end_line": 650,
           "scope": "evaluate_grounding_review",
           "kind": "BoolOp",
           "condition_or_value": "set(actual) != set(expected) or len(set(actual)) != len(actual)",
@@ -49979,8 +50100,8 @@
           "else_lines": []
         },
         {
-          "line": 633,
-          "end_line": 633,
+          "line": 652,
+          "end_line": 652,
           "scope": "evaluate_grounding_review",
           "kind": "comprehension",
           "condition_or_value": {
@@ -49991,62 +50112,62 @@
           "guards": []
         },
         {
-          "line": 636,
-          "end_line": 666,
+          "line": 655,
+          "end_line": 685,
           "scope": "evaluate_grounding_review",
           "kind": "For",
           "condition_or_value": "result in review.items",
           "guards": [],
           "body_lines": [
-            637,
-            639,
-            652,
-            654,
             656,
-            659
+            658,
+            671,
+            673,
+            675,
+            678
           ],
           "else_lines": []
         },
         {
-          "line": 637,
-          "end_line": 638,
+          "line": 656,
+          "end_line": 657,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "foreign_script_texts({'reason': result.reason}, list(sources.values()))",
           "guards": [],
           "body_lines": [
-            638
+            657
           ],
           "else_lines": []
         },
         {
-          "line": 639,
-          "end_line": 651,
+          "line": 658,
+          "end_line": 670,
           "scope": "evaluate_grounding_review",
           "kind": "For",
           "condition_or_value": "citation in result.citations",
           "guards": [],
           "body_lines": [
-            640
+            659
           ],
           "else_lines": []
         },
         {
-          "line": 640,
-          "end_line": 651,
+          "line": 659,
+          "end_line": 670,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "citation.source_id not in sources or citation.quote not in sources[citation.source_id]",
           "guards": [],
           "body_lines": [
-            643,
-            644
+            662,
+            663
           ],
           "else_lines": []
         },
         {
-          "line": 640,
-          "end_line": 640,
+          "line": 659,
+          "end_line": 659,
           "scope": "evaluate_grounding_review",
           "kind": "BoolOp",
           "condition_or_value": "citation.source_id not in sources or citation.quote not in sources[citation.source_id]",
@@ -50055,8 +50176,8 @@
           "else_lines": []
         },
         {
-          "line": 643,
-          "end_line": 643,
+          "line": 662,
+          "end_line": 662,
           "scope": "evaluate_grounding_review",
           "kind": "comprehension",
           "condition_or_value": {
@@ -50067,40 +50188,40 @@
             ]
           },
           "guards": [
-            "L640 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
+            "L659 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
           ]
         },
         {
-          "line": 644,
-          "end_line": 651,
+          "line": 663,
+          "end_line": 670,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "citation.source_id in host_ids and citation.source_id in sources and (len(matches) == 1) and (matches[0] in host_ids) and (citation.quote.strip() in [sentence.strip() for sentence in re.split('(?<=[.!?])\\\\s+|\\\\n', sources[matches[0]])])",
           "guards": [
-            "L640 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
+            "L659 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
           ],
           "body_lines": [
-            649
+            668
           ],
           "else_lines": [
-            651
+            670
           ]
         },
         {
-          "line": 644,
-          "end_line": 648,
+          "line": 663,
+          "end_line": 667,
           "scope": "evaluate_grounding_review",
           "kind": "BoolOp",
           "condition_or_value": "citation.source_id in host_ids and citation.source_id in sources and (len(matches) == 1) and (matches[0] in host_ids) and (citation.quote.strip() in [sentence.strip() for sentence in re.split('(?<=[.!?])\\\\s+|\\\\n', sources[matches[0]])])",
           "guards": [
-            "L640 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
+            "L659 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 647,
-          "end_line": 647,
+          "line": 666,
+          "end_line": 666,
           "scope": "evaluate_grounding_review",
           "kind": "comprehension",
           "condition_or_value": {
@@ -50109,157 +50230,157 @@
             "filters": []
           },
           "guards": [
-            "L640 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
+            "L659 TRUE: citation.source_id not in sources or citation.quote not in sources[citation.source_id]"
           ]
         },
         {
-          "line": 652,
-          "end_line": 653,
+          "line": 671,
+          "end_line": 672,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "result.verdict == 'SUPPORTED' and (not result.citations)",
           "guards": [],
           "body_lines": [
-            653
+            672
           ],
           "else_lines": []
         },
         {
-          "line": 652,
-          "end_line": 652,
+          "line": 671,
+          "end_line": 671,
           "scope": "evaluate_grounding_review",
           "kind": "BoolOp",
           "condition_or_value": "result.verdict == 'SUPPORTED' and (not result.citations)",
           "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 654,
-          "end_line": 655,
-          "scope": "evaluate_grounding_review",
-          "kind": "If",
-          "condition_or_value": "result.verdict == 'UNSUPPORTED' and (not result.citations)",
-          "guards": [],
-          "body_lines": [
-            655
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 654,
-          "end_line": 654,
-          "scope": "evaluate_grounding_review",
-          "kind": "BoolOp",
-          "condition_or_value": "result.verdict == 'UNSUPPORTED' and (not result.citations)",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 656,
-          "end_line": 658,
-          "scope": "evaluate_grounding_review",
-          "kind": "If",
-          "condition_or_value": "stage != 'AGENT2' and kinds.get(result.item_id) == 'EXPECTED_RESULT' and (not result.single_fact) and (result.verdict != 'UNCERTAIN')",
-          "guards": [],
-          "body_lines": [
-            658
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 656,
-          "end_line": 657,
-          "scope": "evaluate_grounding_review",
-          "kind": "BoolOp",
-          "condition_or_value": "stage != 'AGENT2' and kinds.get(result.item_id) == 'EXPECTED_RESULT' and (not result.single_fact) and (result.verdict != 'UNCERTAIN')",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 659,
-          "end_line": 666,
-          "scope": "evaluate_grounding_review",
-          "kind": "If",
-          "condition_or_value": "result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')",
-          "guards": [],
-          "body_lines": [
-            662
-          ],
-          "else_lines": [
-            663
-          ]
-        },
-        {
-          "line": 659,
-          "end_line": 660,
-          "scope": "evaluate_grounding_review",
-          "kind": "BoolOp",
-          "condition_or_value": "result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 663,
-          "end_line": 666,
-          "scope": "evaluate_grounding_review",
-          "kind": "If",
-          "condition_or_value": "result.verdict == 'UNSUPPORTED'",
-          "guards": [
-            "L659 FALSE: result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')"
-          ],
-          "body_lines": [
-            664
-          ],
-          "else_lines": [
-            665
-          ]
-        },
-        {
-          "line": 665,
-          "end_line": 666,
-          "scope": "evaluate_grounding_review",
-          "kind": "If",
-          "condition_or_value": "result.verdict == 'UNCERTAIN'",
-          "guards": [
-            "L659 FALSE: result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')",
-            "L663 FALSE: result.verdict == 'UNSUPPORTED'"
-          ],
-          "body_lines": [
-            666
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 667,
-          "end_line": 670,
-          "scope": "evaluate_grounding_review",
-          "kind": "If",
-          "condition_or_value": "invalid_review",
-          "guards": [],
-          "body_lines": [
-            670
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 670,
-          "end_line": 670,
-          "scope": "evaluate_grounding_review",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('검토 응답 오류: ' + '; '.join(invalid_review))",
-          "guards": [
-            "L667 TRUE: invalid_review"
-          ],
           "body_lines": [],
           "else_lines": []
         },
         {
           "line": 673,
+          "end_line": 674,
+          "scope": "evaluate_grounding_review",
+          "kind": "If",
+          "condition_or_value": "result.verdict == 'UNSUPPORTED' and (not result.citations)",
+          "guards": [],
+          "body_lines": [
+            674
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 673,
           "end_line": 673,
+          "scope": "evaluate_grounding_review",
+          "kind": "BoolOp",
+          "condition_or_value": "result.verdict == 'UNSUPPORTED' and (not result.citations)",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 675,
+          "end_line": 677,
+          "scope": "evaluate_grounding_review",
+          "kind": "If",
+          "condition_or_value": "stage != 'AGENT2' and kinds.get(result.item_id) == 'EXPECTED_RESULT' and (not result.single_fact) and (result.verdict != 'UNCERTAIN')",
+          "guards": [],
+          "body_lines": [
+            677
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 675,
+          "end_line": 676,
+          "scope": "evaluate_grounding_review",
+          "kind": "BoolOp",
+          "condition_or_value": "stage != 'AGENT2' and kinds.get(result.item_id) == 'EXPECTED_RESULT' and (not result.single_fact) and (result.verdict != 'UNCERTAIN')",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 678,
+          "end_line": 685,
+          "scope": "evaluate_grounding_review",
+          "kind": "If",
+          "condition_or_value": "result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')",
+          "guards": [],
+          "body_lines": [
+            681
+          ],
+          "else_lines": [
+            682
+          ]
+        },
+        {
+          "line": 678,
+          "end_line": 679,
+          "scope": "evaluate_grounding_review",
+          "kind": "BoolOp",
+          "condition_or_value": "result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 682,
+          "end_line": 685,
+          "scope": "evaluate_grounding_review",
+          "kind": "If",
+          "condition_or_value": "result.verdict == 'UNSUPPORTED'",
+          "guards": [
+            "L678 FALSE: result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')"
+          ],
+          "body_lines": [
+            683
+          ],
+          "else_lines": [
+            684
+          ]
+        },
+        {
+          "line": 684,
+          "end_line": 685,
+          "scope": "evaluate_grounding_review",
+          "kind": "If",
+          "condition_or_value": "result.verdict == 'UNCERTAIN'",
+          "guards": [
+            "L678 FALSE: result.verdict == 'UNSUPPORTED' and stage in {'AGENT1', 'AGENT2'} and result.reason.lstrip().startswith('[경고]')",
+            "L682 FALSE: result.verdict == 'UNSUPPORTED'"
+          ],
+          "body_lines": [
+            685
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 686,
+          "end_line": 689,
+          "scope": "evaluate_grounding_review",
+          "kind": "If",
+          "condition_or_value": "invalid_review",
+          "guards": [],
+          "body_lines": [
+            689
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 689,
+          "end_line": 689,
+          "scope": "evaluate_grounding_review",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('검토 응답 오류: ' + '; '.join(invalid_review))",
+          "guards": [
+            "L686 TRUE: invalid_review"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 692,
+          "end_line": 692,
           "scope": "evaluate_grounding_review",
           "kind": "IfExp",
           "condition_or_value": "uncertain",
@@ -50268,20 +50389,20 @@
           "else_lines": []
         },
         {
-          "line": 673,
-          "end_line": 673,
+          "line": 692,
+          "end_line": 692,
           "scope": "evaluate_grounding_review",
           "kind": "IfExp",
           "condition_or_value": "problems",
           "guards": [
-            "L673 FALSE: uncertain"
+            "L692 FALSE: uncertain"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 674,
-          "end_line": 675,
+          "line": 693,
+          "end_line": 694,
           "scope": "evaluate_grounding_review",
           "kind": "IfExp",
           "condition_or_value": "problems or uncertain",
@@ -50290,8 +50411,8 @@
           "else_lines": []
         },
         {
-          "line": 674,
-          "end_line": 674,
+          "line": 693,
+          "end_line": 693,
           "scope": "evaluate_grounding_review",
           "kind": "BoolOp",
           "condition_or_value": "problems or uncertain",
@@ -50300,44 +50421,44 @@
           "else_lines": []
         },
         {
-          "line": 676,
-          "end_line": 677,
+          "line": 695,
+          "end_line": 696,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "warnings",
           "guards": [],
           "body_lines": [
-            677
+            696
           ],
           "else_lines": []
         },
         {
-          "line": 678,
-          "end_line": 680,
+          "line": 697,
+          "end_line": 699,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "language",
           "guards": [],
           "body_lines": [
-            680
+            699
           ],
           "else_lines": []
         },
         {
-          "line": 681,
-          "end_line": 682,
+          "line": 700,
+          "end_line": 701,
           "scope": "evaluate_grounding_review",
           "kind": "If",
           "condition_or_value": "resolved_citations",
           "guards": [],
           "body_lines": [
-            682
+            701
           ],
           "else_lines": []
         },
         {
-          "line": 683,
-          "end_line": 683,
+          "line": 702,
+          "end_line": 702,
           "scope": "evaluate_grounding_review",
           "kind": "Return",
           "condition_or_value": "CheckResult(rule_id=f'{stage}-GROUNDING', status=status, message=message)",
@@ -50346,88 +50467,88 @@
           "else_lines": []
         },
         {
-          "line": 689,
-          "end_line": 697,
+          "line": 708,
+          "end_line": 716,
           "scope": "attach_grounding_check",
           "kind": "If",
           "condition_or_value": "check.status != CheckStatus.PASS",
           "guards": [],
           "body_lines": [
-            690,
-            692,
-            694
+            709,
+            711,
+            713
           ],
           "else_lines": []
         },
         {
-          "line": 690,
-          "end_line": 691,
+          "line": 709,
+          "end_line": 710,
           "scope": "attach_grounding_check",
           "kind": "If",
           "condition_or_value": "checkpoint.status != CheckStatus.FAIL",
           "guards": [
-            "L689 TRUE: check.status != CheckStatus.PASS"
+            "L708 TRUE: check.status != CheckStatus.PASS"
           ],
           "body_lines": [
-            691
+            710
           ],
           "else_lines": []
         },
         {
-          "line": 692,
-          "end_line": 693,
+          "line": 711,
+          "end_line": 712,
           "scope": "attach_grounding_check",
           "kind": "If",
           "condition_or_value": "hasattr(checkpoint, 'handoff_status')",
           "guards": [
-            "L689 TRUE: check.status != CheckStatus.PASS"
+            "L708 TRUE: check.status != CheckStatus.PASS"
           ],
           "body_lines": [
-            693
+            712
           ],
           "else_lines": []
         },
         {
-          "line": 694,
-          "end_line": 697,
+          "line": 713,
+          "end_line": 716,
           "scope": "attach_grounding_check",
           "kind": "If",
           "condition_or_value": "hasattr(checkpoint, 'candidate_status') and (not (check.status == CheckStatus.REVIEW and checkpoint.candidate_status == AutomationCandidateStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED))",
           "guards": [
-            "L689 TRUE: check.status != CheckStatus.PASS"
+            "L708 TRUE: check.status != CheckStatus.PASS"
           ],
           "body_lines": [
-            697
+            716
           ],
           "else_lines": []
         },
         {
-          "line": 694,
-          "end_line": 696,
+          "line": 713,
+          "end_line": 715,
           "scope": "attach_grounding_check",
           "kind": "BoolOp",
           "condition_or_value": "hasattr(checkpoint, 'candidate_status') and (not (check.status == CheckStatus.REVIEW and checkpoint.candidate_status == AutomationCandidateStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED))",
           "guards": [
-            "L689 TRUE: check.status != CheckStatus.PASS"
+            "L708 TRUE: check.status != CheckStatus.PASS"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 695,
-          "end_line": 696,
+          "line": 714,
+          "end_line": 715,
           "scope": "attach_grounding_check",
           "kind": "BoolOp",
           "condition_or_value": "check.status == CheckStatus.REVIEW and checkpoint.candidate_status == AutomationCandidateStatus.AUTOMATION_SUPPORT_EXTENSION_REQUIRED",
           "guards": [
-            "L689 TRUE: check.status != CheckStatus.PASS"
+            "L708 TRUE: check.status != CheckStatus.PASS"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 698,
-          "end_line": 698,
+          "line": 717,
+          "end_line": 717,
           "scope": "attach_grounding_check",
           "kind": "Return",
           "condition_or_value": "checkpoint",
@@ -50436,8 +50557,8 @@
           "else_lines": []
         },
         {
-          "line": 703,
-          "end_line": 703,
+          "line": 722,
+          "end_line": 722,
           "scope": "OpenAIGroundingReviewer.__init__",
           "kind": "BoolOp",
           "condition_or_value": "model or os.getenv('OPENAI_MODEL', 'gpt-6.1-sol')",
@@ -50446,48 +50567,48 @@
           "else_lines": []
         },
         {
-          "line": 704,
-          "end_line": 707,
+          "line": 723,
+          "end_line": 726,
           "scope": "OpenAIGroundingReviewer.__init__",
           "kind": "If",
           "condition_or_value": "client is None",
           "guards": [],
           "body_lines": [
-            705,
-            707
+            724,
+            726
           ],
           "else_lines": []
         },
         {
-          "line": 705,
-          "end_line": 706,
+          "line": 724,
+          "end_line": 725,
           "scope": "OpenAIGroundingReviewer.__init__",
           "kind": "If",
           "condition_or_value": "not os.getenv('OPENAI_API_KEY')",
           "guards": [
-            "L704 TRUE: client is None"
+            "L723 TRUE: client is None"
           ],
           "body_lines": [
-            706
+            725
           ],
           "else_lines": []
         },
         {
-          "line": 706,
-          "end_line": 706,
+          "line": 725,
+          "end_line": 725,
           "scope": "OpenAIGroundingReviewer.__init__",
           "kind": "Raise",
           "condition_or_value": "ValueError('근거 검토에 필요한 OPENAI_API_KEY 환경변수가 없습니다.')",
           "guards": [
-            "L704 TRUE: client is None",
-            "L705 TRUE: not os.getenv('OPENAI_API_KEY')"
+            "L723 TRUE: client is None",
+            "L724 TRUE: not os.getenv('OPENAI_API_KEY')"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 713,
-          "end_line": 714,
+          "line": 732,
+          "end_line": 733,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "indexed",
@@ -50496,91 +50617,91 @@
           "else_lines": []
         },
         {
-          "line": 716,
-          "end_line": 727,
+          "line": 735,
+          "end_line": 746,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "If",
           "condition_or_value": "stage == 'AGENT2'",
           "guards": [],
           "body_lines": [
-            717,
-            718,
-            721
+            736,
+            737,
+            740
           ],
           "else_lines": [
-            724
+            743
           ]
         },
         {
-          "line": 718,
-          "end_line": 720,
+          "line": 737,
+          "end_line": 739,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "If",
           "condition_or_value": "'human_judgment_examples' in context and context['human_judgment_examples'] != QA_HUMAN_JUDGMENT_EXAMPLES",
           "guards": [
-            "L716 TRUE: stage == 'AGENT2'"
+            "L735 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            720
+            739
           ],
           "else_lines": []
         },
         {
-          "line": 718,
-          "end_line": 719,
+          "line": 737,
+          "end_line": 738,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "BoolOp",
           "condition_or_value": "'human_judgment_examples' in context and context['human_judgment_examples'] != QA_HUMAN_JUDGMENT_EXAMPLES",
           "guards": [
-            "L716 TRUE: stage == 'AGENT2'"
+            "L735 TRUE: stage == 'AGENT2'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 720,
-          "end_line": 720,
+          "line": 739,
+          "end_line": 739,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "Raise",
           "condition_or_value": "ValueError('사람 판단 참고 사례 본문이 일치하지 않습니다.')",
           "guards": [
-            "L716 TRUE: stage == 'AGENT2'",
-            "L718 TRUE: 'human_judgment_examples' in context and context['human_judgment_examples'] != QA_HUMAN_JUDGMENT_EXAMPLES"
+            "L735 TRUE: stage == 'AGENT2'",
+            "L737 TRUE: 'human_judgment_examples' in context and context['human_judgment_examples'] != QA_HUMAN_JUDGMENT_EXAMPLES"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 724,
-          "end_line": 727,
+          "line": 743,
+          "end_line": 746,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "If",
           "condition_or_value": "stage == 'AGENT1'",
           "guards": [
-            "L716 FALSE: stage == 'AGENT2'"
+            "L735 FALSE: stage == 'AGENT2'"
           ],
           "body_lines": [
-            725
+            744
           ],
           "else_lines": [
-            727
+            746
           ]
         },
         {
-          "line": 730,
-          "end_line": 731,
+          "line": 749,
+          "end_line": 750,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "If",
           "condition_or_value": "indexed",
           "guards": [],
           "body_lines": [
-            731
+            750
           ],
           "else_lines": []
         },
         {
-          "line": 733,
-          "end_line": 733,
+          "line": 752,
+          "end_line": 752,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "stage == 'AGENT3'",
@@ -50589,32 +50710,32 @@
           "else_lines": []
         },
         {
-          "line": 738,
-          "end_line": 739,
+          "line": 757,
+          "end_line": 758,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "If",
           "condition_or_value": "parsed is None",
           "guards": [],
           "body_lines": [
-            739
+            758
           ],
           "else_lines": []
         },
         {
-          "line": 739,
-          "end_line": 739,
+          "line": 758,
+          "end_line": 758,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "Raise",
           "condition_or_value": "ValueError('근거 검토 모델의 구조화 응답이 없습니다. 자동 진행하지 않습니다.')",
           "guards": [
-            "L738 TRUE: parsed is None"
+            "L757 TRUE: parsed is None"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 740,
-          "end_line": 741,
+          "line": 759,
+          "end_line": 760,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "indexed",
@@ -50623,8 +50744,8 @@
           "else_lines": []
         },
         {
-          "line": 742,
-          "end_line": 742,
+          "line": 761,
+          "end_line": 761,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "indexed",
@@ -50633,45 +50754,45 @@
           "else_lines": []
         },
         {
-          "line": 743,
-          "end_line": 750,
+          "line": 762,
+          "end_line": 769,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "Try",
           "condition_or_value": null,
           "guards": [],
           "body_lines": [
-            744,
-            746
+            763,
+            765
           ],
           "else_lines": []
         },
         {
-          "line": 744,
-          "end_line": 745,
+          "line": 763,
+          "end_line": 764,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "If",
           "condition_or_value": "indexed",
           "guards": [],
           "body_lines": [
-            745
+            764
           ],
           "else_lines": []
         },
         {
-          "line": 747,
-          "end_line": 750,
+          "line": 766,
+          "end_line": 769,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "ExceptHandler",
           "condition_or_value": "ValueError",
           "guards": [],
           "body_lines": [
-            750
+            769
           ],
           "else_lines": []
         },
         {
-          "line": 751,
-          "end_line": 759,
+          "line": 770,
+          "end_line": 778,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "Return",
           "condition_or_value": "{'contract': 'grounding-1.0', 'stage': payload['stage'], 'input_sha256': _review_digest(payload), 'model': self.model, 'response_id': getattr(response, 'id', None), 'usage': _response_usage_summary(response), 'citation_binding_contract': 'source-index-1.0' if indexed else 'source-id-1.0', **({} if indexed else {'wire_layout': STATIC_FIRST_WIRE_LAYOUT}), **({'index_selection': index_selection.model_dump(mode='json'), 'wire_input_sha256': _review_digest(wire_payload)} if indexed else {}), 'source_selection': selection.model_dump(mode='json') if selection is not None else None, 'review': review.model_dump(mode='json') if review is not None else None}",
@@ -50680,8 +50801,8 @@
           "else_lines": []
         },
         {
-          "line": 754,
-          "end_line": 754,
+          "line": 773,
+          "end_line": 773,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "indexed",
@@ -50690,8 +50811,8 @@
           "else_lines": []
         },
         {
-          "line": 755,
-          "end_line": 755,
+          "line": 774,
+          "end_line": 774,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "indexed",
@@ -50700,8 +50821,8 @@
           "else_lines": []
         },
         {
-          "line": 756,
-          "end_line": 757,
+          "line": 775,
+          "end_line": 776,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "indexed",
@@ -50710,8 +50831,8 @@
           "else_lines": []
         },
         {
-          "line": 758,
-          "end_line": 758,
+          "line": 777,
+          "end_line": 777,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "selection is not None",
@@ -50720,8 +50841,8 @@
           "else_lines": []
         },
         {
-          "line": 759,
-          "end_line": 759,
+          "line": 778,
+          "end_line": 778,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "IfExp",
           "condition_or_value": "review is not None",
@@ -50730,198 +50851,14 @@
           "else_lines": []
         },
         {
-          "line": 763,
-          "end_line": 764,
+          "line": 782,
+          "end_line": 783,
           "scope": "check_review_record",
           "kind": "If",
           "condition_or_value": "record.get('contract') != 'grounding-1.0'",
           "guards": [],
           "body_lines": [
-            764
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 764,
-          "end_line": 764,
-          "scope": "check_review_record",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('저장된 근거 검토의 계약 형식이 없거나 지원하지 않는 형식입니다. 이전 판정을 재사용할 수 없습니다.')",
-          "guards": [
-            "L763 TRUE: record.get('contract') != 'grounding-1.0'"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 765,
-          "end_line": 766,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "record.get('stage') != payload['stage']",
-          "guards": [],
-          "body_lines": [
-            766
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 766,
-          "end_line": 766,
-          "scope": "check_review_record",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('저장된 근거 검토의 단계가 현재 검토 단계와 다릅니다. 이전 판정을 재사용할 수 없습니다.')",
-          "guards": [
-            "L765 TRUE: record.get('stage') != payload['stage']"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 767,
-          "end_line": 769,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "record.get('input_sha256') != _review_digest(payload)",
-          "guards": [],
-          "body_lines": [
-            768
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 768,
-          "end_line": 769,
-          "scope": "check_review_record",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('저장된 근거 검토의 입력 해시가 현재 검토 자료와 다릅니다. 이전 판정을 재사용할 수 없습니다. 원본 기록을 보존하고 입력 변경 여부를 확인한 뒤 현재 자료로 재검토하세요.')",
-          "guards": [
-            "L767 TRUE: record.get('input_sha256') != _review_digest(payload)"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 771,
-          "end_line": 782,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "binding == 'source-index-1.0'",
-          "guards": [],
-          "body_lines": [
-            772,
-            773,
-            775,
-            776,
-            777,
-            779,
-            780,
-            782
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 773,
-          "end_line": 774,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "record.get('wire_input_sha256') != _review_digest(wire)",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'"
-          ],
-          "body_lines": [
-            774
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 774,
-          "end_line": 774,
-          "scope": "check_review_record",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('검토 근거 번호표 전송 입력 해시가 다릅니다.')",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'",
-            "L773 TRUE: record.get('wire_input_sha256') != _review_digest(wire)"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 777,
-          "end_line": 778,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "selected.model_dump(mode='json') != record.get('source_selection')",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'"
-          ],
-          "body_lines": [
-            778
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 778,
-          "end_line": 778,
-          "scope": "check_review_record",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('검토 근거 번호와 저장된 ID 선택이 다릅니다.')",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'",
-            "L777 TRUE: selected.model_dump(mode='json') != record.get('source_selection')"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 780,
-          "end_line": 781,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "rebound.model_dump(mode='json') != record.get('review')",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'"
-          ],
-          "body_lines": [
-            781
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 781,
-          "end_line": 781,
-          "scope": "check_review_record",
-          "kind": "Raise",
-          "condition_or_value": "ValueError('검토 근거 원문·판정이 저장된 번호 선택과 다릅니다.')",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'",
-            "L780 TRUE: rebound.model_dump(mode='json') != record.get('review')"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 782,
-          "end_line": 782,
-          "scope": "check_review_record",
-          "kind": "Return",
-          "condition_or_value": "evaluate_grounding_review(payload, rebound)",
-          "guards": [
-            "L771 TRUE: binding == 'source-index-1.0'"
-          ],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 783,
-          "end_line": 784,
-          "scope": "check_review_record",
-          "kind": "If",
-          "condition_or_value": "'index_selection' in record or 'wire_input_sha256' in record",
-          "guards": [],
-          "body_lines": [
-            784
+            783
           ],
           "else_lines": []
         },
@@ -50929,36 +50866,23 @@
           "line": 783,
           "end_line": 783,
           "scope": "check_review_record",
-          "kind": "BoolOp",
-          "condition_or_value": "'index_selection' in record or 'wire_input_sha256' in record",
-          "guards": [],
-          "body_lines": [],
-          "else_lines": []
-        },
-        {
-          "line": 784,
-          "end_line": 784,
-          "scope": "check_review_record",
           "kind": "Raise",
-          "condition_or_value": "ValueError('검토 근거 번호 연결 계약 누락 또는 미지원')",
+          "condition_or_value": "ValueError('저장된 근거 검토의 계약 형식이 없거나 지원하지 않는 형식입니다. 이전 판정을 재사용할 수 없습니다.')",
           "guards": [
-            "L783 TRUE: 'index_selection' in record or 'wire_input_sha256' in record"
+            "L782 TRUE: record.get('contract') != 'grounding-1.0'"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 785,
-          "end_line": 791,
+          "line": 784,
+          "end_line": 785,
           "scope": "check_review_record",
           "kind": "If",
-          "condition_or_value": "binding is not None or 'source_selection' in record",
+          "condition_or_value": "record.get('stage') != payload['stage']",
           "guards": [],
           "body_lines": [
-            786,
-            788,
-            789,
-            790
+            785
           ],
           "else_lines": []
         },
@@ -50966,6 +50890,203 @@
           "line": 785,
           "end_line": 785,
           "scope": "check_review_record",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('저장된 근거 검토의 단계가 현재 검토 단계와 다릅니다. 이전 판정을 재사용할 수 없습니다.')",
+          "guards": [
+            "L784 TRUE: record.get('stage') != payload['stage']"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 786,
+          "end_line": 788,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "record.get('input_sha256') != _review_digest(payload)",
+          "guards": [],
+          "body_lines": [
+            787
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 787,
+          "end_line": 788,
+          "scope": "check_review_record",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('저장된 근거 검토의 입력 해시가 현재 검토 자료와 다릅니다. 이전 판정을 재사용할 수 없습니다. 원본 기록을 보존하고 입력 변경 여부를 확인한 뒤 현재 자료로 재검토하세요.')",
+          "guards": [
+            "L786 TRUE: record.get('input_sha256') != _review_digest(payload)"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 790,
+          "end_line": 801,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "binding == 'source-index-1.0'",
+          "guards": [],
+          "body_lines": [
+            791,
+            792,
+            794,
+            795,
+            796,
+            798,
+            799,
+            801
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 792,
+          "end_line": 793,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "record.get('wire_input_sha256') != _review_digest(wire)",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'"
+          ],
+          "body_lines": [
+            793
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 793,
+          "end_line": 793,
+          "scope": "check_review_record",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('검토 근거 번호표 전송 입력 해시가 다릅니다.')",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'",
+            "L792 TRUE: record.get('wire_input_sha256') != _review_digest(wire)"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 796,
+          "end_line": 797,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "selected.model_dump(mode='json') != record.get('source_selection')",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'"
+          ],
+          "body_lines": [
+            797
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 797,
+          "end_line": 797,
+          "scope": "check_review_record",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('검토 근거 번호와 저장된 ID 선택이 다릅니다.')",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'",
+            "L796 TRUE: selected.model_dump(mode='json') != record.get('source_selection')"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 799,
+          "end_line": 800,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "rebound.model_dump(mode='json') != record.get('review')",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'"
+          ],
+          "body_lines": [
+            800
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 800,
+          "end_line": 800,
+          "scope": "check_review_record",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('검토 근거 원문·판정이 저장된 번호 선택과 다릅니다.')",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'",
+            "L799 TRUE: rebound.model_dump(mode='json') != record.get('review')"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 801,
+          "end_line": 801,
+          "scope": "check_review_record",
+          "kind": "Return",
+          "condition_or_value": "evaluate_grounding_review(payload, rebound)",
+          "guards": [
+            "L790 TRUE: binding == 'source-index-1.0'"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 802,
+          "end_line": 803,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "'index_selection' in record or 'wire_input_sha256' in record",
+          "guards": [],
+          "body_lines": [
+            803
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 802,
+          "end_line": 802,
+          "scope": "check_review_record",
+          "kind": "BoolOp",
+          "condition_or_value": "'index_selection' in record or 'wire_input_sha256' in record",
+          "guards": [],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 803,
+          "end_line": 803,
+          "scope": "check_review_record",
+          "kind": "Raise",
+          "condition_or_value": "ValueError('검토 근거 번호 연결 계약 누락 또는 미지원')",
+          "guards": [
+            "L802 TRUE: 'index_selection' in record or 'wire_input_sha256' in record"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 804,
+          "end_line": 810,
+          "scope": "check_review_record",
+          "kind": "If",
+          "condition_or_value": "binding is not None or 'source_selection' in record",
+          "guards": [],
+          "body_lines": [
+            805,
+            807,
+            808,
+            809
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 804,
+          "end_line": 804,
+          "scope": "check_review_record",
           "kind": "BoolOp",
           "condition_or_value": "binding is not None or 'source_selection' in record",
           "guards": [],
@@ -50973,74 +51094,74 @@
           "else_lines": []
         },
         {
-          "line": 786,
-          "end_line": 787,
+          "line": 805,
+          "end_line": 806,
           "scope": "check_review_record",
           "kind": "If",
           "condition_or_value": "binding != 'source-id-1.0' or 'source_selection' not in record",
           "guards": [
-            "L785 TRUE: binding is not None or 'source_selection' in record"
+            "L804 TRUE: binding is not None or 'source_selection' in record"
           ],
           "body_lines": [
-            787
+            806
           ],
           "else_lines": []
         },
         {
-          "line": 786,
-          "end_line": 786,
+          "line": 805,
+          "end_line": 805,
           "scope": "check_review_record",
           "kind": "BoolOp",
           "condition_or_value": "binding != 'source-id-1.0' or 'source_selection' not in record",
           "guards": [
-            "L785 TRUE: binding is not None or 'source_selection' in record"
+            "L804 TRUE: binding is not None or 'source_selection' in record"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 787,
-          "end_line": 787,
+          "line": 806,
+          "end_line": 806,
           "scope": "check_review_record",
           "kind": "Raise",
           "condition_or_value": "ValueError('검토 근거 연결 계약 누락 또는 미지원')",
           "guards": [
-            "L785 TRUE: binding is not None or 'source_selection' in record",
-            "L786 TRUE: binding != 'source-id-1.0' or 'source_selection' not in record"
+            "L804 TRUE: binding is not None or 'source_selection' in record",
+            "L805 TRUE: binding != 'source-id-1.0' or 'source_selection' not in record"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 790,
-          "end_line": 791,
+          "line": 809,
+          "end_line": 810,
           "scope": "check_review_record",
           "kind": "If",
           "condition_or_value": "rebound.model_dump(mode='json') != record['review']",
           "guards": [
-            "L785 TRUE: binding is not None or 'source_selection' in record"
+            "L804 TRUE: binding is not None or 'source_selection' in record"
           ],
           "body_lines": [
-            791
+            810
           ],
           "else_lines": []
         },
         {
-          "line": 791,
-          "end_line": 791,
+          "line": 810,
+          "end_line": 810,
           "scope": "check_review_record",
           "kind": "Raise",
           "condition_or_value": "ValueError('검토 근거 원문·판정이 저장된 선택과 다릅니다.')",
           "guards": [
-            "L785 TRUE: binding is not None or 'source_selection' in record",
-            "L790 TRUE: rebound.model_dump(mode='json') != record['review']"
+            "L804 TRUE: binding is not None or 'source_selection' in record",
+            "L809 TRUE: rebound.model_dump(mode='json') != record['review']"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 792,
-          "end_line": 792,
+          "line": 811,
+          "end_line": 811,
           "scope": "check_review_record",
           "kind": "Return",
           "condition_or_value": "evaluate_grounding_review(payload, GroundingReview.model_validate(record['review']))",
@@ -51283,85 +51404,85 @@
           "declaration": "documents, items = ([], [])"
         },
         {
-          "line": 383,
-          "end_line": 383,
+          "line": 401,
+          "end_line": 401,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "context = {}"
         },
         {
-          "line": 389,
-          "end_line": 390,
+          "line": 407,
+          "end_line": 408,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "context['request_identity_not_behavior_evidence'] = {'request_id': request.request_id, 'target_requirement_id': request.target_requirement_id}"
         },
         {
-          "line": 423,
-          "end_line": 426,
+          "line": 441,
+          "end_line": 444,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "fact = {'tc_id': tc.tc_id, 'controller_recovery': recovery, 'review_rule': '프로그램이 해당 TC 정의를 연결·검사해 확인한 복원 동작입니다. 준비로 바꾼 관제점도 준비 전 상태와 비교하므로 제품 기대결과에 복원 검사를 추가하지 않습니다. 요청·SRS의 제품 기대값 근거, 실제 화면 가용성 또는 실행 성공 증거는 아닙니다.'}"
         },
         {
-          "line": 512,
-          "end_line": 512,
+          "line": 531,
+          "end_line": 531,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "captures = []"
         },
         {
-          "line": 523,
-          "end_line": 523,
+          "line": 542,
+          "end_line": 542,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "indexed_readers = []"
         },
         {
-          "line": 531,
-          "end_line": 532,
+          "line": 550,
+          "end_line": 551,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "context['compiler_plan_facts'] = {'automatic_baseline_captures': captures, 'indexed_internal_readers': indexed_readers, 'trial_success_proved': False}"
         },
         {
-          "line": 534,
-          "end_line": 535,
+          "line": 553,
+          "end_line": 554,
           "scope": "build_grounding_input",
           "kind": "Assign",
-          "declaration": "context['compiler_plan_facts'] = {'baseline_and_restoration': context['execution_interface']['restoration'], 'trial_success_proved': False}"
+          "declaration": "context['compiler_plan_facts'] = {'baseline_and_restoration': product_interface_facts(test_case)['restoration'], 'trial_success_proved': False}"
         },
         {
-          "line": 547,
-          "end_line": 547,
+          "line": 566,
+          "end_line": 566,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "results = []"
         },
         {
-          "line": 559,
-          "end_line": 561,
+          "line": 578,
+          "end_line": 580,
           "scope": "build_grounding_input",
           "kind": "Assign",
           "declaration": "payload = {'contract': 'grounding-1.0', 'stage': stage, 'artifact_sha256': _review_digest(artifact.model_dump(mode='json')), 'source_documents': documents, 'context': context, 'items': items}"
         },
         {
-          "line": 629,
-          "end_line": 629,
+          "line": 648,
+          "end_line": 648,
           "scope": "evaluate_grounding_review",
           "kind": "Assign",
           "declaration": "problems, uncertain, invalid_review, resolved_citations, warnings = ([], [], [], [], [])"
         },
         {
-          "line": 634,
-          "end_line": 634,
+          "line": 653,
+          "end_line": 653,
           "scope": "evaluate_grounding_review",
           "kind": "Assign",
           "declaration": "host_ids = {'TASK_BOUNDARIES', 'EXECUTION_CONTRACT', 'REVIEW_RESPONSIBILITIES'}"
         },
         {
-          "line": 635,
-          "end_line": 635,
+          "line": 654,
+          "end_line": 654,
           "scope": "evaluate_grounding_review",
           "kind": "Assign",
           "declaration": "language = []"
@@ -51418,40 +51539,40 @@
           "sha256": "87a07d7f0a0d0ed0e0996f3fb4037f360b02d327c6268f50c0a640ceaae858fb"
         },
         {
-          "line": 574,
-          "end_line": 574,
+          "line": 593,
+          "end_line": 593,
           "scope": "build_grounding_input",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
         },
         {
-          "line": 721,
-          "end_line": 721,
+          "line": 740,
+          "end_line": 740,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
         },
         {
-          "line": 725,
-          "end_line": 725,
+          "line": 744,
+          "end_line": 744,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
         },
         {
-          "line": 729,
-          "end_line": 729,
+          "line": 748,
+          "end_line": 748,
           "scope": "OpenAIGroundingReviewer.review",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
         }
       ],
       "node_counts": {
-        "BoolOp": 28,
+        "BoolOp": 29,
         "Continue": 2,
         "ExceptHandler": 1,
-        "For": 33,
-        "If": 89,
+        "For": 35,
+        "If": 94,
         "IfExp": 24,
         "Raise": 24,
         "Return": 18,
@@ -64581,43 +64702,43 @@
       }
     },
     "src/qa_pipeline_srs_scope.py": {
-      "sha256": "ebeec8423f25cb441924b3c86670eda5a204717d37524ada5806419c35b5d3ad",
+      "sha256": "22a870c759f671de09cf9f63cedbdee0e50d3cfcb983b9da24631b66a0308da8",
       "definitions": [
         {
-          "line": 39,
-          "end_line": 45,
+          "line": 40,
+          "end_line": 46,
           "scope": "<module>",
           "name": "srs_rule_parts",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 48,
-          "end_line": 49,
+          "line": 49,
+          "end_line": 50,
           "scope": "<module>",
           "name": "_key",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 52,
-          "end_line": 75,
+          "line": 53,
+          "end_line": 76,
           "scope": "<module>",
           "name": "srs_scope_check1",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 78,
-          "end_line": 82,
+          "line": 79,
+          "end_line": 83,
           "scope": "<module>",
           "name": "_target_srs_rules",
           "kind": "FunctionDef",
           "decorators": []
         },
         {
-          "line": 85,
-          "end_line": 116,
+          "line": 86,
+          "end_line": 117,
           "scope": "<module>",
           "name": "srs_scope_check2",
           "kind": "FunctionDef",
@@ -64626,23 +64747,11 @@
       ],
       "control_nodes": [
         {
-          "line": 42,
-          "end_line": 44,
+          "line": 43,
+          "end_line": 45,
           "scope": "srs_rule_parts",
           "kind": "For",
           "condition_or_value": "text in (requirement.statement, requirement.acceptance_criteria)",
-          "guards": [],
-          "body_lines": [
-            43
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 43,
-          "end_line": 44,
-          "scope": "srs_rule_parts",
-          "kind": "For",
-          "condition_or_value": "sentence in re.split('(?<=[.。])\\\\s+', _META.sub(' ', text))",
           "guards": [],
           "body_lines": [
             44
@@ -64651,7 +64760,19 @@
         },
         {
           "line": 44,
-          "end_line": 44,
+          "end_line": 45,
+          "scope": "srs_rule_parts",
+          "kind": "For",
+          "condition_or_value": "sentence in re.split('(?<=[.。])\\\\s+', _META.sub(' ', text))",
+          "guards": [],
+          "body_lines": [
+            45
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 45,
+          "end_line": 45,
           "scope": "srs_rule_parts",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64662,8 +64783,8 @@
           "guards": []
         },
         {
-          "line": 45,
-          "end_line": 45,
+          "line": 46,
+          "end_line": 46,
           "scope": "srs_rule_parts",
           "kind": "Return",
           "condition_or_value": "list(dict.fromkeys((part for part in parts if len(re.sub('\\\\W', '', part)) > 1)))",
@@ -64672,8 +64793,8 @@
           "else_lines": []
         },
         {
-          "line": 45,
-          "end_line": 45,
+          "line": 46,
+          "end_line": 46,
           "scope": "srs_rule_parts",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64686,8 +64807,8 @@
           "guards": []
         },
         {
-          "line": 49,
-          "end_line": 49,
+          "line": 50,
+          "end_line": 50,
           "scope": "_key",
           "kind": "Return",
           "condition_or_value": "re.sub('\\\\s+', '', _META.sub(' ', text)).casefold()",
@@ -64696,32 +64817,32 @@
           "else_lines": []
         },
         {
-          "line": 56,
-          "end_line": 57,
+          "line": 57,
+          "end_line": 58,
           "scope": "srs_scope_check1",
           "kind": "If",
           "condition_or_value": "target is None",
           "guards": [],
           "body_lines": [
-            57
+            58
           ],
-          "else_lines": []
-        },
-        {
-          "line": 57,
-          "end_line": 57,
-          "scope": "srs_scope_check1",
-          "kind": "Return",
-          "condition_or_value": "None",
-          "guards": [
-            "L56 TRUE: target is None"
-          ],
-          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 58,
           "end_line": 58,
+          "scope": "srs_scope_check1",
+          "kind": "Return",
+          "condition_or_value": "None",
+          "guards": [
+            "L57 TRUE: target is None"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 59,
+          "end_line": 59,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64734,8 +64855,8 @@
           "guards": []
         },
         {
-          "line": 59,
-          "end_line": 59,
+          "line": 60,
+          "end_line": 60,
           "scope": "srs_scope_check1",
           "kind": "BoolOp",
           "condition_or_value": "condition.source_type == ConditionSource.SRS and request.target_requirement_id in condition.requirement_ids",
@@ -64744,8 +64865,8 @@
           "else_lines": []
         },
         {
-          "line": 60,
-          "end_line": 60,
+          "line": 61,
+          "end_line": 61,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64756,48 +64877,48 @@
           "guards": []
         },
         {
-          "line": 61,
-          "end_line": 66,
+          "line": 62,
+          "end_line": 67,
           "scope": "srs_scope_check1",
           "kind": "For",
           "condition_or_value": "line in analysis.excluded_scope",
           "guards": [],
           "body_lines": [
-            62,
-            63
+            63,
+            64
           ],
           "else_lines": []
         },
         {
-          "line": 63,
-          "end_line": 66,
+          "line": 64,
+          "end_line": 67,
           "scope": "srs_scope_check1",
           "kind": "If",
           "condition_or_value": "body.startswith(EXCLUSION_PREFIX)",
           "guards": [],
           "body_lines": [
-            64,
-            65
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 65,
-          "end_line": 66,
-          "scope": "srs_scope_check1",
-          "kind": "If",
-          "condition_or_value": "any((_key(item) == _key(pieces[-1]) for item in request.out_of_scope))",
-          "guards": [
-            "L63 TRUE: body.startswith(EXCLUSION_PREFIX)"
-          ],
-          "body_lines": [
+            65,
             66
           ],
           "else_lines": []
         },
         {
-          "line": 65,
-          "end_line": 65,
+          "line": 66,
+          "end_line": 67,
+          "scope": "srs_scope_check1",
+          "kind": "If",
+          "condition_or_value": "any((_key(item) == _key(pieces[-1]) for item in request.out_of_scope))",
+          "guards": [
+            "L64 TRUE: body.startswith(EXCLUSION_PREFIX)"
+          ],
+          "body_lines": [
+            67
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 66,
+          "end_line": 66,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64806,12 +64927,12 @@
             "filters": []
           },
           "guards": [
-            "L63 TRUE: body.startswith(EXCLUSION_PREFIX)"
+            "L64 TRUE: body.startswith(EXCLUSION_PREFIX)"
           ]
         },
         {
-          "line": 66,
-          "end_line": 66,
+          "line": 67,
+          "end_line": 67,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64820,13 +64941,13 @@
             "filters": []
           },
           "guards": [
-            "L63 TRUE: body.startswith(EXCLUSION_PREFIX)",
-            "L65 TRUE: any((_key(item) == _key(pieces[-1]) for item in request.out_of_scope))"
+            "L64 TRUE: body.startswith(EXCLUSION_PREFIX)",
+            "L66 TRUE: any((_key(item) == _key(pieces[-1]) for item in request.out_of_scope))"
           ]
         },
         {
-          "line": 67,
-          "end_line": 67,
+          "line": 68,
+          "end_line": 68,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64839,8 +64960,8 @@
           "guards": []
         },
         {
-          "line": 68,
-          "end_line": 68,
+          "line": 69,
+          "end_line": 69,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64853,8 +64974,8 @@
           "guards": []
         },
         {
-          "line": 69,
-          "end_line": 69,
+          "line": 70,
+          "end_line": 70,
           "scope": "srs_scope_check1",
           "kind": "BoolOp",
           "condition_or_value": "_key(part) in quote or quote in _key(part)",
@@ -64863,8 +64984,8 @@
           "else_lines": []
         },
         {
-          "line": 69,
-          "end_line": 69,
+          "line": 70,
+          "end_line": 70,
           "scope": "srs_scope_check1",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64875,32 +64996,32 @@
           "guards": []
         },
         {
-          "line": 70,
-          "end_line": 73,
+          "line": 71,
+          "end_line": 74,
           "scope": "srs_scope_check1",
           "kind": "If",
           "condition_or_value": "missing",
           "guards": [],
           "body_lines": [
-            71
+            72
           ],
           "else_lines": []
         },
         {
-          "line": 71,
-          "end_line": 73,
+          "line": 72,
+          "end_line": 74,
           "scope": "srs_scope_check1",
           "kind": "Return",
           "condition_or_value": "CheckResult(rule_id='CP1-SRS-SCOPE', status=CheckStatus.FAIL, message=f'대상 {request.target_requirement_id}의 SRS 글 중 확정 조건이나 요청 제외로 옮기지 않은 부분: ' + ' / '.join(missing))",
           "guards": [
-            "L70 TRUE: missing"
+            "L71 TRUE: missing"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 74,
-          "end_line": 75,
+          "line": 75,
+          "end_line": 76,
           "scope": "srs_scope_check1",
           "kind": "Return",
           "condition_or_value": "CheckResult(rule_id='CP1-SRS-SCOPE', status=CheckStatus.PASS, message=f'대상 {request.target_requirement_id}의 요구사항·인수 기준이 모두 확정 조건 또는 요청 제외로 옮겨졌습니다({VERSION}). 뜻이 맞는지는 근거 검토가 봅니다.')",
@@ -64909,8 +65030,8 @@
           "else_lines": []
         },
         {
-          "line": 80,
-          "end_line": 82,
+          "line": 81,
+          "end_line": 83,
           "scope": "_target_srs_rules",
           "kind": "Return",
           "condition_or_value": "[c.condition_id for c in analysis.confirmed_conditions if c.source_type == ConditionSource.SRS and request.target_requirement_id in c.requirement_ids and (c.change_role != ConditionChangeRole.SUPPORTING)]",
@@ -64919,8 +65040,8 @@
           "else_lines": []
         },
         {
-          "line": 80,
-          "end_line": 80,
+          "line": 81,
+          "end_line": 81,
           "scope": "_target_srs_rules",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64933,8 +65054,8 @@
           "guards": []
         },
         {
-          "line": 81,
-          "end_line": 82,
+          "line": 82,
+          "end_line": 83,
           "scope": "_target_srs_rules",
           "kind": "BoolOp",
           "condition_or_value": "c.source_type == ConditionSource.SRS and request.target_requirement_id in c.requirement_ids and (c.change_role != ConditionChangeRole.SUPPORTING)",
@@ -64943,32 +65064,32 @@
           "else_lines": []
         },
         {
-          "line": 89,
-          "end_line": 90,
+          "line": 90,
+          "end_line": 91,
           "scope": "srs_scope_check2",
           "kind": "If",
           "condition_or_value": "not rules",
           "guards": [],
           "body_lines": [
-            90
+            91
           ],
-          "else_lines": []
-        },
-        {
-          "line": 90,
-          "end_line": 90,
-          "scope": "srs_scope_check2",
-          "kind": "Return",
-          "condition_or_value": "None",
-          "guards": [
-            "L89 TRUE: not rules"
-          ],
-          "body_lines": [],
           "else_lines": []
         },
         {
           "line": 91,
           "end_line": 91,
+          "scope": "srs_scope_check2",
+          "kind": "Return",
+          "condition_or_value": "None",
+          "guards": [
+            "L90 TRUE: not rules"
+          ],
+          "body_lines": [],
+          "else_lines": []
+        },
+        {
+          "line": 92,
+          "end_line": 92,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64979,8 +65100,8 @@
           "guards": []
         },
         {
-          "line": 91,
-          "end_line": 91,
+          "line": 92,
+          "end_line": 92,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -64991,36 +65112,36 @@
           "guards": []
         },
         {
-          "line": 93,
-          "end_line": 106,
+          "line": 94,
+          "end_line": 107,
           "scope": "srs_scope_check2",
           "kind": "For",
           "condition_or_value": "tc in design.test_cases",
           "guards": [],
           "body_lines": [
-            94,
             95,
-            97,
+            96,
             98,
-            103
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 95,
-          "end_line": 96,
-          "scope": "srs_scope_check2",
-          "kind": "If",
-          "condition_or_value": "tc.execution_spec is not None",
-          "guards": [],
-          "body_lines": [
-            96
+            99,
+            104
           ],
           "else_lines": []
         },
         {
           "line": 96,
-          "end_line": 96,
+          "end_line": 97,
+          "scope": "srs_scope_check2",
+          "kind": "If",
+          "condition_or_value": "tc.execution_spec is not None",
+          "guards": [],
+          "body_lines": [
+            97
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 97,
+          "end_line": 97,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -65029,27 +65150,15 @@
             "filters": []
           },
           "guards": [
-            "L95 TRUE: tc.execution_spec is not None"
+            "L96 TRUE: tc.execution_spec is not None"
           ]
         },
         {
-          "line": 98,
-          "end_line": 102,
+          "line": 99,
+          "end_line": 103,
           "scope": "srs_scope_check2",
           "kind": "For",
           "condition_or_value": "result in tc.expected_results",
-          "guards": [],
-          "body_lines": [
-            99
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 99,
-          "end_line": 102,
-          "scope": "srs_scope_check2",
-          "kind": "For",
-          "condition_or_value": "cid in result.source_condition_ids",
           "guards": [],
           "body_lines": [
             100
@@ -65058,33 +65167,45 @@
         },
         {
           "line": 100,
-          "end_line": 102,
+          "end_line": 103,
+          "scope": "srs_scope_check2",
+          "kind": "For",
+          "condition_or_value": "cid in result.source_condition_ids",
+          "guards": [],
+          "body_lines": [
+            101
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 101,
+          "end_line": 103,
           "scope": "srs_scope_check2",
           "kind": "If",
           "condition_or_value": "cid in rules",
           "guards": [],
           "body_lines": [
-            101,
-            102
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 103,
-          "end_line": 106,
-          "scope": "srs_scope_check2",
-          "kind": "If",
-          "condition_or_value": "tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION",
-          "guards": [],
-          "body_lines": [
-            104,
-            105
+            102,
+            103
           ],
           "else_lines": []
         },
         {
           "line": 104,
-          "end_line": 104,
+          "end_line": 107,
+          "scope": "srs_scope_check2",
+          "kind": "If",
+          "condition_or_value": "tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION",
+          "guards": [],
+          "body_lines": [
+            105,
+            106
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 105,
+          "end_line": 105,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -65093,12 +65214,12 @@
             "filters": []
           },
           "guards": [
-            "L103 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION"
+            "L104 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION"
           ]
         },
         {
-          "line": 104,
-          "end_line": 104,
+          "line": 105,
+          "end_line": 105,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -65109,26 +65230,26 @@
             ]
           },
           "guards": [
-            "L103 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION"
+            "L104 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION"
           ]
         },
         {
-          "line": 105,
-          "end_line": 106,
+          "line": 106,
+          "end_line": 107,
           "scope": "srs_scope_check2",
           "kind": "If",
           "condition_or_value": "pairs",
           "guards": [
-            "L103 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION"
+            "L104 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION"
           ],
           "body_lines": [
-            106
+            107
           ],
           "else_lines": []
         },
         {
-          "line": 106,
-          "end_line": 106,
+          "line": 107,
+          "end_line": 107,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -65137,13 +65258,13 @@
             "filters": []
           },
           "guards": [
-            "L103 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION",
-            "L105 TRUE: pairs"
+            "L104 TRUE: tc.condition_execution != ConditionExecution.SEQUENTIAL_TRANSITION",
+            "L106 TRUE: pairs"
           ]
         },
         {
-          "line": 107,
-          "end_line": 107,
+          "line": 108,
+          "end_line": 108,
           "scope": "srs_scope_check2",
           "kind": "comprehension",
           "condition_or_value": {
@@ -65156,56 +65277,56 @@
           "guards": []
         },
         {
-          "line": 109,
-          "end_line": 110,
+          "line": 110,
+          "end_line": 111,
           "scope": "srs_scope_check2",
           "kind": "If",
           "condition_or_value": "missing",
           "guards": [],
           "body_lines": [
-            110
+            111
           ],
           "else_lines": []
         },
         {
-          "line": 111,
-          "end_line": 112,
+          "line": 112,
+          "end_line": 113,
           "scope": "srs_scope_check2",
           "kind": "If",
           "condition_or_value": "piled",
           "guards": [],
           "body_lines": [
-            112
-          ],
-          "else_lines": []
-        },
-        {
-          "line": 113,
-          "end_line": 114,
-          "scope": "srs_scope_check2",
-          "kind": "If",
-          "condition_or_value": "problems",
-          "guards": [],
-          "body_lines": [
-            114
+            113
           ],
           "else_lines": []
         },
         {
           "line": 114,
-          "end_line": 114,
+          "end_line": 115,
+          "scope": "srs_scope_check2",
+          "kind": "If",
+          "condition_or_value": "problems",
+          "guards": [],
+          "body_lines": [
+            115
+          ],
+          "else_lines": []
+        },
+        {
+          "line": 115,
+          "end_line": 115,
           "scope": "srs_scope_check2",
           "kind": "Return",
           "condition_or_value": "CheckResult(rule_id='CP2-SRS-SCOPE', status=CheckStatus.FAIL, message=' / '.join(problems))",
           "guards": [
-            "L113 TRUE: problems"
+            "L114 TRUE: problems"
           ],
           "body_lines": [],
           "else_lines": []
         },
         {
-          "line": 115,
-          "end_line": 116,
+          "line": 116,
+          "end_line": 117,
           "scope": "srs_scope_check2",
           "kind": "Return",
           "condition_or_value": "CheckResult(rule_id='CP2-SRS-SCOPE', status=CheckStatus.PASS, message=f'대상 SRS 규칙 {len(rules)}개를 새 TC {len(design.test_cases)}개와 기존 TC {len(design.related_existing_tests)}개가 나눠 확인합니다({VERSION}).')",
@@ -65216,36 +65337,36 @@
       ],
       "checkpoint_occurrences": [
         {
-          "line": 71,
-          "end_line": 73,
+          "line": 72,
+          "end_line": 74,
           "scope": "srs_scope_check1",
           "rule_id": "CP1-SRS-SCOPE",
           "guards": [
-            "L70 TRUE: missing"
+            "L71 TRUE: missing"
           ],
           "call": "CheckResult(rule_id='CP1-SRS-SCOPE', status=CheckStatus.FAIL, message=f'대상 {request.target_requirement_id}의 SRS 글 중 확정 조건이나 요청 제외로 옮기지 않은 부분: ' + ' / '.join(missing))"
         },
         {
-          "line": 74,
-          "end_line": 75,
+          "line": 75,
+          "end_line": 76,
           "scope": "srs_scope_check1",
           "rule_id": "CP1-SRS-SCOPE",
           "guards": [],
           "call": "CheckResult(rule_id='CP1-SRS-SCOPE', status=CheckStatus.PASS, message=f'대상 {request.target_requirement_id}의 요구사항·인수 기준이 모두 확정 조건 또는 요청 제외로 옮겨졌습니다({VERSION}). 뜻이 맞는지는 근거 검토가 봅니다.')"
         },
         {
-          "line": 114,
-          "end_line": 114,
+          "line": 115,
+          "end_line": 115,
           "scope": "srs_scope_check2",
           "rule_id": "CP2-SRS-SCOPE",
           "guards": [
-            "L113 TRUE: problems"
+            "L114 TRUE: problems"
           ],
           "call": "CheckResult(rule_id='CP2-SRS-SCOPE', status=CheckStatus.FAIL, message=' / '.join(problems))"
         },
         {
-          "line": 115,
-          "end_line": 116,
+          "line": 116,
+          "end_line": 117,
           "scope": "srs_scope_check2",
           "rule_id": "CP2-SRS-SCOPE",
           "guards": [],
@@ -65269,56 +65390,56 @@
         },
         {
           "line": 18,
-          "end_line": 27,
+          "end_line": 28,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "See source span (long text/template)."
         },
         {
-          "line": 29,
-          "end_line": 34,
+          "line": 30,
+          "end_line": 35,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "See source span (long text/template)."
         },
         {
-          "line": 36,
-          "end_line": 36,
+          "line": 37,
+          "end_line": 37,
           "scope": "<module>",
           "kind": "Assign",
           "declaration": "_META = re.compile('\\\\*\\\\*\\\\([^)]*\\\\)\\\\*\\\\*|\\\\*\\\\*')"
         },
         {
-          "line": 41,
-          "end_line": 41,
+          "line": 42,
+          "end_line": 42,
           "scope": "srs_rule_parts",
           "kind": "Assign",
           "declaration": "parts = []"
         },
         {
-          "line": 92,
-          "end_line": 92,
+          "line": 93,
+          "end_line": 93,
           "scope": "srs_scope_check2",
           "kind": "Assign",
           "declaration": "judged, piled = (set(), [])"
         },
         {
-          "line": 94,
-          "end_line": 94,
+          "line": 95,
+          "end_line": 95,
           "scope": "srs_scope_check2",
           "kind": "Assign",
           "declaration": "after = {}"
         },
         {
-          "line": 97,
-          "end_line": 97,
+          "line": 98,
+          "end_line": 98,
           "scope": "srs_scope_check2",
           "kind": "Assign",
           "declaration": "moments = {}"
         },
         {
-          "line": 108,
-          "end_line": 108,
+          "line": 109,
+          "end_line": 109,
           "scope": "srs_scope_check2",
           "kind": "Assign",
           "declaration": "problems = []"
@@ -65334,33 +65455,33 @@
         },
         {
           "line": 18,
-          "end_line": 27,
+          "end_line": 28,
           "scope": "<module>",
           "kind": "formatted_text_or_code_template"
         },
         {
           "line": 18,
-          "end_line": 27,
+          "end_line": 28,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
-          "sha256": "e15a94d7b9d5f9c33ecb6315f4a26d72d2ae1a3ca416fd6e7dd594c5e5753beb"
+          "sha256": "7418dfc131bb3ab779990b2d6bf85d22c5a5b79e52394ea6ecb11b3448f2f840"
         },
         {
-          "line": 29,
-          "end_line": 34,
+          "line": 30,
+          "end_line": 35,
           "scope": "<module>",
           "kind": "formatted_text_or_code_template"
         },
         {
-          "line": 29,
-          "end_line": 32,
+          "line": 30,
+          "end_line": 33,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "eaa9d3ed3515333a24e28e00a094572ccdf47c5c3969b68b2f93277f09a37b0f"
         },
         {
-          "line": 32,
-          "end_line": 34,
+          "line": 33,
+          "end_line": 35,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
           "sha256": "fb493b2fcea455d5e5ebc5942dfa6aa437ceb84e8ac842d68a44d3fda40073e3"
