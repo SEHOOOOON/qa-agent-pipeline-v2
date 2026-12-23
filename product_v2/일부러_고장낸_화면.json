@@ -1,0 +1,68 @@
+{
+ "풍량": [
+  {
+   "고장": "중풍을 적용해도 값이 바뀌지 않음",
+   "전": "          device.fanSpeed = pendingState.fanSpeed;\n        }\n        if (req.includes('locked')",
+   "후": "          if (pendingState.fanSpeed !== 'MED') device.fanSpeed = pendingState.fanSpeed;\n        }\n        if (req.includes('locked')",
+   "잡아야 하는 TC 제목": "MED"
+  },
+  {
+   "고장": "강풍을 적용해도 패널의 강풍 단추가 눌린 모양이 되지 않음",
+   "전": "${pendingState.fanSpeed === 'HIGH' ? 'active' : ''}`;",
+   "후": "${pendingState.fanSpeed === 'X' ? 'active' : ''}`;",
+   "잡아야 하는 TC 제목": "HIGH"
+  }
+ ],
+ "현장": [
+  {
+   "고장": "잠긴 장비도 현장 조작을 받음",
+   "전": "if (d.locked) { log('현장', id, `현장 리모컨 ${what} 무시: 잠긴 장비`); return true; }",
+   "후": "",
+   "잡아야 하는 TC 제목": "^잠긴"
+  },
+  {
+   "고장": "오류 장비도 현장 조작을 받음",
+   "전": "if (d.errorCode || d.status === 'ERROR') { log('현장', id, `현장 리모컨 ${what} 무시: 오류 상태(${d.errorCode})`); return true; }",
+   "후": "",
+   "잡아야 하는 TC 제목": "^오류"
+  },
+  {
+   "고장": "재부팅 중에도 현장 조작을 받음",
+   "전": "if (V2.rebooting.has(id)) { log('현장', id, `현장 리모컨 ${what} 무시: 재부팅 중`); return true; }",
+   "후": "",
+   "잡아야 하는 TC 제목": "^재부팅"
+  },
+  {
+   "고장": "잠긴 장비 조작을 막지만 이력에 남기지 않음",
+   "전": "if (d.locked) { log('현장', id, `현장 리모컨 ${what} 무시: 잠긴 장비`); return true; }",
+   "후": "if (d.locked) return true;",
+   "잡아야 하는 TC 제목": "^잠긴"
+  },
+  {
+   "고장": "통신이 끊겨도 현장 조작을 받음",
+   "전": "\n      if (!isGatewayOnline) return true;\n      if (d.locked)",
+   "후": "\n      if (d.locked)",
+   "잡아야 하는 TC 제목": "통신이"
+  }
+ ],
+ "거르기": [
+  {
+   "고장": "'정지' 거르기에 고장 장비도 나옴",
+   "전": "stop: d => d.status !== 'OPERATION' && d.status !== 'OFFLINE' && !d.errorCode,",
+   "후": "stop: d => d.status !== 'OPERATION' && d.status !== 'OFFLINE',",
+   "잡아야 하는 TC 제목": "'정지'"
+  },
+  {
+   "고장": "'운전' 거르기에 정지 장비도 나옴",
+   "전": "run: d => d.status === 'OPERATION' && !d.errorCode,",
+   "후": "run: d => !d.errorCode,",
+   "잡아야 하는 TC 제목": "'운전'으로"
+  },
+  {
+   "고장": "통신이 끊긴 고장 장비를 '에러'로 셈",
+   "전": "err: d => !!d.errorCode && d.status !== 'OFFLINE',",
+   "후": "err: d => !!d.errorCode,",
+   "잡아야 하는 TC 제목": "통신이 끊긴 동안 '에러'"
+  }
+ ]
+}

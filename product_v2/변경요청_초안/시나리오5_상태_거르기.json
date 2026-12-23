@@ -1,0 +1,15 @@
+{
+  "request_id": "V2-S5-FILTER",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-GRP-007",
+  "before_value": "상태로 거르지 않으면 장비 카드 16개가 모두 보입니다.",
+  "after_value": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다.",
+  "description": "장비 카드를 상태로 거르는 기능이 요구사항대로인지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다.",
+  "reason": "거르는 중임을 모르면 장비가 사라진 것으로 오해할 수 있습니다.",
+  "acceptance_notes": [
+    "장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다."
+  ],
+  "out_of_scope": [
+    "서버 모드"
+  ]
+}

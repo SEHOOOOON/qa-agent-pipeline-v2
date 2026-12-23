@@ -51,7 +51,7 @@ def test_focused_review_uses_short_stage_specific_instructions_and_pins_them():
     assert len(focused) < len(grounding.REVIEW_INSTRUCTIONS)
     assert "조작보다 앞선 확인" in focused and "후속 관찰" in focused
     assert "AGENT3:" not in focused and "AGENT1:" not in focused
-    assert sent[0]["prompt_cache_key"] == "qa-v2-grounding-1-23"
+    assert sent[0]["prompt_cache_key"] == "qa-v2-grounding-1-24"
     assert sent[0]["store"] is False
     assert next(d["text"] for d in payload["source_documents"]
                 if d["source_id"] == "FOCUSED_DESIGN_REVIEW") == focused
@@ -113,8 +113,8 @@ def test_human_examples_same_reference_reaches_writer_rewriter_and_reviewer(rewr
     for call in sent:
         assert QA_HUMAN_JUDGMENT_EXAMPLES in call["input"][0]["content"]
     assert payload["context"]["human_judgment_examples"] == QA_HUMAN_JUDGMENT_EXAMPLES
-    assert sent[0]["prompt_cache_key"] == "qa-v2-agent2-2-63-rules-6"
-    assert sent[1]["prompt_cache_key"] == "qa-v2-grounding-1-23"
+    assert sent[0]["prompt_cache_key"] == "qa-v2-agent2-2-64"
+    assert sent[1]["prompt_cache_key"] == "qa-v2-grounding-1-24"
 
 
 @pytest.mark.parametrize("verdict,status", [("UNSUPPORTED", "FAIL"), ("UNCERTAIN", "REVIEW")])
@@ -1186,7 +1186,7 @@ def test_real_reviewer_adapter_with_fake_sdk(result_kind):
     with pytest.raises(ValueError):
         calls[0]["text_format"].model_validate(dict(items=[dict(item_id="ER/0",
             verdict="SUPPORTED", single_fact=True, source_ids=["NOT-PROVIDED"], reason="test")]))
-    assert calls[0]["prompt_cache_key"] == "qa-v2-grounding-1-17"
+    assert calls[0]["prompt_cache_key"] == "qa-v2-grounding-1-18"
     instructions = calls[0]["input"][0]["content"]
     assert instructions == grounding.REVIEW_INSTRUCTIONS + "\n" + grounding.QA_LANGUAGE_RULE  # 2026-10-25
     assert "task_boundary_contract=1.1/1.2/1.3에서는 UNSUPPORTED도" in instructions
@@ -1449,7 +1449,7 @@ def test_model_clients_do_not_silently_retry_transport(monkeypatch, module_name,
     monkeypatch.setenv("OPENAI_API_KEY", "unit-test-placeholder-not-a-key")
     monkeypatch.setattr(module, "OpenAI", lambda **kwargs: calls.append(kwargs) or object())
     getattr(module, class_name)(model="unit-test")
-    assert calls == [{"max_retries": 0}]
+    assert calls == [{"max_retries": 0, "timeout": 1200.0}]
 
 
 def test_citations_preserve_multiline_and_quoted_original_text():
@@ -1573,3 +1573,12 @@ def test_review_reason_in_chinese_or_japanese_is_shown_to_a_person():
     checked = grounding.check_review_record(payload, record)
     assert checked.status.value == "PASS" and "검토 이유에 한자" in checked.message and item["item_id"] in checked.message
     assert "작성 언어" in grounding.QA_LANGUAGE_RULE
+
+
+def test_reviewer_is_told_that_the_program_waits_for_the_command():
+    """2026-12-23: 풍량 TC 3개가 '처리가 끝나기를 기다린다는 근거가 없음'으로 멈췄다."""
+    import qa_pipeline_agent3 as a3
+    timing = a3.execution_interface_facts(SimpleNamespace(actions=[], assertions=[], target_device_id=1),
+                                          SimpleNamespace(elements=[]), contract="1.2")["timing"]
+    for seconds in (a3._COMMAND_WAIT_SECONDS, a3._OBSERVATION_WAIT_SECONDS, a3._COMMAND_SETTLE_SECONDS):
+        assert f"{seconds:g}초" in timing

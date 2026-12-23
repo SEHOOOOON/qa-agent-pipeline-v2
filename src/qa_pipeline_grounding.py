@@ -24,6 +24,8 @@ from qa_pipeline_contracts import (
 )
 from qa_pipeline_agent1 import _response_usage_summary
 from qa_pipeline_feature_map import product_interface_facts, uses_product_map
+from qa_pipeline_io import MODEL_TIMEOUT_SECONDS
+from qa_pipeline_srs_scope import QA_SRS_SCOPE_RULES
 
 
 REVIEW_INSTRUCTIONS = QA_EXPECTATION_SCOPE_GUIDANCE + """당신은 QA 산출물의 근거와 검사 연결을 검토합니다. 산출물을 생성/수정하지 않습니다.
@@ -42,7 +44,7 @@ task_boundary_contract=1.1/1.2/1.3에서는 UNSUPPORTED도 관련 원문을 인�
 CONTROLLER_ADAPTER는 관찰된 제어 기능과 표시값의 연결 근거일 뿐 시험 범위의 근거가 아닙니다. TC에서 요구한 대상·값·시점을 보존하는지 확인하고, 없는 관제점을 유사한 이름의 기존 모드로 대체하거나 사용 가능한 다른 값을 시험에 추가하면 거부합니다.
 문체·동의어·언어·문장 분할의 차이만으로 거부하지 않습니다. 숫자/ID가 같아도 의미가 다를 수 있습니다.
 변경 요청은 시험 범위를 정하고 SRS는 제품 기준입니다. SRS에 존재한다는 것만으로 요청 밖 검사를
-추가할 수 없습니다. before_value·after_value는 요청 문맥에 따라 시험 시작값·목표값 또는 정책 변경 전·후를 나타내며 out_of_scope는 제외입니다.
+추가할 수 없습니다. 다만 대상 Requirement에 적힌 규칙은 SRS_SCOPE_RULES에 따라 이번 범위 안입니다. 그 조건이나 TC를 요청에 없다는 이유로 반려하지 말고, 빠졌거나 실제로 확인하지 않으면 반려하세요. before_value·after_value는 요청 문맥에 따라 시험 시작값·목표값 또는 정책 변경 전·후를 나타내며 out_of_scope는 제외입니다.
 변경된 기준을 기존 SRS에 없다는 이유로 거부하지 마세요. 요청에 명시된 새 기능이 UI에 아직 없으면
 유효한 시험 요구일 수 있습니다. 제품 미구현과 근거 없는 TC를 구분하세요.
 context의 AI 분석·TC 요약·주장은 원문 근거를 대체하지 못합니다. 앞 단계의 잘못된 주장도 원문과 대조합니다.
@@ -58,7 +60,8 @@ EXPECTED_RESULT 항목은 한 대상·한 판정 시점의 한 검증 사실인�
 복수 사실의 분리는 기존 사실을 모두 보존해야 하며 검사를 쉽게 만들려고 삭제하면 안 됩니다.
 task_boundary_contract가 있으면 TASK_BOUNDARIES의 역할 구분을 작성기와 동일하게 적용하세요. REQUEST_COVERAGE는 원문에서 역으로 열거됩니다. 요청된 변경 후 값·경계 포함 여부·조건별 동작이 분석에 빠짐없이 반영됐는지 확인하고 과거/부정/제외 값을 새 기대값으로 요구하지 마세요. 누락·다른 값·허용/차단 반전은 UNSUPPORTED, 불명확은 UNCERTAIN입니다. controller_recovery 사실은 실제 RESTORE 계획에 연결된 준비 전 캡처·복원 후 비교를 설명합니다. 제품 ER에 없는 준비 관제점도 이 사실이 포함하는 범위에서 복원하므로 복원만을 위해 새 제품 ER을 요구하지 마세요. 이 사실은 준비 상태의 런타임 검사나 시험 성공을 대신하지 않습니다.
 AGENT1: 조건의 의미·변경/유지 역할과 영향 범위, 절차/제외/정보부족 분류를 원문과 대조하세요.
-scope_guard_contract=1.2에서는 DIRECT_REQUEST·REQUEST_TRACE_ONLY·CHANGE_DEPENDENCY 분류 자체를 통과·반려 근거로 사용하지 않습니다. 요청에 SRS ID나 전체 문장이 없다는 이유로 반려하지 마세요. requirement_effects와 연결 조건을 실제 요청·SRS와 대조하여 요청된 검사인지 확인하세요. 참고 SRS 전체를 새 검사로 확대하거나 요청 밖 알림·기능·기대값을 추가했다면 UNSUPPORTED, 범위를 판단할 근거가 부족하면 UNCERTAIN입니다. 원문 인용·ID 연결이 맞다는 것만으로 의미도 맞다고 간주하지 않습니다.
+SRS_SCOPE 항목은 대상 Requirement의 원문입니다. 거기 적힌 규칙·막는 사유·나열된 값이 하나씩 유지 또는 변경 조건으로 옮겨졌는지 확인하세요. 요청의 out_of_scope가 빼지 않았는데 보조_근거로 내렸거나, 시험 범위가 아니라고 적었거나, 여러 규칙을 한 조건으로 뭉쳐 일부가 드러나지 않으면 UNSUPPORTED입니다.
+scope_guard_contract=1.2에서는 DIRECT_REQUEST·REQUEST_TRACE_ONLY·CHANGE_DEPENDENCY 분류 자체를 통과·반려 근거로 사용하지 않습니다. 요청에 SRS ID나 전체 문장이 없다는 이유로 반려하지 마세요. requirement_effects와 연결 조건을 실제 요청·SRS와 대조하여 요청된 검사인지 확인하세요. 대상이 아닌 참고 SRS 전체를 새 검사로 확대하거나 요청 밖 알림·기능·기대값을 추가했다면 UNSUPPORTED, 범위를 판단할 근거가 부족하면 UNCERTAIN입니다. 원문 인용·ID 연결이 맞다는 것만으로 의미도 맞다고 간주하지 않습니다.
 task_boundary_contract=1.3에서는 대상 Requirement도 VERIFY일 수 있습니다. 요청이 기존 기능의 시험인지 제품 정책 변경인지 원문과 SRS를 대조합니다. 개별 시험값이 SRS 문장에 없더라도 해당 기능·모드의 허용 범위에 포함되면 정상 시험 근거가 됩니다. VERIFY 요청의 범위 밖 준비값/성공 기대값은 충돌이며, 범위 밖 입력을 차단하는 시험은 유효할 수 있습니다. 명시적인 새 정책·신규 기능은 기존 SRS에 없다는 이유만으로 반려하지 않습니다. MODIFIED 입력 형식만으로 정책 변경을 추정하거나, 실제 정책 변경을 VERIFY로 분류하여 수정안을 생략하면 UNSUPPORTED입니다. 불명확하면 UNCERTAIN입니다. 숫자의 존재만으로 허용 여부를 판단하지 마세요.
 AGENT1의 decision은 입력의 충분성에 따른 다음 설계 단계 진행 판단이며, 사람의 공식 SRS·TC 승인이 아닙니다.
 PROCEED는 필요한 시험 조건이 확정됐는지, PARTIAL_PROCEED는 미정 범위를 분리하고 확정 범위만 진행 가능한지,
@@ -76,7 +79,7 @@ PROCEDURE_COVERAGE는 분석의 모든 절차 원문에서 역으로 열거됩�
 task_boundary_contract=1.3의 PROCEDURE_COVERAGE는 전체 절차를 한 항목으로 검토합니다. 요청된 준비 상태·값·순서와 TC의 연결만 확인하고 실행기 계약에 있는 기록/복원 구현을 TC별 제품 기대결과로 재요구하지 마세요. 자동 복원 기능의 존재는 실제 복원 성공의 증거가 아니며 실행 단계에서 확인합니다.
 CONDITION_COVERAGE 항목은 생성된 TC 목록에서 역으로 추정하지 않고 Agent 1의 모든 확정 조건에서 열거됩니다.
 연결 ID만 있다고 검증된 것은 아닙니다. 제품 확인 조건은 연결된 기대결과 또는 기존 TC의 실제 검증 동작이
-이번 요청에서 시험해야 할 조건 전체를 다루는지 확인하세요. 유지 SRS의 전체 제품 기준을 이번 실행의 전체 회귀 요구로 자동 확대하지 않습니다.
+이번 요청에서 시험해야 할 조건 전체를 다루는지 확인하세요. 대상이 아닌 유지 SRS의 전체 제품 기준을 이번 실행의 전체 회귀 요구로 자동 확대하지 않습니다. 대상 Requirement의 유지 조건은 SRS_SCOPE_RULES에 따라 실제 조작과 기대결과로 확인해야 합니다.
 유지 조건도 반드시 검토하되, 요청 원문과 명시적 제외를 대조하여 이번 시험 대상·동작·확인값에 적용되는 범위를 판단하고 그 이유와 원문을 인용하세요.
 유지 조건이라는 이유만으로 검사를 면제하거나 명시된 검사·값을 생략하면 안 됩니다. 제외와 요구가 충돌하거나 시험 범위가 불명확하면 UNCERTAIN입니다.
 일부 범위 시험을 전체 SRS 검증 완료로 주장하는 것은 허용하지 않습니다. 원래 제품 기준 자체를 변경하거나 삭제하지 않습니다.
@@ -110,6 +113,7 @@ SUPPORTED / UNSUPPORTED / UNCERTAIN과 짧은 근거를 반환합니다. SUPPORT
 3. PROCEDURE_COVERAGE: 준비·본시험·중간 초기화·복원의 요구 순서와 실제 연결을 대조합니다. COMPILER_RECOVERY에 있는 준비 전 캡처/복원/비교를 TC에 다시 쓰게 하지 않습니다. 그 계약은 실제 복원 성공 증거가 아닙니다.
 4. 기존 TC 선택은 실제 검증 범위와 대조합니다. 제외·미정·중단 항목으로 필수 검사를 면제하거나 필요한 정보를 추측하지 않습니다. 지원 범위와 실제 다른 TC 의존도 확인합니다.
 5. SRS 개정은 변경과 유지 기준을 모두 보존하고, 완료 범위 요약은 실제 설계 범위와 맞아야 합니다. 문체가 아닌 잘못된 정책·누락·근거 없는 완료 주장만 지적합니다.
+6. 대상 Requirement의 SRS 규칙은 SRS_SCOPE_RULES에 따라 시험 범위 안입니다. 요청에 없다는 이유로 그 TC를 반려하지 않습니다. 막는 규칙은 막히는 조건이 실제로 준비되고 그 뒤 값이 그대로인지 확인돼야 합니다. automation_candidate=false인 사람 시험 TC는 자동화하지 못한다는 이유로 반려하지 않습니다.
 coverage_notes는 참고 설명이며 개별 승인 항목이 아닙니다. 표현만 고칠 의견으로 다른 항목을 반려하지 않습니다. 하지만 그 설명대로 실제 검사 제외·누락·범위 확대가 있으면 해당 조건/TC/선택 항목에서 반려합니다.
 확인된 위반은 원문의 요구와 실제 차이를 적어 UNSUPPORTED, 실제 해석 불확실은 UNCERTAIN입니다. 구조 검사가 통과했거나 조건 ID가 연결됐다는 사실만으로 의미도 맞다고 판단하지 않습니다.
 """ + QA_DESIGN_REVIEW_GUIDANCE
@@ -385,6 +389,10 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
             item(f"REQUEST_COVERAGE/{key}", {
                 "source_id": f"REQUEST/{key}", "source_text": getattr(request, key),
                 "analysis": artifact.model_dump(mode="json")}, "REQUEST_COVERAGE")
+        target = requirements.get(request.target_requirement_id)
+        if target is not None:
+            for key, text in (("statement", target.statement), ("acceptance", target.acceptance_criteria)):
+                item(f"SRS_SCOPE/{key}", {"source_id": f"SRS/{target.requirement_id}/{key}", "source_text": text}, "SRS_SCOPE")
         for key in ("change_summary", "before_condition", "after_condition", "decision"):
             item(key, getattr(artifact, key))
         for key in ("confirmed_conditions", "requirement_effects", "procedure_notes",
@@ -555,6 +563,8 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
         # cited F-1 and its reviewer, never shown F-1, had to answer UNCERTAIN.
         doc("CONFIRMED_RULES", QA_CONFIRMED_RULES if stage == "AGENT2"
             else QA_AGENT1_RULES_NOTE + "\n" + QA_CONFIRMED_RULES)
+        payload["srs_scope_contract"] = "1.0"
+        doc("SRS_SCOPE_RULES", QA_SRS_SCOPE_RULES)
     if stage == "AGENT3":
         payload["execution_interface_contract"] = "1.2"
         payload["product_verdict_contract"] = "1.0"
@@ -685,7 +695,7 @@ class OpenAIGroundingReviewer:
         if client is None:
             if not os.getenv("OPENAI_API_KEY"):
                 raise ValueError("근거 검토에 필요한 OPENAI_API_KEY 환경변수가 없습니다.")
-            client = OpenAI(max_retries=0)
+            client = OpenAI(max_retries=0, timeout=MODEL_TIMEOUT_SECONDS)
         self.client = client
 
     def review(self, payload):
@@ -711,7 +721,7 @@ class OpenAIGroundingReviewer:
         if indexed:
             instructions = _indexed_review_instructions(instructions)
         response = self.client.responses.parse(model=self.model, reasoning={"effort": "medium"},
-            store=False, prompt_cache_key=("qa-v2-grounding-1-17" if stage == "AGENT3" else "qa-v2-grounding-1-23"),
+            store=False, prompt_cache_key=("qa-v2-grounding-1-18" if stage == "AGENT3" else "qa-v2-grounding-1-24"),
             input=[{"role": "system", "content": instructions},
                    {"role": "user", "content": json.dumps(wire_payload, ensure_ascii=False)}],
             text_format=response_schema)

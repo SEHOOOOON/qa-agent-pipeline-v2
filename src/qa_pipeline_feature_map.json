@@ -188,7 +188,7 @@
   "bulk.on": {
    "type": "CLICK",
    "selector": "[data-quick='{param}:on']",
-   "meaning": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다.",
+   "meaning": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다.",
    "window": "status",
    "param": "scope",
    "dynamic": true
@@ -196,7 +196,7 @@
   "bulk.off": {
    "type": "CLICK",
    "selector": "[data-quick='{param}:off']",
-   "meaning": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 전체(ALL)는 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다.",
+   "meaning": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다. 전체(ALL)는 선택을 바꾸지 않으며, 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다.",
    "window": "status",
    "param": "scope",
    "dynamic": true
@@ -260,7 +260,8 @@
   "schedule.time": {
    "type": "FILL",
    "selector": "#v2-sch-time",
-   "meaning": "예약 시각을 적습니다(HH:MM).",
+   "meaning": "예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \"\")로만 만들 수 있습니다.",
+   "value_pattern": "(?:(?:[01][0-9]|2[0-3]):[0-5][0-9])?",
    "window": "schedule"
   },
   "schedule.target": {
@@ -401,7 +402,7 @@
   "api.path": {
    "type": "FILL",
    "selector": "#v2-api-path",
-   "meaning": "보낼 경로. 예: /api/devices/1",
+   "meaning": "보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1",
    "window": "api"
   },
   "api.role": {
@@ -417,7 +418,7 @@
   "api.body": {
    "type": "FILL",
    "selector": "#v2-api-body",
-   "meaning": "보낼 본문(JSON 글). 빈 글은 본문 없음.",
+   "meaning": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).",
    "window": "api"
   },
   "api.send": {
@@ -527,10 +528,24 @@
    "meaning": "실내 온도를 1 내립니다.",
    "window": "testtools"
   },
+  "command.apply.no_wait": {
+   "type": "CLICK",
+   "selector": ".btn-apply-cmd",
+   "meaning": "제어 패널의 적용을 누르고 처리가 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 그 장비의 '처리 중'에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 처리가 이미 끝났으면 실행 오류로 멈춥니다.",
+   "window": null,
+   "no_wait": "window.__v2.processing.size > 0"
+  },
+  "device.reboot.no_wait": {
+   "type": "CLICK",
+   "selector": "#qa-drawer-panel button[onclick=\"v2Reboot()\"]",
+   "meaning": "local.device로 고른 장비를 재부팅하고 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 '재부팅 중'(약 2초)에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 재부팅이 이미 끝났으면 실행 오류로 멈춥니다.",
+   "window": "testtools",
+   "no_wait": "window.__v2.rebooting.size > 0"
+  },
   "device.reboot": {
    "type": "CLICK",
    "selector": "#qa-drawer-panel button[onclick=\"v2Reboot()\"]",
-   "meaning": "고른 장비를 재부팅합니다.",
+   "meaning": "고른 장비를 재부팅하고 끝날 때까지 기다립니다. 재부팅 중의 동작을 시험하려면 device.reboot.no_wait를 씁니다.",
    "window": "testtools"
   },
   "response.none": {
@@ -812,6 +827,16 @@
    "layer": "INTERNAL_STATE",
    "js": "window.__vccs.selectedUnitIds.includes(Number(param))",
    "meaning": "그 장비가 골라져 있는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "card.errorCode": {
+   "layer": "UI",
+   "js": "(e => seen(e) ? (e.innerText.match(/[A-Z]+[0-9]+/) || [e.innerText.trim()])[0] : 'NONE')(document.querySelector('#device-card-' + param + ' .card-error-code'))",
+   "meaning": "그 장비 카드에 보이는 오류 코드. 보이지 않으면 NONE",
    "strategies": [
     "VALUE"
    ],
@@ -1184,6 +1209,17 @@
    "layer": "NOTIFICATION",
    "js": "",
    "meaning": "연결한 조작 뒤에 잠깐 뜬 안내. 여러 개면 모두 모아 봅니다.",
+   "strategies": [
+    "TOAST_VISIBLE",
+    "TEXT"
+   ],
+   "window": null
+  },
+  "notification.toast.warning": {
+   "layer": "NOTIFICATION",
+   "js": "",
+   "only_class": "toast-warn",
+   "meaning": "연결한 조작 뒤에 경고 모양(제품이 '하지 못했다'고 알릴 때 쓰는 모양)으로 뜬 안내만 봅니다. 성공 안내는 세지 않습니다. 원문이 거부·실패 안내를 요구하고 문구는 정하지 않았으면 notification.toast 대신 이것을 TOAST_VISIBLE로 씁니다.",
    "strategies": [
     "TOAST_VISIBLE",
     "TEXT"

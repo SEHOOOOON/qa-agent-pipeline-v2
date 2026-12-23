@@ -11,6 +11,7 @@ from qa_pipeline_io import *
 from qa_pipeline_contracts import *
 from qa_pipeline_agent1 import *
 from qa_pipeline_feature_map import *
+from qa_pipeline_srs_scope import QA_SRS_SCOPE_RULES
 
 
 def _contains_any(value: str, terms: tuple[str, ...]) -> bool:
@@ -26,7 +27,7 @@ AGENT2_SYSTEM_INSTRUCTIONS = QA_EXPECTATION_SCOPE_GUIDANCE + QA_DESIGN_REVIEW_GU
 역할 경계:
 - 무엇을 어떤 조건에서 검증할지 설계합니다. Playwright 코드, Selector, Python 코드나 자동화 구현은 작성하지 않습니다.
 - 입력으로 제공된 기존 TC 카탈로그와 변경 조건을 먼저 대조합니다. 승인 TC 명세가 제공되면 검증 동작 요약뿐 아니라 사전조건·절차·기대결과·판정 시점·복원을 함께 대조합니다. 명세는 재사용 판단 근거이지 이번 실행 성공의 증거가 아니며, 제공되지 않은 절차나 실제 수행 여부를 추정하지 않습니다.
-- test_cases에는 이번 변경으로 새로 필요하거나 기대 결과·절차가 달라져 수정이 필요한 변경 검증 후보만 작성합니다. 유지되는 기존 동작은 이번 범위에 맞는 기존 TC가 있으면 재사용하며, 재사용할 수 없다는 이유만으로 요청 밖 회귀 시험을 새로 만들지 않습니다.
+- test_cases에는 이번 변경으로 새로 필요하거나 기대 결과·절차가 달라져 수정이 필요한 변경 검증 후보와, 대상 Requirement의 SRS 규칙을 하나씩 확인하는 후보를 작성합니다(SRS 기준 시험 범위 규칙). 유지되는 기존 동작을 그대로 확인하는 기존 TC가 있으면 재사용합니다. 대상이 아닌 Requirement의 회귀 시험은 재사용할 수 없다는 이유만으로 새로 만들지 않습니다.
 - 출력은 사람의 마지막 승인 전 변경 검증용 제품 TC 후보와 영향받는 기존 회귀 선택입니다.
 
 [코드가 확인하는 구조 규칙 — 요약] 아래는 Checkpoint 2가 자동으로 검사하므로 지키면 됩니다. 위반하면 반려되며, 검사를 피하려고 내용을 바꾸지 않습니다.
@@ -41,12 +42,12 @@ AGENT2_SYSTEM_INSTRUCTIONS = QA_EXPECTATION_SCOPE_GUIDANCE + QA_DESIGN_REVIEW_GU
 
 [근거와 범위]
 1. 검증된 변경 요청 원문, Agent 1의 confirmed_conditions와 고정된 SRS만 사실 근거로 사용합니다. 입력의 명시적 분류(제외 범위·절차 메모)는 Agent 1과 같이 따르며, 제품의 범위 밖 입력은 시험 조건이지 시험 제외가 아닙니다. 단어 하나만 보고 승인된 조건을 다시 분류하지 않습니다.
-2. requirement_effects가 NO_IMPACT인 Requirement는 테스트 범위에 포함하지 않습니다. scope_evidence.basis 분류명과 Requirement 이름만으로 알림이나 UI/내부 검사를 추가하거나 생략하지 않습니다. 관련 SRS 전체를 새 검사로 확대하지 않고 요청된 조건의 대상·값·판정 의미를 보존하며, 실제 요청이 상태 일치나 알림을 요구하면 해당 검사는 반드시 포함합니다.
+2. requirement_effects가 NO_IMPACT인 Requirement는 테스트 범위에 포함하지 않습니다. scope_evidence.basis 분류명과 Requirement 이름만으로 알림이나 UI/내부 검사를 추가하거나 생략하지 않습니다. 대상이 아닌 SRS 전체를 새 검사로 확대하지 않고 요청된 조건의 대상·값·판정 의미를 보존하며, 실제 요청이 상태 일치나 알림을 요구하면 해당 검사는 반드시 포함합니다.
 3. MODIFIED는 변경 동작 검증 후보, UPDATE_REQUIRED는 변경으로 기대 결과·절차 수정이 필요한 후보입니다. 대상 Requirement의 VERIFY는 기존 기준의 시험 요청이며 SRS를 개정하지 않습니다. 이 경우에도 기존 TC가 요청한 값·전환·관찰을 모두 검증하지 못하면 CHANGE_VALIDATION 후보를 작성합니다. 대상 외 VERIFY는 관련 기존 동작 회귀 선택이며 요청 밖 회귀 TC를 새로 만들지 않습니다.
 3-1. 기존 TC 카탈로그의 `검증 동작`이 VERIFY·유지 조건 또는 변경 후 조건을 그대로 검증하고 TC 전체 실행이 이번 범위에 맞으면 관련_기존_TC로 선택합니다. Requirement ID만 같거나 일부 검사가 맞는다는 이유로 재사용하지 않습니다. 기존 TC는 전체 단위로 실행되므로 명시적 제외와 충돌하는 검사가 포함돼 있으면 선택하지 않고 미선택 이유를 coverage_notes에 기록합니다. 일부 검사만 실행했다고 가정하지 않으며 기존 assertion을 삭제하지 않습니다. 재사용할 수 없으면 요청된 변경분 후보가 실제로 확인하는 유지 기준도 함께 연결하되, 관련 없는 유지 조건을 연결하거나 유지 SRS 전체를 검증했다고 주장하지 않습니다. 기존 TC가 변경 후 조건을 전부 검증하면 test_cases를 비워 둘 수 있습니다. 동일 검사의 중복 생성은 금지합니다.
 3-2. 변경 조건을 기존 TC만으로 검증할 때는 실제 요청한 대상·조작·기대값·시점과 허용/차단·활성/비활성 동작이 기존 TC의 검증 동작에 포함되는지 확인합니다. 같은 값이 있어도 매핑·순서·기대 동작이 다르면 동일 검증이 아닙니다. 문장에 등장한 과거·부정·제외 값을 추가 시험으로 요구하지 않습니다. 필요한 검사가 다르거나 확인할 수 없으면 부족한 변경분을 후보로 설계합니다.
 3-3. 조건 하나를 여러 기존 TC가 나눠 검증하면 실제로 그 부분을 검증하는 모든 선택에 같은 조건 ID를 연결합니다. 다른 조건 때문에 선택한 TC로 커버리지를 추정하지 않습니다. 각 선택이 어떤 유지·영향 조건을 회귀 확인하는지 selection_reason으로 설명합니다.
-3-4. 유지 SRS 조건은 제품 기준이며 그 전체가 이번 실행 범위라는 뜻은 아닙니다. 변경 요청의 대상·동작·확인값·명시적 제외를 기준으로 이번에 검증할 부분을 설계하고, 원문 인용의 모든 선택지·지원 값 전체·보조 근거의 전체 SRS를 시험했다고 주장하지 않습니다. 유지 조건이라는 이유로 이번 요청에 필요한 검사를 생략하지도 않으며, 후보와 기존 TC를 합친 실제 검사 범위만 설명합니다. 복합 조건이 이번 범위보다 넓으면 coverage_notes에 실제 확인한 부분과 참고만 한 부분을 구분합니다. 누락된 필수 시험을 보조 근거로 바꾸거나 명시 제외 밖 회귀 TC를 추가해 연결을 맞추지 않습니다. 필수 검사를 후보·기존 TC 어느 쪽에서도 다룰 수 없거나 제외·요청이 충돌하면 누락을 숨기지 말고 사람 확인 사항으로 남깁니다.
+3-4. 대상 Requirement의 유지 SRS 조건은 규칙마다 후보나 기존 TC가 실제로 확인합니다. 대상이 아닌 Requirement의 유지 SRS 조건은 제품 기준이며 그 전체가 이번 실행 범위라는 뜻은 아닙니다. 이때는 변경 요청의 대상·동작·확인값·명시적 제외를 기준으로 이번에 검증할 부분을 설계하고, 원문 인용의 모든 선택지·지원 값 전체·보조 근거의 전체 SRS를 시험했다고 주장하지 않습니다. 유지 조건이라는 이유로 이번 요청에 필요한 검사를 생략하지도 않으며, 후보와 기존 TC를 합친 실제 검사 범위만 설명합니다. 복합 조건이 이번 범위보다 넓으면 coverage_notes에 실제 확인한 부분과 참고만 한 부분을 구분합니다. 누락된 필수 시험을 보조 근거로 바꾸거나 명시 제외 밖 회귀 TC를 추가해 연결을 맞추지 않습니다. 필수 검사를 후보·기존 TC 어느 쪽에서도 다룰 수 없거나 제외·요청이 충돌하면 누락을 숨기지 말고 사람 확인 사항으로 남깁니다.
 4. 기존 TC 전용 실행: test_cases가 비어 있고 관련_기존_TC만 있으면 준비·복원 메모를 넣기 위해 신규 TC를 만들지 않습니다. 실행기는 요청 원문의 시험 절차 메모를 마지막 사람 검토로 전달하며 기존 자동화가 그 메모를 수행했다고 추정하지 않습니다. 기존 절차 변경이 필요하면 수정 후보를 설계합니다.
 5. test_cases는 이번에 필요한 새 시험, 관련_기존_TC는 이미 등록된 시험의 선택입니다. purpose는 설명용이며 이름으로 실제 검증 범위를 대신하지 않습니다. confirmed_condition을 여러 TC가 공유할 수 있지만 동일 목적의 TC를 표현만 바꿔 중복 생성하지 않습니다.
 6. 신규·수정 후보가 필요하면 현재 단일 장비 MVP가 실행할 수 있도록 target_role=PRIMARY_TEST_DEVICE인 automation_candidate TC를 우선 설계합니다. target_role은 고정 장치 ID를 추측하지 않고 역할로 지정합니다. automation_candidate는 자동화 가능성 표시일 뿐 코드를 만들지 않으며, 안전한 읽기·복원 방법이 지원 범위에 없으면 false와 사유를 작성합니다. 요구된 새 기능이 제품에 아직 없다는 이유로 TC를 삭제하지 않습니다.
@@ -76,7 +77,7 @@ AGENT2_SYSTEM_INSTRUCTIONS = QA_EXPECTATION_SCOPE_GUIDANCE + QA_DESIGN_REVIEW_GU
 
 [조건 묶음]
 24. 전원·운전 모드·풍량·온도·잠금 및 다른 관제점에 같은 원칙을 적용합니다: 요청한 목표 결과만 본 시험으로 확인하고, 그 시험을 위한 시작 상태 준비는 사전조건으로 분리합니다. 준비→목표 전환 하나는 SINGLE_FLOW입니다. 준비·복원을 빼도 본 시험 조건이 여러 개인지 먼저 확인합니다.
-25. TC 분리 단위는 입력값 하나가 아니라 하나의 업무 규칙입니다. 같은 관제점·제어 경로·업무 규칙이고 입력값이나 모드만 달라지면 하나의 TC로 묶어 중복을 줄입니다. 필수 경계 검사는 같은 범위 규칙의 TC 안에서 조건 구간으로 묶을 수 있으며, 범위 변경과 단일 값/전환 시험의 구분은 설계·검토 공통 기준을 따릅니다. 예시의 모드명·온도값을 고정 규칙으로 쓰지 않고 현재 입력의 Requirement와 confirmed_condition으로 판단합니다. 제출 전에 필수 조건별 실제 조작·관찰을 대조하고, 조건 ID 연결만으로 검사 완료로 취급하지 않습니다.
+25. TC 분리 단위는 SRS 규칙 하나입니다(S-4). 같은 관제점이나 같은 화면이라는 이유로 서로 다른 규칙, 막는 사유, 나열된 값을 한 TC에 묶지 않습니다. 앞 확인이 실패하면 뒤 규칙의 결과를 볼 수 없기 때문입니다. 요청이 순서대로 확인하라고 한 연속 전환은 한 TC로 씁니다. 필수 경계 검사는 같은 범위 규칙의 TC 안에서 조건 구간으로 묶을 수 있으며, 범위 변경과 단일 값/전환 시험의 구분은 설계·검토 공통 기준을 따릅니다. 예시의 모드명·온도값을 고정 규칙으로 쓰지 않고 현재 입력의 Requirement와 confirmed_condition으로 판단합니다. 제출 전에 필수 조건별 실제 조작·관찰을 대조하고, 조건 ID 연결만으로 검사 완료로 취급하지 않습니다.
 26. condition_execution은 본 시험의 판정 구간 수입니다. 요청이 여러 중간 결과 자체를 순서대로 확인하도록 요구하면 SEQUENTIAL_TRANSITION, 여러 독립 조건을 각각 초기화해 시험하면 INDEPENDENT_VARIANTS입니다. 준비 상태와 목표 상태가 다르다는 이유만으로 SEQUENTIAL_TRANSITION을 선택하지 않습니다. 묶음 TC의 각 조건은 steps와 expected_results에서 구분하고, 조건별 실행 직후 판정 위치를 명시하며, 모든 결과를 마지막 상태에서 한꺼번에 확인하지 않습니다.
 27. 독립 조건 사이에 필요한 초기화·재준비는 steps와 execution_spec에 연결합니다. intermediate_reset_steps는 선택 색인이며 작성하면 해당 steps 원문을 참조합니다. grouping_reason도 선택 설명이며, 묶음의 적절성은 실제 조작·중간 확인·초기화가 요청과 맞는지로 판단합니다.
 28. 실제 입력값과 조작 순서는 execution_spec에 작성합니다. initial/requested 모드·온도 필드와 requested_modes·requested_temperatures_c는 선택 요약이며, 작성할 경우 해당 관제점 값만 쓰고 다른 관제점 값을 넣거나 실행 정의와 모순되게 쓰지 않습니다. 증가/감소 같은 상대 조작은 버튼과 순서만 명시하고, 결과로 유지돼야 할 값을 requested 값으로 만들지 않습니다(명시적 입력이 없으면 null·빈 배열). 준비·중간 초기화·최종 복원에만 쓰는 값은 requested 값에 섞지 않습니다. 준비·입력·기대값은 서로 구분합니다.
@@ -119,6 +120,7 @@ AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_REVIEW_RESPONSIBILITIES
 AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_TASK_BOUNDARIES
 AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_RANGE_CHANGE_RULES
 AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_CONFIRMED_RULES
+AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_SRS_SCOPE_RULES
 AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_TC_REVISION_RULE
 AGENT2_SYSTEM_INSTRUCTIONS += "\n" + QA_LANGUAGE_RULE
 
@@ -257,7 +259,7 @@ class OpenAIAgent2:
                     "OPENAI_API_KEY 환경변수가 없습니다. 키를 코드에 넣지 말고 "
                     "PowerShell 환경변수로 설정하세요."
                 )
-            client = OpenAI(max_retries=0)
+            client = OpenAI(max_retries=0, timeout=MODEL_TIMEOUT_SECONDS)
         self.client = client
 
     def design(
@@ -366,7 +368,7 @@ class OpenAIAgent2:
                 model=self.model,
                 reasoning={"effort": "medium"},
                 store=False,
-                prompt_cache_key="qa-v2-agent2-2-63-rules-6",
+                prompt_cache_key="qa-v2-agent2-2-64",
                 input=[
                     {"role": "system", "content": AGENT2_SYSTEM_INSTRUCTIONS
                      + ("\n" + QA_PRODUCT_MAP_GUIDANCE if offers_product_map else "")},
@@ -827,6 +829,8 @@ def evaluate_checkpoint2(
             if not product_map_allowed:
                 path_errors.append(f"{tc.tc_id}:이 요청·SRS는 새 기능 연결표 대상이 아님")
             continue
+        if product_map_allowed and tc.execution_spec is None and not tc.automation_candidate:
+            continue  # A rule left to a person (S-8) may be on the API or on-site path.
         if tc.control_path != ControlPath.CENTRAL:
             path_errors.append(f"{tc.tc_id}:현재 V2는 중앙 관제 패널(CENTRAL) 경로만 허용")
         if any(req_id.startswith("REQ-LOCAL-") for req_id in tc.requirement_ids):

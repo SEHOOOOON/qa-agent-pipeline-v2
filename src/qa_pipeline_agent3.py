@@ -361,7 +361,7 @@ class OpenAIAgent3:
                 raise Agent3Error(
                     "OPENAI_API_KEY is missing. Never place secrets in code or Run artifacts."
                 )
-            client = OpenAI(max_retries=0)
+            client = OpenAI(max_retries=0, timeout=MODEL_TIMEOUT_SECONDS)
         self.client = client
 
     def plan(
@@ -2012,6 +2012,12 @@ def execution_interface_facts(plan: Agent3AutomationPlan, observation: UiObserva
         "adapters": adapters, "readers": readers}
     if contract in {"1.1", "1.2"}:
         facts["ui_decoders"] = decoders
+    if contract == "1.2":
+        # The reviewer sees no code: a wait that is not described here looks missing.
+        facts["timing"] = (
+            f"적용(.btn-apply-cmd)을 누를 때마다 화면이 명령 처리를 끝낼 때까지 최대 {_COMMAND_WAIT_SECONDS:g}초 기다린 뒤 다음 조작이나 관찰로 넘어갑니다. "
+            f"관찰은 기대값과 맞을 때까지 최대 {_OBSERVATION_WAIT_SECONDS:g}초 기다리고, 값을 바꾸거나 막는 TC는 맞은 값이 {_COMMAND_SETTLE_SECONDS:g}초 동안 그대로인지 더 봅니다(안내 글은 제외). "
+            "그래서 처리 중의 값이나 눌러만 둔 값이 잠깐 맞는 것으로는 통과하지 않습니다. '몇 초 안에' 같은 기한을 재지는 않습니다.")
     return facts
 
 
@@ -2773,6 +2779,8 @@ def _state_restoration_plan_errors(test_case: ProductTestCaseCandidate, plan: Ag
 # Generated candidates wait for a delayed command before the next read or write,
 # then keep watching: a value that must stay unchanged already matches at 0 s.
 _COMMAND_SETTLE_SECONDS = 1.7
+_COMMAND_WAIT_SECONDS = 2.0
+_OBSERVATION_WAIT_SECONDS = 2.0
 
 
 def _with_command_settle(lines: list[str]) -> list[str]:
@@ -2960,7 +2968,7 @@ def compile_automation_candidate(
             "EVIDENCE_DIR = Path(os.environ['QA_EVIDENCE_DIR'])",
             "",
             "def _wait_for_observations(page, observe):",
-            "    deadline = monotonic() + 2.0",
+            f"    deadline = monotonic() + {_OBSERVATION_WAIT_SECONDS}",
             "    while True:",
             "        errors = observe()",
             "        if not errors or monotonic() >= deadline:",
@@ -2977,7 +2985,7 @@ def compile_automation_candidate(
             "",
             "def _settle_commands(page):",
             "    # Pages that apply immediately expose no pending work and return at once.",
-            "    deadline = monotonic() + 2.0",
+            f"    deadline = monotonic() + {_COMMAND_WAIT_SECONDS}",
             "    while page.evaluate('() => !!window.__v2 && (window.__v2.processing.size > 0 || window.__v2.renderPending)'):",
             "        if monotonic() >= deadline:",
             "            print('COMMAND_SETTLE_TIMEOUT')",

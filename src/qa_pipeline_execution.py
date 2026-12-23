@@ -209,11 +209,20 @@ def _current_agent1_contract() -> dict[str, str]:
         "meaning_guard_contract": "1.0",
         "scope_guard_contract": "1.2",
         "review_severity_contract": "1.0",
-        "prompt_version": "agent1-2.25",
+        "prompt_version": "agent1-2.26",
+        "srs_scope_contract": "1.0",
         "requirement_link_contract": "1.0",
         "task_boundary_contract": "1.3",
         "output_tolerance_contract": "1.0",
     }
+
+
+def _agent1_checkpoint(request, analysis, requirements):
+    """CP1 code checks plus the SRS scope check; one path for live and saved runs."""
+    from qa_pipeline_srs_scope import srs_scope_check1
+    checkpoint = evaluate_checkpoint1(request, analysis, requirements)
+    check = srs_scope_check1(request, analysis, requirements)
+    return checkpoint if check is None else attach_grounding_check(checkpoint, check)
 
 
 def _agent1_grounding_input(request, requirements, analysis):
@@ -243,7 +252,7 @@ def run_agent1(args: argparse.Namespace) -> int:
         response = agent.analyze(request, requirements)
         _save_received_usage(run_dir, "AGENT1", 1, "generation", response)
         link_source = _save_agent1_link_draft(run_dir, 1, response)
-        checkpoint = evaluate_checkpoint1(request, response.analysis, requirements)
+        checkpoint = _agent1_checkpoint(request, response.analysis, requirements)
         _write_json(run_dir / "agent1_change_analysis_attempt_1.json", response.analysis.model_dump(mode="json"))
         checkpoint = _run_grounding_review(run_dir, "AGENT1", 1,
             _agent1_grounding_input(request, requirements, response.analysis),
@@ -278,7 +287,7 @@ def run_agent1(args: argparse.Namespace) -> int:
             )
             _save_received_usage(run_dir, "AGENT1", 2, "generation", response)
             link_source = _save_agent1_link_draft(run_dir, 2, response)
-            checkpoint = evaluate_checkpoint1(request, response.analysis, requirements)
+            checkpoint = _agent1_checkpoint(request, response.analysis, requirements)
             _write_json(run_dir / "agent1_change_analysis_attempt_2.json", response.analysis.model_dump(mode="json"))
             checkpoint = _run_grounding_review(run_dir, "AGENT1", 2,
                 _agent1_grounding_input(request, requirements, response.analysis),
@@ -387,7 +396,7 @@ def _load_verified_agent1_run(run_dir: Path, run_id: str) -> tuple[
         raise ValueError("단일 근거 연결 원본과 저장 분석이 다릅니다.")
     recomputed = _load_grounding_review(run_dir, manifest, "AGENT1",
         _agent1_grounding_input(request, requirements, analysis),
-        evaluate_checkpoint1(request, analysis, requirements))
+        _agent1_checkpoint(request, analysis, requirements))
     if checkpoint != recomputed:
         raise ValueError("현재 CP1 규칙으로 재검증한 결과가 저장된 Checkpoint 1과 다릅니다.")
     if checkpoint.status not in {CheckStatus.PASS, CheckStatus.REVIEW} or checkpoint.handoff_status != HandoffStatus.CONTINUE:
@@ -454,7 +463,8 @@ def _current_agent2_contract() -> dict[str, str]:
         "procedure_preservation_contract": "2.0",
         "wording_policy": "STRUCTURAL_ONLY_V1",
         "input_routing_contract": "1.0",
-        "prompt_version": "agent2-2.63",
+        "prompt_version": "agent2-2.64",
+        "srs_scope_contract": "1.0",
         "human_judgment_examples_contract": "1.0",
         "focused_design_review_contract": "1.1",
         "design_review_contract": "1.0",
@@ -481,11 +491,14 @@ def _current_agent2_contract() -> dict[str, str]:
 
 
 def _agent2_checkpoint(request, analysis, design, requirements, existing_catalog):
-    """CP2 code checks plus the range checklist; one path for live and saved runs."""
+    """CP2 code checks plus the range and SRS scope checks; one path for live and saved runs."""
     from qa_pipeline_range_checklist import range_checklist_check
+    from qa_pipeline_srs_scope import srs_scope_check2
     checkpoint = evaluate_checkpoint2(request, analysis, design, requirements, existing_catalog=existing_catalog)
-    check = range_checklist_check(analysis, design)
-    return checkpoint if check is None else attach_grounding_check(checkpoint, check)
+    for check in (range_checklist_check(analysis, design), srs_scope_check2(request, analysis, design)):
+        if check is not None:
+            checkpoint = attach_grounding_check(checkpoint, check)
+    return checkpoint
 
 
 def _agent2_grounding_input(request, requirements, design, analysis, catalog):

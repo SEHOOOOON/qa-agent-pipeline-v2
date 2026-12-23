@@ -12,6 +12,8 @@ from typing import Any
 
 
 _WINDOWS_PATH_LIMIT = 260 if os.name == "nt" else None
+# 2026-12-23: a design with several test cases takes longer to write than the SDK default of 600 s.
+MODEL_TIMEOUT_SECONDS = 1200.0
 
 
 def _check_output_paths(*paths: Path) -> None:

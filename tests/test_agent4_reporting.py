@@ -93,6 +93,24 @@ def test_slack_readable_terms_only_change_display(tmp_path, monkeypatch, status)
     assert json.dumps(row, ensure_ascii=False) == before
 
 
+@pytest.mark.parametrize("count", [2, 5, 6, 12, 40])
+def test_slack_report_shows_every_tc_and_puts_problems_first(tmp_path, monkeypatch, count):
+    """With one or two TCs nothing was lost; from the ninth on, a failed TC used to disappear."""
+    run, run_id = _write_agent4_inputs(tmp_path)
+    assert pipeline.run_agent4(SimpleNamespace(run_id=run_id, runs_root=str(tmp_path / "runs"))) == 0
+    report = pipeline.FinalReport.model_validate_json((run / "final_report.json").read_text(encoding="utf-8"))
+    rows = [{"source": "신규·수정 후보", "tc_id": f"TC-CAND-{i:03d}", "title": f"규칙 {i} 확인 " + "가" * 60,
+             "status": "ASSERTION_FAILED" if i == count else "PASSED", "evidence_files": [],
+             "expected_results": [f"기준 {i}-{n} " + "나" * 80 for n in range(3)]} for i in range(1, count + 1)]
+    monkeypatch.setattr(pipeline_reporting, "build_run_test_rows", lambda _: rows)
+    blocks = pipeline_reporting._slack_report_payload(report, run)["blocks"]
+    results = "\n".join(b["text"]["text"] for b in blocks if b.get("text", {}).get("text", "").startswith("*확인 결과"))
+    assert all(f"TC-CAND-{i:03d} · " in results for i in range(1, count + 1))
+    assert results.index(f"TC-CAND-{count:03d} · ❌ 기대결과 불일치") < results.index("✅ 통과")
+    assert f"기준 {count}-2" in results  # the failed TC keeps its criteria
+    assert len(blocks) <= 50 and all(len(b.get("text", {}).get("text", "")) <= 3000 for b in blocks)
+
+
 @pytest.mark.parametrize("failed", [False, True])
 def test_readable_slack_report_preserves_verdict_and_does_not_invent_restore(tmp_path, failed):
     run, run_id = _write_agent4_inputs(tmp_path, candidate_status=(

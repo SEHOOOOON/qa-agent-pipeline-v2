@@ -930,10 +930,16 @@ def _slack_report_payload(report: FinalReport, run_dir: Path | None = None) -> d
                "HOLD": "⏸️ 시험 보류", "BLOCKED": "⛔ 진행 중단"}.get(report.recommendation.value, "결과 확인 필요")
     blocks = [{"type": "header", "text": {"type": "plain_text", "text": verdict}}]
     def section(title, body):
-        text = "*" + title + "*\n" + body
-        if len(text) > 2900:
-            text = text[:2800] + "\n… 상세 내용은 최종 보고서에서 확인하세요."
-        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": text}})
+        # Slack allows 3,000 characters per section: continue in the next one, never drop a result.
+        parts = [""]
+        for line in body.split("\n"):
+            line = line if len(line) <= 1000 else line[:950] + "… (전체 글은 최종 보고서)"
+            if parts[-1] and len(parts[-1]) + len(line) > 2700:
+                parts.append("")
+            parts[-1] += ("\n" if parts[-1] else "") + line
+        for number, part in enumerate(parts, 1):
+            heading = title if number == 1 else f"{title} (이어서 {number})"
+            blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": f"*{heading}*\n{part}"}})
 
     rows = build_run_test_rows(run_dir) if run_dir else []
     products = [r for r in rows if r["source"] != "환경 점검" and not r["tc_id"].startswith("TC-PIPE-")]
@@ -941,13 +947,22 @@ def _slack_report_payload(report: FinalReport, run_dir: Path | None = None) -> d
     labels = {"PASSED": "✅ 통과", "ASSERTION_FAILED": "❌ 기대결과 불일치",
               "EXECUTION_ERROR": "🔧 실행 오류", "TIMEOUT": "⏱️ 시간 초과",
               "SKIPPED": "⏭️ 건너뜀", "NOT_EXECUTED": "⏸️ 미실행", "MANUAL_REVIEW": "👤 수동 확인"}
+    # Results that need a person come first; with many TCs a pass takes one line.
+    products.sort(key=lambda row: row["status"] == "PASSED")
+    brief = len(products) > 3
     lines = []
-    for row in products[:8]:
+    if brief:
+        passed = sum(row["status"] == "PASSED" for row in products)
+        lines.append(f"TC {len(products)}건 중 통과 {passed}건, 확인 필요 {len(products) - passed}건")
+    for row in products:
         exclusion = next((e for e in report.automation_exclusions if e.tc_id == row["tc_id"]), None)
         review_failed = row["status"] == "NOT_EXECUTED" and exclusion is not None and exclusion.candidate_status.value == "REVISION_REQUIRED"
         label = "⏸️ 검토 실패로 시험 미실행 — 제품 PASS/FAIL 판정 없음" if review_failed else labels.get(row["status"], "확인 필요")
-        lines.append(safe(row["tc_id"]) + " · " + label)
-        if row["expected_results"]:
+        if brief and row["status"] == "PASSED":
+            lines.append(f"{safe(row['tc_id'])} · {label} · {readable(row['title'])[:120]} (기준 {len(row['expected_results'])}개)")
+        else:
+            lines.append(safe(row["tc_id"]) + " · " + label)
+        if row["expected_results"] and not (brief and row["status"] == "PASSED"):
             lines.append("확인한 기준:" if row["status"] == "PASSED" else "확인할 기준:")
             lines.extend("  • " + readable(s) for s in row["expected_results"])
         if row["status"] != "PASSED":
@@ -955,7 +970,7 @@ def _slack_report_payload(report: FinalReport, run_dir: Path | None = None) -> d
             reason = next((f.rationale for f in report.findings if f.test_id == row["tc_id"]), None)
             reason = reason or next((e.reason for e in report.automation_exclusions if e.tc_id == row["tc_id"]), None)
             lines.append("  • 사유: " + safe(reason or "최종 보고서의 실행 증거 확인 필요"))
-        else:
+        elif not brief:
             lines.append("  • 위 기준 모두 통과 · 상세 관찰값은 실행 기록 참고")
         # Only claim restoration when the saved execution log explicitly records it.
         logs = []
@@ -968,8 +983,6 @@ def _slack_report_payload(report: FinalReport, run_dir: Path | None = None) -> d
             lines.append("  • ⚠️ 복원 실패 기록 — 후속 시험 전 확인 필요")
         elif "RESTORE_STATUS: RESTORED" in logs and any(s.startswith("RESTORE_CONFIRMATIONS_VERIFIED:") for s in logs):
             lines.append("  • ✅ 원래 상태 복원·확인 기록 있음")
-    if len(products) > 8:
-        lines.append("추가 TC는 최종 보고서를 확인하세요.")
     section("확인 결과", "\n".join(lines) or "제품 시험 결과 없음 — 환경 점검 통과와 구분합니다.")
     blocks.append({"type": "divider"})
     counts = report.status_counts

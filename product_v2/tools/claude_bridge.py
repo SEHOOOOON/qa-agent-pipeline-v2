@@ -10,7 +10,7 @@ import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-WAIT_SECONDS = 570  # OpenAI SDK의 기본 제한 600초보다 짧게
+WAIT_SECONDS = 1170  # 파이프라인의 모델 응답 제한(1200초)보다 짧게
 
 
 def problems(request, answer):

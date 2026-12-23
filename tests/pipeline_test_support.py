@@ -134,6 +134,11 @@ def cp1_request() -> ChangeRequest:
         ],
     )
 
+# The whole target Requirement: CP1-SRS-SCOPE rejects an analysis that drops part of it.
+CP1_TARGET_SRS_TEXT = "섭씨 설정 범위는 16~30°C여야 합니다. | " + load_srs_requirements(
+    REPO_ROOT / "docs" / "01_PRODUCT_SRS.md")["REQ-TEMP-001"].acceptance_criteria
+
+
 def cp1_valid_analysis() -> Agent1Analysis:
     return Agent1Analysis(
         request_id="CR-TEST-001",
@@ -161,7 +166,7 @@ def cp1_valid_analysis() -> Agent1Analysis:
                 condition_id="COND-003",
                 statement="기존 섭씨 설정 범위는 16~30°C다.",
                 source_type=ConditionSource.SRS,
-                source_text="섭씨 설정 범위는 16~30°C여야 합니다.",
+                source_text=CP1_TARGET_SRS_TEXT,
                 requirement_ids=["REQ-TEMP-001"],
             ),
             ConfirmedCondition(
@@ -671,7 +676,7 @@ def build_verified_agent1_run(tmp_path: Path) -> tuple[Path, str]:
     record = fake_grounding_record(payload)
     review_file = run_dir / "agent1_grounding_review.json"
     _write_json(review_file, record)
-    checkpoint = attach_grounding_check(evaluate_checkpoint1(request, analysis, requirements),
+    checkpoint = attach_grounding_check(pipeline_execution._agent1_checkpoint(request, analysis, requirements),
                                         check_review_record(payload, record))
     _write_json(analysis_file, analysis.model_dump(mode="json"))
     _write_json(checkpoint_file, checkpoint.model_dump(mode="json"))

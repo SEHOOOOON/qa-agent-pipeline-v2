@@ -819,7 +819,7 @@ def test_agent1_uses_structured_responses_api() -> None:
     assert result.response_id == "resp_test"
     assert result.usage["total_tokens"] == 150
     assert responses.kwargs["text_format"] is pipeline.Agent1AnalysisDraft
-    assert responses.kwargs["prompt_cache_key"] == "qa-v2-agent1-2-25-rules-1"
+    assert responses.kwargs["prompt_cache_key"] == "qa-v2-agent1-2-26"
     assert responses.kwargs["store"] is False
     instructions = responses.kwargs["input"][0]["content"]
     assert "현재 SRS는 제품 기능과 허용 조건" in instructions

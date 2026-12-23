@@ -218,3 +218,103 @@ def test_unchanged_reference_and_restore_are_kept_to_their_own_step():
     case = filter_case()
     case.execution_spec.operations[0].target = "command.apply"
     assert "조회 TC에 상태 변경 조작" in pipeline.tc_execution_spec_errors(case)
+
+
+def busy_case():
+    """1번이 풍량 명령을 처리하는 동안 1·2번 그룹의 '켬'을 누른다."""
+    return tc(
+        [("CHECK", "group.member.check:1", None), ("CHECK", "group.member.check:2", None), ("FILL", "group.name", "회의실"),
+         ("CLICK", "group.save", None), ("UNCHECK", "selection.single", None), ("CHECK", "selection.multiple", None),
+         ("CHECK", "selection.include:1", None), ("UNCHECK", "selection.exclude:2", None), ("CLICK", "fanSpeed.high", None)],
+        [("INTERNAL_VALUE", "device.status:1", "STOP"), ("INTERNAL_VALUE", "device.status:2", "STOP")],
+        [("CLICK", "command.apply.no_wait", None), ("CLICK", "bulk.on:G:회의실", None)],
+        [(2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:1", "STOP"),
+         (2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.fanSpeed:1", "HIGH"),
+         (2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:2", "OPERATION"),
+         (2, "UI", "UI_VALUE_EQUALS", "card.status:1", "STOP"), (2, "UI", "UI_VALUE_EQUALS", "card.status:2", "OPERATION")])
+
+
+@pytest.mark.parametrize("old, new, expected", [
+    (None, "", TrialOutcome.PASS),
+    ("const busy = ids.filter(id => V2.processing.has(id) || V2.rebooting.has(id));", "const busy = [];", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),
+    ("const delay = 300 + ((j.id * 7919 + seq * 104729) % 1200);", "const delay = 20;", TrialOutcome.AUTOMATION_ERROR),
+], ids=["busy_device_left_out", "busy_device_not_left_out", "too_late_to_judge"])
+def test_operation_during_processing_is_judged_only_while_processing(tmp_path, old, new, expected):
+    outcome, output = run(broken(tmp_path, old, new), tmp_path, busy_case())
+    assert outcome == expected, output[-3000:]
+    assert ("STATE_ALREADY_FINISHED" in output) == (expected == TrialOutcome.AUTOMATION_ERROR)
+    assert "RESTORE_STATUS: RESTORED" in output
+
+
+@pytest.mark.parametrize("old, new, expected", [
+    (None, "", TrialOutcome.PASS),
+    ("if (V2.rebooting.has(id)) { log('현장', id,", "if (false) { log('현장', id,", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),
+], ids=["ignored_while_rebooting", "accepted_while_rebooting"])
+def test_operation_during_reboot(tmp_path, old, new, expected):
+    case = tc([("SELECT_OPTION", "local.device", "1")], [("INTERNAL_VALUE", "device.setTemp:1", 24)],
+              [("CLICK", "device.reboot.no_wait", None), ("CLICK", "local.temperature.increase", None)],
+              [(2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.setTemp:1", 24)], effect="BLOCKED_CHANGE", path="LOCAL")
+    outcome, output = run(broken(tmp_path, old, new), tmp_path, case)
+    assert outcome == expected, output[-3000:]
+
+
+def test_no_wait_needs_a_following_test_operation_and_no_check():
+    from qa_pipeline_feature_map import product_spec_errors
+    assert not product_spec_errors(busy_case())
+    checked = busy_case()
+    checked.execution_spec.verifications[0].after_action_id = checked.execution_spec.operations[-3].action_id
+    assert any("연결하지 않습니다" in e for e in product_spec_errors(checked))
+    last = busy_case()
+    last.execution_spec.operations[-2].phase = "RESTORE"
+    assert any("바로 다음에는" in e for e in product_spec_errors(last))
+
+
+def test_error_code_shown_on_the_card_is_readable(tmp_path):
+    case = tc([("UNCHECK", "selection.single", None), ("SELECT_DEVICE", "device.select:3", None)], [("UI_VALUE", "card.errorCode:3", "NONE")],
+              [("CLICK", "fault.ch05", None)], [(1, "UI", "UI_VALUE_EQUALS", "card.errorCode:3", "CH05"),
+                                                (1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.errorCode:3", "CH05")])
+    outcome, output = run(V2, tmp_path, case)
+    assert outcome == TrialOutcome.PASS, output[-3000:]
+
+
+@pytest.mark.parametrize("target, automatic, blocked", [
+    ("REQ-GRP-005", False, False), ("REQ-GRP-005", True, True), ("REQ-TEMP-001", False, True)])
+def test_only_a_rule_left_to_a_person_may_use_another_path(target, automatic, blocked):
+    """S-8은 자동화할 수 없는 규칙도 TC로 남기라고 하는데 CP2-008이 API 경로를 막고 있었다."""
+    design = cp2_valid_design()
+    design.test_cases = [design.test_cases[0].model_copy(update={
+        "control_path": ControlPath.NOT_APPLICABLE, "automation_candidate": automatic, "execution_spec": None})]
+    request = cp1_request().model_copy(update={"target_requirement_id": target})
+    result = evaluate_checkpoint2(request, cp1_valid_analysis(), design, pipeline.load_srs_requirements(REPO_ROOT / "product_v2/SRS_v2.md"))
+    assert ("CENTRAL" in cp2_check(result, "CP2-008").message) == blocked
+
+
+def rejected_schedule_case(time):
+    return tc([], [("INTERNAL_VALUE", "schedule.count", 0)],
+              [("FILL", "schedule.name", "아침"), ("CHECK", "schedule.day.check:1", None), ("FILL", "schedule.time", time),
+               ("SELECT_OPTION", "schedule.power", "OPERATION"), ("CLICK", "schedule.add", None)],
+              [(5, "NOTIFICATION", "TOAST_VISIBLE", "notification.toast.warning", None),
+               (5, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "schedule.count", 0),
+               (5, "UI", "UI_TEXT_CONTAINS", "schedule.list.text", "예약 없음")], effect="BLOCKED_CHANGE")
+
+
+@pytest.mark.parametrize("old, new, expected", [
+    (None, "", TrialOutcome.PASS),
+    ("if (f.error) return showToast(f.error, true);", "if (f.error) return showToast('예약을 추가했습니다.');",
+     TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),
+], ids=["rejected", "looks_successful_but_not_saved"])
+def test_a_success_message_is_not_a_rejection(tmp_path, old, new, expected):
+    page = V2 if old is None else tmp_path / "broken.html"
+    if old is not None:
+        text = V2.read_text(encoding="utf-8")
+        assert old in text
+        page.write_text(text.replace(old, new), encoding="utf-8")
+    outcome, output = run(page, tmp_path, rejected_schedule_case(""))
+    assert outcome == expected, output[-3000:]
+
+
+def test_text_that_cannot_enter_the_field_is_returned_to_the_designer():
+    from qa_pipeline_feature_map import product_spec_errors
+    errors = product_spec_errors(rejected_schedule_case("9시"))
+    assert len(errors) == 1 and "schedule.time" in errors[0] and "비운" in errors[0]
+    assert not product_spec_errors(rejected_schedule_case("07:30"))

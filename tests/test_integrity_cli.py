@@ -389,7 +389,7 @@ def test_request_role_alignment_live_rewrite_and_handoff(tmp_path, monkeypatch, 
     run_dir = next((tmp_path/'runs').iterdir())
     manifest_file = run_dir/'run_manifest.json'
     manifest = pipeline._read_json_payload(manifest_file)
-    assert manifest['prompt_version'] == 'agent1-2.25'
+    assert manifest['prompt_version'] == 'agent1-2.26'
     assert len(calls) == (2 if outcome in {'rewrite', 'reject'} else 1)
     assert len(reviews) == (2 if outcome == 'reject' else 1)
     if continuing:
@@ -458,7 +458,7 @@ def test_scope_gate_rewrite_and_pause_before_agent2(tmp_path, monkeypatch, outco
     run_dir = next((tmp_path / "runs").iterdir())
     manifest = pipeline._read_json_payload(run_dir / "run_manifest.json")
     assert manifest["scope_guard_contract"] == "1.2"
-    assert manifest["prompt_version"] == "agent1-2.25"
+    assert manifest["prompt_version"] == "agent1-2.26"
     assert manifest["task_boundary_contract"] == "1.3"
     assert manifest["review_severity_contract"] == "1.0"
     if outcome == "scope_review":
@@ -831,7 +831,7 @@ def test_agent1_to_agent2_cli_handoff_with_frozen_inputs(
     assert not (run_dir / "agent2_in_progress.json").exists()
     detail_manifest = pipeline._read_json_payload(run_dir / "agent2_manifest.json")
     assert detail_manifest["tc_detail_contract"] == "1.2"
-    assert detail_manifest["prompt_version"] == "agent2-2.63"
+    assert detail_manifest["prompt_version"] == "agent2-2.64"
     assert detail_manifest["focused_design_review_contract"] == "1.1"
     assert all(p["focused_design_review_contract"] == "1.1"
                for p in review_inputs if p["stage"] == "AGENT2")

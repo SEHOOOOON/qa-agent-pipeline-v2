@@ -100,8 +100,8 @@ QA_PRODUCT_MAP_GUIDANCE = """이 요청은 다섯 관제점(전원·모드·풍�
 2. control_path는 실제 조작 경로를 씁니다: 중앙 화면=CENTRAL, 현장 리모컨=LOCAL, API=NOT_APPLICABLE. 여러 장비를 다뤄도 되며, target_role은 PRIMARY_TEST_DEVICE로 두고 실제 장비 번호는 매개변수와 준비 문장에 적습니다. 요청이 장비를 정하지 않았으면 조건을 만족하는 번호를 정해 준비 문장에 적습니다.
 3. 창은 프로그램이 알아서 열고 닫습니다. 창을 여는 조작은 연결표에 없으므로 TC 문장으로는 적어도 되지만 operations에 넣지 않습니다. 창을 여는 일만 적은 steps 문장은 만들지 말고 다음 조작 문장에 합칩니다.
 4. 조작 하나에 operations 하나입니다. value는 FILL·SELECT_OPTION·SET_MODE·SET_TEMPERATURE에만 쓰고 나머지는 null입니다. SELECT_DEVICE도 value는 null이고 번호는 매개변수에 씁니다.
-5. 관찰은 값 하나씩입니다. VALUE 계열은 expected_value(글·숫자·true/false), 글 관찰은 expected_text(포함), TOAST_VISIBLE은 기대값 없음입니다. '나머지 장비는 그대로'는 devices.unchanged_except(내부)와 cards.unchanged_except(화면)를 함께 쓰고 expected_value=true입니다.
-6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. 값 확인은 기한을 재지 않습니다. 요청이나 SRS가 '몇 초 안에'를 정했으면 command.finished_within을 별도 ER로 둡니다. '처리 중' 표시는 card.processing_shown으로 확인합니다. 그 밖에 잠깐 보였다 사라지는 상태는 관찰할 수 없으니 확인이 꼭 필요하면 최종_확인_사항에 적습니다.
+5. 관찰은 값 하나씩입니다. VALUE 계열은 expected_value(글·숫자·true/false), 글 관찰은 expected_text(포함), TOAST_VISIBLE은 기대값 없음입니다. '나머지 장비는 그대로'는 devices.unchanged_except(내부)와 cards.unchanged_except(화면)를 함께 쓰고 expected_value=true입니다. panel.*은 읽는 그때 골라져 있는 장비에 대한 표시입니다. 시험 조작이 고른 장비를 바꾸면(조작의 의미에 적혀 있음) 전에 고른 장비를 패널로 확인하지 않고 그 장비의 card.*·device.*로 확인합니다.
+6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. '처리 중'이나 '재부팅 중'처럼 곧 끝나는 상태에서 하는 조작을 시험하려면 그 상태를 만드는 조작을 이름 끝이 .no_wait인 것(command.apply.no_wait, device.reboot.no_wait)으로 쓰고 바로 다음에 시험할 조작을 둡니다(둘 다 TEST). 두 조작 사이에 다른 조작이나 확인을 넣지 않습니다. 장비 고르기 같은 준비는 그 앞에 끝냅니다. .no_wait가 없는 조작은 모두 끝날 때까지 기다리므로 그 뒤의 조작은 '도중'이 아닙니다. 값 확인은 기한을 재지 않습니다. 요청이나 SRS가 '몇 초 안에'를 정했으면 command.finished_within을 별도 ER로 둡니다. '처리 중' 표시는 card.processing_shown으로 확인합니다. 그 밖에 잠깐 보였다 사라지는 상태는 관찰할 수 없으니 확인이 꼭 필요하면 최종_확인_사항에 적습니다.
 7. 준비로 만들 것(그룹, 예약, 눌러만 둔 값)은 PRECONDITION 조작으로 만들고, 시작 상태는 precondition_verifications로 확인합니다. 준비 확인의 observation_target은 관찰 이름, read_kind는 표에 적힌 것을 씁니다.
 8. 복원은 page.restore(action_type=RESTORE_SAVED_STATE, value=null) 하나입니다. 프로그램이 준비 전 저장 상태로 되돌리고 화면을 새로 연 뒤 장비·그룹·예약·이력·시계·선택 전체를 비교하므로, 준비로 만든 것까지 함께 확인됩니다. restoration.confirmations에는 NOTIFICATION이 아닌 ER을 모두 한 번씩 연결하고 precondition_indexes는 비워 둡니다.
 9. READ_ONLY는 고르기·거르기만 하는 TC입니다. API 요청을 보내는 TC는 조회 요청이라도 STATE_CHANGE 또는 BLOCKED_CHANGE로 분류합니다.
@@ -145,6 +145,8 @@ def _value_error(entry, value) -> str | None:
             return "넣을 값이 없음"
         if entry.get("values") is not None and str(value) not in entry["values"]:
             return "고를 수 없는 값"
+        if not re.fullmatch(entry.get("value_pattern", ".*"), str(value), re.DOTALL):
+            return "이 칸에 들어가지 않는 값"
         return None
     return None if value is None else "값을 쓰지 않는 조작"
 
@@ -210,6 +212,18 @@ def product_spec_errors(tc) -> list[str]:
         errors.append(f"복원 조작은 {_RESTORE_TARGET} 하나여야 합니다")
     if any(op.target == _RESTORE_TARGET and op.phase != AutomationPhase.RESTORE for op in tc.execution_spec.operations):
         errors.append(f"{_RESTORE_TARGET}는 복원 단계에서만 씁니다")
+    operations = tc.execution_spec.operations
+    for op in operations:
+        entry = _resolve("actions", op.target)[0]
+        if entry is not None and entry.get("value_pattern") and (problem := _value_error(entry, op.value)):
+            errors.append(f"{op.action_id}: {problem} ({op.target}={op.value!r}). {entry['meaning']}")
+    for op, following in zip(operations, [*operations[1:], None]):
+        if not (_resolve("actions", op.target)[0] or {}).get("no_wait"):
+            continue
+        if op.phase != AutomationPhase.TEST or following is None or following.phase != AutomationPhase.TEST:
+            errors.append(f"{op.target} 바로 다음에는 그 상태 도중에 할 시험 조작이 있어야 합니다")
+        if any(check.after_action_id == op.action_id for check in tc.execution_spec.verifications):
+            errors.append(f"{op.target}에는 확인을 연결하지 않습니다. 다음 조작에 연결합니다")
     for check in tc.execution_spec.precondition_verifications:
         name, _ = _split_target(check.observation_target)
         if name.endswith(".unchanged_except"):
@@ -329,11 +343,13 @@ def product_interface_facts(tc) -> dict[str, Any]:
                            **described("readers", v.target)} for v in spec.verifications],
         "precondition_verifications": [{"index": i, "source_text": c.source_text, "expected_value": c.expected_value,
                                         **described("readers", c.observation_target)} for i, c in enumerate(spec.precondition_verifications)],
+        "no_wait": ".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 누르기 직전에 처리 중·재부팅 중인지 확인하며, 이미 끝났으면 제품 판정 없이 실행 오류로 멈춥니다.",
         "windows": "필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.",
-        "timing": f"조작마다 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, "
+        "timing": f"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, "
                   f"상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. "
                   "값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.",
-        "notification": "연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다.",
+        "notification": "연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. "
+                        "notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.",
         "unchanged_reference": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.",
         "restoration": {"planned": tc.restore_required, "capture_timing": "BEFORE_SETUP", "comparison_timing": "AFTER_RESTORE",
             "behavior": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. "
@@ -384,14 +400,16 @@ def _watch_notifications(page):
         new MutationObserver(records => {
             for (const record of records) {
                 const text = [...record.addedNodes].map(node => node.textContent).join('').trim();
-                if (text) window.__qaNotifications.push(text);
+                if (text) window.__qaNotifications.push({text, classes: [...box.classList]});
             }
         }).observe(box, {childList: true, subtree: true});
     }""", NOTIFICATION)
 
 
-def _notifications(page):
-    return page.evaluate('() => window.__qaNotifications || []')
+def _notifications(page, only_class=None):
+    # The style is read together with the text, before the next message replaces it.
+    return [item['text'] if only_class is None or only_class in item['classes'] else None
+            for item in page.evaluate('() => window.__qaNotifications || []')]
 
 
 def _watch_commands(page):
@@ -433,8 +451,12 @@ def _set_temperature(page, target, strict):
         raise RuntimeError(f'temperature preparation stopped: target={target}, actual={shown()}')
 
 
-def _act(page, kind, selector, value=None, window=None, method=None, button=None, state=None, strict=False, timed=False):
+def _act(page, kind, selector, value=None, window=None, method=None, button=None, state=None, strict=False, timed=False,
+         wait=True, during=None):
     _use_window(page, window)
+    if during and not _read(page, during):
+        # The state under test is gone: this run says nothing about the product.
+        raise RuntimeError('STATE_ALREADY_FINISHED: the state under test ended before this operation')
     if timed:
         _arm_command(page)
     target = page.locator(selector)
@@ -461,12 +483,13 @@ def _act(page, kind, selector, value=None, window=None, method=None, button=None
         target.uncheck()
     else:
         target.click()
-    _settle(page)
+    if wait:
+        _settle(page)
 
 
 def _observe(page, reader, reference, since):
     if reader['kind'] == 'NOTIFICATION':
-        return _notifications(page)[since:]
+        return [text for text in _notifications(page, reader['only_class'])[since:] if text is not None]
     return _read(page, reader['js'], reader['param'], reference)
 
 
@@ -582,7 +605,7 @@ def _reader_literal(target, compare) -> dict[str, Any]:
     if problem:
         raise ValueError(problem)
     return {"kind": "NOTIFICATION" if entry["layer"] == "NOTIFICATION" else "READ", "js": entry["js"],
-            "param": param, "window": entry["window"], "compare": compare}
+            "param": param, "window": entry["window"], "compare": compare, "only_class": entry.get("only_class")}
 
 
 def compile_product_candidate(run_id: str, tc, plan) -> str:
@@ -630,7 +653,7 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
              f"{pad}original = _baseline(page, RESTORABLE)",
              f"{pad}_watch_notifications(page)",
              f"{pad}_watch_commands(page)"]
-    testing = False
+    testing, during = False, None
 
     def start_test():
         for check, source in zip(preconditions, spec.precondition_verifications):
@@ -656,6 +679,11 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
         if checks:
             lines.append(f"{pad}since = len(_notifications(page))")
             extra += ", timed=True"
+        if during:
+            extra += f", during={during!r}"
+        during = entry.get("no_wait")
+        if during:
+            extra += ", wait=False"
         lines.append(f"{pad}_act(page, {entry['type']!r}, {_action_selector(entry, param)!r}{extra})")
         if checks:
             lines.extend(f"{pad}# EXPECTED_RESULT: {check['assertion']['result_id']}" for check in checks)
