@@ -1,0 +1,37 @@
+{
+  "checkpoint": "CP3",
+  "status": "FAIL",
+  "candidate_status": "REVISION_REQUIRED",
+  "checks": [
+    {
+      "rule_id": "CP3-001",
+      "status": "PASS",
+      "message": "승인된 TC ID를 유지합니다."
+    },
+    {
+      "rule_id": "CP3-002",
+      "status": "PASS",
+      "message": "모든 조작·관찰 이름이 기능 연결표와 실제 화면에 있습니다."
+    },
+    {
+      "rule_id": "CP3-003",
+      "status": "PASS",
+      "message": "기대결과마다 확인이 하나씩 있습니다."
+    },
+    {
+      "rule_id": "CP3-006A",
+      "status": "PASS",
+      "message": "준비·시험·복원 조작이 승인된 순서대로 있습니다."
+    },
+    {
+      "rule_id": "CP3-006C",
+      "status": "PASS",
+      "message": "준비 전 저장 상태로 되돌리고 전체 상태를 비교하는 계획입니다."
+    },
+    {
+      "rule_id": "AGENT3-GROUNDING",
+      "status": "FAIL",
+      "message": "PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다."
+    }
+  ]
+}

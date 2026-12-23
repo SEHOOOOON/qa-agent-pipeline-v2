@@ -38,6 +38,14 @@ python src/qa_pipeline_v2.py pipeline --request examples/change_request.represen
 - 실제 토큰 수가 P1 기록에 남지 않습니다(빈칸).
 - 작업자가 질문 파일만 봤는지는 지시로만 막습니다.
 
+## 고장 난 화면에서 TC가 잡는지 보기
+
+화면 사본을 일부러 고장 내고 같은 TC를 돌립니다. 고장 목록은 `product_v2/일부러_고장낸_화면.json`에 있습니다. 마지막 '고장마다' 줄이 고장 몇 개를 잡았는지입니다. 정상 화면에서 통과한 TC만 셉니다. AI를 부르지 않습니다.
+
+```bash
+python product_v2/tools/broken_screen_check.py --runs-root product_v2/실행기록 --run-id RUN-20261224-021500-E50005 --set 예약
+```
+
 ## TC 검수표 만들기
 
 저장된 실행 기록에서 사람이 볼 표(`product_v2/TC_검수표.md`)를 만듭니다. AI를 부르지 않습니다. 표에 '맞음'이나 '틀림'이 이미 적혀 있으면 덮어쓰지 않습니다.

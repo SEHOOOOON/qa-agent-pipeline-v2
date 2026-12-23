@@ -1,0 +1,1094 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "b332cc36b0d585b3067c9461e13e0055e557db2c8328493c3d75bd8d87739910",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "REVIEW_RESPONSIBILITIES"
+        ],
+        "reason": "조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "PRODUCT_INTERFACE/actions/local.device",
+          "PRODUCT_INTERFACE/actions/local.power.on",
+          "PRODUCT_INTERFACE/actions/local.power.off"
+        ],
+        "reason": "ACT-007~ACT-009가 현장 조작 장비 고르기(1), 현장 켜기 단추, 현장 끄기 단추 순서로 준비 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+          "PRODUCT_INTERFACE/actions/schedule.time",
+          "PRODUCT_INTERFACE/actions/schedule.name",
+          "PRODUCT_INTERFACE/actions/schedule.target",
+          "PRODUCT_INTERFACE/actions/schedule.device.check:3",
+          "PRODUCT_INTERFACE/actions/schedule.power",
+          "PRODUCT_INTERFACE/actions/schedule.add",
+          "PRODUCT_INTERFACE/actions/clock.day",
+          "PRODUCT_INTERFACE/actions/clock.time",
+          "PRODUCT_INTERFACE/actions/clock.set"
+        ],
+        "reason": "ACT-010~ACT-019가 월요일 체크 칸, 예약 시각 칸(09:00), 예약 이름 칸(이력준비), 예약 대상 고르기(DEV), 예약할 장비 3 체크 칸, 예약 전원 고르기(OPERATION), 예약 추가 단추, 시험 시계 요일(1), 시험 시계 시각(09:00), 시각 맞춤 단추 순서로 준비 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "PRODUCT_INTERFACE/actions/gateway.offline",
+          "PRODUCT_INTERFACE/actions/gateway.online",
+          "PRODUCT_INTERFACE/readers/gateway.online"
+        ],
+        "reason": "ACT-020~ACT-021가 게이트웨이 오프라인 단추, 게이트웨이 온라인 단추 순서로 준비 문장을 수행합니다. 준비가 끝난 뒤 gateway.online=True를 실행 중에 확인해 문장에 적힌 상태를 모두 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "PRODUCT_INTERFACE/actions/device.select:1",
+          "PRODUCT_INTERFACE/actions/fault.ch05",
+          "PRODUCT_INTERFACE/actions/device.select:2",
+          "PRODUCT_INTERFACE/readers/device.status:1",
+          "PRODUCT_INTERFACE/readers/device.status:2",
+          "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-00",
+          "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-01"
+        ],
+        "reason": "ACT-022~ACT-025가 장비 1 카드, 고른 장비에 CH05를 넣는 단추, 장비 2 카드 순서로 준비 문장을 수행합니다. 준비가 끝난 뒤 device.status:1=ERROR, device.status:2=ERROR, history.contains:알람 IDU-00=True, history.contains:알람 IDU-01=True를 실행 중에 확인해 문장에 적힌 상태를 모두 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "PRODUCT_INTERFACE/actions/history.filter",
+          "PRODUCT_INTERFACE/actions/history.device",
+          "PRODUCT_INTERFACE/readers/history.list.types"
+        ],
+        "reason": "ACT-026~ACT-027가 이력 종류 고르기, 이력 장비 고르기 순서로 준비 문장을 수행합니다. 준비가 끝난 뒤 history.list.types=알람,예약,제어,통신,현장를 실행 중에 확인해 문장에 적힌 상태를 모두 봅니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "APPROVED_TC/execution_spec/verifications/0",
+          "PRODUCT_INTERFACE/readers/history.list.types"
+        ],
+        "reason": "'이력 창의 종류에서 '현장'을 고른다.'의 마지막 조작(ACT-028) 바로 뒤에 history.list.types에서 '현장' 일치 여부를 확인해 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/actions/selection.single"
+        ],
+        "reason": "준비 문장이 요구한 복수 선택 체크를 끄는 조작이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1",
+          "PRODUCT_INTERFACE/actions/device.select:1"
+        ],
+        "reason": "준비 문장이 요구한 장비 1 카드이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2",
+          "PRODUCT_INTERFACE/actions/fanSpeed.low"
+        ],
+        "reason": "준비 문장이 요구한 제어 패널의 약풍 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "준비 문장이 요구한 적용 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4",
+          "PRODUCT_INTERFACE/actions/fanSpeed.high"
+        ],
+        "reason": "준비 문장이 요구한 제어 패널의 강풍 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "준비 문장이 요구한 적용 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6",
+          "PRODUCT_INTERFACE/actions/local.device"
+        ],
+        "reason": "준비 문장이 요구한 현장 조작 장비 고르기이며 값 '1'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7",
+          "PRODUCT_INTERFACE/actions/local.power.on"
+        ],
+        "reason": "준비 문장이 요구한 현장 켜기 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8",
+          "PRODUCT_INTERFACE/actions/local.power.off"
+        ],
+        "reason": "준비 문장이 요구한 현장 끄기 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1"
+        ],
+        "reason": "준비 문장이 요구한 월요일 체크 칸이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10",
+          "PRODUCT_INTERFACE/actions/schedule.time"
+        ],
+        "reason": "준비 문장이 요구한 예약 시각 칸이며 값 '09:00'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/11",
+          "PRODUCT_INTERFACE/actions/schedule.name"
+        ],
+        "reason": "준비 문장이 요구한 예약 이름 칸이며 값 '이력준비'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/12",
+          "PRODUCT_INTERFACE/actions/schedule.target"
+        ],
+        "reason": "준비 문장이 요구한 예약 대상 고르기이며 값 'DEV'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/13",
+          "PRODUCT_INTERFACE/actions/schedule.device.check:3"
+        ],
+        "reason": "준비 문장이 요구한 예약할 장비 3 체크 칸이고 순서도 TC와 같습니다. 관찰된 화면 목록에는 이 위치가 없고, 연결표의 지원 표시만 근거입니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/14",
+          "PRODUCT_INTERFACE/actions/schedule.power"
+        ],
+        "reason": "준비 문장이 요구한 예약 전원 고르기이며 값 'OPERATION'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/15",
+          "PRODUCT_INTERFACE/actions/schedule.add"
+        ],
+        "reason": "준비 문장이 요구한 예약 추가 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/16",
+          "PRODUCT_INTERFACE/actions/clock.day"
+        ],
+        "reason": "준비 문장이 요구한 시험 시계 요일이며 값 '1'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/17",
+          "PRODUCT_INTERFACE/actions/clock.time"
+        ],
+        "reason": "준비 문장이 요구한 시험 시계 시각이며 값 '09:00'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/18",
+          "PRODUCT_INTERFACE/actions/clock.set"
+        ],
+        "reason": "준비 문장이 요구한 시각 맞춤 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/19",
+          "PRODUCT_INTERFACE/actions/gateway.offline"
+        ],
+        "reason": "준비 문장이 요구한 게이트웨이 오프라인 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/20",
+          "PRODUCT_INTERFACE/actions/gateway.online"
+        ],
+        "reason": "준비 문장이 요구한 게이트웨이 온라인 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/21",
+          "PRODUCT_INTERFACE/actions/device.select:1"
+        ],
+        "reason": "준비 문장이 요구한 장비 1 카드이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/22",
+          "PRODUCT_INTERFACE/actions/fault.ch05"
+        ],
+        "reason": "준비 문장이 요구한 고른 장비에 CH05를 넣는 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/23",
+          "PRODUCT_INTERFACE/actions/device.select:2"
+        ],
+        "reason": "준비 문장이 요구한 장비 2 카드이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/24",
+          "PRODUCT_INTERFACE/actions/fault.ch05"
+        ],
+        "reason": "준비 문장이 요구한 고른 장비에 CH05를 넣는 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/25",
+          "PRODUCT_INTERFACE/actions/history.filter"
+        ],
+        "reason": "준비 문장이 요구한 이력 종류 고르기이며 빈 값(전체)도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/26",
+          "PRODUCT_INTERFACE/actions/history.device"
+        ],
+        "reason": "준비 문장이 요구한 이력 장비 고르기이며 빈 값(전체)도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/27",
+          "PRODUCT_INTERFACE/actions/history.filter"
+        ],
+        "reason": "본 시험 문장이 요구한 이력 종류 고르기이며 값 '현장'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/28",
+          "PRODUCT_INTERFACE/actions/page.restore"
+        ],
+        "reason": "복원 문장이 요구한 저장 상태 복원이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-011의 관찰 위치를 준비 전 기록값과 비교하도록 TC와 같게 연결했고, 전체 저장 상태 비교도 함께 계획돼 있습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "UNSUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\""
+          },
+          {
+            "source_id": "REVIEW_RESPONSIBILITIES",
+            "quote": "Execution/review responsibilities for new runs:\nThe host checks IDs, allowed readers/actions, target identity, typed plan values and actual execution. Review requirement meaning, observation targets, missing checks and unjustified additions, not the host reader implementation again.\nFor INTERNAL_VALUE device-index paths, the host checks the observed index's id against target_device_id AND emits a runtime id guard before reading; an index path with this guard is not an unbound device read. This does not prove that the TC chose the correct semantic target.\nPreconditions may contain state facts, setup instructions and instructions to record original values. State facts require concrete runtime checks; setup instructions require corresponding actions and any stated post-setup checks. Pure recording instructions may use the host's listed automatic baseline captures. Capture or a setup action alone is not proof of a required initial state. Visibility does not prove a recorded value, mode, power or lock state. Do not invent a fixed initial value to represent a capture instruction. If the required target is not covered, reject; if unclear, request human review.\nAgent 2 expected-result prose can mention the triggering input and observation time. Review the actual expected output against the original request/SRS; do not treat a triggering input as the expected output. Unsupported expected values and missing observations still fail review.\n"
+          }
+        ],
+        "reason": "조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.device",
+            "quote": "{\"meaning\": \"현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16).\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.power.on",
+            "quote": "{\"meaning\": \"현장 리모컨으로 켭니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.power.off",
+            "quote": "{\"meaning\": \"현장 리모컨으로 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-007~ACT-009가 현장 조작 장비 고르기(1), 현장 켜기 단추, 현장 끄기 단추 순서로 준비 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.device.check:3",
+            "quote": "{\"meaning\": \"대상을 DEV로 고른 뒤 예약할 장비를 체크합니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.power",
+            "quote": "{\"meaning\": \"예약 동작의 전원. 빈 값=그대로.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.day",
+            "quote": "{\"meaning\": \"맞출 요일(0=일 … 6=토).\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.time",
+            "quote": "{\"meaning\": \"맞출 시각(HH:MM).\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.set",
+            "quote": "{\"meaning\": \"시험 시계를 고른 요일·시각으로 맞춥니다. 그 시각의 예약은 실행되고 사이의 예약은 실행되지 않습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010~ACT-019가 월요일 체크 칸, 예약 시각 칸(09:00), 예약 이름 칸(이력준비), 예약 대상 고르기(DEV), 예약할 장비 3 체크 칸, 예약 전원 고르기(OPERATION), 예약 추가 단추, 시험 시계 요일(1), 시험 시계 시각(09:00), 시각 맞춤 단추 순서로 준비 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.offline",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 끊습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.online",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 잇습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/gateway.online",
+            "quote": "{\"meaning\": \"게이트웨이 통신이 이어져 있는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-020~ACT-021가 게이트웨이 오프라인 단추, 게이트웨이 온라인 단추 순서로 준비 문장을 수행합니다. 준비가 끝난 뒤 gateway.online=True를 실행 중에 확인해 문장에 적힌 상태를 모두 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fault.ch05",
+            "quote": "{\"meaning\": \"마지막에 고른 장비에 CH05 오류를 넣습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:2",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.status:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 전원\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.status:2",
+            "quote": "{\"meaning\": \"그 장비의 내부 전원\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-00",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-01",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-022~ACT-025가 장비 1 카드, 고른 장비에 CH05를 넣는 단추, 장비 2 카드 순서로 준비 문장을 수행합니다. 준비가 끝난 뒤 device.status:1=ERROR, device.status:2=ERROR, history.contains:알람 IDU-00=True, history.contains:알람 IDU-01=True를 실행 중에 확인해 문장에 적힌 상태를 모두 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/history.filter",
+            "quote": "{\"meaning\": \"이력을 종류로 거릅니다. 빈 값=전체.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/history.device",
+            "quote": "{\"meaning\": \"이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.list.types",
+            "quote": "{\"meaning\": \"이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-026~ACT-027가 이력 종류 고르기, 이력 장비 고르기 순서로 준비 문장을 수행합니다. 준비가 끝난 뒤 history.list.types=알람,예약,제어,통신,현장를 실행 중에 확인해 문장에 적힌 상태를 모두 봅니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-011\", \"statement\": \"이력 창에 보이는 이력의 종류는 '현장' 하나뿐이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-003\", \"COND-006\"], \"verify_after_step\": \"이력 창의 종류에서 '현장'을 고른다.\", \"observation_target\": \"이력 창에 보이는 모든 줄의 종류\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0",
+            "quote": "{\"result_id\": \"ER-011\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": \"현장\", \"expected_fields\": [], \"after_action_id\": \"ACT-028\", \"target\": \"history.list.types\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.list.types",
+            "quote": "{\"meaning\": \"이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "'이력 창의 종류에서 '현장'을 고른다.'의 마지막 조작(ACT-028) 바로 뒤에 history.list.types에서 '현장' 일치 여부를 확인해 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.single",
+            "quote": "{\"meaning\": \"복수 선택을 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 복수 선택 체크를 끄는 조작이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 장비 1 카드이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\", \"target\": \"fanSpeed.low\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fanSpeed.low",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 제어 패널의 약풍 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 적용 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\", \"target\": \"fanSpeed.high\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fanSpeed.high",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 제어 패널의 강풍 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만듭니다. 1번 장비는 오류와 잠금이 없는 상태에서 시작합니다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 적용 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"1\", \"source_text\": \"현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.\", \"target\": \"local.device\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.device",
+            "quote": "{\"meaning\": \"현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16).\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 현장 조작 장비 고르기이며 값 '1'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.\", \"target\": \"local.power.on\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.power.on",
+            "quote": "{\"meaning\": \"현장 리모컨으로 켭니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 현장 켜기 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.\", \"target\": \"local.power.off\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.power.off",
+            "quote": "{\"meaning\": \"현장 리모컨으로 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 현장 끄기 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 월요일 체크 칸이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"09:00\", \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 예약 시각 칸이며 값 '09:00'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11",
+            "quote": "{\"action_id\": \"ACT-012\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"이력준비\", \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 예약 이름 칸이며 값 '이력준비'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12",
+            "quote": "{\"action_id\": \"ACT-013\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"DEV\", \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 예약 대상 고르기이며 값 'DEV'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13",
+            "quote": "{\"action_id\": \"ACT-014\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.device.check:3\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.device.check:3",
+            "quote": "{\"meaning\": \"대상을 DEV로 고른 뒤 예약할 장비를 체크합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 예약할 장비 3 체크 칸이고 순서도 TC와 같습니다. 관찰된 화면 목록에는 이 위치가 없고, 연결표의 지원 표시만 근거입니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14",
+            "quote": "{\"action_id\": \"ACT-015\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"OPERATION\", \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.power\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.power",
+            "quote": "{\"meaning\": \"예약 동작의 전원. 빈 값=그대로.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 예약 전원 고르기이며 값 'OPERATION'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15",
+            "quote": "{\"action_id\": \"ACT-016\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"schedule.add\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 예약 추가 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16",
+            "quote": "{\"action_id\": \"ACT-017\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"1\", \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"clock.day\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.day",
+            "quote": "{\"meaning\": \"맞출 요일(0=일 … 6=토).\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 시험 시계 요일이며 값 '1'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17",
+            "quote": "{\"action_id\": \"ACT-018\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"09:00\", \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"clock.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.time",
+            "quote": "{\"meaning\": \"맞출 시각(HH:MM).\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 시험 시계 시각이며 값 '09:00'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18",
+            "quote": "{\"action_id\": \"ACT-019\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.\", \"target\": \"clock.set\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.set",
+            "quote": "{\"meaning\": \"시험 시계를 고른 요일·시각으로 맞춥니다. 그 시각의 예약은 실행되고 사이의 예약은 실행되지 않습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 시각 맞춤 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19",
+            "quote": "{\"action_id\": \"ACT-020\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.\", \"target\": \"gateway.offline\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.offline",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 끊습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 게이트웨이 오프라인 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.\", \"target\": \"gateway.online\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.online",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 잇습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 게이트웨이 온라인 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 장비 1 카드이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22",
+            "quote": "{\"action_id\": \"ACT-023\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.\", \"target\": \"fault.ch05\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fault.ch05",
+            "quote": "{\"meaning\": \"마지막에 고른 장비에 CH05 오류를 넣습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 고른 장비에 CH05를 넣는 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23",
+            "quote": "{\"action_id\": \"ACT-024\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.\", \"target\": \"device.select:2\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:2",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 장비 2 카드이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/24",
+            "quote": "{\"action_id\": \"ACT-025\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.\", \"target\": \"fault.ch05\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fault.ch05",
+            "quote": "{\"meaning\": \"마지막에 고른 장비에 CH05 오류를 넣습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 고른 장비에 CH05를 넣는 단추이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/25",
+            "quote": "{\"action_id\": \"ACT-026\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"\", \"source_text\": \"이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.\", \"target\": \"history.filter\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/history.filter",
+            "quote": "{\"meaning\": \"이력을 종류로 거릅니다. 빈 값=전체.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 이력 종류 고르기이며 빈 값(전체)도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/26",
+            "quote": "{\"action_id\": \"ACT-027\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"\", \"source_text\": \"이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.\", \"target\": \"history.device\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/history.device",
+            "quote": "{\"meaning\": \"이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 문장이 요구한 이력 장비 고르기이며 빈 값(전체)도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/27",
+            "quote": "{\"action_id\": \"ACT-028\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"현장\", \"source_text\": \"이력 창의 종류에서 '현장'을 고른다.\", \"target\": \"history.filter\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/history.filter",
+            "quote": "{\"meaning\": \"이력을 종류로 거릅니다. 빈 값=전체.\", \"supported\": true}"
+          }
+        ],
+        "reason": "본 시험 문장이 요구한 이력 종류 고르기이며 값 '현장'도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/28",
+            "quote": "{\"action_id\": \"ACT-029\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "복원 문장이 요구한 저장 상태 복원이고 순서도 TC와 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0",
+            "quote": "{\"source_text\": \"복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-011\"], \"comparisons\": [{\"result_id\": \"ER-011\", \"source_excerpt\": \"복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-011의 관찰 위치를 준비 전 기록값과 비교하도록 TC와 같게 연결했고, 전체 저장 상태 비교도 함께 계획돼 있습니다."
+      }
+    ]
+  }
+}

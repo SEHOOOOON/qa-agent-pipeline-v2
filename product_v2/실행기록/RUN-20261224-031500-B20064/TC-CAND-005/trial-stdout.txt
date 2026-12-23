@@ -1,0 +1,19 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_005 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 'CH05'
+PRECONDITION_OBSERVED: 2 'CH05'
+PRECONDITION_OBSERVED: 3 True
+PRECONDITION_OBSERVED: 4 True
+PRECONDITION_OBSERVED: 5 'OPERATION'
+PRECONDITION_OBSERVED: 6 True
+PRECONDITION_OBSERVED: 7 True
+PRECONDITION_OBSERVED: 8 True
+PRECONDITION_OBSERVED: 9 True
+PRECONDITIONS_VERIFIED: 9
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-031500-B20064", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-013", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:history.list.types", "expected_number": null, "expected_text": null, "expected_value": "\uc608\uc57d", "expected_fields": [], "after_action_id": "ACT-023"}, "actual": "\uc608\uc57d", "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-031500-B20064", "tc_id": "TC-CAND-005"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-013
+1 passed in 21.60s

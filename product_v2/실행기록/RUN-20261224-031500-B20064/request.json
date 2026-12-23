@@ -1,0 +1,15 @@
+{
+  "request_id": "V2-S6-HIST",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-HIST-003",
+  "before_value": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다.",
+  "after_value": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다.",
+  "description": "이력 창에서 종류와 장비로 거르는 기능이 요구사항대로인지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다.",
+  "reason": "다른 종류나 다른 장비의 이력이 섞여 보이면 고장 원인을 잘못 짚을 수 있습니다.",
+  "acceptance_notes": [
+    "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+  ],
+  "out_of_scope": [
+    "서버 모드"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "contract_version": "1.0",
+  "run_id": "RUN-20261224-025000-B20062",
+  "stage": "ORCHESTRATOR_AGENT_1_TO_3",
+  "status": "PARTIAL",
+  "selected_tc_id": "TC-CAND-001",
+  "target_file": "virtual-controller.html",
+  "stage_exit_codes": {
+    "agent1": 0,
+    "agent2": 0,
+    "agent3": 0
+  },
+  "completed_stages": [
+    "agent1",
+    "agent2",
+    "agent3"
+  ],
+  "stopped_at": null,
+  "created_at": "2026-12-23T17:49:18.164828+00:00",
+  "agent1_manifest_sha256": "b56cb465ee5e3aee7fdabef9d27648c1436da30e40b51286e71f47e35fec8e3c",
+  "agent2_manifest_sha256": "473f95686f809751b4266a0eae31fad81a7268376345da55def18af7556dc2e5",
+  "agent3_manifest_sha256": null,
+  "agent3_selection_sha256": "365ecca53c6d82918682fcca4162617e665059423879cbaddd2dd2fd6d166dee",
+  "selected_tc_ids": [
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-003",
+    "TC-CAND-004",
+    "TC-CAND-005",
+    "TC-CAND-006",
+    "TC-CAND-007"
+  ],
+  "agent3_run_summary_sha256": "20c86afe3e71024b223aeb01ec9460430665f7941d6fa857adb21565b328db2b",
+  "executed_tc_ids": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-008",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "권한을 바꿔 '접속' 이력을 남기는 조작이 연결표에 없습니다. 연결표의 권한 설정은 준비 전용이며 이력이 남는지 시험할 수 없어, 사람이 준비하고 확인해야 합니다.",
+      "artifact_dir": null
+    },
+    {
+      "tc_id": "TC-CAND-001",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-001"
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-002"
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-003"
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-004"
+    },
+    {
+      "tc_id": "TC-CAND-005",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-005"
+    },
+    {
+      "tc_id": "TC-CAND-006",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-006"
+    },
+    {
+      "tc_id": "TC-CAND-007",
+      "candidate_status": "REVISION_REQUIRED",
+      "reason": "근거·검사 연결 검토: PRECONDITION/0: 근거/검사 연결 부족: 조작은 문장과 같지만, 같은 문장의 '1번 장비는 오류와 잠금이 없는 상태에서 시작합니다'를 확인하는 실행 중 검사가 하나도 없습니다(checks가 비어 있음). 시작 상태는 조작이나 다른 확인으로 대신할 수 없습니다. 뒤의 '장비 1 = ERROR' 확인은 오류를 넣은 뒤의 값이라 시작할 때 오류가 없었는지 알려 주지 않고, 잠금은 어디에서도 읽지 않습니다. 잠금 없음 확인을 더하고 읽을 수 없는 시작 상태는 문장에서 빼거나 확인할 수 있게 고쳐야 합니다.",
+      "artifact_dir": "agent3_candidates/TC-CAND-007"
+    }
+  ]
+}

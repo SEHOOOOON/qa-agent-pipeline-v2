@@ -1,0 +1,38 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-031500-B20064",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "e00205ab0844e28e61482ebd759885861ec831ff6dc1e18ce8b3dbbb022e157f",
+  "checkpoint4_sha256": "65f474b8d4b50f5d3ccb367fd315cee7452a458501951dacc44833ff72b9fee0",
+  "total_results": 9,
+  "status_counts": {
+    "PASSED": 9,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 8,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: 접속 이력은 권한(관리자·보기 전용)을 바꿔야 남는데 제품 화면에 권한을 바꾸는 단추가 없습니다. 사람 시험에서 접속 이력을 어떤 방법으로 만들지 확인해 주세요."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-008",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "제품 화면에 권한을 바꾸는 단추가 없고 연결표에도 접속 이력을 남기는 조작이 없어 준비를 자동으로 만들 수 없습니다. 사람이 접속 이력을 만든 뒤 시험해야 합니다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-23T21:42:52.567702+00:00"
+}

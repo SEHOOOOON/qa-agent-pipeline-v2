@@ -1,0 +1,1243 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "4940f4b72961793eb01afa877c1ae9a0e819e3332c1581c591af7a4d80d53ba7",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/operations/0",
+          "APPROVED_TC/execution_spec/operations/1"
+        ],
+        "reason": "준비 조작 ACT-001(gateway.offline), ACT-002(gateway.online)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/2",
+          "APPROVED_TC/execution_spec/operations/3",
+          "APPROVED_TC/execution_spec/operations/4"
+        ],
+        "reason": "준비 조작 ACT-003(selection.single), ACT-004(device.select:2), ACT-005(device.select:1)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/5",
+          "APPROVED_TC/execution_spec/operations/6"
+        ],
+        "reason": "준비 조작 ACT-006(status.operation), ACT-007(command.apply)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/7",
+          "APPROVED_TC/execution_spec/operations/8"
+        ],
+        "reason": "준비 조작 ACT-008(local.device), ACT-009(local.power.on)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/9",
+          "APPROVED_TC/execution_spec/operations/10",
+          "APPROVED_TC/execution_spec/operations/11",
+          "APPROVED_TC/execution_spec/operations/12",
+          "APPROVED_TC/execution_spec/operations/13",
+          "APPROVED_TC/execution_spec/operations/14",
+          "APPROVED_TC/execution_spec/operations/15"
+        ],
+        "reason": "준비 조작 ACT-010(schedule.name), ACT-011(schedule.day.check:1), ACT-012(schedule.time), ACT-013(schedule.target), ACT-014(schedule.device.check:3), ACT-015(schedule.power), ACT-016(schedule.add)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/16",
+          "APPROVED_TC/execution_spec/operations/17",
+          "APPROVED_TC/execution_spec/operations/18"
+        ],
+        "reason": "준비 조작 ACT-017(clock.day), ACT-018(clock.time), ACT-019(clock.set)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/19"
+        ],
+        "reason": "준비 조작 ACT-020(fault.ch05)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/20",
+          "APPROVED_TC/execution_spec/operations/21"
+        ],
+        "reason": "준비 조작 ACT-021(device.select:2), ACT-022(fault.ch05)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "APPROVED_TC/execution_spec/precondition_verifications/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/1",
+          "APPROVED_TC/execution_spec/precondition_verifications/2",
+          "APPROVED_TC/execution_spec/precondition_verifications/3",
+          "PRODUCT_INTERFACE/readers/device.errorCode:1",
+          "PRODUCT_INTERFACE/readers/device.errorCode:2",
+          "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-00",
+          "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-01"
+        ],
+        "reason": "준비가 끝난 뒤 device.errorCode:1=CH05, device.errorCode:2=CH05, history.contains:알람 IDU-00=True, history.contains:알람 IDU-01=True 확인이 문장의 상태를 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "APPROVED_TC/execution_spec/precondition_verifications/4",
+          "APPROVED_TC/execution_spec/precondition_verifications/5",
+          "APPROVED_TC/execution_spec/precondition_verifications/6",
+          "APPROVED_TC/execution_spec/precondition_verifications/7",
+          "APPROVED_TC/execution_spec/precondition_verifications/8",
+          "PRODUCT_INTERFACE/readers/device.status:3",
+          "PRODUCT_INTERFACE/readers/history.contains:제어",
+          "PRODUCT_INTERFACE/readers/history.contains:예약",
+          "PRODUCT_INTERFACE/readers/history.contains:현장",
+          "PRODUCT_INTERFACE/readers/history.contains:통신"
+        ],
+        "reason": "준비가 끝난 뒤 device.status:3=OPERATION, history.contains:제어=True, history.contains:예약=True, history.contains:현장=True, history.contains:통신=True 확인이 문장의 상태를 읽습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "APPROVED_TC/execution_spec/verifications/0",
+          "PRODUCT_INTERFACE/readers/history.list.types"
+        ],
+        "reason": "ACT-023 뒤 history.list.types을(를) UI_VALUE_EQUALS로 읽어 현장와 대조하므로 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/actions/gateway.offline"
+        ],
+        "reason": "PRECONDITION 단계의 gateway.offline 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"setGatewayState(false)\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/operations/1",
+          "PRODUCT_INTERFACE/actions/gateway.online"
+        ],
+        "reason": "PRECONDITION 단계의 gateway.online 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"setGatewayState(true)\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/2",
+          "PRODUCT_INTERFACE/actions/selection.single"
+        ],
+        "reason": "PRECONDITION 단계의 selection.single 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #chk-multi-select도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/3",
+          "PRODUCT_INTERFACE/actions/device.select:2"
+        ],
+        "reason": "PRECONDITION 단계의 device.select:2 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #device-card-2 .card-body-split도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/4",
+          "PRODUCT_INTERFACE/actions/device.select:1"
+        ],
+        "reason": "PRECONDITION 단계의 device.select:1 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #device-card-1 .card-body-split도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/5",
+          "PRODUCT_INTERFACE/actions/status.operation"
+        ],
+        "reason": "PRECONDITION 단계의 status.operation 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #det-power-on-btn도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/6",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "PRECONDITION 단계의 command.apply 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 .btn-apply-cmd도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/7",
+          "PRODUCT_INTERFACE/actions/local.device"
+        ],
+        "reason": "PRECONDITION 단계의 local.device 값 '2' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-local-dev도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/8",
+          "PRODUCT_INTERFACE/actions/local.power.on"
+        ],
+        "reason": "PRECONDITION 단계의 local.power.on 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"v2LocalPower(true)\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/9",
+          "PRODUCT_INTERFACE/actions/schedule.name"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.name 값 '거르기준비' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-name도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/10",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.day.check:1 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-days input[value='1']도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/11",
+          "PRODUCT_INTERFACE/actions/schedule.time"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.time 값 '03:17' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-time도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/12",
+          "PRODUCT_INTERFACE/actions/schedule.target"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.target 값 'DEV' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-target도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/13",
+          "PRODUCT_INTERFACE/actions/schedule.device.check:3"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.device.check:3 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-devs input[value='3']도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/14",
+          "PRODUCT_INTERFACE/actions/schedule.power"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.power 값 'OPERATION' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-power도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/15",
+          "PRODUCT_INTERFACE/actions/schedule.add"
+        ],
+        "reason": "PRECONDITION 단계의 schedule.add 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-add도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/16",
+          "PRODUCT_INTERFACE/actions/clock.day"
+        ],
+        "reason": "PRECONDITION 단계의 clock.day 값 '1' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-set-day도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/17",
+          "PRODUCT_INTERFACE/actions/clock.time"
+        ],
+        "reason": "PRECONDITION 단계의 clock.time 값 '03:17' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-set-time도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/18",
+          "PRODUCT_INTERFACE/actions/clock.set"
+        ],
+        "reason": "PRECONDITION 단계의 clock.set 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"v2SetClock()\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/19",
+          "PRODUCT_INTERFACE/actions/fault.ch05"
+        ],
+        "reason": "PRECONDITION 단계의 fault.ch05 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/20",
+          "PRODUCT_INTERFACE/actions/device.select:2"
+        ],
+        "reason": "PRECONDITION 단계의 device.select:2 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #device-card-2 .card-body-split도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/21",
+          "PRODUCT_INTERFACE/actions/fault.ch05"
+        ],
+        "reason": "PRECONDITION 단계의 fault.ch05 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/operations/22",
+          "PRODUCT_INTERFACE/actions/history.filter"
+        ],
+        "reason": "TEST 단계의 history.filter 값 '현장' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-hist-filter도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/execution_spec/operations/23",
+          "PRODUCT_INTERFACE/actions/page.restore"
+        ],
+        "reason": "RESTORE 단계의 page.restore 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 body도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0",
+          "APPROVED_TC/restoration/verify_when",
+          "PRODUCT_INTERFACE/common",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "복원 뒤 연결된 모든 기대결과의 관찰값을 준비 전 기록값과 비교하도록 TC와 같게 연결되어 있습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\", \"target\": \"gateway.offline\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\", \"target\": \"gateway.online\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-001(gateway.offline), ACT-002(gateway.online)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\", \"target\": \"device.select:2\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\", \"target\": \"device.select:1\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-003(selection.single), ACT-004(device.select:2), ACT-005(device.select:1)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\", \"target\": \"status.operation\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\", \"target\": \"command.apply\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-006(status.operation), ACT-007(command.apply)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"2\", \"source_text\": \"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\", \"target\": \"local.device\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\", \"target\": \"local.power.on\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-008(local.device), ACT-009(local.power.on)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"거르기준비\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11",
+            "quote": "{\"action_id\": \"ACT-012\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"03:17\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12",
+            "quote": "{\"action_id\": \"ACT-013\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"DEV\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13",
+            "quote": "{\"action_id\": \"ACT-014\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.device.check:3\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14",
+            "quote": "{\"action_id\": \"ACT-015\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"OPERATION\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.power\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15",
+            "quote": "{\"action_id\": \"ACT-016\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.add\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-010(schedule.name), ACT-011(schedule.day.check:1), ACT-012(schedule.time), ACT-013(schedule.target), ACT-014(schedule.device.check:3), ACT-015(schedule.power), ACT-016(schedule.add)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16",
+            "quote": "{\"action_id\": \"ACT-017\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"1\", \"source_text\": \"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\", \"target\": \"clock.day\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17",
+            "quote": "{\"action_id\": \"ACT-018\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"03:17\", \"source_text\": \"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\", \"target\": \"clock.time\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18",
+            "quote": "{\"action_id\": \"ACT-019\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\", \"target\": \"clock.set\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-017(clock.day), ACT-018(clock.time), ACT-019(clock.set)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "\"이어서 장비 1(IDU-00)에 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19",
+            "quote": "{\"action_id\": \"ACT-020\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"이어서 장비 1(IDU-00)에 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\", \"target\": \"fault.ch05\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-020(fault.ch05)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "\"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\", \"target\": \"device.select:2\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\", \"target\": \"fault.ch05\"}"
+          }
+        ],
+        "reason": "준비 조작 ACT-021(device.select:2), ACT-022(fault.ch05)이 적힌 순서와 값대로 이 문장을 수행합니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "\"준비를 마치면 장비 1(IDU-00)과 장비 2(IDU-01)의 오류 코드는 모두 CH05이고, 두 장비의 알람 이력이 저장되어 있다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0",
+            "quote": "{\"source_text\": \"준비를 마치면 장비 1(IDU-00)과 장비 2(IDU-01)의 오류 코드는 모두 CH05이고, 두 장비의 알람 이력이 저장되어 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"CH05\", \"observation_target\": \"device.errorCode:1\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1",
+            "quote": "{\"source_text\": \"준비를 마치면 장비 1(IDU-00)과 장비 2(IDU-01)의 오류 코드는 모두 CH05이고, 두 장비의 알람 이력이 저장되어 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"CH05\", \"observation_target\": \"device.errorCode:2\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2",
+            "quote": "{\"source_text\": \"준비를 마치면 장비 1(IDU-00)과 장비 2(IDU-01)의 오류 코드는 모두 CH05이고, 두 장비의 알람 이력이 저장되어 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"history.contains:알람 IDU-00\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3",
+            "quote": "{\"source_text\": \"준비를 마치면 장비 1(IDU-00)과 장비 2(IDU-01)의 오류 코드는 모두 CH05이고, 두 장비의 알람 이력이 저장되어 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"history.contains:알람 IDU-01\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.errorCode:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 오류 코드. 없으면 NONE.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.errorCode:2",
+            "quote": "{\"meaning\": \"그 장비의 내부 오류 코드. 없으면 NONE.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-00",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:알람 IDU-01",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비가 끝난 뒤 device.errorCode:1=CH05, device.errorCode:2=CH05, history.contains:알람 IDU-00=True, history.contains:알람 IDU-01=True 확인이 문장의 상태를 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "\"준비를 마치면 예약으로 켠 장비 3(IDU-02)은 운전 상태이고, 저장된 이력에 제어·예약·현장·통신 이력이 있다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4",
+            "quote": "{\"source_text\": \"준비를 마치면 예약으로 켠 장비 3(IDU-02)은 운전 상태이고, 저장된 이력에 제어·예약·현장·통신 이력이 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"OPERATION\", \"observation_target\": \"device.status:3\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5",
+            "quote": "{\"source_text\": \"준비를 마치면 예약으로 켠 장비 3(IDU-02)은 운전 상태이고, 저장된 이력에 제어·예약·현장·통신 이력이 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"history.contains:제어\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6",
+            "quote": "{\"source_text\": \"준비를 마치면 예약으로 켠 장비 3(IDU-02)은 운전 상태이고, 저장된 이력에 제어·예약·현장·통신 이력이 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"history.contains:예약\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7",
+            "quote": "{\"source_text\": \"준비를 마치면 예약으로 켠 장비 3(IDU-02)은 운전 상태이고, 저장된 이력에 제어·예약·현장·통신 이력이 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"history.contains:현장\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8",
+            "quote": "{\"source_text\": \"준비를 마치면 예약으로 켠 장비 3(IDU-02)은 운전 상태이고, 저장된 이력에 제어·예약·현장·통신 이력이 있다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"history.contains:통신\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.status:3",
+            "quote": "{\"meaning\": \"그 장비의 내부 전원\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:제어",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:예약",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:현장",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.contains:통신",
+            "quote": "{\"meaning\": \"저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비가 끝난 뒤 device.status:3=OPERATION, history.contains:제어=True, history.contains:예약=True, history.contains:현장=True, history.contains:통신=True 확인이 문장의 상태를 읽습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-014\", \"statement\": \"이력 창에 보이는 모든 줄의 종류는 현장뿐이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-004\"], \"verify_after_step\": \"이력 창에서 종류를 '현장'으로 고른다.\", \"observation_target\": \"이력 창에 지금 보이는 모든 줄의 종류(history.list.types)\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0",
+            "quote": "{\"result_id\": \"ER-014\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": \"현장\", \"expected_fields\": [], \"after_action_id\": \"ACT-023\", \"target\": \"history.list.types\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/history.list.types",
+            "quote": "{\"meaning\": \"이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-023 뒤 history.list.types을(를) UI_VALUE_EQUALS로 읽어 현장와 대조하므로 기대결과의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\", \"target\": \"gateway.offline\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.offline",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 끊습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 gateway.offline 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"setGatewayState(false)\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 통신 이력을 남긴다.\", \"target\": \"gateway.online\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/gateway.online",
+            "quote": "{\"meaning\": \"시험 도구로 게이트웨이 통신을 잇습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 gateway.online 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"setGatewayState(true)\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.single",
+            "quote": "{\"meaning\": \"복수 선택을 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 selection.single 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #chk-multi-select도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\", \"target\": \"device.select:2\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:2",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 device.select:2 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #device-card-2 .card-body-split도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"복수 선택을 끄고 장비 2(IDU-01) 카드를 누른 뒤 장비 1(IDU-00) 카드를 눌러 고른다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 device.select:1 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #device-card-1 .card-body-split도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\", \"target\": \"status.operation\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/status.operation",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 status.operation 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #det-power-on-btn도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"제어 패널에서 장비 1(IDU-00)의 전원을 운전으로 고르고 적용을 눌러 제어 이력을 남긴다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 command.apply 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 .btn-apply-cmd도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"2\", \"source_text\": \"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\", \"target\": \"local.device\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.device",
+            "quote": "{\"meaning\": \"현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16).\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 local.device 값 '2' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-local-dev도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"현장 조작 도구의 장비를 2(IDU-01)로 고르고 현장 리모컨으로 켜서 현장 이력을 남긴다.\", \"target\": \"local.power.on\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/local.power.on",
+            "quote": "{\"meaning\": \"현장 리모컨으로 켭니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 local.power.on 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"v2LocalPower(true)\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"거르기준비\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.name 값 '거르기준비' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-name도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.day.check:1 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-days input[value='1']도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11",
+            "quote": "{\"action_id\": \"ACT-012\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"03:17\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.time 값 '03:17' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-time도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12",
+            "quote": "{\"action_id\": \"ACT-013\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"DEV\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.target 값 'DEV' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-target도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13",
+            "quote": "{\"action_id\": \"ACT-014\", \"phase\": \"PRECONDITION\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.device.check:3\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.device.check:3",
+            "quote": "{\"meaning\": \"대상을 DEV로 고른 뒤 예약할 장비를 체크합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.device.check:3 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-devs input[value='3']도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14",
+            "quote": "{\"action_id\": \"ACT-015\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"OPERATION\", \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.power\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.power",
+            "quote": "{\"meaning\": \"예약 동작의 전원. 빈 값=그대로.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.power 값 'OPERATION' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-power도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15",
+            "quote": "{\"action_id\": \"ACT-016\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"예약 창에서 이름 '거르기준비', 월요일, 시각 03:17, 대상 장비 3(IDU-02), 전원 운전인 예약을 추가한다.\", \"target\": \"schedule.add\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 schedule.add 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-sch-add도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16",
+            "quote": "{\"action_id\": \"ACT-017\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_OPTION\", \"value\": \"1\", \"source_text\": \"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\", \"target\": \"clock.day\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.day",
+            "quote": "{\"meaning\": \"맞출 요일(0=일 … 6=토).\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 clock.day 값 '1' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-set-day도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17",
+            "quote": "{\"action_id\": \"ACT-018\", \"phase\": \"PRECONDITION\", \"action_type\": \"FILL\", \"value\": \"03:17\", \"source_text\": \"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\", \"target\": \"clock.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.time",
+            "quote": "{\"meaning\": \"맞출 시각(HH:MM).\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 clock.time 값 '03:17' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-set-time도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18",
+            "quote": "{\"action_id\": \"ACT-019\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"시험 시계를 월요일 03:17로 맞춰 '거르기준비' 예약을 실행하고 예약 이력을 남긴다.\", \"target\": \"clock.set\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/clock.set",
+            "quote": "{\"meaning\": \"시험 시계를 고른 요일·시각으로 맞춥니다. 그 시각의 예약은 실행되고 사이의 예약은 실행되지 않습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 clock.set 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"v2SetClock()\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "\"이어서 장비 1(IDU-00)에 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19",
+            "quote": "{\"action_id\": \"ACT-020\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"이어서 장비 1(IDU-00)에 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\", \"target\": \"fault.ch05\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fault.ch05",
+            "quote": "{\"meaning\": \"마지막에 고른 장비에 CH05 오류를 넣습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 fault.ch05 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "\"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\", \"target\": \"device.select:2\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:2",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 device.select:2 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #device-card-2 .card-body-split도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "\"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"장비 2(IDU-01) 카드를 눌러 고른 뒤 시험 도구로 CH05 오류를 넣어 알람 이력을 남긴다.\", \"target\": \"fault.ch05\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/fault.ch05",
+            "quote": "{\"meaning\": \"마지막에 고른 장비에 CH05 오류를 넣습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "PRECONDITION 단계의 fault.ch05 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "\"이력 창에서 종류를 '현장'으로 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22",
+            "quote": "{\"action_id\": \"ACT-023\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"현장\", \"source_text\": \"이력 창에서 종류를 '현장'으로 고른다.\", \"target\": \"history.filter\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/history.filter",
+            "quote": "{\"meaning\": \"이력을 종류로 거릅니다. 빈 값=전체.\", \"supported\": true}"
+          }
+        ],
+        "reason": "TEST 단계의 history.filter 값 '현장' 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 #v2-hist-filter도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "\"준비 전에 기록한 저장 상태로 화면을 되돌린다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23",
+            "quote": "{\"action_id\": \"ACT-024\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 저장 상태로 화면을 되돌린다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택·사용 권한·온도 단위가 기록과 같은지 비교합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "RESTORE 단계의 page.restore 조작이 승인 TC 문장·실행 정의와 같고, 연결된 위치 body도 그 대상을 가리킵니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0",
+            "quote": "{\"source_text\": \"이력 창에 보이는 줄의 종류를 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-014\"], \"comparisons\": [{\"result_id\": \"ER-014\", \"source_excerpt\": \"이력 창에 보이는 줄의 종류를 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/verify_when",
+            "quote": "\"AFTER_RESTORE\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 연결된 모든 기대결과의 관찰값을 준비 전 기록값과 비교하도록 TC와 같게 연결되어 있습니다."
+      }
+    ]
+  }
+}
