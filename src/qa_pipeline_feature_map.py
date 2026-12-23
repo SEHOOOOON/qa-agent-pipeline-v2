@@ -360,6 +360,29 @@ def product_interface_facts(tc) -> dict[str, Any]:
     }
 
 
+def product_interface_review_facts(cases) -> dict[str, Any]:
+    """Interface evidence for reviewing many TCs at once.
+
+    The TCs already carry their operations, values and timing. Here each connected
+    name is explained once, however many TCs use it.
+    """
+    common: dict[str, Any] = {}
+    names: dict[str, dict[str, Any]] = {"actions": {}, "readers": {}}
+    for tc in cases:
+        facts = product_interface_facts(tc)
+        for kind, keys in (("actions", ("operations",)), ("readers", ("verifications", "precondition_verifications"))):
+            for key in keys:
+                for entry in facts.pop(key):
+                    names[kind][entry["target"]] = {"meaning": entry["meaning"], "supported": entry["supported"]}
+        facts["restoration"] = {k: v for k, v in facts["restoration"].items() if k != "planned"}
+        common = facts
+    if common:
+        common["how_to_read"] = ("TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 "
+                                 "PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. "
+                                 "복원 여부는 TC의 restore_required를 봅니다.")
+    return {"common": common, **names}
+
+
 # --- Compiler -------------------------------------------------------------------
 
 _RUNTIME = '''

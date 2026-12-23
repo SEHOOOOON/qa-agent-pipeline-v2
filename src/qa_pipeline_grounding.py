@@ -23,7 +23,8 @@ from qa_pipeline_contracts import (
     QA_AGENT1_RULES_NOTE, QA_CONFIRMED_RULES, QA_REVIEW_SEVERITY_GUIDANCE, QA_LANGUAGE_RULE, foreign_script_texts,
 )
 from qa_pipeline_agent1 import _response_usage_summary
-from qa_pipeline_feature_map import product_interface_facts, uses_product_map
+from qa_pipeline_feature_map import (product_interface_facts, product_interface_review_facts,
+                                     uses_product_map)
 from qa_pipeline_io import MODEL_TIMEOUT_SECONDS
 from qa_pipeline_srs_scope import QA_SRS_SCOPE_RULES
 
@@ -363,6 +364,11 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
             documents.append({"source_id": source_id, "text": value if isinstance(value, str)
                               else json.dumps(value, ensure_ascii=False)})
 
+    def whole(source_id, value):
+        # One citable document. Split values only where the parts are cited apart:
+        # a label per value once made up most of a large review input.
+        documents.append({"source_id": source_id, "text": json.dumps(value, ensure_ascii=False)})
+
     def item(item_id, value, kind="CLAIM"):
         items.append({"item_id": item_id, "kind": kind,
                       "content": value if isinstance(value, str) else value.model_dump(mode="json")
@@ -402,7 +408,7 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
     elif stage == "AGENT2":
         from qa_pipeline_agent3 import controller_recovery_tc_facts
         context["analysis_not_primary_evidence"] = analysis.model_dump(mode="json")
-        context["catalog"] = [{"tc_id": c.tc_id, "requirement_ids": list(c.requirement_ids),
+        existing_tests = [{"tc_id": c.tc_id, "requirement_ids": list(c.requirement_ids),
             "covered_behaviors": list(c.covered_behaviors),
             "approved_spec": json.loads(c.reuse_context_json) if c.reuse_context_json else None}
             for c in catalog]
@@ -410,9 +416,6 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
             prefix = f"TC/{index}"
             context[prefix] = tc.model_dump(mode="json")
             if uses_product_map(tc):
-                fact = product_interface_facts(tc)
-                context.setdefault("product_interface", {})[prefix] = fact
-                doc(f"PRODUCT_INTERFACE/{index}", fact)
                 item(f"{prefix}/design", tc, "TC_DESIGN")
                 continue
             recovery = controller_recovery_tc_facts(tc, include_baseline_order=True)
@@ -426,6 +429,12 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
             # Review the complete TC once, not its prose/ERs as detached claims.
             # Conditions and procedure coverage remain independent reverse checks.
             item(f"{prefix}/design", tc, "TC_DESIGN")
+        interface = product_interface_review_facts([tc for tc in artifact.test_cases if uses_product_map(tc)])
+        if interface["common"]:
+            whole("PRODUCT_INTERFACE/common", interface["common"])
+            for kind in ("actions", "readers"):
+                for name, fact in interface[kind].items():
+                    whole(f"PRODUCT_INTERFACE/{kind}/{name}", fact)
         # Include reuse-only designs and revisions; no candidate TC is not a bypass.
         data = artifact.model_dump(mode="json")
         for key, value in data.items():
@@ -439,8 +448,8 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
                 else:
                     item(key, value)
         # Catalog proves existing test behavior, but does not authorize new scope.
-        for index, entry in enumerate(context["catalog"]):
-            doc(f"CATALOG/{index}", entry)
+        for entry in existing_tests:
+            whole(f"CATALOG/{entry['tc_id']}", entry)
         # Keep original procedure coverage, but do not judge the same setup/
         # cleanup separately in each prose field and then again per note.
         for index, note in enumerate(analysis.procedure_notes):
@@ -467,7 +476,7 @@ def build_grounding_input(stage, request, requirements, artifact, *, analysis=No
                 "candidate_tests": [tc.model_dump(mode="json") for tc in artifact.test_cases
                                     if cid in tc.source_condition_ids],
                 "existing_selections": [s.model_dump(mode="json") for s in selections],
-                "existing_behaviors": [entry for entry in context["catalog"] if entry["tc_id"] in selected_ids],
+                "existing_behaviors": [entry for entry in existing_tests if entry["tc_id"] in selected_ids],
             }, "CONDITION_COVERAGE")
     else:
         from qa_pipeline_agent3 import (build_agent3_model_input, controller_baseline_order_facts,

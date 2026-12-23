@@ -426,3 +426,27 @@ def test_unit_and_no_response_marks_are_readable(tmp_path):
 @pytest.mark.parametrize("target, offered", [("REQ-CMD-002", True), ("REQ-PERSIST-001", True), ("REQ-TEMP-002", True), ("REQ-TEMP-001", False), ("REQ-POWER-001", False)])
 def test_new_command_rules_may_use_the_map_and_central_controls_keep_their_path(target, offered):
     assert product_map_applies(target, pipeline.load_srs_requirements(REPO_ROOT / "product_v2/SRS_v2.md")) is offered
+
+
+def test_review_facts_explain_each_name_once_and_lose_nothing():
+    cases = [group_case(), schedule_case(), busy_case(), group_case()]
+    facts = product_interface_review_facts(cases)
+    for case in cases:
+        full = product_interface_facts(case)
+        for kind, entries in (("actions", full["operations"]),
+                              ("readers", [*full["verifications"], *full["precondition_verifications"]])):
+            for entry in entries:
+                assert facts[kind][entry["target"]] == {"meaning": entry["meaning"], "supported": entry["supported"]}
+        for key in ("no_wait", "windows", "timing", "notification", "unchanged_reference", "applies_instead_of"):
+            assert facts["common"][key] == full[key]
+        assert facts["common"]["restoration"]["behavior"] == full["restoration"]["behavior"]
+    # The same tests again must not make the evidence longer.
+    assert product_interface_review_facts(cases * 5) == facts
+    assert product_interface_review_facts([]) == {"common": {}, "actions": {}, "readers": {}}
+
+
+def test_review_facts_still_show_an_unknown_name():
+    case = group_case()
+    case.execution_spec.operations[-1].target = "bulk.does_not_exist"
+    facts = product_interface_review_facts([case])
+    assert facts["actions"]["bulk.does_not_exist"] == {"meaning": None, "supported": False}
