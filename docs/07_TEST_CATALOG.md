@@ -192,3 +192,7 @@ TC 문장 언어 검사(2026-10-23): `tests/test_agent2.py`의 `test_tc_text_mus
 옛 실행 호환 정리(2026-10-21): 검사 함수(CP1·CP2·CP3·근거 검토 입력·컴파일러)에서 과거 동작을 고르는 옵션을 없애면서, 옛 옵션·옛 계약 표시 조합을 비교하던 시험 함수 101개를 지웠습니다(Git 태그 `v2-before-cleanup-20261020`에 보존). 남은 시험은 현재 동작만 확인합니다. 위 설명 중 "과거 기록·과거 입력·버전 연결·하향 거부"를 확인한다는 부분은 이제 `test_saved_run_with_a_non_current_contract_marker_is_rejected_as_old_format` 등 "계약 표시가 현재와 다르면 옛 형식으로 멈춤" 확인으로 대체됐습니다. 시험용 실행 자료(`build_verified_agent1_run`, `build_verified_agent2_run`, `current_agent3_fields`)는 현재 계약 표시·근거 연결 원본·대역 검토 기록을 갖습니다. 승인 화면 시험(`saved_single_approval_run`)은 옛 cont1007 대신 P2 `evaluation-runs/live-20261020`의 2026-10-20 풍량 실제 실행을 읽기 전용으로 풀어 사용하며, 증거가 없으면 건너뜁니다.
 
 추가 정리(2026-10-22): 지운 호환 함수를 부르던 시험은 현재 함수로 바꿨습니다(`test_run_selection_uses_verified_loader`, `test_existing_regression_catalog_excludes_demo_cases`). 옛 문구 검사 시험(`test_agent3_textual_link_tolerates_korean_particles`)은 삭제했습니다.
+
+복원 절차 접기(2026-12-23): `tests/test_agent4_reporting.py`의 `test_human_review_folds_long_restore_steps_without_losing_any`는 사람 최종 검토서에서 복원 절차가 3줄을 넘으면 한 줄로 요약해 접고, 원래 문장은 하나도 빠지지 않는지 확인합니다.
+
+자동 시험(2026-12-23): `.github/workflows/tests.yml`은 main과 `claude/` 가지에 올리거나 PR을 만들 때 전체 시험을 여섯 묶음으로 나눠 돌립니다. OpenAI·Slack·Notion 연결 정보를 쓰지 않으므로 실제 AI 판단이나 실제 전송을 확인하지는 않습니다.

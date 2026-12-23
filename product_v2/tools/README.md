@@ -37,3 +37,11 @@ python src/qa_pipeline_v2.py pipeline --request examples/change_request.represen
 - P1이 원래 쓰는 OpenAI 모델의 실력은 알 수 없습니다. 생성과 검토를 같은 회사의 모델이 합니다.
 - 실제 토큰 수가 P1 기록에 남지 않습니다(빈칸).
 - 작업자가 질문 파일만 봤는지는 지시로만 막습니다.
+
+## TC 검수표 만들기
+
+저장된 실행 기록에서 사람이 볼 표(`product_v2/TC_검수표.md`)를 만듭니다. AI를 부르지 않습니다. 표에 '맞음'이나 '틀림'이 이미 적혀 있으면 덮어쓰지 않습니다.
+
+```bash
+python product_v2/tools/tc_review_sheet.py
+```

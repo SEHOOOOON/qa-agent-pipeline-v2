@@ -653,7 +653,15 @@ def _human_review_markdown(
         if test_case:
             for key, title in (("preconditions", "사전조건"), ("steps", "시험 절차"), ("restore_steps", "시험 후 복원")):
                 lines.extend([f"#### {title}", ""])
+                folded = key == "restore_steps" and len(test_case.get(key, [])) > 3
+                if folded:
+                    lines.extend([
+                        f"시험이 끝나면 준비 전 상태로 되돌리고 확인합니다. 전체 {len(test_case[key])}줄은 아래를 펼치면 보입니다.",
+                        "", "<details><summary>복원 절차 전체 보기</summary>", "",
+                    ])
                 lines.extend(f"- {_markdown_text(line)}" for line in test_case.get(key, []))
+                if folded:
+                    lines.extend(["", "</details>"])
                 if not test_case.get(key):
                     lines.append("- 저장된 TC에 별도 항목이 없습니다.")
                 lines.append("")

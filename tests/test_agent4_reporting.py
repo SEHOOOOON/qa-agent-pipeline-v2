@@ -1343,3 +1343,18 @@ def test_human_review_shows_cp1_scope_warning_and_review_language_note(tmp_path)
     rows = [line for line in pipeline_reporting._review_warning_lines(tmp_path) if line.startswith("| 분석")]
     assert len(rows) == 2
     assert any("REQ-STATE-001" in row for row in rows) and any("COND-001" in row for row in rows)
+
+
+@pytest.mark.parametrize("count", [3, 25])
+def test_human_review_folds_long_restore_steps_without_losing_any(tmp_path, count):
+    run, run_id = _write_agent4_inputs(tmp_path, candidate_status=pipeline.NeutralExecutionStatus.ASSERTION_FAILED)
+    assert pipeline.run_agent4(SimpleNamespace(run_id=run_id, runs_root=str(tmp_path / "runs"))) == 0
+    bundle = pipeline.ValidationExecutionBundle.model_validate_json((run / "validation_execution.json").read_text(encoding="utf-8"))
+    report = pipeline.FinalReport.model_validate_json((run / "final_report.json").read_text(encoding="utf-8"))
+    design = pipeline.Agent2TestDesign.model_validate_json((run / "agent2_test_design.json").read_text(encoding="utf-8"))
+    case = next(c for c in design.test_cases if c.tc_id == report.findings[0].test_id)
+    case.restore_steps = [f"복원 확인 {n}번" for n in range(1, count + 1)]
+    lines = pipeline_reporting._human_review_markdown(run, bundle, report, design).splitlines()
+    assert all(f"- {step}" in lines for step in case.restore_steps)
+    assert ("<details><summary>복원 절차 전체 보기</summary>" in lines) is (count > 3)
+    assert lines.count("</details>") == (count > 3)
