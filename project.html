@@ -927,7 +927,7 @@ main td{font-size:13px!important}
 <div class="table-wrap" role="region" tabindex="0" aria-label="새 화면을 받아 진행한 순서"><table><thead><tr><th scope="col">순서</th><th scope="col">한 일과 결과</th></tr></thead><tbody>
 <tr><th scope="row">1. 받은 화면 점검</th><td>요구사항 글에서 기대 결과를 먼저 정하고 새 시험 168개를 만들었습니다. 29개가 실패했고, 원인 16가지를 고친 뒤 기존 8개를 포함한 176개가 통과했습니다.<br><small>예: 난방·26°C를 눌러만 두고 그룹 '켬'을 누르면, 켜지기만 해야 하는데 그 값까지 적용됐습니다.</small></td></tr>
 <tr><th scope="row">2. 변경 요청 입력</th><td>변경 요청서, 요구사항 문서, 새 화면을 프로젝트1에 넣었습니다. 요청은 그룹, 예약, 명령 처리, 거르기, 이력, 현장 조작, 풍량 일곱 가지입니다.</td></tr>
-<tr><th scope="row">3. 분석부터 보고까지</th><td>일곱 요청 모두 보고서까지 이어졌습니다. 새 TC 54개 중 52개를 자동으로 시험해 51개가 통과했고, 1개는 화면과 요구사항의 문구가 달라 불일치 후보로 보고했습니다. 2개는 사람 시험으로 남겼습니다. 통과한 그룹 TC 10개는 공식 회귀 TC로 등록했습니다.</td></tr>
+<tr><th scope="row">3. 분석부터 보고까지</th><td>일곱 요청 모두 보고서까지 이어졌습니다. 새 TC 65개 중 63개를 자동으로 시험해 62개가 통과했고, 1개는 화면과 요구사항의 문구가 달라 불일치 후보로 보고했습니다. 2개는 사람 시험으로 남겼습니다. 통과한 그룹·예약·명령 처리 TC 28개는 공식 회귀 TC로 등록했습니다.</td></tr>
 </tbody></table></div>
 <figure style="margin:22px 0 0"><img src="assets/img/new-screen-group-off.png" width="1280" height="804" loading="lazy" alt="운전 현황 창. 회의실 그룹은 정지 2대, 그룹 밖은 운전 1대와 정지 13대" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"><figcaption class="fine" style="margin-top:10px">프로젝트1이 회의실 '끔'을 누른 뒤 저장한 실제 시험 화면. 회의실 2대는 정지하고 그룹 밖 1대는 계속 운전 중입니다.</figcaption></figure>
 <div class="table-wrap" role="region" tabindex="0" aria-label="위 화면에서 실행한 TC 요약" style="margin-top:16px"><table><thead><tr><th scope="col">위 화면의 TC</th><th scope="col">난방·26°C를 눌러만 둔 채 그룹 일괄 끄기를 누르면 전원만 바뀐다</th></tr></thead><tbody>
@@ -937,13 +937,14 @@ main td{font-size:13px!important}
 <tr><th scope="row">결과</th><td>고친 화면에서 통과. 고치기 전 화면에서는 난방·26°C로 바뀐 것을 불일치로 잡음</td></tr>
 </tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0" aria-label="새 화면에서 찾아 고친 프로젝트1의 문제" style="margin-top:16px"><table><thead><tr><th scope="col">프로젝트1에서 드러난 문제</th><th scope="col">바꾼 방법</th></tr></thead><tbody>
-<tr><th scope="row">TC가 요청마다 1~2개뿐<br><small>요일 없음, 이름 12자 초과처럼 요구사항에 있는 규칙을 "요청에 없다"며 뺐습니다.</small></th><td>TC 개수를 정하지 않고, 대상 요구사항에 적힌 규칙마다 시험하게 했습니다. 빠진 규칙은 자동 검사가 찾습니다. 예약 요청의 TC는 2개에서 13개가 됐습니다.</td></tr>
+<tr><th scope="row">TC가 요청마다 1~2개뿐<br><small>요일 없음, 이름 12자 초과처럼 요구사항에 있는 규칙을 "요청에 없다"며 뺐습니다.</small></th><td>TC 개수를 정하지 않고, 대상 요구사항에 적힌 규칙마다 시험하게 했습니다. 빠진 규칙은 자동 검사가 찾습니다. 예약 요청의 TC는 2개에서 14개가 됐습니다.</td></tr>
 <tr><th scope="row">늦게 바뀌는 값을 놓침<br><small>'바뀌지 않아야 함'을 0.003초 만에 통과시켜, 1초 뒤에 바뀌는 결함을 볼 수 없었습니다.</small></th><td>1.7초 동안 계속 맞는지 봅니다. 같은 고장을 넣은 화면을 이제 불일치 후보로 보고합니다.</td></tr>
 <tr><th scope="row">틀려도 통과하는 '그대로' 확인<br><small>모든 장비가 꺼진 채로 그룹 '끔'을 시험하면, 다른 장비까지 꺼도 "그대로"로 보입니다.</small></th><td>잘못되면 값이 달라질 대상을 하나 이상 두고 시작하도록 설계 지침을 고쳤습니다. 고치기 전에는 이 고장을 모든 TC가 놓쳤고, 다시 설계한 TC는 잡았습니다.</td></tr>
 </tbody></table></div>
-<p class="fine"><strong>TC가 고장을 잡는지:</strong> 화면을 일부러 고장 낸 30가지 중 29가지를 잡았습니다. 놓친 한 가지는 '정지' 거르기에 고장 난 장비가 섞여 나오는 것입니다.</p>
-<p class="fine"><strong>범위:</strong> 1번의 결함 16가지는 Claude Code로 작업하며 찾은 것이고, 프로젝트1의 Agent가 찾은 결함이 아닙니다. 2~3번의 AI 역할은 OpenAI 대신 Claude가 했으며 요청마다 한 번씩의 결과입니다. 그룹·예약·명령 처리는 마지막 버전으로 돌렸고, 나머지 넷은 그 전 버전의 결과입니다. 버튼과 표시의 위치는 미리 적은 연결표를 쓰므로, 표에 없는 새 버튼은 사람 시험으로 남깁니다. TC의 정답을 사람이 하나씩 검수하지는 않았습니다.</p>
-<div class="actions"><a class="button" href="https://github.com/SEHOOOOON/qa-agent-pipeline-v2/blob/main/product_v2/%EC%83%88%EA%B8%B0%EB%8A%A5_AI%EC%8B%A4%ED%96%89.md">일곱 요청의 결과 ↗</a><a class="button" href="https://github.com/SEHOOOOON/qa-agent-pipeline-v2/blob/main/product_v2/%EA%B3%A0%EC%B9%9C_%EB%AA%A9%EB%A1%9D.md">고친 16가지 ↗</a><a class="button" href="https://github.com/SEHOOOOON/qa-agent-pipeline-v2/blob/main/product_v2/TC_%EB%AA%A9%EB%A1%9D.md">TC 54개 목록 ↗</a></div></div></section>
+<p class="fine"><strong>TC가 고장을 잡는지:</strong> 화면을 일부러 고장 낸 30가지를 모두 잡았습니다. 처음에는 '정지' 거르기에 고장 난 장비가 섞여 나오는 것을 놓쳤습니다. 고장 난 장비를 준비하지 않아 섞여도 알 수 없었고, 맞지 않는 종류도 함께 준비하게 고친 뒤 잡았습니다. 고장은 직접 고른 것이라 다른 고장도 모두 잡는다는 뜻은 아닙니다.</p>
+<p class="fine"><strong>다시 돌려도 같은지:</strong> 예약 요청은 서로 다른 작성자로 3번 돌려 모두 통과했습니다. 이력 요청은 5번 중 1번이 중간에 멈췄습니다. 준비 문장에 적은 상태를 확인하는 단계가 빠져 시험 코드 검토가 돌려보낸 것입니다. 설계 안내를 고친 뒤 2번은 끝까지 갔습니다.</p>
+<p class="fine"><strong>범위:</strong> 1번의 결함 16가지는 Claude Code로 작업하며 찾은 것이고, 프로젝트1의 Agent가 찾은 결함이 아닙니다. 2~3번의 AI 역할은 OpenAI 대신 Claude가 했고, 실제 Slack·Notion 전송은 확인하지 않았습니다. 그룹 요청은 마지막으로 고친 설계 안내로 다시 돌리지 않았습니다. 버튼과 표시의 위치는 미리 적은 연결표를 쓰므로, 표에 없는 새 버튼은 사람 시험으로 남깁니다. 장비 값을 확인하는 TC 35개가 따르는 규칙 9개 중 8개는 사람이 맞다고 확인했고 1개는 확인 중입니다. TC의 정답을 사람이 하나씩 검수하지는 않았습니다.</p>
+<div class="actions"><a class="button" href="https://github.com/SEHOOOOON/qa-agent-pipeline-v2/blob/main/product_v2/%EC%83%88%EA%B8%B0%EB%8A%A5_AI%EC%8B%A4%ED%96%89.md">일곱 요청의 결과 ↗</a><a class="button" href="https://github.com/SEHOOOOON/qa-agent-pipeline-v2/blob/main/product_v2/%EA%B3%A0%EC%B9%9C_%EB%AA%A9%EB%A1%9D.md">고친 16가지 ↗</a><a class="button" href="https://github.com/SEHOOOOON/qa-agent-pipeline-v2/blob/main/product_v2/TC_%EB%AA%A9%EB%A1%9D.md">TC 65개 목록 ↗</a></div></div></section>
 
 <section id="scope"><div class="wrap"><div class="section-head"><div><span class="num"><b>10</b> · 결과와 배운 점</span><h2>확인한 범위와 남은 한계</h2></div><p>반복 작업을 연결하는 것과 새로운 요청을 믿고 맡길 수 있는 것은 다른 문제였습니다.</p></div>
 <div class="lesson-cards">
