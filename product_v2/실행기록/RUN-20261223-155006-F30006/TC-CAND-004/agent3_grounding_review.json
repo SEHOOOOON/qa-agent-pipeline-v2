@@ -1,0 +1,1142 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "e5f5f099cdf2a4e80d2a48c9ad73cce8b7009e9b916e5756e75624f38e5568bd",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_008",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/operations/1/target"
+        ],
+        "reason": "시험 대상 지정 문장이며 1번 장비는 ACT-002가 고릅니다. 예약 대상은 전체이고 2번 장비만 따로 조작·판정하는 단계는 요구되지 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001이 복수 선택 확인란을 해제합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002가 1번 장비 카드를 골라 1번 장비를 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "APPROVED_TC/preconditions/14"
+        ],
+        "reason": "ACT-003이 선택된 1번 장비에 CH05를 넣고, 오류 코드 확인이 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004가 요일 값 1을 체크합니다. 0=일 기준으로 1은 '월'입니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/value"
+        ],
+        "reason": "ACT-005가 시각 칸에 '09:00'을 적습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/value"
+        ],
+        "reason": "ACT-006이 이름 칸에 '거르기시험'을 적습니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "EXECUTION_INTERFACE/operations/6/value"
+        ],
+        "reason": "ACT-007이 대상에서 ALL(전체)을 고릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/value",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "ACT-008이 전원 동작에서 OPERATION을 골라 '켜기'를 구현합니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "UI_INVENTORY/elements/10/selector"
+        ],
+        "reason": "ACT-009가 '예약 추가' 버튼을 누릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target"
+        ],
+        "reason": "ACT-010이 '거르기시험' 예약을 끄며, 예약 이력의 존재는 이후 저장 이력 확인으로 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/11",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "ACT-011이 종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/12",
+          "EXECUTION_INTERFACE/operations/11/target",
+          "EXECUTION_INTERFACE/operations/11/meaning"
+        ],
+        "reason": "ACT-012가 장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/13",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target"
+        ],
+        "reason": "gateway.online이 true인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/14",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/expected_value"
+        ],
+        "reason": "1번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/15",
+          "EXECUTION_INTERFACE/precondition_verifications/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/2/expected_value"
+        ],
+        "reason": "'거르기시험' 예약의 저장된 켜짐 값이 false인지 확인하여 '꺼져 있다'와 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/16",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/16",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target"
+        ],
+        "reason": "'알람 IDU-00' 줄과 '예약' 글이 든 줄을 각각 확인해 두 이력을 다룹니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning",
+          "EXECUTION_INTERFACE/verifications/0/after_action_id"
+        ],
+        "reason": "'예약' 선택(ACT-013) 직후 보이는 종류 목록이 '예약'과 같은지 확인하여 다른 종류가 없음을 판정합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning",
+          "EXECUTION_INTERFACE/verifications/1/after_action_id",
+          "APPROVED_TC/expected_results/1/observation_target"
+        ],
+        "reason": "ACT-013 직후 저장 이력에 '예약' 글이 든 줄이 있는지 확인하며 TC의 관찰 대상과 같습니다. 글자 포함 검사이므로 종류 판정은 ER-012가 담당합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "복수 선택 해제를 #chk-multi-select 해제로 구현합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "1번 장비 선택을 #device-card-1 카드로 연결합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "UI_INVENTORY/elements/11/selector"
+        ],
+        "reason": "1번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "UI_INVENTORY/elements/5/selector",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "요일 값 1 확인란 체크는 '월'에 해당합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "UI_INVENTORY/elements/6/selector"
+        ],
+        "reason": "예약 시각 칸에 '09:00'을 입력합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "예약 이름 칸에 '거르기시험'을 입력합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "UI_INVENTORY/elements/8/selector",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "예약 대상에서 ALL(전체)을 고릅니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "전원 동작에서 '켜기'에 해당하는 OPERATION을 고릅니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "UI_INVENTORY/elements/10/selector"
+        ],
+        "reason": "'예약 추가' 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "'거르기시험' 이름의 예약 행 확인란을 해제해 끕니다. 행은 추가 뒤 생기므로 실행 시 확인됩니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/11",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/12",
+          "EXECUTION_INTERFACE/operations/11/target",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/12/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "본 시험에서 종류 거르기의 '예약'을 고릅니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/13/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "준비 전 저장 상태 복원과 화면 새로 열기로 연결됩니다. 추가한 예약도 비교 대상이며 실제 성공은 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 보이는 줄의 종류(ER-012)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 저장 이력의 '예약' 글 줄 유무(ER-013)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          }
+        ],
+        "reason": "시험 대상 지정 문장이며 1번 장비는 ACT-002가 고릅니다. 예약 대상은 전체이고 2번 장비만 따로 조작·판정하는 단계는 요구되지 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "장비 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "ACT-001이 복수 선택 확인란을 해제합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "ACT-002가 1번 장비 카드를 골라 1번 장비를 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "마지막에 고른 장비에 CH05 오류를 넣습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/14",
+            "quote": "1번 장비의 내부 오류 코드는 CH05이다."
+          }
+        ],
+        "reason": "ACT-003이 선택된 1번 장비에 CH05를 넣고, 오류 코드 확인이 이어집니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "schedule.day.check:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          }
+        ],
+        "reason": "ACT-004가 요일 값 1을 체크합니다. 0=일 기준으로 1은 '월'입니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "schedule.time"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/value",
+            "quote": "09:00"
+          }
+        ],
+        "reason": "ACT-005가 시각 칸에 '09:00'을 적습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "예약 창의 이름 칸에 '거르기시험'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "schedule.name"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/value",
+            "quote": "거르기시험"
+          }
+        ],
+        "reason": "ACT-006이 이름 칸에 '거르기시험'을 적습니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "schedule.target"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/value",
+            "quote": "ALL"
+          }
+        ],
+        "reason": "ACT-007이 대상에서 ALL(전체)을 고릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "예약 창의 동작 중 전원에서 '켜기'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "schedule.power"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-sch-power"
+          }
+        ],
+        "reason": "ACT-008이 전원 동작에서 OPERATION을 골라 '켜기'를 구현합니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "schedule.add"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-sch-add"
+          }
+        ],
+        "reason": "ACT-009가 '예약 추가' 버튼을 누릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "예약 창에서 '거르기시험' 예약을 꺼서 예약 이력을 남긴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "schedule.disable:거르기시험"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "그 이름의 예약을 끕니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "history.contains:예약"
+          }
+        ],
+        "reason": "ACT-010이 '거르기시험' 예약을 끄며, 예약 이력의 존재는 이후 저장 이력 확인으로 봅니다."
+      },
+      {
+        "item_id": "PRECONDITION/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/11",
+            "quote": "이력 창의 종류 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "이력을 종류로 거릅니다. 빈 값=전체."
+          }
+        ],
+        "reason": "ACT-011이 종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/12",
+            "quote": "이력 창의 장비 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/target",
+            "quote": "history.device"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00."
+          }
+        ],
+        "reason": "ACT-012가 장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/13",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "gateway.online"
+          }
+        ],
+        "reason": "gateway.online이 true인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/14",
+            "quote": "1번 장비의 내부 오류 코드는 CH05이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+            "quote": "CH05"
+          }
+        ],
+        "reason": "1번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/15",
+            "quote": "'거르기시험' 예약은 꺼져 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/target",
+            "quote": "schedule.enabled:거르기시험"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/expected_value",
+            "quote": "false"
+          }
+        ],
+        "reason": "'거르기시험' 예약의 저장된 켜짐 값이 false인지 확인하여 '꺼져 있다'와 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/16",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/16",
+            "quote": "저장된 이력에 1번 장비의 알람 이력과 예약 이력이 모두 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "history.contains:예약"
+          }
+        ],
+        "reason": "'알람 IDU-00' 줄과 '예약' 글이 든 줄을 각각 확인해 두 이력을 다룹니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "이력 창에 보이는 모든 줄의 종류는 '예약' 하나뿐이다(다른 종류의 이력은 보이지 않는다)."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "history.list.types"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/after_action_id",
+            "quote": "ACT-013"
+          }
+        ],
+        "reason": "'예약' 선택(ACT-013) 직후 보이는 종류 목록이 '예약'과 같은지 확인하여 다른 종류가 없음을 판정합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "내부에 저장된 이력에 예약 이력이 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "history.contains:예약"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/after_action_id",
+            "quote": "ACT-013"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "내부에 저장된 이력 중 '예약' 글이 든 줄"
+          }
+        ],
+        "reason": "ACT-013 직후 저장 이력에 '예약' 글이 든 줄이 있는지 확인하며 TC의 관찰 대상과 같습니다. 글자 포함 검사이므로 종류 판정은 ER-012가 담당합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "장비 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "복수 선택 해제를 #chk-multi-select 해제로 구현합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "1번 장비 선택을 #device-card-1 카드로 연결합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]"
+          }
+        ],
+        "reason": "1번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "schedule.day.check:1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#v2-sch-days input[value='1']"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          }
+        ],
+        "reason": "요일 값 1 확인란 체크는 '월'에 해당합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "schedule.time"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-sch-time"
+          }
+        ],
+        "reason": "예약 시각 칸에 '09:00'을 입력합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "예약 창의 이름 칸에 '거르기시험'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "schedule.name"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-sch-name"
+          }
+        ],
+        "reason": "예약 이름 칸에 '거르기시험'을 입력합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "schedule.target"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-sch-target"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          }
+        ],
+        "reason": "예약 대상에서 ALL(전체)을 고릅니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "예약 창의 동작 중 전원에서 '켜기'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "schedule.power"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-sch-power"
+          }
+        ],
+        "reason": "전원 동작에서 '켜기'에 해당하는 OPERATION을 고릅니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "schedule.add"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-sch-add"
+          }
+        ],
+        "reason": "'예약 추가' 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "예약 창에서 '거르기시험' 예약을 꺼서 예약 이력을 남긴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "schedule.disable:거르기시험"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "그 이름의 예약을 끕니다."
+          }
+        ],
+        "reason": "'거르기시험' 이름의 예약 행 확인란을 해제해 끕니다. 행은 추가 뒤 생기므로 실행 시 확인됩니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/11",
+            "quote": "이력 창의 종류 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-hist-filter"
+          }
+        ],
+        "reason": "종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/12",
+            "quote": "이력 창의 장비 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/target",
+            "quote": "history.device"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#v2-hist-dev"
+          }
+        ],
+        "reason": "장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "이력 창의 종류 거르기에서 '예약'을 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-hist-filter"
+          }
+        ],
+        "reason": "본 시험에서 종류 거르기의 '예약'을 고릅니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전 저장 상태 복원과 화면 새로 열기로 연결됩니다. 추가한 예약도 비교 대상이며 실제 성공은 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "history.list.types"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 보이는 줄의 종류(ER-012)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 내부에 저장된 이력 중 '예약' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "history.contains:예약"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 저장 이력의 '예약' 글 줄 유무(ER-013)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      }
+    ]
+  }
+}

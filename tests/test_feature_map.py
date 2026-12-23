@@ -347,3 +347,17 @@ def test_filtered_history_holds_only_that_type_and_device(tmp_path, old, new, ex
               [(2, "UI", "UI_VALUE_EQUALS", "history.list.types", "알람"), (2, "UI", "UI_VALUE_EQUALS", "history.list.devices", "IDU-02")])
     outcome, output = run(broken(tmp_path, old, new), tmp_path, case)
     assert outcome == expected, output[-3000:]
+
+
+@pytest.mark.parametrize("text,found", [
+    ("복원 도구(page.restore)는 화면 역할을 비교하지 않습니다.", None),
+    ("page.restore로 되돌립니다.", None),
+    ("page.restore()를 부릅니다.", "page."),
+    ("page.restore.now를 부릅니다.", "page."),
+    ("page.click('#on')을 부릅니다.", "page."),
+    ("page.restore 뒤에 page.reload를 합니다.", "page."),
+    ("playwright로 누릅니다.", "playwright"),
+])
+def test_connection_names_in_tc_prose_are_not_code(text, found):
+    from qa_pipeline_agent2 import _implementation_code_in
+    assert _implementation_code_in(text) == found

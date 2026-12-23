@@ -1,0 +1,725 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "df3d13a70e71e9bcd1d8b47574b9abd2cd354e7d98c176d6aeb4bb00fc28211a",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target",
+          "EXECUTION_INTERFACE/precondition_verifications/0/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "준비를 마친 뒤의 상태를 schedule.count의 실행 검사(기대값 0)로 확인합니다. 원문의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning"
+        ],
+        "reason": "준비를 마친 뒤의 상태를 schedule.rows의 실행 검사(기대값 0)로 확인합니다. 원문의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/after_action_id",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-010 뒤에 notification.toast.warning 관찰값을 TOAST_VISIBLE로 확인합니다. 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/after_action_id",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-010 뒤에 schedule.rows 관찰값을 UI_VALUE_EQUALS(기대값 0)로 확인합니다. 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/after_action_id",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-010 뒤에 schedule.count 관찰값을 INTERNAL_VALUE_EQUALS(기대값 0)로 확인합니다. 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "시험 원문 「예약 창에서 요일 '월'을 체크한다.」의 조작 중 하나를 #v2-sch-days input[value='1']에 CHECK(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "EXECUTION_INTERFACE/operations/1/value",
+          "UI_INVENTORY/elements/2/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 시각 칸에 '09:00'을 적는다.」의 조작 중 하나를 #v2-sch-time에 FILL 값 '09:00'(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "EXECUTION_INTERFACE/operations/2/value",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 이름 칸에 '동작없음'을(를) 적는다.」의 조작 중 하나를 #v2-sch-name에 FILL 값 '동작없음'(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "EXECUTION_INTERFACE/operations/3/value",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 대상에서 '전체'를 고른다.」의 조작 중 하나를 #v2-sch-target에 SELECT_OPTION 값 'ALL'(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 전원에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-power에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/6/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 모드에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-mode에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/6",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 풍량에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-fan에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/7",
+          "APPROVED_TC/execution_spec/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "UI_INVENTORY/elements/8/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 잠금에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-lock에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/8",
+          "APPROVED_TC/execution_spec/operations/8/target",
+          "EXECUTION_INTERFACE/operations/8/meaning",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 설정 온도 칸을 비운다.」의 조작 중 하나를 #v2-sch-temp에 FILL 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/9",
+          "APPROVED_TC/execution_spec/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "UI_INVENTORY/elements/10/selector"
+        ],
+        "reason": "시험 원문 「예약 창에서 예약 추가 버튼을 누른다.」의 조작 중 하나를 #v2-sch-add에 CLICK(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/execution_spec/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "RESTORE 단계에서 저장 상태 복원과 화면 새로 열기를 수행하도록 계획되어 TC 복원 절차와 일치합니다. 실제 복원 성공은 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "APPROVED_TC/expected_results/1/observation_target"
+        ],
+        "reason": "ER-008의 관찰 위치에 연결해 준비 전 관찰값과 복원 후 값을 비교합니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "APPROVED_TC/expected_results/2/observation_target"
+        ],
+        "reason": "ER-009의 관찰 위치에 연결해 준비 전 관찰값과 복원 후 값을 비교합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "schedule.count"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "준비를 마친 뒤의 상태를 schedule.count의 실행 검사(기대값 0)로 확인합니다. 원문의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "schedule.rows"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "준비를 마친 뒤의 상태를 schedule.rows의 실행 검사(기대값 0)로 확인합니다. 원문의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "동작을 하나도 고르지 않고 예약 추가를 누르면 거부 안내가 표시된다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "예약 추가 뒤에 뜬 거부 안내"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "notification.toast.warning"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "연결한 조작 뒤에 경고 모양(제품이 '하지 못했다'고 알릴 때 쓰는 모양)으로 뜬 안내만 봅니다. 성공 안내는 세지 않습니다. 원문이 거부·실패 안내를 요구하고 문구는 정하지 않았으면 notification.toast 대신 이것을 TOAST_VISIBLE로 씁니다."
+          }
+        ],
+        "reason": "ACT-010 뒤에 notification.toast.warning 관찰값을 TOAST_VISIBLE로 확인합니다. 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "예약 추가를 누른 뒤에도 예약 창의 예약 목록은 비어 있다(예약 줄 수 0)."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "schedule.rows"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "ACT-010 뒤에 schedule.rows 관찰값을 UI_VALUE_EQUALS(기대값 0)로 확인합니다. 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "예약 추가를 누른 뒤에도 내부에 저장된 예약 수는 0이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "내부에 저장된 예약 수"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/target",
+            "quote": "schedule.count"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "ACT-010 뒤에 schedule.count 관찰값을 INTERNAL_VALUE_EQUALS(기대값 0)로 확인합니다. 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "schedule.day.check:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#v2-sch-days input[value='1']"
+          }
+        ],
+        "reason": "시험 원문 「예약 창에서 요일 '월'을 체크한다.」의 조작 중 하나를 #v2-sch-days input[value='1']에 CHECK(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "schedule.time"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \"\")로만 만들 수 있습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/value",
+            "quote": "09:00"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#v2-sch-time"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 시각 칸에 '09:00'을 적는다.」의 조작 중 하나를 #v2-sch-time에 FILL 값 '09:00'(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "예약 창의 이름 칸에 '동작없음'을(를) 적는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "schedule.name"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "예약 이름을 적습니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/value",
+            "quote": "동작없음"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-sch-name"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 이름 칸에 '동작없음'을(를) 적는다.」의 조작 중 하나를 #v2-sch-name에 FILL 값 '동작없음'(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "schedule.target"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/value",
+            "quote": "ALL"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#v2-sch-target"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 대상에서 '전체'를 고른다.」의 조작 중 하나를 #v2-sch-target에 SELECT_OPTION 값 'ALL'(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "예약 창의 동작 중 전원에서 '그대로'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "schedule.power"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "예약 동작의 전원. 빈 값=그대로."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#v2-sch-power"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 전원에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-power에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "예약 창의 동작 중 모드에서 '그대로'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "schedule.mode"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "예약 동작의 모드. 빈 값=그대로."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#v2-sch-mode"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 모드에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-mode에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/6",
+            "quote": "예약 창의 동작 중 풍량에서 '그대로'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "schedule.fan"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "예약 동작의 풍량. 빈 값=그대로."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-sch-fan"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 풍량에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-fan에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/7",
+            "quote": "예약 창의 동작 중 잠금에서 '그대로'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/target",
+            "quote": "schedule.lock"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "예약 동작의 잠금. 빈 값=그대로."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-sch-lock"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 잠금에서 '그대로'를 고른다.」의 조작 중 하나를 #v2-sch-lock에 SELECT_OPTION 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/8",
+            "quote": "예약 창의 동작 중 설정 온도 칸을 비운다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/target",
+            "quote": "schedule.temperature"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-sch-temp"
+          }
+        ],
+        "reason": "시험 원문 「예약 창의 동작 중 설정 온도 칸을 비운다.」의 조작 중 하나를 #v2-sch-temp에 FILL 빈 값(칸 비우기)(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/9",
+            "quote": "예약 창에서 예약 추가 버튼을 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/target",
+            "quote": "schedule.add"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "예약 추가를 누릅니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-sch-add"
+          }
+        ],
+        "reason": "시험 원문 「예약 창에서 예약 추가 버튼을 누른다.」의 조작 중 하나를 #v2-sch-add에 CLICK(으)로 순서대로 수행합니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "RESTORE 단계에서 저장 상태 복원과 화면 새로 열기를 수행하도록 계획되어 TC 복원 절차와 일치합니다. 실제 복원 성공은 실행에서 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-008"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "ER-008의 관찰 위치에 연결해 준비 전 관찰값과 복원 후 값을 비교합니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-009"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "내부에 저장된 예약 수"
+          }
+        ],
+        "reason": "ER-009의 관찰 위치에 연결해 준비 전 관찰값과 복원 후 값을 비교합니다."
+      }
+    ]
+  }
+}

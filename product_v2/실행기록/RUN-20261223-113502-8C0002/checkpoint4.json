@@ -1,0 +1,42 @@
+{
+  "checkpoint": "CP4",
+  "status": "PASS",
+  "handoff_status": "CONTINUE",
+  "checks": [
+    {
+      "rule_id": "CP4-001",
+      "status": "PASS",
+      "message": "단일 Run ID가 실행 결과와 Manifest에 일치합니다."
+    },
+    {
+      "rule_id": "CP4-002",
+      "status": "PASS",
+      "message": "검증 실행·Agent 3·후보·대상·기존 테스트 SHA-256 체인이 Manifest와 일치합니다."
+    },
+    {
+      "rule_id": "CP4-003",
+      "status": "PASS",
+      "message": "실행 결과에 중복 TC가 없습니다."
+    },
+    {
+      "rule_id": "CP4-004",
+      "status": "PASS",
+      "message": "후보·환경 사전 점검·기존 회귀의 출처·상태·종료 코드가 계약과 일치합니다."
+    },
+    {
+      "rule_id": "CP4-005",
+      "status": "PASS",
+      "message": "선택된 기존 회귀의 실행 수와 차단 상태가 실행 결과와 일치합니다."
+    },
+    {
+      "rule_id": "CP4-006",
+      "status": "PASS",
+      "message": "실행 증거 파일의 경로·존재·SHA-256이 계약과 일치합니다."
+    },
+    {
+      "rule_id": "CP4-007",
+      "status": "PASS",
+      "message": "제품 TC와 파이프라인 고정 사례를 분리했습니다. 제품 TC 13건, 환경 점검 1건, 고정 사례 0건입니다."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "request_id": "V2-S4-FAN",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-FAN-001",
+  "before_value": "명령 처리 방식이 바뀌기 전에는 적용을 누르면 풍량이 바로 바뀌었습니다.",
+  "after_value": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다.",
+  "description": "화면이 새로 바뀐 뒤 풍량 선택이 요구사항대로 되는지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다.",
+  "reason": "명령이 늦게 반영되도록 바뀌어 화면과 내부값이 어긋날 수 있습니다.",
+  "acceptance_notes": [
+    "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+  ],
+  "out_of_scope": [
+    "여러 장비 동시 제어",
+    "안내 문구와 색상"
+  ]
+}

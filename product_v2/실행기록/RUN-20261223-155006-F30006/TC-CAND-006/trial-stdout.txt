@@ -1,0 +1,15 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_006 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 'CH05'
+PRECONDITION_OBSERVED: 3 True
+PRECONDITION_OBSERVED: 4 True
+PRECONDITIONS_VERIFIED: 4
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-155006-F30006", "tc_id": "TC-CAND-006", "target_device_id": 1, "assertion": {"result_id": "ER-017", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:history.list.types", "expected_number": null, "expected_text": null, "expected_value": "\ud1b5\uc2e0", "expected_fields": [], "after_action_id": "ACT-008"}, "actual": "\ud1b5\uc2e0", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-155006-F30006", "tc_id": "TC-CAND-006", "target_device_id": 1, "assertion": {"result_id": "ER-018", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:history.contains:\ud1b5\uc2e0", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": true, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-155006-F30006", "tc_id": "TC-CAND-006"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-017,ER-018
+1 passed in 17.12s

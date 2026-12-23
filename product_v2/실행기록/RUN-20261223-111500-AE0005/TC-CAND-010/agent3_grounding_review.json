@@ -1,0 +1,1274 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "a23cdbe32b65224fc89a486839fc7991da8f0d96a6d2f7ed432b64ef5b40dbd6",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_013",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0"
+        ],
+        "reason": "통신 연결 상태를 gateway.online 내부값 true 검사로 연결해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/1/source_text"
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/2/source_text"
+        ],
+        "reason": "1번 장비 카드를 눌러 1번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/3/source_text"
+        ],
+        "reason": "고른 1번 장비에 CH05 오류를 넣는 도구 조작이며 화면 관찰에서도 버튼이 확인된다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/4/source_text"
+        ],
+        "reason": "게이트웨이 통신을 끊는 도구 조작이며 화면 관찰에서도 버튼이 확인된다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/expected_value"
+        ],
+        "reason": "게이트웨이 끊김, 1번 고장 코드 CH05, 1번 카드 표시를 각각 검사해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/17/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/17/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/17/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/18/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/18/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/18/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/19/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/19/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/19/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/20/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/20/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/20/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/21/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/21/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/21/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/22/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/22/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/22/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/23/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/23/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/23/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/24/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/24/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/24/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/25/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/25/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/25/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/26/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/26/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/26/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/27/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/27/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/27/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/28/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/28/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/28/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/29/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/29/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/29/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/30/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/30/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/30/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/31/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/31/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/31/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/32/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/32/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/32/expected_value"
+        ],
+        "reason": "2~16번의 내부 상태 OFFLINE과 오류 코드 없음을 30개 검사로 확인해 원문과 일치한다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "APPROVED_TC/execution_spec/verifications/0/expected_value",
+          "APPROVED_TC/execution_spec/verifications/0/after_action_id"
+        ],
+        "reason": "거르기 조작(ACT-006) 뒤 1번 장비 카드가 숨겨지는지(false) 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "APPROVED_TC/execution_spec/verifications/1/after_action_id"
+        ],
+        "reason": "거르기 뒤 알림 글에 ''에러' 장비만 보는 중'이 포함되는지 검사해 기대 문구와 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "APPROVED_TC/execution_spec/verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/verifications/2/after_action_id"
+        ],
+        "reason": "거르기 뒤 알림의 보이는 장비 수를 0으로 검사해 기대 대수와 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/3/target",
+          "APPROVED_TC/execution_spec/verifications/3/expected_value",
+          "APPROVED_TC/execution_spec/verifications/3/after_action_id"
+        ],
+        "reason": "거르기 뒤 1번 장비의 내부 오류 코드가 CH05인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "EXECUTION_INTERFACE/operations/0/action_id",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작이며 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "EXECUTION_INTERFACE/operations/1/action_id",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "전체 칸 '켬' 한 번 누름이 원문과 일치한다. 이 버튼은 화면 관찰 목록에는 없고 실행 설명의 지원 표시를 근거로 하며 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "EXECUTION_INTERFACE/operations/2/action_id",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/source_text",
+          "EXECUTION_INTERFACE/operations/3/action_id",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "2번 장비 카드를 눌러 2번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "EXECUTION_INTERFACE/operations/4/action_id",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "고른 2번 장비의 전원을 정지로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "EXECUTION_INTERFACE/operations/5/action_id",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/value",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "APPROVED_TC/steps/0"
+        ],
+        "reason": "적용 버튼으로 정지를 2번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "EXECUTION_INTERFACE/operations/6/action_id",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "3번 장비 카드를 눌러 3번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-147의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-148의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-149의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-150의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          }
+        ],
+        "reason": "통신 연결 상태를 gateway.online 내부값 true 검사로 연결해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 끈다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "복수 선택을 끈다."
+          }
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          }
+        ],
+        "reason": "1번 장비 카드를 눌러 1번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "시험 도구로 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "시험 도구로 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          }
+        ],
+        "reason": "고른 1번 장비에 CH05 오류를 넣는 도구 조작이며 화면 관찰에서도 버튼이 확인된다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "시험 도구로 게이트웨이 통신을 끊는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "시험 도구로 게이트웨이 통신을 끊는다."
+          }
+        ],
+        "reason": "게이트웨이 통신을 끊는 도구 조작이며 화면 관찰에서도 버튼이 확인된다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "시험 시작 전 게이트웨이 통신은 끊겨 있고, 1번 장비에는 고장 코드 CH05가 있으며 1번 장비 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/source_text",
+            "quote": "시험 시작 전 게이트웨이 통신은 끊겨 있고, 1번 장비에는 고장 코드 CH05가 있으며 1번 장비 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/source_text",
+            "quote": "시험 시작 전 게이트웨이 통신은 끊겨 있고, 1번 장비에는 고장 코드 CH05가 있으며 1번 장비 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+            "quote": "CH05"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/source_text",
+            "quote": "시험 시작 전 게이트웨이 통신은 끊겨 있고, 1번 장비에는 고장 코드 CH05가 있으며 1번 장비 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+            "quote": "card.visible:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/expected_value",
+            "quote": "true"
+          }
+        ],
+        "reason": "게이트웨이 끊김, 1번 고장 코드 CH05, 1번 카드 표시를 각각 검사해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+            "quote": "device.status:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+            "quote": "device.status:4"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/observation_target",
+            "quote": "device.status:5"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/observation_target",
+            "quote": "device.status:6"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/observation_target",
+            "quote": "device.status:7"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/observation_target",
+            "quote": "device.status:8"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/observation_target",
+            "quote": "device.status:9"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/observation_target",
+            "quote": "device.status:10"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/observation_target",
+            "quote": "device.status:11"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/observation_target",
+            "quote": "device.status:12"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/observation_target",
+            "quote": "device.status:13"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/observation_target",
+            "quote": "device.status:14"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/observation_target",
+            "quote": "device.status:15"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/17/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/17/observation_target",
+            "quote": "device.status:16"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/17/expected_value",
+            "quote": "OFFLINE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/18/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/18/observation_target",
+            "quote": "device.errorCode:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/18/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/19/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/19/observation_target",
+            "quote": "device.errorCode:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/19/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/20/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/20/observation_target",
+            "quote": "device.errorCode:4"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/20/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/21/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/21/observation_target",
+            "quote": "device.errorCode:5"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/21/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/22/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/22/observation_target",
+            "quote": "device.errorCode:6"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/22/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/23/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/23/observation_target",
+            "quote": "device.errorCode:7"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/23/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/24/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/24/observation_target",
+            "quote": "device.errorCode:8"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/24/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/25/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/25/observation_target",
+            "quote": "device.errorCode:9"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/25/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/26/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/26/observation_target",
+            "quote": "device.errorCode:10"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/26/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/27/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/27/observation_target",
+            "quote": "device.errorCode:11"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/27/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/28/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/28/observation_target",
+            "quote": "device.errorCode:12"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/28/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/29/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/29/observation_target",
+            "quote": "device.errorCode:13"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/29/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/30/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/30/observation_target",
+            "quote": "device.errorCode:14"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/30/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/31/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/31/observation_target",
+            "quote": "device.errorCode:15"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/31/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/32/source_text",
+            "quote": "시험 시작 전 2번부터 16번까지 장비의 내부 전원 상태는 모두 통신 불가(OFFLINE)이고 오류 코드가 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/32/observation_target",
+            "quote": "device.errorCode:16"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/32/expected_value",
+            "quote": "NONE"
+          }
+        ],
+        "reason": "2~16번의 내부 상태 OFFLINE과 오류 코드 없음을 30개 검사로 확인해 원문과 일치한다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "통신이 끊긴 동안 '에러'로 거르면 고장 코드가 있는 1번 장비(IDU-00) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '에러'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "card.visible:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "거르기 조작(ACT-006) 뒤 1번 장비 카드가 숨겨지는지(false) 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "거르는 동안 알림에 ''에러' 장비만 보는 중'이라는 글이 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '에러'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "filter.note.text"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "거르기 뒤 알림 글에 ''에러' 장비만 보는 중'이 포함되는지 검사해 기대 문구와 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "거르는 중 알림에 적힌 대수는 0대이다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '에러'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_value",
+            "quote": "0"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "거르기 뒤 알림의 보이는 장비 수를 0으로 검사해 기대 대수와 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "'에러'로 거르는 동안 1번 장비(IDU-00)의 내부 오류 코드는 CH05이다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '에러'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/expected_value",
+            "quote": "CH05"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "거르기 뒤 1번 장비의 내부 오류 코드가 CH05인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/action_id",
+            "quote": "ACT-001"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "filter.state"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "장비 카드를 상태로 거릅니다. 빈 값=모두."
+          }
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작이며 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/action_id",
+            "quote": "ACT-002"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "전체 칸 '켬' 한 번 누름이 원문과 일치한다. 이 버튼은 화면 관찰 목록에는 없고 실행 설명의 지원 표시를 근거로 하며 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/action_id",
+            "quote": "ACT-003"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "시험 도구로 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/action_id",
+            "quote": "ACT-004"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "마지막에 고른 장비에 CH05 오류를 넣습니다."
+          }
+        ],
+        "reason": "2번 장비 카드를 눌러 2번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "시험 도구로 게이트웨이 통신을 끊는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/action_id",
+            "quote": "ACT-005"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "시험 도구로 게이트웨이 통신을 끊습니다."
+          }
+        ],
+        "reason": "고른 2번 장비의 전원을 정지로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "장비 카드의 상태 거르기에서 '에러'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "filter.state"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/value",
+            "quote": "err"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "장비 카드를 상태로 거릅니다. 빈 값=모두."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '에러'를 고른다."
+          }
+        ],
+        "reason": "적용 버튼으로 정지를 2번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "3번 장비 카드를 눌러 3번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-147"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-147의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 거르는 중임을 알리는 글 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-148"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-148의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 거르는 중임을 알리는 글에 적힌 보이는 장비 수 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+            "quote": "ER-149"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-149의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 오류 코드 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+            "quote": "ER-150"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-150의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "request_id": "V2-S6-HIST",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-HIST-003",
+  "change_summary": "이력 창에서 종류를 '알람'으로 고르거나 장비를 골랐을 때 고른 종류·장비의 이력만 보이는지 다시 확인하는 요청입니다. 제품 요구사항을 바꾸는 요청이 아니라 현재 SRS(REQ-HIST-003) 기준을 그대로 확인하는 시험입니다.",
+  "before_condition": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다.",
+  "after_condition": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "이력 창에서 종류를 '알람'으로 고르면 알람 이력만 보이고, 다른 종류의 이력은 보이지 않는다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "종류를 '알람'으로 고르면 알람 이력만 보이고 | 이력 창에서 종류와 장비로 거르는 기능이 요구사항대로인지 다시 확인합니다.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "이력 창에서 장비를 고르면 그 장비의 이력만 보이고, 다른 장비의 이력은 보이지 않는다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "장비를 고르면 그 장비의 이력만 보입니다. | 이력 창에서 종류와 장비로 거르는 기능이 요구사항대로인지 다시 확인합니다.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "이력을 종류로 거를 수 있고, 거른 결과에는 고른 종류의 이력만 있다. SRS 기준은 '알람' 한 종류로 한정되어 있지 않다.",
+      "source_type": "SRS",
+      "source_text": "종류·장비로 거를 수 있어야 합니다. | 거른 결과는 그 종류·장비만.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "이력을 장비로 거를 수 있고, 거른 결과에는 고른 장비의 이력만 있다. 요청 조건 COND-002와 같은 내용의 SRS 근거이다.",
+      "source_type": "SRS",
+      "source_text": "종류·장비로 거를 수 있어야 합니다. | 거른 결과는 그 종류·장비만.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-HIST-003",
+      "relation": "VERIFY",
+      "reason": "요청 설명이 요구사항을 바꾸는 요청이 아니라고 밝혔고, 요청한 결과(종류 '알람'을 고르면 알람 이력만, 장비를 고르면 그 장비의 이력만)는 현재 SRS의 '거른 결과는 그 종류·장비만.' 기준 안에 있습니다. 따라서 SRS 개정이 아니라 기존 기준의 재확인입니다. 종류와 장비를 동시에 골랐을 때의 결과는 요청과 SRS에 따로 풀어 적혀 있지 않아 독립된 기대결과로 새로 만들지 않았습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-002",
+      "relation": "NO_IMPACT",
+      "reason": "처리 중·재부팅 중 장비를 적용에서 빼고 이력에 남기는 기준입니다. 이번 요청은 이미 남은 이력을 거르는 기능만 확인하며 명령 처리 규칙에는 닿지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCAL-001",
+      "relation": "NO_IMPACT",
+      "reason": "현장 리모컨 조작의 화면 반영과 '현장' 이력 기준입니다. 이번 요청은 현장 조작의 반영 결과를 확인하거나 바꾸지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-004",
+      "relation": "NO_IMPACT",
+      "reason": "예약을 건너뛰거나 실행하지 못했을 때 장비 값과 이력에 관한 기준입니다. 이번 요청은 예약 실행 규칙을 확인하거나 바꾸지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-HIST-001",
+      "relation": "NO_IMPACT",
+      "reason": "이력에 어떤 종류의 일이 남는지에 관한 기준입니다. '알람'이 이력 종류 중 하나임을 이해하는 데 참고했을 뿐, 요청은 모든 종류의 이력이 남는지를 확인하라고 하지 않았습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "서버 모드"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [
+    "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+  ],
+  "decision": "PROCEED"
+}

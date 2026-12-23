@@ -1,0 +1,2198 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "2869c8b76e161a65f101232dbb4f4f1fc0143cf0946197a3c3df6fa7afc4dfc3",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_011",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value"
+        ],
+        "reason": "통신 연결 상태를 gateway.online 내부값 true 검사로 연결해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0/source_text"
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작 ACT-001이 원문을 구현한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "APPROVED_TC/execution_spec/operations/2/source_text"
+        ],
+        "reason": "전체 칸의 '끔'을 두 번 누르는 ACT-002·003이 원문과 일치한다. 2·3번 정지는 준비 후 내부 전원 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/3/source_text"
+        ],
+        "reason": "복수 선택을 해제하는 ACT-004가 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/4/source_text"
+        ],
+        "reason": "1번 장비 카드를 눌러 고르는 ACT-005가 대상과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/5/source_text"
+        ],
+        "reason": "제어 패널의 운전 선택 ACT-006이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/6/source_text"
+        ],
+        "reason": "적용 버튼을 누르는 ACT-007이 원문과 일치하며 1번 OPERATION 검사가 뒤따른다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/7/source_text"
+        ],
+        "reason": "복수 선택을 켜는 ACT-008이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "APPROVED_TC/execution_spec/operations/8/source_text",
+          "APPROVED_TC/execution_spec/operations/9/source_text",
+          "APPROVED_TC/execution_spec/operations/10/source_text",
+          "APPROVED_TC/execution_spec/operations/11/source_text",
+          "APPROVED_TC/execution_spec/operations/12/source_text",
+          "APPROVED_TC/execution_spec/operations/13/source_text",
+          "APPROVED_TC/execution_spec/operations/14/source_text",
+          "APPROVED_TC/execution_spec/operations/15/source_text",
+          "APPROVED_TC/execution_spec/operations/16/source_text",
+          "APPROVED_TC/execution_spec/operations/17/source_text",
+          "APPROVED_TC/execution_spec/operations/18/source_text",
+          "APPROVED_TC/execution_spec/operations/19/source_text",
+          "APPROVED_TC/execution_spec/operations/20/source_text",
+          "APPROVED_TC/execution_spec/operations/21/source_text",
+          "APPROVED_TC/execution_spec/operations/22/source_text",
+          "APPROVED_TC/execution_spec/operations/23/source_text"
+        ],
+        "reason": "1~3번 고르기(ACT-009~011)와 4~16번 빼기(ACT-012~024)가 원문의 대상을 모두 구현하고, 이후 선택 상태 16개 검사가 있다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/expected_value"
+        ],
+        "reason": "1~3번은 선택됨, 4~16번은 선택 안 됨을 내부 선택 상태 16개 검사로 확인해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "APPROVED_TC/execution_spec/precondition_verifications/17/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/17/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/17/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/18/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/18/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/18/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/19/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/19/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/19/expected_value"
+        ],
+        "reason": "1번 OPERATION, 2번·3번 STOP인 내부 전원 검사 3개가 원문의 대상과 값에 맞다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "APPROVED_TC/execution_spec/verifications/0/expected_value",
+          "APPROVED_TC/execution_spec/verifications/0/after_action_id"
+        ],
+        "reason": "거르기 조작(ACT-025) 뒤 알림의 고른 장비 중 안 보이는 장비 수를 2로 검사해 기대 값과 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "APPROVED_TC/execution_spec/verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/verifications/1/after_action_id"
+        ],
+        "reason": "1번 장비 카드의 화면 표시를 '운전' 거르기 조작 뒤에 보임으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "APPROVED_TC/execution_spec/verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/verifications/2/after_action_id"
+        ],
+        "reason": "2번 장비 카드의 화면 표시를 '운전' 거르기 조작 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/3/target",
+          "APPROVED_TC/execution_spec/verifications/3/expected_value",
+          "APPROVED_TC/execution_spec/verifications/3/after_action_id"
+        ],
+        "reason": "3번 장비 카드의 화면 표시를 '운전' 거르기 조작 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/4/target",
+          "APPROVED_TC/execution_spec/verifications/4/expected_value",
+          "APPROVED_TC/execution_spec/verifications/4/after_action_id"
+        ],
+        "reason": "거르기 뒤 1번 장비의 내부 선택 상태가 true인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/5/target",
+          "APPROVED_TC/execution_spec/verifications/5/expected_value",
+          "APPROVED_TC/execution_spec/verifications/5/after_action_id"
+        ],
+        "reason": "거르기 뒤 2번 장비의 내부 선택 상태가 true인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/6/target",
+          "APPROVED_TC/execution_spec/verifications/6/expected_value",
+          "APPROVED_TC/execution_spec/verifications/6/after_action_id"
+        ],
+        "reason": "거르기 뒤 3번 장비의 내부 선택 상태가 true인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "EXECUTION_INTERFACE/operations/0/action_id",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작이며 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "EXECUTION_INTERFACE/operations/1/action_id",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "전체 칸 '끔'의 첫 번째 누름으로 원문의 두 번 누르기 일부를 구현한다. 이 버튼은 화면 관찰 목록에는 없고 실행 설명의 지원 표시를 근거로 하며 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "EXECUTION_INTERFACE/operations/2/action_id",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "전체 칸 '끔'의 두 번째 누름으로 ACT-002와 함께 원문을 구현한다. 3초 제한 충족 등 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/source_text",
+          "EXECUTION_INTERFACE/operations/3/action_id",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "EXECUTION_INTERFACE/operations/4/action_id",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "1번 장비 카드를 눌러 1번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "EXECUTION_INTERFACE/operations/5/action_id",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "고른 1번 장비의 전원을 운전으로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "EXECUTION_INTERFACE/operations/6/action_id",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "적용 버튼으로 운전을 1번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7/source_text",
+          "EXECUTION_INTERFACE/operations/7/action_id",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "복수 선택을 켜는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8/source_text",
+          "EXECUTION_INTERFACE/operations/8/action_id",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "1번 장비를 선택에 포함하는 조작(이미 골라져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9/source_text",
+          "EXECUTION_INTERFACE/operations/9/action_id",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "2번 장비를 선택에 포함하는 조작(이미 골라져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10/source_text",
+          "EXECUTION_INTERFACE/operations/10/action_id",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "3번 장비를 선택에 포함하는 조작(이미 골라져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/11/source_text",
+          "EXECUTION_INTERFACE/operations/11/action_id",
+          "EXECUTION_INTERFACE/operations/11/target",
+          "EXECUTION_INTERFACE/operations/11/meaning"
+        ],
+        "reason": "4번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/12/source_text",
+          "EXECUTION_INTERFACE/operations/12/action_id",
+          "EXECUTION_INTERFACE/operations/12/target",
+          "EXECUTION_INTERFACE/operations/12/meaning"
+        ],
+        "reason": "5번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/13/source_text",
+          "EXECUTION_INTERFACE/operations/13/action_id",
+          "EXECUTION_INTERFACE/operations/13/target",
+          "EXECUTION_INTERFACE/operations/13/meaning"
+        ],
+        "reason": "6번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/14/source_text",
+          "EXECUTION_INTERFACE/operations/14/action_id",
+          "EXECUTION_INTERFACE/operations/14/target",
+          "EXECUTION_INTERFACE/operations/14/meaning"
+        ],
+        "reason": "7번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/15/source_text",
+          "EXECUTION_INTERFACE/operations/15/action_id",
+          "EXECUTION_INTERFACE/operations/15/target",
+          "EXECUTION_INTERFACE/operations/15/meaning"
+        ],
+        "reason": "8번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/16/source_text",
+          "EXECUTION_INTERFACE/operations/16/action_id",
+          "EXECUTION_INTERFACE/operations/16/target",
+          "EXECUTION_INTERFACE/operations/16/meaning"
+        ],
+        "reason": "9번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/17/source_text",
+          "EXECUTION_INTERFACE/operations/17/action_id",
+          "EXECUTION_INTERFACE/operations/17/target",
+          "EXECUTION_INTERFACE/operations/17/meaning"
+        ],
+        "reason": "10번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/18/source_text",
+          "EXECUTION_INTERFACE/operations/18/action_id",
+          "EXECUTION_INTERFACE/operations/18/target",
+          "EXECUTION_INTERFACE/operations/18/meaning"
+        ],
+        "reason": "11번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/19/source_text",
+          "EXECUTION_INTERFACE/operations/19/action_id",
+          "EXECUTION_INTERFACE/operations/19/target",
+          "EXECUTION_INTERFACE/operations/19/meaning"
+        ],
+        "reason": "12번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/20/source_text",
+          "EXECUTION_INTERFACE/operations/20/action_id",
+          "EXECUTION_INTERFACE/operations/20/target",
+          "EXECUTION_INTERFACE/operations/20/meaning"
+        ],
+        "reason": "13번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/21/source_text",
+          "EXECUTION_INTERFACE/operations/21/action_id",
+          "EXECUTION_INTERFACE/operations/21/target",
+          "EXECUTION_INTERFACE/operations/21/meaning"
+        ],
+        "reason": "14번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/22/source_text",
+          "EXECUTION_INTERFACE/operations/22/action_id",
+          "EXECUTION_INTERFACE/operations/22/target",
+          "EXECUTION_INTERFACE/operations/22/meaning"
+        ],
+        "reason": "15번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/23/source_text",
+          "EXECUTION_INTERFACE/operations/23/action_id",
+          "EXECUTION_INTERFACE/operations/23/target",
+          "EXECUTION_INTERFACE/operations/23/meaning"
+        ],
+        "reason": "16번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/24/source_text",
+          "EXECUTION_INTERFACE/operations/24/action_id",
+          "EXECUTION_INTERFACE/operations/24/target",
+          "EXECUTION_INTERFACE/operations/24/value",
+          "EXECUTION_INTERFACE/operations/24/meaning",
+          "APPROVED_TC/steps/0"
+        ],
+        "reason": "본 시험의 상태 거르기 '운전'(run) 선택 한 번이 TC 절차와 일치한다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/25/source_text",
+          "EXECUTION_INTERFACE/operations/25/action_id",
+          "EXECUTION_INTERFACE/operations/25/target",
+          "EXECUTION_INTERFACE/operations/25/meaning",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "준비 전 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 복원 계획과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-136의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-137의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-138의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-139의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4/source_text",
+          "APPROVED_TC/restoration/confirmations/4/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/4/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-140의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5/source_text",
+          "APPROVED_TC/restoration/confirmations/5/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/5/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-141의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6/source_text",
+          "APPROVED_TC/restoration/confirmations/6/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/6/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-142의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/source_text",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+            "quote": "true"
+          }
+        ],
+        "reason": "통신 연결 상태를 gateway.online 내부값 true 검사로 연결해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          }
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작 ACT-001이 원문을 구현한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다."
+          }
+        ],
+        "reason": "전체 칸의 '끔'을 두 번 누르는 ACT-002·003이 원문과 일치한다. 2·3번 정지는 준비 후 내부 전원 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끈다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "복수 선택을 끈다."
+          }
+        ],
+        "reason": "복수 선택을 해제하는 ACT-004가 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          }
+        ],
+        "reason": "1번 장비 카드를 눌러 고르는 ACT-005가 대상과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널에서 1번 장비(IDU-00)의 전원을 운전으로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "제어 패널에서 1번 장비(IDU-00)의 전원을 운전으로 선택한다."
+          }
+        ],
+        "reason": "제어 패널의 운전 선택 ACT-006이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비(IDU-00)에 적용한다."
+          }
+        ],
+        "reason": "적용 버튼을 누르는 ACT-007이 원문과 일치하며 1번 OPERATION 검사가 뒤따른다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "복수 선택을 켠다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/source_text",
+            "quote": "복수 선택을 켠다."
+          }
+        ],
+        "reason": "복수 선택을 켜는 ACT-008이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          }
+        ],
+        "reason": "1~3번 고르기(ACT-009~011)와 4~16번 빼기(ACT-012~024)가 원문의 대상을 모두 구현하고, 이후 선택 상태 16개 검사가 있다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+            "quote": "device.selected:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+            "quote": "device.selected:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+            "quote": "device.selected:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+            "quote": "device.selected:4"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+            "quote": "device.selected:5"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/observation_target",
+            "quote": "device.selected:6"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/observation_target",
+            "quote": "device.selected:7"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/observation_target",
+            "quote": "device.selected:8"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/observation_target",
+            "quote": "device.selected:9"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/observation_target",
+            "quote": "device.selected:10"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/observation_target",
+            "quote": "device.selected:11"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/observation_target",
+            "quote": "device.selected:12"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/observation_target",
+            "quote": "device.selected:13"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/observation_target",
+            "quote": "device.selected:14"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/observation_target",
+            "quote": "device.selected:15"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/source_text",
+            "quote": "시험 시작 전 고른 장비는 1번, 2번, 3번 세 대뿐이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/observation_target",
+            "quote": "device.selected:16"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/expected_value",
+            "quote": "false"
+          }
+        ],
+        "reason": "1~3번은 선택됨, 4~16번은 선택 안 됨을 내부 선택 상태 16개 검사로 확인해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번과 3번 장비의 내부 전원은 정지(STOP)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/17/source_text",
+            "quote": "시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번과 3번 장비의 내부 전원은 정지(STOP)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/17/observation_target",
+            "quote": "device.status:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/17/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/18/source_text",
+            "quote": "시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번과 3번 장비의 내부 전원은 정지(STOP)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/18/observation_target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/18/expected_value",
+            "quote": "STOP"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/19/source_text",
+            "quote": "시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번과 3번 장비의 내부 전원은 정지(STOP)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/19/observation_target",
+            "quote": "device.status:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/19/expected_value",
+            "quote": "STOP"
+          }
+        ],
+        "reason": "1번 OPERATION, 2번·3번 STOP인 내부 전원 검사 3개가 원문의 대상과 값에 맞다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "거르는 중 알림에 고른 장비 중 안 보이는 장비 수가 2대로 표시된다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "filter.hidden_selected.count"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_value",
+            "quote": "2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "거르기 조작(ACT-025) 뒤 알림의 고른 장비 중 안 보이는 장비 수를 2로 검사해 기대 값과 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "'운전'으로 거르면 1번 장비(IDU-00) 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "card.visible:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "1번 장비 카드의 화면 표시를 '운전' 거르기 조작 뒤에 보임으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "'운전'으로 거르면 2번 장비(IDU-01) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "card.visible:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "2번 장비 카드의 화면 표시를 '운전' 거르기 조작 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "'운전'으로 거르면 3번 장비(IDU-02) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/target",
+            "quote": "card.visible:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "3번 장비 카드의 화면 표시를 '운전' 거르기 조작 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "'운전'으로 거르는 동안 1번 장비(IDU-00)는 선택 중인 장비이다(내부 선택 상태 true)."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/target",
+            "quote": "device.selected:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "거르기 뒤 1번 장비의 내부 선택 상태가 true인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "'운전'으로 거르는 동안 2번 장비(IDU-01)는 선택 중인 장비이다(내부 선택 상태 true)."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/target",
+            "quote": "device.selected:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "거르기 뒤 2번 장비의 내부 선택 상태가 true인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "'운전'으로 거르는 동안 3번 장비(IDU-02)는 선택 중인 장비이다(내부 선택 상태 true)."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/target",
+            "quote": "device.selected:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/after_action_id",
+            "quote": "ACT-025"
+          }
+        ],
+        "reason": "거르기 뒤 3번 장비의 내부 선택 상태가 true인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/action_id",
+            "quote": "ACT-001"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "filter.state"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "장비 카드를 상태로 거릅니다. 빈 값=모두."
+          }
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작이며 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/action_id",
+            "quote": "ACT-002"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "bulk.off:ALL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다. 전체(ALL)는 선택을 바꾸지 않으며, 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다."
+          }
+        ],
+        "reason": "전체 칸 '끔'의 첫 번째 누름으로 원문의 두 번 누르기 일부를 구현한다. 이 버튼은 화면 관찰 목록에는 없고 실행 설명의 지원 표시를 근거로 하며 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/action_id",
+            "quote": "ACT-003"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "bulk.off:ALL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다. 전체(ALL)는 선택을 바꾸지 않으며, 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다."
+          }
+        ],
+        "reason": "전체 칸 '끔'의 두 번째 누름으로 ACT-002와 함께 원문을 구현한다. 3초 제한 충족 등 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/action_id",
+            "quote": "ACT-004"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/action_id",
+            "quote": "ACT-005"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "1번 장비 카드를 눌러 1번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "제어 패널에서 1번 장비(IDU-00)의 전원을 운전으로 선택한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "status.operation"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "고른 1번 장비의 전원을 운전으로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "적용 버튼으로 운전을 1번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/source_text",
+            "quote": "복수 선택을 켠다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/action_id",
+            "quote": "ACT-008"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "selection.multiple"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "복수 선택을 켭니다."
+          }
+        ],
+        "reason": "복수 선택을 켜는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "selection.include:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "1번 장비를 선택에 포함하는 조작(이미 골라져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "selection.include:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "2번 장비를 선택에 포함하는 조작(이미 골라져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/action_id",
+            "quote": "ACT-011"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "selection.include:3"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "3번 장비를 선택에 포함하는 조작(이미 골라져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/action_id",
+            "quote": "ACT-012"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/target",
+            "quote": "selection.exclude:4"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "4번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/action_id",
+            "quote": "ACT-013"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/target",
+            "quote": "selection.exclude:5"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "5번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/action_id",
+            "quote": "ACT-014"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/target",
+            "quote": "selection.exclude:6"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "6번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/action_id",
+            "quote": "ACT-015"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/target",
+            "quote": "selection.exclude:7"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "7번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/action_id",
+            "quote": "ACT-016"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/target",
+            "quote": "selection.exclude:8"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "8번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/action_id",
+            "quote": "ACT-017"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/target",
+            "quote": "selection.exclude:9"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "9번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/action_id",
+            "quote": "ACT-018"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/target",
+            "quote": "selection.exclude:10"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "10번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/action_id",
+            "quote": "ACT-019"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/target",
+            "quote": "selection.exclude:11"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "11번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/action_id",
+            "quote": "ACT-020"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/target",
+            "quote": "selection.exclude:12"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "12번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/action_id",
+            "quote": "ACT-021"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/target",
+            "quote": "selection.exclude:13"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "13번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/21/action_id",
+            "quote": "ACT-022"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/21/target",
+            "quote": "selection.exclude:14"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/21/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "14번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/22/action_id",
+            "quote": "ACT-023"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/22/target",
+            "quote": "selection.exclude:15"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/22/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "15번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23/source_text",
+            "quote": "1번, 2번, 3번 장비를 고르고, 4번부터 16번까지 장비는 고르기에서 뺀다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/23/action_id",
+            "quote": "ACT-024"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/23/target",
+            "quote": "selection.exclude:16"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/23/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "16번 장비를 선택에서 빼는 조작(이미 빠져 있으면 유지)이 원문 대상과 일치하며 선택 상태 검사로 확인한다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/24/source_text",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/24/action_id",
+            "quote": "ACT-025"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/24/target",
+            "quote": "filter.state"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/24/value",
+            "quote": "run"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/24/meaning",
+            "quote": "장비 카드를 상태로 거릅니다. 빈 값=모두."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '운전'을 고른다."
+          }
+        ],
+        "reason": "본 시험의 상태 거르기 '운전'(run) 선택 한 번이 TC 절차와 일치한다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/25/source_text",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/25/action_id",
+            "quote": "ACT-026"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/25/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/25/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 복원 계획과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 거르는 중임을 알리는 글에 적힌, 고른 장비 중 안 보이는 장비 수 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-136"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-136의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-137"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-137의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+            "quote": "ER-138"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-138의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 3번 장비(IDU-02) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+            "quote": "ER-139"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-139의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 선택 상태 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/result_ids/0",
+            "quote": "ER-140"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-140의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 선택 상태 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/result_ids/0",
+            "quote": "ER-141"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-141의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/source_text",
+            "quote": "복원 후 3번 장비(IDU-02)의 내부 선택 상태 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/result_ids/0",
+            "quote": "ER-142"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-142의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      }
+    ]
+  }
+}

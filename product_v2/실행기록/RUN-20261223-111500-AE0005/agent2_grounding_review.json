@@ -1,0 +1,1250 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "1d26d27a1c3891e1a5561abc3c19edf7526a1667d4db8f19adb4b415e1e70839",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-index-1.0",
+  "index_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          4,
+          58,
+          59,
+          293,
+          508
+        ],
+        "reason": "모든 장비를 정지로 만들고 IDU-00만 운전으로 적용한 뒤(ACT-002~007) 내부 전원 16대와 거르기 전 카드 16개를 준비 확인합니다. '운전' 거르기(ACT-008) 직후 IDU-00 카드 보임, 나머지 15대 안 보임(ER-001~016), 알림 글과 1대(ER-017·018), 같은 장비의 내부 OPERATION(ER-019)을 확인해 요청·SRS와 맞습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59,
+          673,
+          798
+        ],
+        "reason": "모두 켠 뒤 IDU-01·IDU-02만 정지로 적용하고 16대 내부 전원을 준비 확인합니다. '정지' 거르기(ACT-010) 직후 두 카드만 보임(ER-020~035), 알림 글과 2대(ER-036·037), 두 장비의 내부 STOP(ER-038·039)을 확인해 SRS 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59,
+          819,
+          938,
+          1057
+        ],
+        "reason": "IDU-00에만 CH05 오류를 넣고 내부 ERROR와 나머지 15대의 오류 코드 없음을 준비 확인합니다. 통신이 이어진 상태에서 '에러' 거르기(ACT-005) 직후 그 카드만 보임(ER-040~055), 알림 글과 1대(ER-056·057), 내부 ERROR(ER-058)를 확인합니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          43,
+          58,
+          59,
+          1068,
+          1187,
+          1492
+        ],
+        "reason": "게이트웨이를 끊으면 SRS상 모든 장비가 OFFLINE이므로 16개 카드 보임(ER-059~074), 알림 글과 16대(ER-075·076), 16대 내부 OFFLINE(ER-077~092)이라는 기대가 맞습니다. 조건에 맞지 않는 카드가 숨는지는 이 상태에서 만들 수 없어 확인하지 못하는 한계가 있으나 기대값의 잘못은 아닙니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59,
+          1637,
+          1756
+        ],
+        "reason": "IDU-00만 잠김으로 적용하고 16대의 내부 locked를 준비 확인합니다. '잠김' 거르기(ACT-006) 직후 그 카드만 보임(ER-093~108), 알림 글과 1대(ER-109·110), 같은 장비의 내부 locked=true(ER-111)를 확인해 SRS 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          58,
+          59,
+          1851,
+          3505
+        ],
+        "reason": "'처리 중'으로 먼저 거른 뒤 정지 상태의 IDU-00에 운전을 적용하고(ACT-006~008), 처리 중인 동안 카드 1개만 보임(ER-112·113), 알림 글과 1대(ER-114·115), 내부 처리 중(ER-116)을 확인합니다. 0.3~1.5초만 이어지는 상태라 순서와 시점이 알맞습니다. 자동 관찰이 지원되지 않아 이유를 적고 사람 시험으로 남긴 것은 S-8에 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          27,
+          58,
+          59,
+          1894,
+          2023,
+          2064
+        ],
+        "reason": "IDU-00이 응답하지 않게 한 뒤 켜기를 보내 내부 STOP 유지와 패널의 '응답 없음'을 준비 확인합니다. '응답 없음' 거르기(ACT-010) 직후 그 카드만 보임(ER-117~132), 알림 글과 1대(ER-133·134), 반영되지 않은 내부 STOP(ER-135)을 확인해 SRS와 맞습니다. 다만 나머지 15대에 이전 '응답 없음' 표시가 없는지는 준비에서 확인하지 않습니다. 표시가 남아 있으면 제품 문제가 아닌데도 실패할 수 있으므로 실패 때 시작 상태를 먼저 봐야 합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59,
+          2202,
+          2369
+        ],
+        "reason": "IDU-00만 운전, IDU-01·IDU-02는 정지로 만들고 이 세 대만 골랐음을 16대 선택 상태로 준비 확인합니다. '운전' 거르기(ACT-025) 직후 고른 장비 중 안 보이는 수 2대(ER-136), 1번 보임과 2·3번 안 보임(ER-137~139), 세 대의 선택 유지(ER-140~142)를 확인합니다. SRS에 없는 문구를 기대값으로 만들지 않았습니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          43,
+          59,
+          2390,
+          2395,
+          2424,
+          2639
+        ],
+        "reason": "IDU-00에 CH05를 넣고 통신을 끊어 고장 코드 유지와 나머지 15대 OFFLINE·오류 없음을 준비 확인합니다. '통신 불가' 거르기(ACT-006) 직후 고장 장비 카드 보임(ER-143), 알림 글과 16대(ER-144·145), 내부 CH05(ER-146)를 확인합니다. 나머지 카드는 대수로만 확인하지만 이 TC의 판정 대상은 고장 장비라 충분합니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59,
+          2660,
+          2665,
+          2694,
+          2909
+        ],
+        "reason": "IDU-00에 CH05를 넣고 통신을 끊은 상태를 준비 확인한 뒤 '에러' 거르기(ACT-006) 직후 고장 장비 카드 안 보임(ER-147), 알림 글(ER-148), 0대(ER-149), 내부 CH05 유지(ER-150)를 확인합니다. OFFLINE 동안 '에러'에서 뺀다는 SRS와 거르는 동안 알림이 보인다는 기준에 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59,
+          3505
+        ],
+        "reason": "실제 TC 10건과 맞습니다. 일곱 상태 7건(TC-CAND-001~007), 안 보이는 고른 장비 수 1건(008), 통신이 끊긴 동안 고장 장비 구분 2건(009·010)이며, 자동화 후보 9건과 사람 시험 1건(006)이라는 설명도 실제 값과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          5
+        ],
+        "reason": "요청의 범위 제외 항목에 '서버 모드'가 그대로 적혀 있고, 이 제외로 대상 요구사항의 거르기 규칙이 빠지지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          1851,
+          3505
+        ],
+        "reason": "TC-CAND-006은 automation_candidate=false이고 다섯 기대결과의 관찰이 모두 자동 지원되지 않습니다. 처리 중 상태가 짧아 사람이 직접 확인해야 하고 자동 결과에 포함되지 않는다는 설명이 실제 설계와 맞습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          4,
+          137,
+          508,
+          1857,
+          2064,
+          2369,
+          3502
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 10건 모두 거르기 해제와 장비 상태 준비 → 상태 거르기 → 직후 확인 → 준비 전 저장 상태 복원과 비교 순서로 이어지고, 각 기대결과가 복원 비교에 연결돼 있습니다. 요청의 '1대만 운전으로 만든 뒤 거르기' 순서도 TC-CAND-001에서 지킵니다. 중간 초기화가 필요한 TC는 없습니다. 이는 계획 확인이며 복원 성공 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          59
+        ],
+        "reason": "TC-CAND-001의 ACT-008 뒤 ER-001(운전 장비 보임), ER-002~016(정지 장비 15대 안 보임), ER-019(내부 OPERATION)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          58,
+          59,
+          293
+        ],
+        "reason": "TC-CAND-001의 ACT-008 뒤 ER-017('운전' 장비만 보는 중 글)과 ER-018(1대)로 알림과 대수를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          4
+        ],
+        "reason": "TC-CAND-001이 1대만 운전인 상태를 16대 내부 전원으로 준비 확인하고, ACT-008 뒤 ER-001~016으로 그 카드 1개만 보이는지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59
+        ],
+        "reason": "SRS의 카드 기준은 TC-CAND-001의 ER-001~016·019로, 알림 기준은 ER-017·018로 같은 거르기 조작 뒤에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59
+        ],
+        "reason": "TC-CAND-002의 ACT-010 뒤 ER-020~035(정지 2대만 보임), ER-036·037(알림 글·2대), ER-038·039(내부 STOP)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59
+        ],
+        "reason": "TC-CAND-003의 ACT-005 뒤 ER-040~055(에러 1대만 보임), ER-056·057(알림 글·1대), ER-058(내부 ERROR)로 확인합니다. TC-CAND-010은 통신이 끊긴 경우의 알림(ER-148·149)을 더합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          43,
+          58,
+          59
+        ],
+        "reason": "TC-CAND-004의 ACT-003 뒤 ER-059~074(16개 보임), ER-075·076(알림 글·16대), ER-077~092(내부 OFFLINE)로 확인합니다. 통신이 끊기면 모든 장비가 OFFLINE이라 숨겨질 카드가 없으므로 다른 상태의 카드가 숨는지는 이 조건에서 확인되지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          58,
+          59
+        ],
+        "reason": "TC-CAND-005의 ACT-006 뒤 ER-093~108(잠긴 1대만 보임), ER-109·110(알림 글·1대), ER-111(내부 locked=true)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          58,
+          59,
+          3505
+        ],
+        "reason": "TC-CAND-006의 ACT-008 직후 처리 중인 동안 ER-112·113(1대만 보임), ER-114·115(알림 글·1대), ER-116(내부 처리 중)으로 연결됩니다. 사람 시험이므로 사람이 실행하기 전까지 이 조건의 결과는 없습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          27,
+          58,
+          59
+        ],
+        "reason": "TC-CAND-007의 ACT-010 뒤 ER-117~132(응답 없음 1대만 보임), ER-133·134(알림 글·1대), ER-135(명령이 반영되지 않은 내부 STOP)로 확인합니다. 응답 없음 상태는 패널 안내로 준비 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          59,
+          2202
+        ],
+        "reason": "TC-CAND-008이 세 대를 고른 상태에서 '운전'으로 거른 뒤(ACT-025) ER-136(안 보이는 고른 장비 2대), ER-137~142(실제 보임 여부와 선택 유지)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          59
+        ],
+        "reason": "TC-CAND-009가 CH05 장비가 있는 채 통신을 끊고 '통신 불가'로 거른 뒤(ACT-006) ER-143(고장 장비 카드 보임), ER-145(16대), ER-146(내부 CH05)으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          59
+        ],
+        "reason": "TC-CAND-010이 CH05 장비가 있는 채 통신을 끊고 '에러'로 거른 뒤(ACT-006) ER-147(고장 장비 카드 안 보임), ER-149(0대), ER-150(내부 CH05 유지)으로 확인합니다."
+      }
+    ]
+  },
+  "wire_input_sha256": "4c16d0a4445576ce66146abf28112aa4c5433a05239ba15bdf12f4e39739c8a8",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/0/verifications/17/target",
+          "PRODUCT_INTERFACE/0/restoration/behavior"
+        ],
+        "reason": "모든 장비를 정지로 만들고 IDU-00만 운전으로 적용한 뒤(ACT-002~007) 내부 전원 16대와 거르기 전 카드 16개를 준비 확인합니다. '운전' 거르기(ACT-008) 직후 IDU-00 카드 보임, 나머지 15대 안 보임(ER-001~016), 알림 글과 1대(ER-017·018), 같은 장비의 내부 OPERATION(ER-019)을 확인해 요청·SRS와 맞습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/1/verifications/17/target",
+          "PRODUCT_INTERFACE/1/restoration/behavior"
+        ],
+        "reason": "모두 켠 뒤 IDU-01·IDU-02만 정지로 적용하고 16대 내부 전원을 준비 확인합니다. '정지' 거르기(ACT-010) 직후 두 카드만 보임(ER-020~035), 알림 글과 2대(ER-036·037), 두 장비의 내부 STOP(ER-038·039)을 확인해 SRS 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/2/operations/3/target",
+          "PRODUCT_INTERFACE/2/verifications/17/target",
+          "PRODUCT_INTERFACE/2/restoration/behavior"
+        ],
+        "reason": "IDU-00에만 CH05 오류를 넣고 내부 ERROR와 나머지 15대의 오류 코드 없음을 준비 확인합니다. 통신이 이어진 상태에서 '에러' 거르기(ACT-005) 직후 그 카드만 보임(ER-040~055), 알림 글과 1대(ER-056·057), 내부 ERROR(ER-058)를 확인합니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GATEWAY-001/acceptance",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/3/operations/1/target",
+          "PRODUCT_INTERFACE/3/verifications/17/target",
+          "PRODUCT_INTERFACE/3/restoration/behavior"
+        ],
+        "reason": "게이트웨이를 끊으면 SRS상 모든 장비가 OFFLINE이므로 16개 카드 보임(ER-059~074), 알림 글과 16대(ER-075·076), 16대 내부 OFFLINE(ER-077~092)이라는 기대가 맞습니다. 조건에 맞지 않는 카드가 숨는지는 이 상태에서 만들 수 없어 확인하지 못하는 한계가 있으나 기대값의 잘못은 아닙니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/4/verifications/17/target",
+          "PRODUCT_INTERFACE/4/restoration/behavior"
+        ],
+        "reason": "IDU-00만 잠김으로 적용하고 16대의 내부 locked를 준비 확인합니다. '잠김' 거르기(ACT-006) 직후 그 카드만 보임(ER-093~108), 알림 글과 1대(ER-109·110), 같은 장비의 내부 locked=true(ER-111)를 확인해 SRS 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/5/timing",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "'처리 중'으로 먼저 거른 뒤 정지 상태의 IDU-00에 운전을 적용하고(ACT-006~008), 처리 중인 동안 카드 1개만 보임(ER-112·113), 알림 글과 1대(ER-114·115), 내부 처리 중(ER-116)을 확인합니다. 0.3~1.5초만 이어지는 상태라 순서와 시점이 알맞습니다. 자동 관찰이 지원되지 않아 이유를 적고 사람 시험으로 남긴 것은 S-8에 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-CMD-004/acceptance",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/6/operations/6/target",
+          "PRODUCT_INTERFACE/6/verifications/17/target",
+          "PRODUCT_INTERFACE/6/restoration/behavior"
+        ],
+        "reason": "IDU-00이 응답하지 않게 한 뒤 켜기를 보내 내부 STOP 유지와 패널의 '응답 없음'을 준비 확인합니다. '응답 없음' 거르기(ACT-010) 직후 그 카드만 보임(ER-117~132), 알림 글과 1대(ER-133·134), 반영되지 않은 내부 STOP(ER-135)을 확인해 SRS와 맞습니다. 다만 나머지 15대에 이전 '응답 없음' 표시가 없는지는 준비에서 확인하지 않습니다. 표시가 남아 있으면 제품 문제가 아닌데도 실패할 수 있으므로 실패 때 시작 상태를 먼저 봐야 합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/7/verifications/0/target",
+          "PRODUCT_INTERFACE/7/restoration/behavior"
+        ],
+        "reason": "IDU-00만 운전, IDU-01·IDU-02는 정지로 만들고 이 세 대만 골랐음을 16대 선택 상태로 준비 확인합니다. '운전' 거르기(ACT-025) 직후 고른 장비 중 안 보이는 수 2대(ER-136), 1번 보임과 2·3번 안 보임(ER-137~139), 세 대의 선택 유지(ER-140~142)를 확인합니다. SRS에 없는 문구를 기대값으로 만들지 않았습니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GATEWAY-001/acceptance",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/8/operations/3/target",
+          "PRODUCT_INTERFACE/8/operations/4/target",
+          "PRODUCT_INTERFACE/8/verifications/2/target",
+          "PRODUCT_INTERFACE/8/restoration/behavior"
+        ],
+        "reason": "IDU-00에 CH05를 넣고 통신을 끊어 고장 코드 유지와 나머지 15대 OFFLINE·오류 없음을 준비 확인합니다. '통신 불가' 거르기(ACT-006) 직후 고장 장비 카드 보임(ER-143), 알림 글과 16대(ER-144·145), 내부 CH05(ER-146)를 확인합니다. 나머지 카드는 대수로만 확인하지만 이 TC의 판정 대상은 고장 장비라 충분합니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/9/operations/3/target",
+          "PRODUCT_INTERFACE/9/operations/4/target",
+          "PRODUCT_INTERFACE/9/verifications/2/target",
+          "PRODUCT_INTERFACE/9/restoration/behavior"
+        ],
+        "reason": "IDU-00에 CH05를 넣고 통신을 끊은 상태를 준비 확인한 뒤 '에러' 거르기(ACT-006) 직후 고장 장비 카드 안 보임(ER-147), 알림 글(ER-148), 0대(ER-149), 내부 CH05 유지(ER-150)를 확인합니다. OFFLINE 동안 '에러'에서 뺀다는 SRS와 거르는 동안 알림이 보인다는 기준에 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "실제 TC 10건과 맞습니다. 일곱 상태 7건(TC-CAND-001~007), 안 보이는 고른 장비 수 1건(008), 통신이 끊긴 동안 고장 장비 구분 2건(009·010)이며, 자동화 후보 9건과 사람 시험 1건(006)이라는 설명도 실제 값과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 범위 제외 항목에 '서버 모드'가 그대로 적혀 있고, 이 제외로 대상 요구사항의 거르기 규칙이 빠지지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "PRODUCT_INTERFACE/5/timing",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-006은 automation_candidate=false이고 다섯 기대결과의 관찰이 모두 자동 지원되지 않습니다. 처리 중 상태가 짧아 사람이 직접 확인해야 하고 자동 결과에 포함되지 않는다는 설명이 실제 설계와 맞습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "EXECUTION_CONTRACT",
+          "PRODUCT_INTERFACE/0/restoration/behavior",
+          "PRODUCT_INTERFACE/5/restoration/behavior",
+          "PRODUCT_INTERFACE/6/restoration/behavior",
+          "PRODUCT_INTERFACE/7/restoration/behavior",
+          "CONTROLLER_BASELINE_ORDER"
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 10건 모두 거르기 해제와 장비 상태 준비 → 상태 거르기 → 직후 확인 → 준비 전 저장 상태 복원과 비교 순서로 이어지고, 각 기대결과가 복원 비교에 연결돼 있습니다. 요청의 '1대만 운전으로 만든 뒤 거르기' 순서도 TC-CAND-001에서 지킵니다. 중간 초기화가 필요한 TC는 없습니다. 이는 계획 확인이며 복원 성공 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-001의 ACT-008 뒤 ER-001(운전 장비 보임), ER-002~016(정지 장비 15대 안 보임), ER-019(내부 OPERATION)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/0/verifications/17/target"
+        ],
+        "reason": "TC-CAND-001의 ACT-008 뒤 ER-017('운전' 장비만 보는 중 글)과 ER-018(1대)로 알림과 대수를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "TC-CAND-001이 1대만 운전인 상태를 16대 내부 전원으로 준비 확인하고, ACT-008 뒤 ER-001~016으로 그 카드 1개만 보이는지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "SRS의 카드 기준은 TC-CAND-001의 ER-001~016·019로, 알림 기준은 ER-017·018로 같은 거르기 조작 뒤에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-002의 ACT-010 뒤 ER-020~035(정지 2대만 보임), ER-036·037(알림 글·2대), ER-038·039(내부 STOP)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-003의 ACT-005 뒤 ER-040~055(에러 1대만 보임), ER-056·057(알림 글·1대), ER-058(내부 ERROR)로 확인합니다. TC-CAND-010은 통신이 끊긴 경우의 알림(ER-148·149)을 더합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GATEWAY-001/acceptance",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-004의 ACT-003 뒤 ER-059~074(16개 보임), ER-075·076(알림 글·16대), ER-077~092(내부 OFFLINE)로 확인합니다. 통신이 끊기면 모든 장비가 OFFLINE이라 숨겨질 카드가 없으므로 다른 상태의 카드가 숨는지는 이 조건에서 확인되지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-005의 ACT-006 뒤 ER-093~108(잠긴 1대만 보임), ER-109·110(알림 글·1대), ER-111(내부 locked=true)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-006의 ACT-008 직후 처리 중인 동안 ER-112·113(1대만 보임), ER-114·115(알림 글·1대), ER-116(내부 처리 중)으로 연결됩니다. 사람 시험이므로 사람이 실행하기 전까지 이 조건의 결과는 없습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-004/acceptance",
+          "SRS/REQ-GRP-007/statement",
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-007의 ACT-010 뒤 ER-117~132(응답 없음 1대만 보임), ER-133·134(알림 글·1대), ER-135(명령이 반영되지 않은 내부 STOP)로 확인합니다. 응답 없음 상태는 패널 안내로 준비 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/acceptance",
+          "PRODUCT_INTERFACE/7/verifications/0/target"
+        ],
+        "reason": "TC-CAND-008이 세 대를 고른 상태에서 '운전'으로 거른 뒤(ACT-025) ER-136(안 보이는 고른 장비 2대), ER-137~142(실제 보임 여부와 선택 유지)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-009가 CH05 장비가 있는 채 통신을 끊고 '통신 불가'로 거른 뒤(ACT-006) ER-143(고장 장비 카드 보임), ER-145(16대), ER-146(내부 CH05)으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-007/acceptance"
+        ],
+        "reason": "TC-CAND-010이 CH05 장비가 있는 채 통신을 끊고 '에러'로 거른 뒤(ACT-006) ER-147(고장 장비 카드 안 보임), ER-149(0대), ER-150(내부 CH05 유지)으로 확인합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "모든 장비를 정지로 만들고 IDU-00만 운전으로 적용한 뒤(ACT-002~007) 내부 전원 16대와 거르기 전 카드 16개를 준비 확인합니다. '운전' 거르기(ACT-008) 직후 IDU-00 카드 보임, 나머지 15대 안 보임(ER-001~016), 알림 글과 1대(ER-017·018), 같은 장비의 내부 OPERATION(ER-019)을 확인해 요청·SRS와 맞습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "모두 켠 뒤 IDU-01·IDU-02만 정지로 적용하고 16대 내부 전원을 준비 확인합니다. '정지' 거르기(ACT-010) 직후 두 카드만 보임(ER-020~035), 알림 글과 2대(ER-036·037), 두 장비의 내부 STOP(ER-038·039)을 확인해 SRS 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/operations/3/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "IDU-00에만 CH05 오류를 넣고 내부 ERROR와 나머지 15대의 오류 코드 없음을 준비 확인합니다. 통신이 이어진 상태에서 '에러' 거르기(ACT-005) 직후 그 카드만 보임(ER-040~055), 알림 글과 1대(ER-056·057), 내부 ERROR(ER-058)를 확인합니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/acceptance",
+            "quote": "모든 장비가 OFFLINE이고 중앙 명령 후 상태가 변경되지 않습니다(API는 503)."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/operations/1/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "게이트웨이를 끊으면 SRS상 모든 장비가 OFFLINE이므로 16개 카드 보임(ER-059~074), 알림 글과 16대(ER-075·076), 16대 내부 OFFLINE(ER-077~092)이라는 기대가 맞습니다. 조건에 맞지 않는 카드가 숨는지는 이 상태에서 만들 수 없어 확인하지 못하는 한계가 있으나 기대값의 잘못은 아닙니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "IDU-00만 잠김으로 적용하고 16대의 내부 locked를 준비 확인합니다. '잠김' 거르기(ACT-006) 직후 그 카드만 보임(ER-093~108), 알림 글과 1대(ER-109·110), 같은 장비의 내부 locked=true(ER-111)를 확인해 SRS 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/5/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "'처리 중'으로 먼저 거른 뒤 정지 상태의 IDU-00에 운전을 적용하고(ACT-006~008), 처리 중인 동안 카드 1개만 보임(ER-112·113), 알림 글과 1대(ER-114·115), 내부 처리 중(ER-116)을 확인합니다. 0.3~1.5초만 이어지는 상태라 순서와 시점이 알맞습니다. 자동 관찰이 지원되지 않아 이유를 적고 사람 시험으로 남긴 것은 S-8에 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-CMD-004/acceptance",
+            "quote": "카드에 '응답 없음'이 생기고, 다음 성공·재부팅 끝에 사라집니다. 시험 도구로 '정상으로' 돌리면 표시가 바로 사라짐. **(3차 답 2)** '응답 없음' 표시는 새로고침 뒤에도 남음(위 세 경우에만 사라짐). **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/6/operations/6/target",
+            "quote": "response.none"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/6/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/6/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "IDU-00이 응답하지 않게 한 뒤 켜기를 보내 내부 STOP 유지와 패널의 '응답 없음'을 준비 확인합니다. '응답 없음' 거르기(ACT-010) 직후 그 카드만 보임(ER-117~132), 알림 글과 1대(ER-133·134), 반영되지 않은 내부 STOP(ER-135)을 확인해 SRS와 맞습니다. 다만 나머지 15대에 이전 '응답 없음' 표시가 없는지는 준비에서 확인하지 않습니다. 표시가 남아 있으면 제품 문제가 아닌데도 실패할 수 있으므로 실패 때 시작 상태를 먼저 봐야 합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/7/verifications/0/target",
+            "quote": "filter.hidden_selected.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/7/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "IDU-00만 운전, IDU-01·IDU-02는 정지로 만들고 이 세 대만 골랐음을 16대 선택 상태로 준비 확인합니다. '운전' 거르기(ACT-025) 직후 고른 장비 중 안 보이는 수 2대(ER-136), 1번 보임과 2·3번 안 보임(ER-137~139), 세 대의 선택 유지(ER-140~142)를 확인합니다. SRS에 없는 문구를 기대값으로 만들지 않았습니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/acceptance",
+            "quote": "모든 장비가 OFFLINE이고 중앙 명령 후 상태가 변경되지 않습니다(API는 503)."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/8/operations/3/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/8/operations/4/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/8/verifications/2/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/8/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "IDU-00에 CH05를 넣고 통신을 끊어 고장 코드 유지와 나머지 15대 OFFLINE·오류 없음을 준비 확인합니다. '통신 불가' 거르기(ACT-006) 직후 고장 장비 카드 보임(ER-143), 알림 글과 16대(ER-144·145), 내부 CH05(ER-146)를 확인합니다. 나머지 카드는 대수로만 확인하지만 이 TC의 판정 대상은 고장 장비라 충분합니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/9/operations/3/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/9/operations/4/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/9/verifications/2/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/9/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "IDU-00에 CH05를 넣고 통신을 끊은 상태를 준비 확인한 뒤 '에러' 거르기(ACT-006) 직후 고장 장비 카드 안 보임(ER-147), 알림 글(ER-148), 0대(ER-149), 내부 CH05 유지(ER-150)를 확인합니다. OFFLINE 동안 '에러'에서 뺀다는 SRS와 거르는 동안 알림이 보인다는 기준에 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "실제 TC 10건과 맞습니다. 일곱 상태 7건(TC-CAND-001~007), 안 보이는 고른 장비 수 1건(008), 통신이 끊긴 동안 고장 장비 구분 2건(009·010)이며, 자동화 후보 9건과 사람 시험 1건(006)이라는 설명도 실제 값과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청의 범위 제외 항목에 '서버 모드'가 그대로 적혀 있고, 이 제외로 대상 요구사항의 거르기 규칙이 빠지지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/5/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-006은 automation_candidate=false이고 다섯 기대결과의 관찰이 모두 자동 지원되지 않습니다. 처리 중 상태가 짧아 사람이 직접 확인해야 하고 자동 결과에 포함되지 않는다는 설명이 실제 설계와 맞습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다."
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/5/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/6/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/7/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "CONTROLLER_BASELINE_ORDER",
+            "quote": "실행기의 원래값 기록 순서 (제품 기대결과가 아님):\n지원되는 중앙제어 복원 경로는 대상 장비를 선택하고 selectedUnitId가 그 대상인지 확인한 뒤, 준비 조작을 시작하기 전에 해당 장비의 원래값을 기록합니다.\nBEFORE_SETUP은 '대상 선택 완료 후 → 원래값 기록 → 첫 준비/시험 조작'입니다. 장비 선택 전 기록을 의미하지 않습니다.\n초기 UI Inventory에서 보인 패널은 다른 장비일 수 있으며 복원 기준값으로 사용하지 않습니다. 복원은 같은 대상·같은 관찰 위치의 실제 기록값과 비교합니다.\n이는 지원되는 전원·모드·풍량·온도·잠금 복원 기능의 순서 설명입니다. TC별 compiler_recovery_facts가 없는 경로나 다른 관찰 대상의 지원·성공을 보장하지 않습니다.\n요청에 별도의 기록 순서가 명시되어 충돌한다면 요청이나 TC를 몰래 바꾸지 말고 충돌을 설명합니다. 임의 초기값·제품 기대결과·새 필수 검사를 추가하지 않습니다.\nBEFORE_SETUP means after the leading target-selection actions and their selectedUnitId waits, before the first non-selection action. The initial UI Inventory panel may show another device; it is not the captured baseline. This describes compiler order only, not a successful trial or permission to use another target/reader."
+          }
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 10건 모두 거르기 해제와 장비 상태 준비 → 상태 거르기 → 직후 확인 → 준비 전 저장 상태 복원과 비교 순서로 이어지고, 각 기대결과가 복원 비교에 연결돼 있습니다. 요청의 '1대만 운전으로 만든 뒤 거르기' 순서도 TC-CAND-001에서 지킵니다. 중간 초기화가 필요한 TC는 없습니다. 이는 계획 확인이며 복원 성공 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-001의 ACT-008 뒤 ER-001(운전 장비 보임), ER-002~016(정지 장비 15대 안 보임), ER-019(내부 OPERATION)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "'운전'으로 거르면 운전 중인 장비 카드만 보이고, '운전' 장비만 보는 중이라는 알림에 대수가 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/verifications/17/target",
+            "quote": "filter.shown.count"
+          }
+        ],
+        "reason": "TC-CAND-001의 ACT-008 뒤 ER-017('운전' 장비만 보는 중 글)과 ER-018(1대)로 알림과 대수를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 1대만 운전으로 만든 뒤 '운전'으로 거르면 그 카드 1개만 보입니다."
+          }
+        ],
+        "reason": "TC-CAND-001이 1대만 운전인 상태를 16대 내부 전원으로 준비 확인하고, ACT-008 뒤 ER-001~016으로 그 카드 1개만 보이는지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "SRS의 카드 기준은 TC-CAND-001의 ER-001~016·019로, 알림 기준은 ER-017·018로 같은 거르기 조작 뒤에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-002의 ACT-010 뒤 ER-020~035(정지 2대만 보임), ER-036·037(알림 글·2대), ER-038·039(내부 STOP)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-003의 ACT-005 뒤 ER-040~055(에러 1대만 보임), ER-056·057(알림 글·1대), ER-058(내부 ERROR)로 확인합니다. TC-CAND-010은 통신이 끊긴 경우의 알림(ER-148·149)을 더합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GATEWAY-001/acceptance",
+            "quote": "모든 장비가 OFFLINE이고 중앙 명령 후 상태가 변경되지 않습니다(API는 503)."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-004의 ACT-003 뒤 ER-059~074(16개 보임), ER-075·076(알림 글·16대), ER-077~092(내부 OFFLINE)로 확인합니다. 통신이 끊기면 모든 장비가 OFFLINE이라 숨겨질 카드가 없으므로 다른 상태의 카드가 숨는지는 이 조건에서 확인되지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-005의 ACT-006 뒤 ER-093~108(잠긴 1대만 보임), ER-109·110(알림 글·1대), ER-111(내부 locked=true)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-006의 ACT-008 직후 처리 중인 동안 ER-112·113(1대만 보임), ER-114·115(알림 글·1대), ER-116(내부 처리 중)으로 연결됩니다. 사람 시험이므로 사람이 실행하기 전까지 이 조건의 결과는 없습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-004/acceptance",
+            "quote": "카드에 '응답 없음'이 생기고, 다음 성공·재부팅 끝에 사라집니다. 시험 도구로 '정상으로' 돌리면 표시가 바로 사라짐. **(3차 답 2)** '응답 없음' 표시는 새로고침 뒤에도 남음(위 세 경우에만 사라짐). **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/statement",
+            "quote": "상태(운전·정지·에러·통신 불가·잠김·처리 중·응답 없음)로 거르는 동안 알림이 보여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-007의 ACT-010 뒤 ER-117~132(응답 없음 1대만 보임), ER-133·134(알림 글·1대), ER-135(명령이 반영되지 않은 내부 STOP)로 확인합니다. 응답 없음 상태는 패널 안내로 준비 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/7/verifications/0/target",
+            "quote": "filter.hidden_selected.count"
+          }
+        ],
+        "reason": "TC-CAND-008이 세 대를 고른 상태에서 '운전'으로 거른 뒤(ACT-025) ER-136(안 보이는 고른 장비 2대), ER-137~142(실제 보임 여부와 선택 유지)로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-009가 CH05 장비가 있는 채 통신을 끊고 '통신 불가'로 거른 뒤(ACT-006) ER-143(고장 장비 카드 보임), ER-145(16대), ER-146(내부 CH05)으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-007/acceptance",
+            "quote": "보이는 카드 = 조건을 만족하는 장비, ''상태' 장비만 보는 중(N대)', 선택 중 안 보이는 장비 수 표시. 통신이 끊긴 동안(OFFLINE)은 고장 코드가 있는 장비도 '통신 불가'로 거르고 '에러'에서 뺌. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-010이 CH05 장비가 있는 채 통신을 끊고 '에러'로 거른 뒤(ACT-006) ER-147(고장 장비 카드 안 보임), ER-149(0대), ER-150(내부 CH05 유지)으로 확인합니다."
+      }
+    ]
+  }
+}

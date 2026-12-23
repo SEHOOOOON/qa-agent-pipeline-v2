@@ -1,0 +1,1098 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "bc38b619018395cdad44813dec3bef69ec466bf16875b1ee7b929202da165f38",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_008",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target",
+          "EXECUTION_INTERFACE/precondition_verifications/0/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/expected_value"
+        ],
+        "reason": "장비 1의 내부 오류 코드 NONE과 내부 잠금 false를 실행 시 확인하며 대상은 장비 1 한 대로 고정되어 있다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0/action_type",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "준비 조작 지시이며 ACT-001이 복수 선택 체크박스를 끄는 조작으로 수행한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/1/action_type",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "UI_INVENTORY/elements/1/selector",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/3/expected_value"
+        ],
+        "reason": "ACT-002가 장비 1 카드를 누르고, 선택 상태는 시작 전 확인에서 device.selected:1로 검사한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/2/action_type",
+          "APPROVED_TC/execution_spec/operations/2/value",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "UI_INVENTORY/elements/2/selector",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/expected_value"
+        ],
+        "reason": "ACT-003이 COOL을 선택하고 적용 후 내부 모드 COOL을 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/3/action_type",
+          "APPROVED_TC/execution_spec/operations/3/value",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/expected_value"
+        ],
+        "reason": "ACT-004가 설정 온도를 24로 맞추고 시작 전 확인에서 24를 검사한다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/4/action_type",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "UI_INVENTORY/elements/4/selector",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/7/target",
+          "EXECUTION_INTERFACE/precondition_verifications/7/expected_value"
+        ],
+        "reason": "ACT-005의 적용 조작이 대응하며 적용 결과는 내부 모드 COOL과 설정 온도 24 확인으로 검사한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/5/action_type",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "UI_INVENTORY/elements/6/selector",
+          "EXECUTION_INTERFACE/precondition_verifications/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/2/expected_value"
+        ],
+        "reason": "ACT-006이 게이트웨이 오프라인 버튼을 눌러 통신을 끊고, gateway.online이 false인지 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/3/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/5/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/6/target",
+          "EXECUTION_INTERFACE/precondition_verifications/6/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/7/target",
+          "EXECUTION_INTERFACE/precondition_verifications/7/expected_value"
+        ],
+        "reason": "장비 선택, 내부 모드 COOL, 패널·카드·내부 설정 온도 24를 모두 개별 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/precondition_verifications/8/target",
+          "EXECUTION_INTERFACE/precondition_verifications/8/expected_value"
+        ],
+        "reason": "시험 전 저장 이력에 '현장' 줄이 없음(false)을 실행 시 확인한다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/after_action_id"
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 장비 1 카드의 설정 온도 표시가 24인지 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/after_action_id"
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 장비 1 내부 setTemp가 24인지 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/after_action_id"
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 제어 패널의 설정 온도 표시가 24인지 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/expected_results/3/observation_target",
+          "APPROVED_TC/expected_results/3/verify_after_step",
+          "EXECUTION_INTERFACE/verifications/3/target",
+          "EXECUTION_INTERFACE/verifications/3/after_action_id"
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 저장 이력에 '현장' 줄이 없는지(false) 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/action_type",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "계획의 조작은 복수 선택을 끄는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/action_type",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "계획의 조작은 장비 1 카드를 눌러 선택하는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/action_type",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "UI_INVENTORY/elements/2/selector"
+        ],
+        "reason": "계획의 조작은 COOL 모드를 선택하는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/action_type",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "APPROVED_TC/execution_spec/operations/3/source_text",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "계획의 조작은 설정 온도를 24°C로 맞추는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/action_type",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "계획의 조작은 COOL과 24°C를 적용하는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/action_type",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "UI_INVENTORY/elements/6/selector"
+        ],
+        "reason": "계획의 조작은 게이트웨이 통신을 끊는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/action_type",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "계획의 조작은 현장 조작 도구의 대상을 장비 1(값 1)로 고르는 시험 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7/action_type",
+          "APPROVED_TC/execution_spec/operations/7/target",
+          "APPROVED_TC/execution_spec/operations/7/source_text",
+          "UI_INVENTORY/elements/8/selector"
+        ],
+        "reason": "계획의 조작은 통신이 끊긴 동안 현장 리모컨의 설정 +1을 한 번 누르는 시험 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8/action_type",
+          "APPROVED_TC/execution_spec/operations/8/target",
+          "APPROVED_TC/execution_spec/operations/8/source_text",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "계획의 조작은 준비 전 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "장비 1 카드 설정 온도 표시를 ER-016의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "장비 1 내부 setTemp를 ER-017의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "제어 패널 설정 온도 표시를 ER-018의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "저장 이력의 '현장' 줄 유무를 ER-019의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/expected_value",
+            "quote": "NONE"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "device.locked:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+            "quote": "false"
+          }
+        ],
+        "reason": "장비 1의 내부 오류 코드 NONE과 내부 잠금 false를 실행 시 확인하며 대상은 장비 1 한 대로 고정되어 있다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "UNCHECK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "준비 조작 지시이며 ACT-001이 복수 선택 체크박스를 끄는 조작으로 수행한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "device.selected:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/expected_value",
+            "quote": "true"
+          }
+        ],
+        "reason": "ACT-002가 장비 1 카드를 누르고, 선택 상태는 시작 전 확인에서 device.selected:1로 검사한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 장비 1의 모드를 COOL로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "SET_MODE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/value",
+            "quote": "COOL"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "mode.cool"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#det-mode-cool"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "device.mode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+            "quote": "COOL"
+          }
+        ],
+        "reason": "ACT-003이 COOL을 선택하고 적용 후 내부 모드 COOL을 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "SET_TEMPERATURE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/value",
+            "quote": "24"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "temperature.set"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/target",
+            "quote": "panel.setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/expected_value",
+            "quote": "24"
+          }
+        ],
+        "reason": "ACT-004가 설정 온도를 24로 맞추고 시작 전 확인에서 24를 검사한다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "device.mode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+            "quote": "COOL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/target",
+            "quote": "device.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/expected_value",
+            "quote": "24"
+          }
+        ],
+        "reason": "ACT-005의 적용 조작이 대응하며 적용 결과는 내부 모드 COOL과 설정 온도 24 확인으로 검사한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"setGatewayState(false)\"]"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/expected_value",
+            "quote": "false"
+          }
+        ],
+        "reason": "ACT-006이 게이트웨이 오프라인 버튼을 눌러 통신을 끊고, gateway.online이 false인지 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "device.selected:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "device.mode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/expected_value",
+            "quote": "COOL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/target",
+            "quote": "panel.setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/target",
+            "quote": "card.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/expected_value",
+            "quote": "24"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/target",
+            "quote": "device.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/expected_value",
+            "quote": "24"
+          }
+        ],
+        "reason": "장비 선택, 내부 모드 COOL, 패널·카드·내부 설정 온도 24를 모두 개별 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "시험 시작 전 저장된 이력에는 '현장'이 든 줄이 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/8/target",
+            "quote": "history.contains:현장"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/8/expected_value",
+            "quote": "false"
+          }
+        ],
+        "reason": "시험 전 저장 이력에 '현장' 줄이 없음(false)을 실행 시 확인한다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 장비 1 카드의 설정 온도는 조작 전과 같은 24°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "장비 1(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "card.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/after_action_id",
+            "quote": "ACT-008"
+          }
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 장비 1 카드의 설정 온도 표시가 24인지 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 장비 1의 내부 setTemp는 조작 전과 같은 24이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "장비 1(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "device.setTemp:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/after_action_id",
+            "quote": "ACT-008"
+          }
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 장비 1 내부 setTemp가 24인지 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 장비 1을 고른 제어 패널의 설정 온도는 조작 전과 같은 24°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "장비 1을 고른 제어 패널의 설정 온도 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/target",
+            "quote": "panel.setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/after_action_id",
+            "quote": "ACT-008"
+          }
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 제어 패널의 설정 온도 표시가 24인지 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 저장된 이력에는 '현장'이 든 줄이 없다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/observation_target",
+            "quote": "저장된 이력에서 '현장'이 든 줄"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/verify_after_step",
+            "quote": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/target",
+            "quote": "history.contains:현장"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/after_action_id",
+            "quote": "ACT-008"
+          }
+        ],
+        "reason": "마지막 시험 조작 ACT-008 뒤에 저장 이력에 '현장' 줄이 없는지(false) 확인하므로 대상·값·시점이 TC 기대결과와 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "UNCHECK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "중앙 관제 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "계획의 조작은 복수 선택을 끄는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "계획의 조작은 장비 1 카드를 눌러 선택하는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "SET_MODE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "mode.cool"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "제어 패널에서 장비 1의 모드를 COOL로 선택한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#det-mode-cool"
+          }
+        ],
+        "reason": "계획의 조작은 COOL 모드를 선택하는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "SET_TEMPERATURE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "temperature.set"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#det-temp-display"
+          }
+        ],
+        "reason": "계획의 조작은 설정 온도를 24°C로 맞추는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "계획의 조작은 COOL과 24°C를 적용하는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"setGatewayState(false)\"]"
+          }
+        ],
+        "reason": "계획의 조작은 게이트웨이 통신을 끊는 준비 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/action_type",
+            "quote": "SELECT_OPTION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "local.device"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-local-dev"
+          }
+        ],
+        "reason": "계획의 조작은 현장 조작 도구의 대상을 장비 1(값 1)로 고르는 시험 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/target",
+            "quote": "local.temperature.increase"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/source_text",
+            "quote": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"v2LocalTemp(1)\"]"
+          }
+        ],
+        "reason": "계획의 조작은 통신이 끊긴 동안 현장 리모컨의 설정 +1을 한 번 누르는 시험 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/action_type",
+            "quote": "RESTORE_SAVED_STATE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/source_text",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "body"
+          }
+        ],
+        "reason": "계획의 조작은 준비 전 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 TC 원문과 관찰된 화면 요소에 대응한다. 실제 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-016"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "장비 1 카드 설정 온도 표시를 ER-016의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-017"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "장비 1 내부 setTemp를 ER-017의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+            "quote": "ER-018"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "제어 패널 설정 온도 표시를 ER-018의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+            "quote": "ER-019"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "저장 이력의 '현장' 줄 유무를 ER-019의 관찰 위치에서 준비 전 기록값과 복원 후 비교하는 연결이 맞다."
+      }
+    ]
+  }
+}

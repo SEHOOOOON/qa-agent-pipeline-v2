@@ -1,0 +1,63 @@
+{
+  "contract_version": "1.0",
+  "run_id": "RUN-20261223-163720-F60001",
+  "stage": "ORCHESTRATOR_AGENT_1_TO_3",
+  "status": "PARTIAL",
+  "selected_tc_id": "TC-CAND-001",
+  "target_file": "virtual-controller.html",
+  "stage_exit_codes": {
+    "agent1": 0,
+    "agent2": 0,
+    "agent3": 0
+  },
+  "completed_stages": [
+    "agent1",
+    "agent2",
+    "agent3"
+  ],
+  "stopped_at": null,
+  "created_at": "2026-12-23T07:48:13.482599+00:00",
+  "agent1_manifest_sha256": "a1b70d2acf09a3da702c731a680e70fe9bb01f4d018fab9173bb0076ccd67279",
+  "agent2_manifest_sha256": "cc1dff82365c2347ffb52f177f1a0704e3e5bfb3cba09f681b1d111698d3e869",
+  "agent3_manifest_sha256": null,
+  "agent3_selection_sha256": "fa507a3d6a37f0f9407b1e1e33796a5b9f0ce8fa48f98b8fa6dac7dd8518d188",
+  "selected_tc_ids": [
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-005",
+    "TC-CAND-006",
+    "TC-CAND-007",
+    "TC-CAND-008",
+    "TC-CAND-009",
+    "TC-CAND-010",
+    "TC-CAND-011",
+    "TC-CAND-012"
+  ],
+  "agent3_run_summary_sha256": "34aa557fd49b926ede782f2079898e2fe76d71c877f54d671741d5c773039851",
+  "executed_tc_ids": [
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-005",
+    "TC-CAND-006",
+    "TC-CAND-007",
+    "TC-CAND-008",
+    "TC-CAND-009",
+    "TC-CAND-010",
+    "TC-CAND-011",
+    "TC-CAND-012"
+  ],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-003",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "중앙 화면의 역할을 VIEWER로 바꾸는 조작과 현재 역할을 읽는 관찰이 연결표에 없다. 연결표의 api.role은 API 요청의 권한이라 화면의 켬·끔 시험을 대신할 수 없으므로 사람이 시험한다. 복원 도구(page.restore)는 화면 역할을 비교하지 않으므로, 원래 역할을 적어 두고 되돌려 확인하는 일도 사람이 한다.",
+      "artifact_dir": null
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "중앙 화면의 역할을 VIEWER로 바꾸는 조작과 현재 역할을 읽는 관찰이 연결표에 없다. 연결표의 api.role은 API 요청의 권한이라 화면의 켬·끔 시험을 대신할 수 없으므로 사람이 시험한다. 복원 도구(page.restore)는 화면 역할을 비교하지 않으므로, 원래 역할을 적어 두고 되돌려 확인하는 일도 사람이 한다.",
+      "artifact_dir": null
+    }
+  ]
+}

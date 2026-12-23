@@ -1,0 +1,2192 @@
+{
+  "request_id": "V2-S6-HIST",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "종류를 '알람'으로 거르면 알람 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "제어 패널에서 1번 장비의 전원을 정지로 누른다.",
+        "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다.",
+        "제어 패널에서 1번 장비의 전원을 운전으로 누른다.",
+        "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다.",
+        "시험 도구로 마지막에 고른 2번 장비(IDU-01)에 CH05 오류를 넣는다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "2번 장비의 내부 오류 코드는 CH05이다.",
+        "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+        "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다."
+      ],
+      "steps": [
+        "이력 창의 종류 거르기에서 '알람'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "이력 창에 보이는 모든 줄의 종류는 '알람' 하나뿐이다(다른 종류의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '알람'을 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "알람으로 거른 이력 창에 1번 장비(IDU-00)의 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '알람'을 고른다.",
+          "observation_target": "이력 창에 보이는 글"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "알람으로 거른 이력 창에 2번 장비(IDU-01)의 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '알람'을 고른다.",
+          "observation_target": "이력 창에 보이는 글"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "내부에 저장된 이력에 1번 장비(IDU-00)의 알람 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '알람'을 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "내부에 저장된 이력에 2번 장비(IDU-01)의 알람 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '알람'을 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '알람 IDU-01' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '알람 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '알람 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '알람 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "이력을 만드는 조작, 이력 거르기, 보이는 줄의 종류·장비 관찰, 저장 상태 복원이 모두 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 1번 장비의 전원을 정지로 누른다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 1번 장비의 전원을 운전으로 누른다.",
+            "target": "status.operation"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 2번 장비(IDU-01)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "알람",
+            "source_text": "이력 창의 종류 거르기에서 '알람'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "알람",
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "IDU-00",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "IDU-01",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.contains:알람 IDU-00"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.contains:알람 IDU-01"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "2번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:제어 IDU-00"
+          },
+          {
+            "source_text": "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다.",
+            "read_kind": "UI_TEXT",
+            "expected_value": "IDU-00",
+            "observation_target": "history.list.text"
+          },
+          {
+            "source_text": "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다.",
+            "read_kind": "UI_TEXT",
+            "expected_value": "IDU-01",
+            "observation_target": "history.list.text"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "장비를 IDU-00으로 거르면 그 장비의 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-002",
+        "COND-004"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "제어 패널에서 1번 장비의 전원을 정지로 누른다.",
+        "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다.",
+        "제어 패널에서 1번 장비의 전원을 운전으로 누른다.",
+        "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다.",
+        "시험 도구로 마지막에 고른 2번 장비(IDU-01)에 CH05 오류를 넣는다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "2번 장비의 내부 오류 코드는 CH05이다.",
+        "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+        "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다."
+      ],
+      "steps": [
+        "이력 창의 장비 거르기에서 1번 장비(IDU-00)를 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-006",
+          "statement": "이력 창에 보이는 모든 줄의 장비는 IDU-00 하나뿐이다(다른 장비의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-004"
+          ],
+          "verify_after_step": "이력 창의 장비 거르기에서 1번 장비(IDU-00)를 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 장비 칸"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "IDU-00으로 거른 이력 창에 준비에서 만든 1번 장비의 알람 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-004"
+          ],
+          "verify_after_step": "이력 창의 장비 거르기에서 1번 장비(IDU-00)를 고른다.",
+          "observation_target": "이력 창에 보이는 글"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "내부에 저장된 이력에 1번 장비(IDU-00)의 알람 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-004"
+          ],
+          "verify_after_step": "이력 창의 장비 거르기에서 1번 장비(IDU-00)를 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "TARGET_DEVICE_ACCURACY",
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 장비 칸을 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글에 '알람'가 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 장비 칸을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 장비 칸을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글에 '알람'가 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 이력 창에 보이는 글에 '알람'가 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "이력을 만드는 조작, 이력 거르기, 보이는 줄의 종류·장비 관찰, 저장 상태 복원이 모두 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 1번 장비의 전원을 정지로 누른다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 1번 장비의 전원을 운전으로 누른다.",
+            "target": "status.operation"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 2번 장비(IDU-01)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "IDU-00",
+            "source_text": "이력 창의 장비 거르기에서 1번 장비(IDU-00)를 고른다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "IDU-00",
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.list.devices"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "알람",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-012",
+            "target": "history.contains:알람 IDU-00"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "2번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:제어 IDU-00"
+          },
+          {
+            "source_text": "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다.",
+            "read_kind": "UI_TEXT",
+            "expected_value": "IDU-00",
+            "observation_target": "history.list.text"
+          },
+          {
+            "source_text": "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다.",
+            "read_kind": "UI_TEXT",
+            "expected_value": "IDU-01",
+            "observation_target": "history.list.text"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "title": "종류를 '제어'로 거르면 제어 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "제어 패널에서 1번 장비의 전원을 정지로 누른다.",
+        "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다.",
+        "제어 패널에서 1번 장비의 전원을 운전으로 누른다.",
+        "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "저장된 이력에 1번 장비의 알람 이력과 1번 장비의 제어 이력이 모두 있다."
+      ],
+      "steps": [
+        "이력 창의 종류 거르기에서 '제어'를 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-009",
+          "statement": "이력 창에 보이는 모든 줄의 종류는 '제어' 하나뿐이다(다른 종류의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '제어'를 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "제어로 거른 이력 창에 1번 장비(IDU-00)의 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '제어'를 고른다.",
+          "observation_target": "이력 창에 보이는 글"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "내부에 저장된 이력에 1번 장비(IDU-00)의 제어 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '제어'를 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '제어 IDU-00' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '제어 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '제어 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '제어 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "이력을 만드는 조작, 이력 거르기, 보이는 줄의 종류·장비 관찰, 저장 상태 복원이 모두 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 1번 장비의 전원을 정지로 누른다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 1번 장비의 전원을 운전으로 누른다.",
+            "target": "status.operation"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "제어",
+            "source_text": "이력 창의 종류 거르기에서 '제어'를 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-009",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "제어",
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "IDU-00",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "history.contains:제어 IDU-00"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 1번 장비의 제어 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:제어 IDU-00"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "title": "종류를 '예약'으로 거르면 예약 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "예약 창에서 요일 '월'을 체크한다.",
+        "예약 창의 시각 칸에 '09:00'을 적는다.",
+        "예약 창의 이름 칸에 '거르기시험'을 적는다.",
+        "예약 창의 대상에서 '전체'를 고른다.",
+        "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+        "예약 창에서 예약 추가 버튼을 누른다.",
+        "예약 창에서 '거르기시험' 예약을 꺼서 예약 이력을 남긴다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "'거르기시험' 예약은 꺼져 있다.",
+        "저장된 이력에 1번 장비의 알람 이력과 예약 이력이 모두 있다."
+      ],
+      "steps": [
+        "이력 창의 종류 거르기에서 '예약'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-012",
+          "statement": "이력 창에 보이는 모든 줄의 종류는 '예약' 하나뿐이다(다른 종류의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '예약'을 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-013",
+          "statement": "내부에 저장된 이력에 예약 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '예약'을 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '예약' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '예약' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '예약' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-013"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-013",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '예약' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "이력을 만드는 조작, 이력 거르기, 보이는 줄의 종류·장비 관찰, 저장 상태 복원이 모두 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창의 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "거르기시험",
+            "source_text": "예약 창의 이름 칸에 '거르기시험'을 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "예약 창의 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창의 동작 중 전원에서 '켜기'를 고른다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "예약 창에서 '거르기시험' 예약을 꺼서 예약 이력을 남긴다.",
+            "target": "schedule.disable:거르기시험"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "예약",
+            "source_text": "이력 창의 종류 거르기에서 '예약'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-012",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "예약",
+            "expected_fields": [],
+            "after_action_id": "ACT-013",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-013",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-013",
+            "target": "history.contains:예약"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "'거르기시험' 예약은 꺼져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "schedule.enabled:거르기시험"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 예약 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 예약 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:예약"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-005",
+      "title": "종류를 '현장'으로 거르면 현장 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "현장 조작 도구의 장비를 2번 장비(IDU-01)로 고른다.",
+        "현장 리모컨으로 2번 장비를 끈다.",
+        "현장 리모컨으로 2번 장비를 켠다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "2번 장비는 잠겨 있지 않고 내부 전원은 운전이다.",
+        "저장된 이력에 1번 장비의 알람 이력과 2번 장비의 현장 이력이 모두 있다."
+      ],
+      "steps": [
+        "이력 창의 종류 거르기에서 '현장'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-014",
+          "statement": "이력 창에 보이는 모든 줄의 종류는 '현장' 하나뿐이다(다른 종류의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '현장'을 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-015",
+          "statement": "현장으로 거른 이력 창에 2번 장비(IDU-01)의 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '현장'을 고른다.",
+          "observation_target": "이력 창에 보이는 글"
+        },
+        {
+          "result_id": "ER-016",
+          "statement": "내부에 저장된 이력에 2번 장비(IDU-01)의 현장 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '현장'을 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '현장 IDU-01' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '현장 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-014"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-014",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-015"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-015",
+                "source_excerpt": "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '현장 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-016"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-016",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '현장 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "이력을 만드는 조작, 이력 거르기, 보이는 줄의 종류·장비 관찰, 저장 상태 복원이 모두 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "2",
+            "source_text": "현장 조작 도구의 장비를 2번 장비(IDU-01)로 고른다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 리모컨으로 2번 장비를 끈다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 리모컨으로 2번 장비를 켠다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "현장",
+            "source_text": "이력 창의 종류 거르기에서 '현장'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-014",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "현장",
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-015",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "IDU-01",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-016",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "history.contains:현장 IDU-01"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "2번 장비는 잠겨 있지 않고 내부 전원은 운전이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:2"
+          },
+          {
+            "source_text": "2번 장비는 잠겨 있지 않고 내부 전원은 운전이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "OPERATION",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 2번 장비의 현장 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 2번 장비의 현장 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:현장 IDU-01"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-006",
+      "title": "종류를 '통신'으로 거르면 통신 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "시험 도구로 게이트웨이 통신을 끊는다.",
+        "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "저장된 이력에 1번 장비의 알람 이력과 통신 이력이 모두 있다."
+      ],
+      "steps": [
+        "이력 창의 종류 거르기에서 '통신'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-017",
+          "statement": "이력 창에 보이는 모든 줄의 종류는 '통신' 하나뿐이다(다른 종류의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '통신'을 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-018",
+          "statement": "내부에 저장된 이력에 통신 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '통신'을 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '통신' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '통신' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-017"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-017",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '통신' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-018"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-018",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '통신' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "이력을 만드는 조작, 이력 거르기, 보이는 줄의 종류·장비 관찰, 저장 상태 복원이 모두 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊는다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "통신",
+            "source_text": "이력 창의 종류 거르기에서 '통신'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-017",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "통신",
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-018",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.contains:통신"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 통신 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 통신 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:통신"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-007",
+      "title": "종류를 '접속'으로 거르면 접속 이력만 보임",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-003"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다.",
+        "화면의 권한을 관리자에서 보기 전용으로 바꾼다.",
+        "화면의 권한을 보기 전용에서 관리자로 되돌린다.",
+        "장비 화면에서 복수 선택을 끈다.",
+        "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+        "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+        "이력 창의 종류 거르기를 전체로 둔다.",
+        "이력 창의 장비 거르기를 전체로 둔다.",
+        "게이트웨이 통신이 이어져 있다.",
+        "1번 장비의 내부 오류 코드는 CH05이다.",
+        "저장된 이력에 1번 장비의 알람 이력과 접속 이력이 모두 있다."
+      ],
+      "steps": [
+        "이력 창의 종류 거르기에서 '접속'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-019",
+          "statement": "이력 창에 보이는 모든 줄의 종류는 '접속' 하나뿐이다(다른 종류의 이력은 보이지 않는다).",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '접속'을 고른다.",
+          "observation_target": "이력 창에 지금 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-020",
+          "statement": "내부에 저장된 이력에 접속 이력이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "이력 창의 종류 거르기에서 '접속'을 고른다.",
+          "observation_target": "내부에 저장된 이력 중 '접속' 글이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "거를 이력을 이 TC의 준비에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "이력 창에 보이는 거른 결과와, 그 결과에 보여야 할 이력이 내부에 저장되어 있는지를 같은 조작 직후에 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+        "복원 후 내부에 저장된 이력 중 '접속' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-019"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-019",
+                "source_excerpt": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 내부에 저장된 이력 중 '접속' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-020"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-020",
+                "source_excerpt": "복원 후 내부에 저장된 이력 중 '접속' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": false,
+      "automation_reason": "접속 이력은 화면의 권한 바꾸기로 남는데, 연결표에 화면 권한을 바꾸는 조작이 없어 자동으로 준비할 수 없다. 사람이 권한을 바꾼 뒤 같은 절차로 확인한다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "화면의 권한을 관리자에서 보기 전용으로 바꾼다.",
+            "target": "unsupported.권한을 보기 전용으로 바꾸기"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "화면의 권한을 보기 전용에서 관리자로 되돌린다.",
+            "target": "unsupported.권한을 관리자로 바꾸기"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류 거르기를 전체로 둔다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 장비 거르기를 전체로 둔다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "접속",
+            "source_text": "이력 창의 종류 거르기에서 '접속'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-019",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "접속",
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-020",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.contains:접속"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "게이트웨이 통신이 이어져 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비의 내부 오류 코드는 CH05이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 접속 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "저장된 이력에 1번 장비의 알람 이력과 접속 이력이 모두 있다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:접속"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "REQ-HIST-003의 현재 기준을 다시 확인하는 TC 7건이다. 종류 '알람' 거르기 1건, 장비 거르기 1건, 나머지 종류(제어·예약·현장·통신·접속) 거르기 5건이며, '접속' 1건은 사람이 하는 시험이다. 아직 실행하지 않은 설계이다.",
+  "coverage_notes": [
+    "요구사항을 바꾸지 않는 재확인이므로 SRS 개정안은 없다.",
+    "제공된 기존 TC 가운데 이력을 종류나 장비로 거르는 TC가 없어 재사용하거나 고쳐 쓸 TC가 없다.",
+    "SRS는 종류를 '알람'으로 한정하지 않으므로 연결표에 있는 나머지 다섯 종류도 하나씩 거른다. 각 종류의 이력을 만드는 조작은 준비이며, REQ-HIST-001 전체를 시험한 것은 아니다.",
+    "장비 거르기는 IDU-00을 골라 확인하고, IDU-01의 이력이 섞이지 않는지 본다. 16대를 하나씩 고르는 시험은 하지 않는다.",
+    "예약·통신·접속 이력은 장비 칸에 무엇이 적히는지 근거가 없어 장비 이름을 기대값으로 쓰지 않았다.",
+    "예약·통신·접속의 저장 이력 확인은 그 글이 든 줄이 있는지만 보므로 다른 종류의 내용에 같은 글이 있어도 맞을 수 있다. 그 종류만 보이는지는 이력 창의 종류 관찰로 판정한다."
+  ],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "종류와 장비를 함께 고른 경우의 결과는 요청과 SRS에 따로 풀어 적혀 있지 않아 시험하지 않았다. 두 조건을 모두 만족하는 이력만 보여야 하는지 확인이 필요하다.",
+    "TC-CAND-007(접속)은 사람이 화면 권한을 바꾸어 직접 확인해야 한다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": []
+}

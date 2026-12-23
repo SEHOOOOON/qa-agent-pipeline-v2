@@ -1,0 +1,1903 @@
+{
+  "request_id": "V2-S3-LOCAL",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "잠긴 장비의 현장 온도 올리기 차단과 이력 '무시' 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-LOCAL-002",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003"
+      ],
+      "control_path": "LOCAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류가 없다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+        "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+        "제어 패널에서 장비 1의 잠금을 켬으로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 잠금을 장비 1에 적용하고, 카드와 내부값이 잠김인지 확인한다.",
+        "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+        "시험 시작 전 저장된 이력에는 '무시'가 든 줄이 없다."
+      ],
+      "steps": [
+        "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+        "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "현장에서 온도를 올린 뒤에도 장비 1 카드의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "현장에서 온도를 올린 뒤에도 장비 1의 내부 setTemp는 조작 전과 같은 24이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "현장에서 온도를 올린 뒤에도 장비 1을 고른 제어 패널의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003"
+          ],
+          "verify_after_step": "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1을 고른 제어 패널의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "저장된 이력에 '무시'가 든 줄이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003"
+          ],
+          "verify_after_step": "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "저장된 이력에서 '무시'가 든 줄"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "이력 창에 보이는 글에 '무시'가 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003"
+          ],
+          "verify_after_step": "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "이력 창에 보이는 글"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 모드·설정 온도와 잠김 상태를 이 시험에서 직접 만들고 확인하므로 다른 시험의 결과를 쓰지 않습니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "현장 조작이 막혔는지를 화면 값과 내부 값에서 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "현장 조작, 시작 상태 준비, 설정 온도와 이력 확인, 저장 상태 복원이 모두 새 기능 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 장비 1의 잠금을 켬으로 선택한다.",
+            "target": "locked.on"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 잠금을 장비 1에 적용하고, 카드와 내부값이 잠김인지 확인한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 리모컨으로 잠긴 장비 1의 설정 온도를 1 올린다.",
+            "target": "local.temperature.increase"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "history.contains:무시"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "무시",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "history.list.text"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류가 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류가 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "제어 패널의 적용 버튼을 눌러 잠금을 장비 1에 적용하고, 카드와 내부값이 잠김인지 확인한다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": true,
+            "observation_target": "card.locked:1"
+          },
+          {
+            "source_text": "제어 패널의 적용 버튼을 눌러 잠금을 장비 1에 적용하고, 카드와 내부값이 잠김인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 저장된 이력에는 '무시'가 든 줄이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "history.contains:무시"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "오류 장비의 현장 온도 올리기 차단과 이력 '무시' 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "source_condition_ids": [
+        "COND-004"
+      ],
+      "control_path": "LOCAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 잠겨 있지 않다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+        "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+        "시험 도구로 장비 1에 CH05 오류를 넣고, 카드와 내부 전원이 ERROR인지 확인한다.",
+        "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+        "시험 시작 전 저장된 이력에는 '무시'가 든 줄이 없다."
+      ],
+      "steps": [
+        "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+        "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-006",
+          "statement": "현장에서 온도를 올린 뒤에도 장비 1 카드의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "현장에서 온도를 올린 뒤에도 장비 1의 내부 setTemp는 조작 전과 같은 24이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "현장에서 온도를 올린 뒤에도 장비 1을 고른 제어 패널의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1을 고른 제어 패널의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "저장된 이력에 '무시'가 든 줄이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "저장된 이력에서 '무시'가 든 줄"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "이력 창에 보이는 글에 '무시'가 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "이력 창에 보이는 글"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 모드·설정 온도와 오류 상태를 이 시험에서 직접 만들고 확인하므로 다른 시험의 결과를 쓰지 않습니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "현장 조작이 막혔는지를 화면 값과 내부 값에서 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "현장 조작, 시작 상태 준비, 설정 온도와 이력 확인, 저장 상태 복원이 모두 새 기능 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 장비 1에 CH05 오류를 넣고, 카드와 내부 전원이 ERROR인지 확인한다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 리모컨으로 오류 상태인 장비 1의 설정 온도를 1 올린다.",
+            "target": "local.temperature.increase"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.contains:무시"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "무시",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.list.text"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 잠겨 있지 않다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 잠겨 있지 않다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 도구로 장비 1에 CH05 오류를 넣고, 카드와 내부 전원이 ERROR인지 확인한다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "card.status:1"
+          },
+          {
+            "source_text": "시험 도구로 장비 1에 CH05 오류를 넣고, 카드와 내부 전원이 ERROR인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 저장된 이력에는 '무시'가 든 줄이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "history.contains:무시"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "title": "재부팅 중인 장비의 현장 온도 올리기 차단과 이력 '무시' 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "source_condition_ids": [
+        "COND-005"
+      ],
+      "control_path": "LOCAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류와 잠김이 없다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+        "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+        "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+        "시험 시작 전 저장된 이력에는 '무시'가 든 줄이 없다."
+      ],
+      "steps": [
+        "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+        "장비 1을 재부팅하고 끝나기를 기다리지 않는다.",
+        "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-011",
+          "statement": "재부팅 중에 현장에서 온도를 올린 뒤에도 장비 1 카드의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "재부팅 중에 현장에서 온도를 올린 뒤에도 장비 1의 내부 setTemp는 조작 전과 같은 24이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-013",
+          "statement": "재부팅 중에 현장에서 온도를 올린 뒤에도 장비 1을 고른 제어 패널의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1을 고른 제어 패널의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-014",
+          "statement": "저장된 이력에 '무시'가 든 줄이 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "저장된 이력에서 '무시'가 든 줄"
+        },
+        {
+          "result_id": "ER-015",
+          "statement": "이력 창에 보이는 글에 '무시'가 있다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "이력 창에 보이는 글"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 모드·설정 온도와 재부팅 직전 상태를 이 시험에서 직접 만들고 확인하므로 다른 시험의 결과를 쓰지 않습니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "현장 조작이 막혔는지를 화면 값과 내부 값에서 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-013"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-013",
+                "source_excerpt": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-014"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-014",
+                "source_excerpt": "복원 후 저장된 이력에 '무시'가 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-015"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-015",
+                "source_excerpt": "복원 후 이력 창에 보이는 글을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "현장 조작, 시작 상태 준비, 설정 온도와 이력 확인, 저장 상태 복원이 모두 새 기능 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "장비 1을 재부팅하고 끝나기를 기다리지 않는다.",
+            "target": "device.reboot.no_wait"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "재부팅이 끝나기 전에 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+            "target": "local.temperature.increase"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-011",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-013",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-014",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.contains:무시"
+          },
+          {
+            "result_id": "ER-015",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "무시",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.list.text"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 게이트웨이 통신이 이어져 있고 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 저장된 이력에는 '무시'가 든 줄이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "history.contains:무시"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "title": "통신이 끊긴 동안의 현장 온도 올리기가 값과 이력에 남지 않는지 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "source_condition_ids": [
+        "COND-006"
+      ],
+      "control_path": "LOCAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+        "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+        "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다.",
+        "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+        "시험 시작 전 저장된 이력에는 '현장'이 든 줄이 없다."
+      ],
+      "steps": [
+        "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+        "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-016",
+          "statement": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 장비 1 카드의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-017",
+          "statement": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 장비 1의 내부 setTemp는 조작 전과 같은 24이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-018",
+          "statement": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 장비 1을 고른 제어 패널의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "장비 1을 고른 제어 패널의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-019",
+          "statement": "통신이 끊긴 동안 현장에서 온도를 올린 뒤에도 저장된 이력에는 '현장'이 든 줄이 없다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+          "observation_target": "저장된 이력에서 '현장'이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 모드·설정 온도와 통신 끊김 상태를 이 시험에서 직접 만들고 확인하므로 다른 시험의 결과를 쓰지 않습니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "현장 조작이 막혔는지를 화면 값과 내부 값에서 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-016"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-016",
+                "source_excerpt": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-017"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-017",
+                "source_excerpt": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-018"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-018",
+                "source_excerpt": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-019"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-019",
+                "source_excerpt": "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "현장 조작, 시작 상태 준비, 설정 온도와 이력 확인, 저장 상태 복원이 모두 새 기능 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+            "target": "local.temperature.increase"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-016",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-017",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-018",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-019",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "history.contains:현장"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 저장된 이력에는 '현장'이 든 줄이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "history.contains:현장"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-005",
+      "title": "통신이 다시 연결된 뒤에도 끊긴 동안의 현장 조작이 반영되지 않는지 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "source_condition_ids": [
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "LOCAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다.",
+        "중앙 관제 화면에서 복수 선택을 끈다.",
+        "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+        "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+        "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+        "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다.",
+        "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+        "시험 시작 전 저장된 이력에는 '현장'이 든 줄이 없다."
+      ],
+      "steps": [
+        "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+        "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+        "시험 도구로 게이트웨이 통신을 다시 잇는다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-020",
+          "statement": "통신이 다시 연결된 뒤에도 장비 1 카드의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-007"
+          ],
+          "verify_after_step": "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+          "observation_target": "장비 1(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-021",
+          "statement": "통신이 다시 연결된 뒤에도 장비 1의 내부 setTemp는 조작 전과 같은 24이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-007"
+          ],
+          "verify_after_step": "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+          "observation_target": "장비 1(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-022",
+          "statement": "통신이 다시 연결된 뒤에도 장비 1을 고른 제어 패널의 설정 온도는 조작 전과 같은 24°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-007"
+          ],
+          "verify_after_step": "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+          "observation_target": "장비 1을 고른 제어 패널의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-023",
+          "statement": "통신이 다시 연결된 뒤에도 저장된 이력에는 '현장'이 든 줄이 없다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+          "observation_target": "저장된 이력에서 '현장'이 든 줄"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "RECOVERY_AND_RESET"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-LOCAL-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "장비 1의 모드·설정 온도와 통신 끊김 상태를 이 시험에서 직접 만들고 확인하므로 다른 시험의 결과를 쓰지 않습니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "현장 조작이 막혔는지를 화면 값과 내부 값에서 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-020"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-020",
+                "source_excerpt": "복원 후 장비 1 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-021"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-021",
+                "source_excerpt": "복원 후 장비 1의 내부 setTemp를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-022"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-022",
+                "source_excerpt": "복원 후 제어 패널의 설정 온도 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-023"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-023",
+                "source_excerpt": "복원 후 저장된 이력에 '현장'이 든 줄이 있는지를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "현장 조작, 시작 상태 준비, 설정 온도와 이력 확인, 저장 상태 복원이 모두 새 기능 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "장비 1(IDU-00) 카드를 눌러 제어 패널에 장비 1이 보이도록 고른다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 장비 1의 모드를 COOL로 선택한다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 장비 1의 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 COOL과 24°C를 장비 1에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 도구에서 조작할 장비로 장비 1(IDU-00)을 고른다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "통신이 끊긴 동안 현장 리모컨으로 장비 1의 설정 온도를 1 올린다.",
+            "target": "local.temperature.increase"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 다시 잇는다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-020",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-021",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-022",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 24,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-023",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-009",
+            "target": "history.contains:현장"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "시험 대상은 장비 1(IDU-00) 한 대이며, 오류와 잠김이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊고, 통신이 끊긴 상태인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "panel.setTemp"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 24,
+            "observation_target": "card.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 장비 1이 골라져 있고 내부 모드는 COOL이며, 제어 패널·카드·내부 설정 온도는 모두 24°C이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          },
+          {
+            "source_text": "시험 시작 전 저장된 이력에는 '현장'이 든 줄이 없다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "history.contains:현장"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "현장 리모컨 조작을 받지 않아야 하는 네 경우(잠김, 오류, 재부팅 중, 통신 끊김)와 통신이 다시 연결된 뒤를 시험 다섯 건으로 나눴습니다. 모두 24°C인 장비 1에서 현장 리모컨으로 온도를 1 올리고, 카드·제어 패널·내부 설정 온도가 24°C 그대로인지 봅니다. 잠김·오류·재부팅 중에는 이력에 '무시'가 남는지, 통신 끊김에서는 현장 조작이 이력에 남지 않는지도 봅니다. 현장 전원 조작은 이 다섯 건에 들어 있지 않습니다.",
+  "coverage_notes": [
+    "SRS의 '현장 조작'은 온도와 전원을 모두 포함할 수 있지만, 요청이 정한 조작이 온도 올리기여서 다섯 건 모두 온도 올리기로 확인합니다. 현장 온도 내리기와 현장 전원 켜기·끄기는 확인하지 않습니다.",
+    "TC-LOCK-001은 선택하지 않았습니다. 16대를 잠근 뒤 현장 전원을 누르고 로그만 보는 시험이라, 온도 올리기와 현장 조작 뒤의 값 비교가 없습니다. 대상과 조작이 달라 고쳐 쓰기 대상도 아닙니다.",
+    "TC-ERR-001은 오류 장비에 대한 중앙 명령 차단 시험이라 선택하지 않았습니다. 나머지 기존 시험에는 현장 리모컨 조작이 없습니다.",
+    "REQ-HIST-001은 잠긴 장비의 현장 조작이 이력에 남는 부분만 확인합니다. 다른 종류의 이력은 확인하지 않습니다.",
+    "통신이 다시 연결되면 오류가 아닌 장비는 기존 기준(REQ-GATEWAY-002)에 따라 정지로 바뀝니다. TC-CAND-005는 이 변화를 판정하지 않고 설정 온도와 이력만 봅니다.",
+    "요구사항을 바꾸지 않는 확인 요청이므로 SRS 개정안은 없습니다."
+  ],
+  "제외_범위": [
+    "서버 모드",
+    "안내 글의 정확한 문구"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "현장 전원 켜기·끄기도 네 경우에 막히는지 이번 릴리스 전에 확인할지 정해 주세요. 이번 시험은 온도 올리기만 다룹니다.",
+    "이력 확인은 '무시'라는 글이 든 줄이 생겼는지까지만 자동으로 봅니다. 그 줄이 장비 1의 현장 조작에 대한 것인지는 이력 화면에서 확인해 주세요.",
+    "통신이 끊긴 동안의 현장 조작이 이력에 없는지는 저장된 이력으로만 자동 확인합니다. 이력 창에 글이 없는지를 보는 관찰은 연결표에 없으므로 화면은 사람이 확인해 주세요."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": []
+}

@@ -1,0 +1,32 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-110003-7B0003",
+  "stage": "AGENT_4_ANALYSIS",
+  "validation_execution_sha256": "257399d676d9d1bee11cb00be43af0d2a895445e5267a4334be013a101b6aeca",
+  "total_results": 6,
+  "status_counts": {
+    "PASSED": 6,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 5,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "서버 모드",
+    "안내 글의 정확한 문구"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: 현장 전원 켜기·끄기도 네 경우에 막히는지 이번 릴리스 전에 확인할지 정해 주세요. 이번 시험은 온도 올리기만 다룹니다.",
+    "CP2: 이력 확인은 '무시'라는 글이 든 줄이 생겼는지까지만 자동으로 봅니다. 그 줄이 장비 1의 현장 조작에 대한 것인지는 이력 화면에서 확인해 주세요.",
+    "CP2: 통신이 끊긴 동안의 현장 조작이 이력에 없는지는 저장된 이력으로만 자동 확인합니다. 이력 창에 글이 없는지를 보는 관찰은 연결표에 없으므로 화면은 사람이 확인해 주세요."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [],
+  "recommendation": "PASS",
+  "created_at": "2026-12-23T01:50:24.401090+00:00"
+}

@@ -1,0 +1,78 @@
+{
+  "checkpoint": "CP1",
+  "status": "PASS",
+  "handoff_status": "CONTINUE",
+  "checks": [
+    {
+      "rule_id": "CP1-001",
+      "status": "PASS",
+      "message": "변경 요청 ID가 일치합니다."
+    },
+    {
+      "rule_id": "CP1-002",
+      "status": "PASS",
+      "message": "대상 Requirement ID가 SRS와 일치합니다."
+    },
+    {
+      "rule_id": "CP1-003",
+      "status": "PASS",
+      "message": "지원 변경 유형 MODIFIED가 유지됐습니다."
+    },
+    {
+      "rule_id": "CP1-004",
+      "status": "PASS",
+      "message": "시험 시작값이 요청과 일치합니다. SRS 허용 여부는 필수 의미 검토 대상입니다."
+    },
+    {
+      "rule_id": "CP1-005",
+      "status": "PASS",
+      "message": "변경 후 값이 입력 요청과 일치합니다."
+    },
+    {
+      "rule_id": "CP1-006",
+      "status": "PASS",
+      "message": "변경·확인 Requirement와 확정 조건이 연결됩니다."
+    },
+    {
+      "rule_id": "CP1-007",
+      "status": "PASS",
+      "message": "모든 확정 조건의 출처가 요청 또는 SRS에 존재합니다."
+    },
+    {
+      "rule_id": "CP1-012",
+      "status": "PASS",
+      "message": "절차 원문 연결을 확인했습니다. 절차 분류의 의미 정확성·실제 수행은 별도 확인 대상입니다."
+    },
+    {
+      "rule_id": "CP1-008",
+      "status": "PASS",
+      "message": "인수 조건 원문 전달을 확인했습니다. 변경 전·후 범위와 조건 누락의 의미는 필수 원문 검토에서 확인합니다."
+    },
+    {
+      "rule_id": "CP1-009",
+      "status": "PASS",
+      "message": "확정 조건과 제외 범위가 분리됐습니다."
+    },
+    {
+      "rule_id": "CP1-010",
+      "status": "PASS",
+      "message": "정보 부족·질문·진행 판정이 일관됩니다."
+    },
+    {
+      "rule_id": "CP1-011",
+      "status": "PASS",
+      "message": "경고(진행, 사람 확인 권장): 범위 근거 보완 필요 — REQ-CONTROL-001: 긍정 변경 요청 원문 조건에 연결되지 않은 범위 근거"
+    },
+    {
+      "rule_id": "CP1-SRS-SCOPE",
+      "status": "PASS",
+      "message": "대상 REQ-GRP-005의 요구사항·인수 기준이 모두 확정 조건 또는 요청 제외로 옮겨졌습니다(srs-scope-1.0). 뜻이 맞는지는 근거 검토가 봅니다."
+    },
+    {
+      "rule_id": "AGENT1-GROUNDING",
+      "status": "PASS",
+      "message": "전체 항목의 모델 근거 검토·인용 존재·연결 검사를 통과했습니다. 의미 정확성의 보장은 아닙니다. 경고(진행, 사람 확인 권장): SRS_SCOPE/acceptance: [경고] 나열된 규칙은 값의 유지·적용 쪽만 옮겨졌습니다. 그대로 걸리는 규칙에 속한 안내(VIEWER·잠금의 차단 안내, 처리 중 장비를 뺐다는 이름 안내와 이력, 일부 실패 안내)와 모두 처리 중이면 적용하지 않는다는 규칙이 어느 조건에도 드러나지 않습니다."
+    }
+  ],
+  "final_review_notes": []
+}

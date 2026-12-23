@@ -1,0 +1,797 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "8561559faf3da1198f8415fb6fc6c23d5adc663434ce696b276041c1065a6360",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "CONFIRMED_RULES",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "IDU-00을 MED로 준비·확인(ACT-001~003)한 뒤 LOW를 선택·적용(ACT-005·006)하고, 같은 시점(ACT-006 뒤, 처리가 끝난 뒤)에 제어 패널(ER-001)·카드(ER-002)·내부 fanSpeed=LOW(ER-003)를 확인합니다. 대상·순서·값·시점이 요청과 REQ-FAN-001, 확정 규칙 F-1에 맞습니다. LOW의 표시 이름은 REQ-FAN-001에 없어 새 이름을 만들지 않고 REQ-STATE-001의 '같은 동작 의미'로 판정한 것도 타당합니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "CONFIRMED_RULES",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "IDU-00을 LOW로 준비·확인한 뒤 MED를 선택·적용(ACT-005·006)하고, 처리가 끝난 뒤 제어 패널(ER-004)·카드의 중풍 표시(ER-005)·내부 fanSpeed=MED(ER-006)를 확인합니다. 중풍과 MED는 REQ-FAN-001 인수 기준과 같습니다. execution_spec의 카드 기대값 MED는 화면 글자를 풀어 읽는 읽기 방식의 코드값이며 화면 글자 기대값이 아닙니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "CONFIRMED_RULES",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "IDU-00을 LOW로 준비·확인한 뒤 HIGH를 선택·적용(ACT-005·006)하고, 처리가 끝난 뒤 제어 패널(ER-007)·카드의 강풍 표시(ER-008)·내부 fanSpeed=HIGH(ER-009)를 확인합니다. 강풍과 HIGH는 REQ-FAN-001 인수 기준과 같고 화면과 내부값이 같은 장비·같은 조작 시점에 짝지어져 있습니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-STATE-001/acceptance",
+          "CONFIRMED_RULES",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "IDU-00을 MED로 준비·확인한 뒤 AUTO 풍량을 선택·적용(ACT-005 fanSpeed.auto, ACT-006)하고, 처리가 끝난 뒤 제어 패널(ER-010)·카드(ER-011)·내부 fanSpeed=AUTO(ER-012)를 확인합니다. 운전 모드 AUTO가 아니라 풍량 AUTO를 조작하고 읽습니다. AUTO의 표시 이름은 REQ-FAN-001에 없어 '같은 동작 의미'로 판정한 것이 맞습니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "CATALOG/6/approved_spec/expected_results/0/statement",
+          "CATALOG/6/approved_spec/expected_results/1/statement",
+          "CATALOG/7/approved_spec/expected_results/0/statement",
+          "CATALOG/7/approved_spec/expected_results/1/statement"
+        ],
+        "reason": "네 풍량을 TC-CAND-001~004가 하나씩 맡고 각각 제어 패널·카드·내부 fanSpeed를 확인하므로 요약이 실제 설계와 맞습니다. 기존 TC-V2-001·002의 기대결과에는 카드와 내부값만 있고 제어 패널이 없습니다. LOW는 두 기존 TC에서 준비 확인으로만 쓰이고 AUTO 풍량을 확인하는 기존 TC는 없어 신규 분류도 맞습니다. 처리 시간 확인을 완료했다고 주장하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 범위와 같습니다. 네 TC 모두 단일 장비 IDU-00만 조작하므로 이 제외로 빠진 필수 검사는 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "요청의 제외 범위와 같습니다. 카드의 풍량 표시(중풍·강풍)는 REQ-FAN-001의 판정 대상이라 제외하지 않고 ER-005·ER-008에서 확인하며, 안내 문구와 색상은 기대결과에 넣지 않았습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-SCH-001/acceptance"
+        ],
+        "reason": "REQ-FAN-001은 MED(중풍)와 HIGH(강풍)의 표시 이름만 정하므로 설명이 맞습니다. 약풍·자동이라는 이름은 예약 표시 기준인 REQ-SCH-001에만 있고 장비 카드 기준은 아니므로, 사람에게 확인을 맡긴 것이 적절합니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "EXECUTION_CONTRACT",
+          "SRS/REQ-FAN-001/acceptance",
+          "SRS/REQ-CMD-001/acceptance"
+        ],
+        "reason": "실행 계약이 나열한 카드·패널 읽기 항목은 전원·모드·풍량·설정 온도·잠금·선택뿐이고 '처리 중' 표시는 없으며, 네 TC의 execution_spec에도 그 표시를 읽는 항목이 없습니다. 연결표 원문 전체는 입력에 없어 이 범위에서만 확인했습니다. 판정이 처리 완료 뒤에 이루어졌는지는 실행 기록으로 확인해야 한다는 안내도 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "실행 계약은 공식 TC 등록에 별도의 사람 승인이 필요하다고 정합니다. 후보 TC로 기존 TC를 자동 교체하지 않고 승인 전까지 유지한다는 설명이 이와 맞습니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "CATALOG/7/approved_spec/preconditions/0",
+          "CATALOG/7/approved_spec/preconditions/1",
+          "CATALOG/7/approved_spec/expected_results/0/statement",
+          "CATALOG/7/approved_spec/expected_results/1/statement",
+          "CATALOG/7/approved_spec/restore_steps/1",
+          "CATALOG/7/approved_spec/restore_steps/2",
+          "SRS/REQ-FAN-001/acceptance",
+          "CONFIRMED_RULES"
+        ],
+        "reason": "TC-V2-002는 LOW 준비 뒤 MED를 적용하고 카드 중풍과 내부 MED만 확인하며 복원 비교도 그 두 곳뿐입니다. TC-CAND-002는 이 내용을 모두 유지하고 제어 패널 확인(ER-004)과 복원 비교, 처리가 끝난 뒤라는 시점을 더했으므로 이유가 실제 차이와 맞습니다. 대상을 IDU-00으로 좁힌 것은 요청의 지정에 따른 것입니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/1",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "CATALOG/6/approved_spec/preconditions/0",
+          "CATALOG/6/requirement_ids/1",
+          "CATALOG/6/approved_spec/expected_results/0/statement",
+          "CATALOG/6/approved_spec/expected_results/1/statement"
+        ],
+        "reason": "[경고] 적힌 공통점과 추가 내용(제어 패널 확인, 그 복원 비교, 처리가 끝난 뒤라는 시점)은 사실이지만, 교체로 빠지는 내용이 설명에 없습니다. TC-V2-001의 준비 조건에는 '온라인으로 연결되어 있고'가 있으나 TC-CAND-003의 준비 조건에는 없고, 기존 TC의 REQ-CONTROL-001 연결도 빠졌습니다. 통신이 끊긴 장비면 적용이 막혀 풍량 결함처럼 보일 수 있으므로, 온라인 조건을 되살리거나 뺀 이유를 적어 교체를 승인할 사람이 알 수 있게 해야 합니다. HIGH·강풍 확인 자체는 빠지지 않았습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "EXECUTION_CONTRACT",
+          "CONTROLLER_BASELINE_ORDER",
+          "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes",
+          "COMPILER_RECOVERY/1/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/1/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/1/controller_recovery/includes_preparation_changes",
+          "COMPILER_RECOVERY/2/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/2/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/2/controller_recovery/includes_preparation_changes",
+          "COMPILER_RECOVERY/3/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/3/controller_recovery/comparison_timing",
+          "COMPILER_RECOVERY/3/controller_recovery/includes_preparation_changes"
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 네 TC 모두 대상 선택, 원래값 기록, 시작 풍량 준비와 확인, 시험 풍량 선택·적용과 확인, 복원(ACT-007), 제어 패널·카드·내부값의 원래값 비교 순서로 이어집니다. 준비로 바꾼 풍량도 복원 대상에 포함됩니다. TC마다 값 하나만 시험하므로 중간 초기화는 필요 없고, 다른 TC 결과에 기대지 않습니다. 실제 복원 성공은 실행 기록으로 확인해야 합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/description",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "네 TC가 IDU-00에서 풍량을 적용(각 ACT-006)한 뒤 처리가 끝난 같은 시점에 카드(ER-002·005·008·011)와 내부 fanSpeed(ER-003·006·009·012)를 함께 확인합니다. 오류·잠금 없음은 준비 확인(context.error_free, context.unlocked)에 연결되어 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-001이 MED에서 시작해 LOW를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=LOW(ER-003)를 확인합니다. 제어 패널(ER-001)과 카드(ER-002)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-002가 LOW에서 시작해 MED를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=MED(ER-006)와 카드의 중풍 표시(ER-005)를 확인합니다. 제어 패널(ER-004)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-003이 LOW에서 시작해 HIGH를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=HIGH(ER-009)와 카드의 강풍 표시(ER-008)를 확인합니다. 제어 패널(ER-007)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-FAN-001/statement",
+          "SRS/REQ-FAN-001/acceptance"
+        ],
+        "reason": "TC-CAND-004가 MED에서 시작해 풍량 AUTO를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=AUTO(ER-012)를 확인합니다. 제어 패널(ER-010)과 카드(ER-011)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-STATE-001/acceptance",
+          "REQUEST/reason"
+        ],
+        "reason": "네 TC 모두 같은 장비의 제어 패널·카드 풍량 표시와 내부 fanSpeed를 같은 적용(ACT-006) 뒤에 짝지어 확인합니다(ER-001~012). 시점은 카드의 '처리 중' 표시가 사라진 뒤로 적혀 있습니다. 화면 갱신이 끝난 뒤라는 말은 따로 없지만, 그 표시가 사라지려면 카드가 다시 그려져야 하므로 시점이 어긋난다고 보지 않습니다. 전원·모드·온도·잠금의 일치는 요청이 닿는 부분이 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "REQUEST/after_value",
+          "SRS_SCOPE_RULES",
+          "EXECUTION_CONTRACT"
+        ],
+        "reason": "[경고] 네 TC는 이 조건을 '처리가 끝난 뒤'라는 판정 시점의 말로만 쓰고, 조건에 적힌 세 가지는 관찰하지 않습니다. 적용 직후 값이 그대로인지, 카드에 '처리 중'이 나타나는지, 1.5초(+여유 0.2초) 안에 값이 바뀌는지를 확인하는 기대결과가 없고, execution_spec에도 '처리 중' 표시나 걸린 시간을 읽는 항목이 없습니다. 그래서 풍량이 제한 시간보다 늦게 바뀌어도 TC 문장만으로는 걸러지지 않습니다. REQ-CMD-001은 대상 요구사항이 아니고 요청의 핵심인 처리 후 카드·내부값 일치는 확인되므로 필수 누락은 아니며, 제한 시간 확인을 권장합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "IDU-00을 MED로 준비·확인(ACT-001~003)한 뒤 LOW를 선택·적용(ACT-005·006)하고, 같은 시점(ACT-006 뒤, 처리가 끝난 뒤)에 제어 패널(ER-001)·카드(ER-002)·내부 fanSpeed=LOW(ER-003)를 확인합니다. 대상·순서·값·시점이 요청과 REQ-FAN-001, 확정 규칙 F-1에 맞습니다. LOW의 표시 이름은 REQ-FAN-001에 없어 새 이름을 만들지 않고 REQ-STATE-001의 '같은 동작 의미'로 판정한 것도 타당합니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "IDU-00을 LOW로 준비·확인한 뒤 MED를 선택·적용(ACT-005·006)하고, 처리가 끝난 뒤 제어 패널(ER-004)·카드의 중풍 표시(ER-005)·내부 fanSpeed=MED(ER-006)를 확인합니다. 중풍과 MED는 REQ-FAN-001 인수 기준과 같습니다. execution_spec의 카드 기대값 MED는 화면 글자를 풀어 읽는 읽기 방식의 코드값이며 화면 글자 기대값이 아닙니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "IDU-00을 LOW로 준비·확인한 뒤 HIGH를 선택·적용(ACT-005·006)하고, 처리가 끝난 뒤 제어 패널(ER-007)·카드의 강풍 표시(ER-008)·내부 fanSpeed=HIGH(ER-009)를 확인합니다. 강풍과 HIGH는 REQ-FAN-001 인수 기준과 같고 화면과 내부값이 같은 장비·같은 조작 시점에 짝지어져 있습니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "IDU-00을 MED로 준비·확인한 뒤 AUTO 풍량을 선택·적용(ACT-005 fanSpeed.auto, ACT-006)하고, 처리가 끝난 뒤 제어 패널(ER-010)·카드(ER-011)·내부 fanSpeed=AUTO(ER-012)를 확인합니다. 운전 모드 AUTO가 아니라 풍량 AUTO를 조작하고 읽습니다. AUTO의 표시 이름은 REQ-FAN-001에 없어 '같은 동작 의미'로 판정한 것이 맞습니다. 시작값이 목표값과 달라서 처리 전에 너무 일찍 읽으면 카드·내부값이 이전 값으로 나와 실패하며, 잘못 통과하지는 않습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/0/statement",
+            "quote": "대상 장비 카드에 강풍이 표시된다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/1/statement",
+            "quote": "대상 장비의 내부 fanSpeed는 HIGH이다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/expected_results/0/statement",
+            "quote": "대상 장비 카드에 중풍이 표시되어야 합니다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/expected_results/1/statement",
+            "quote": "대상 장비의 내부 fanSpeed는 MED여야 합니다."
+          }
+        ],
+        "reason": "네 풍량을 TC-CAND-001~004가 하나씩 맡고 각각 제어 패널·카드·내부 fanSpeed를 확인하므로 요약이 실제 설계와 맞습니다. 기존 TC-V2-001·002의 기대결과에는 카드와 내부값만 있고 제어 패널이 없습니다. LOW는 두 기존 TC에서 준비 확인으로만 쓰이고 AUTO 풍량을 확인하는 기존 TC는 없어 신규 분류도 맞습니다. 처리 시간 확인을 완료했다고 주장하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "여러 장비 동시 제어"
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다. 네 TC 모두 단일 장비 IDU-00만 조작하므로 이 제외로 빠진 필수 검사는 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "안내 문구와 색상"
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "요청의 제외 범위와 같습니다. 카드의 풍량 표시(중풍·강풍)는 REQ-FAN-001의 판정 대상이라 제외하지 않고 ER-005·ER-008에서 확인하며, 안내 문구와 색상은 기대결과에 넣지 않았습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-001/acceptance",
+            "quote": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). **(3차 답 8)**"
+          }
+        ],
+        "reason": "REQ-FAN-001은 MED(중풍)와 HIGH(강풍)의 표시 이름만 정하므로 설명이 맞습니다. 약풍·자동이라는 이름은 예약 표시 기준인 REQ-SCH-001에만 있고 장비 카드 기준은 아니므로, 사람에게 확인을 맡긴 것이 적절합니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          }
+        ],
+        "reason": "실행 계약이 나열한 카드·패널 읽기 항목은 전원·모드·풍량·설정 온도·잠금·선택뿐이고 '처리 중' 표시는 없으며, 네 TC의 execution_spec에도 그 표시를 읽는 항목이 없습니다. 연결표 원문 전체는 입력에 없어 이 범위에서만 확인했습니다. 판정이 처리 완료 뒤에 이루어졌는지는 실행 기록으로 확인해야 한다는 안내도 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "실행 계약은 공식 TC 등록에 별도의 사람 승인이 필요하다고 정합니다. 후보 TC로 기존 TC를 자동 교체하지 않고 승인 전까지 유지한다는 설명이 이와 맞습니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "CATALOG/7/approved_spec/preconditions/0",
+            "quote": "중앙 관제 패널에서 오류와 잠금이 없는 단일 장비를 대상으로 한다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/preconditions/1",
+            "quote": "대상 장비를 선택하고 LOW 풍량을 적용한 뒤 장비 카드와 내부 fanSpeed가 LOW인지 확인한다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/expected_results/0/statement",
+            "quote": "대상 장비 카드에 중풍이 표시되어야 합니다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/expected_results/1/statement",
+            "quote": "대상 장비의 내부 fanSpeed는 MED여야 합니다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/restore_steps/1",
+            "quote": "복원 후 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "CATALOG/7/approved_spec/restore_steps/2",
+            "quote": "복원 후 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "TC-V2-002는 LOW 준비 뒤 MED를 적용하고 카드 중풍과 내부 MED만 확인하며 복원 비교도 그 두 곳뿐입니다. TC-CAND-002는 이 내용을 모두 유지하고 제어 패널 확인(ER-004)과 복원 비교, 처리가 끝난 뒤라는 시점을 더했으므로 이유가 실제 차이와 맞습니다. 대상을 IDU-00으로 좁힌 것은 요청의 지정에 따른 것입니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/1",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "CATALOG/6/approved_spec/preconditions/0",
+            "quote": "중앙 관제 패널에서 온라인으로 연결되어 있고 오류와 잠금이 없는 단일 장비를 대상으로 한다."
+          },
+          {
+            "source_id": "CATALOG/6/requirement_ids/1",
+            "quote": "REQ-CONTROL-001"
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/0/statement",
+            "quote": "대상 장비 카드에 강풍이 표시된다."
+          },
+          {
+            "source_id": "CATALOG/6/approved_spec/expected_results/1/statement",
+            "quote": "대상 장비의 내부 fanSpeed는 HIGH이다."
+          }
+        ],
+        "reason": "[경고] 적힌 공통점과 추가 내용(제어 패널 확인, 그 복원 비교, 처리가 끝난 뒤라는 시점)은 사실이지만, 교체로 빠지는 내용이 설명에 없습니다. TC-V2-001의 준비 조건에는 '온라인으로 연결되어 있고'가 있으나 TC-CAND-003의 준비 조건에는 없고, 기존 TC의 REQ-CONTROL-001 연결도 빠졌습니다. 통신이 끊긴 장비면 적용이 막혀 풍량 결함처럼 보일 수 있으므로, 온라인 조건을 되살리거나 뺀 이유를 적어 교체를 승인할 사람이 알 수 있게 해야 합니다. HIGH·강풍 확인 자체는 빠지지 않았습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "CONTROLLER_BASELINE_ORDER",
+            "quote": "실행기의 원래값 기록 순서 (제품 기대결과가 아님):\n지원되는 중앙제어 복원 경로는 대상 장비를 선택하고 selectedUnitId가 그 대상인지 확인한 뒤, 준비 조작을 시작하기 전에 해당 장비의 원래값을 기록합니다.\nBEFORE_SETUP은 '대상 선택 완료 후 → 원래값 기록 → 첫 준비/시험 조작'입니다. 장비 선택 전 기록을 의미하지 않습니다.\n초기 UI Inventory에서 보인 패널은 다른 장비일 수 있으며 복원 기준값으로 사용하지 않습니다. 복원은 같은 대상·같은 관찰 위치의 실제 기록값과 비교합니다.\n이는 지원되는 전원·모드·풍량·온도·잠금 복원 기능의 순서 설명입니다. TC별 compiler_recovery_facts가 없는 경로나 다른 관찰 대상의 지원·성공을 보장하지 않습니다.\n요청에 별도의 기록 순서가 명시되어 충돌한다면 요청이나 TC를 몰래 바꾸지 말고 충돌을 설명합니다. 임의 초기값·제품 기대결과·새 필수 검사를 추가하지 않습니다.\nBEFORE_SETUP means after the leading target-selection actions and their selectedUnitId waits, before the first non-selection action. The initial UI Inventory panel may show another device; it is not the captured baseline. This describes compiler order only, not a successful trial or permission to use another target/reader."
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/1/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/1/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/1/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/2/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/2/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/2/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/3/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/3/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/3/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          }
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 네 TC 모두 대상 선택, 원래값 기록, 시작 풍량 준비와 확인, 시험 풍량 선택·적용과 확인, 복원(ACT-007), 제어 패널·카드·내부값의 원래값 비교 순서로 이어집니다. 준비로 바꾼 풍량도 복원 대상에 포함됩니다. TC마다 값 하나만 시험하므로 중간 초기화는 필요 없고, 다른 TC 결과에 기대지 않습니다. 실제 복원 성공은 실행 기록으로 확인해야 합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "화면이 새로 바뀐 뒤 풍량 선택이 요구사항대로 되는지 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "네 TC가 IDU-00에서 풍량을 적용(각 ACT-006)한 뒤 처리가 끝난 같은 시점에 카드(ER-002·005·008·011)와 내부 fanSpeed(ER-003·006·009·012)를 함께 확인합니다. 오류·잠금 없음은 준비 확인(context.error_free, context.unlocked)에 연결되어 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-001이 MED에서 시작해 LOW를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=LOW(ER-003)를 확인합니다. 제어 패널(ER-001)과 카드(ER-002)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-002가 LOW에서 시작해 MED를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=MED(ER-006)와 카드의 중풍 표시(ER-005)를 확인합니다. 제어 패널(ER-004)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-003이 LOW에서 시작해 HIGH를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=HIGH(ER-009)와 카드의 강풍 표시(ER-008)를 확인합니다. 제어 패널(ER-007)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-FAN-001/statement",
+            "quote": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-FAN-001/acceptance",
+            "quote": "처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다."
+          }
+        ],
+        "reason": "TC-CAND-004가 MED에서 시작해 풍량 AUTO를 선택·적용(ACT-005·006)하고 처리가 끝난 뒤 내부 fanSpeed=AUTO(ER-012)를 확인합니다. 제어 패널(ER-010)과 카드(ER-011)도 같은 시점에 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-STATE-001/acceptance",
+            "quote": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "명령이 늦게 반영되도록 바뀌어 화면과 내부값이 어긋날 수 있습니다."
+          }
+        ],
+        "reason": "네 TC 모두 같은 장비의 제어 패널·카드 풍량 표시와 내부 fanSpeed를 같은 적용(ACT-006) 뒤에 짝지어 확인합니다(ER-001~012). 시점은 카드의 '처리 중' 표시가 사라진 뒤로 적혀 있습니다. 화면 갱신이 끝난 뒤라는 말은 따로 없지만, 그 표시가 사라지려면 카드가 다시 그려져야 하므로 시점이 어긋난다고 보지 않습니다. 전원·모드·온도·잠금의 일치는 요청이 닿는 부분이 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "UNSUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          }
+        ],
+        "reason": "[경고] 네 TC는 이 조건을 '처리가 끝난 뒤'라는 판정 시점의 말로만 쓰고, 조건에 적힌 세 가지는 관찰하지 않습니다. 적용 직후 값이 그대로인지, 카드에 '처리 중'이 나타나는지, 1.5초(+여유 0.2초) 안에 값이 바뀌는지를 확인하는 기대결과가 없고, execution_spec에도 '처리 중' 표시나 걸린 시간을 읽는 항목이 없습니다. 그래서 풍량이 제한 시간보다 늦게 바뀌어도 TC 문장만으로는 걸러지지 않습니다. REQ-CMD-001은 대상 요구사항이 아니고 요청의 핵심인 처리 후 카드·내부값 일치는 확인되므로 필수 누락은 아니며, 제한 시간 확인을 권장합니다."
+      }
+    ]
+  }
+}

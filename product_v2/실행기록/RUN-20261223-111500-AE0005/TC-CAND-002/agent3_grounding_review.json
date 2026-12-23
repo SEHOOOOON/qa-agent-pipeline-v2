@@ -1,0 +1,2599 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "75ac1add50408a0cae46cf230a615164628e7b153ac811bf4d9ad100a17575e8",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_006",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value"
+        ],
+        "reason": "통신 연결 상태를 gateway.online 내부값 true 검사로 연결해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0/source_text"
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작 ACT-001이 원문을 구현한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/1/source_text"
+        ],
+        "reason": "전체 칸의 '켬'을 한 번 누르는 ACT-002가 원문과 일치하고, 결과 상태는 준비 후 내부 전원 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/2/source_text"
+        ],
+        "reason": "복수 선택을 해제하는 ACT-003이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/3/source_text"
+        ],
+        "reason": "2번 장비 카드를 눌러 고르는 ACT-004가 대상과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/operations/4/source_text"
+        ],
+        "reason": "제어 패널의 정지 버튼을 누르는 ACT-005가 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/5/source_text"
+        ],
+        "reason": "적용 버튼을 누르는 ACT-006이 원문과 일치하며 2번 장비 STOP 검사가 뒤따른다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/6/source_text"
+        ],
+        "reason": "3번 장비 카드를 눌러 고르는 ACT-007이 대상과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "APPROVED_TC/execution_spec/operations/7/source_text"
+        ],
+        "reason": "제어 패널의 정지 버튼을 누르는 ACT-008이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "APPROVED_TC/execution_spec/operations/8/source_text"
+        ],
+        "reason": "적용 버튼을 누르는 ACT-009가 원문과 일치하며 3번 장비 STOP 검사가 뒤따른다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/3/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/6/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/7/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/8/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/9/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/10/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/11/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/12/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/13/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/14/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/15/expected_value",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/source_text",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/observation_target",
+          "APPROVED_TC/execution_spec/precondition_verifications/16/expected_value"
+        ],
+        "reason": "2번·3번은 STOP, 나머지 14대는 OPERATION인 내부 전원 검사 16개가 원문의 대상과 값에 맞다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "APPROVED_TC/execution_spec/verifications/0/expected_value",
+          "APPROVED_TC/execution_spec/verifications/0/after_action_id"
+        ],
+        "reason": "1번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "APPROVED_TC/execution_spec/verifications/1/expected_value",
+          "APPROVED_TC/execution_spec/verifications/1/after_action_id"
+        ],
+        "reason": "2번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 보임으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "APPROVED_TC/execution_spec/verifications/2/expected_value",
+          "APPROVED_TC/execution_spec/verifications/2/after_action_id"
+        ],
+        "reason": "3번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 보임으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/3/target",
+          "APPROVED_TC/execution_spec/verifications/3/expected_value",
+          "APPROVED_TC/execution_spec/verifications/3/after_action_id"
+        ],
+        "reason": "4번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/4/target",
+          "APPROVED_TC/execution_spec/verifications/4/expected_value",
+          "APPROVED_TC/execution_spec/verifications/4/after_action_id"
+        ],
+        "reason": "5번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/5/target",
+          "APPROVED_TC/execution_spec/verifications/5/expected_value",
+          "APPROVED_TC/execution_spec/verifications/5/after_action_id"
+        ],
+        "reason": "6번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/6/target",
+          "APPROVED_TC/execution_spec/verifications/6/expected_value",
+          "APPROVED_TC/execution_spec/verifications/6/after_action_id"
+        ],
+        "reason": "7번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/7/target",
+          "APPROVED_TC/execution_spec/verifications/7/expected_value",
+          "APPROVED_TC/execution_spec/verifications/7/after_action_id"
+        ],
+        "reason": "8번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/8/target",
+          "APPROVED_TC/execution_spec/verifications/8/expected_value",
+          "APPROVED_TC/execution_spec/verifications/8/after_action_id"
+        ],
+        "reason": "9번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/9/target",
+          "APPROVED_TC/execution_spec/verifications/9/expected_value",
+          "APPROVED_TC/execution_spec/verifications/9/after_action_id"
+        ],
+        "reason": "10번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/10/target",
+          "APPROVED_TC/execution_spec/verifications/10/expected_value",
+          "APPROVED_TC/execution_spec/verifications/10/after_action_id"
+        ],
+        "reason": "11번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/11/target",
+          "APPROVED_TC/execution_spec/verifications/11/expected_value",
+          "APPROVED_TC/execution_spec/verifications/11/after_action_id"
+        ],
+        "reason": "12번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/12/target",
+          "APPROVED_TC/execution_spec/verifications/12/expected_value",
+          "APPROVED_TC/execution_spec/verifications/12/after_action_id"
+        ],
+        "reason": "13번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/13/target",
+          "APPROVED_TC/execution_spec/verifications/13/expected_value",
+          "APPROVED_TC/execution_spec/verifications/13/after_action_id"
+        ],
+        "reason": "14번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/14/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/14/target",
+          "APPROVED_TC/execution_spec/verifications/14/expected_value",
+          "APPROVED_TC/execution_spec/verifications/14/after_action_id"
+        ],
+        "reason": "15번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/15/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/15/target",
+          "APPROVED_TC/execution_spec/verifications/15/expected_value",
+          "APPROVED_TC/execution_spec/verifications/15/after_action_id"
+        ],
+        "reason": "16번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/16/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/16/target",
+          "APPROVED_TC/execution_spec/verifications/16/after_action_id"
+        ],
+        "reason": "거르기 뒤 알림 글에 ''정지' 장비만 보는 중'이 포함되는지 검사해 기대 문구와 일치한다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/17/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/17/target",
+          "APPROVED_TC/execution_spec/verifications/17/expected_value",
+          "APPROVED_TC/execution_spec/verifications/17/after_action_id"
+        ],
+        "reason": "거르기 뒤 알림에 적힌 보이는 장비 수를 2로 검사해 기대 대수와 일치한다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/18/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/18/target",
+          "APPROVED_TC/execution_spec/verifications/18/expected_value",
+          "APPROVED_TC/execution_spec/verifications/18/after_action_id"
+        ],
+        "reason": "거르기 뒤 2번 장비의 내부 전원이 STOP인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/19/statement",
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/verifications/19/target",
+          "APPROVED_TC/execution_spec/verifications/19/expected_value",
+          "APPROVED_TC/execution_spec/verifications/19/after_action_id"
+        ],
+        "reason": "거르기 뒤 3번 장비의 내부 전원이 STOP인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "EXECUTION_INTERFACE/operations/0/action_id",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작이며 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "EXECUTION_INTERFACE/operations/1/action_id",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "전체 칸 '켬' 한 번 누름이 원문과 일치한다. 이 버튼은 화면 관찰 목록에는 없고 실행 설명의 지원 표시를 근거로 하며 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "EXECUTION_INTERFACE/operations/2/action_id",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/source_text",
+          "EXECUTION_INTERFACE/operations/3/action_id",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "2번 장비 카드를 눌러 2번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "EXECUTION_INTERFACE/operations/4/action_id",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "고른 2번 장비의 전원을 정지로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "EXECUTION_INTERFACE/operations/5/action_id",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "적용 버튼으로 정지를 2번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "EXECUTION_INTERFACE/operations/6/action_id",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "3번 장비 카드를 눌러 3번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7/source_text",
+          "EXECUTION_INTERFACE/operations/7/action_id",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "고른 3번 장비의 전원을 정지로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8/source_text",
+          "EXECUTION_INTERFACE/operations/8/action_id",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "적용 버튼으로 정지를 3번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9/source_text",
+          "EXECUTION_INTERFACE/operations/9/action_id",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/value",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "APPROVED_TC/steps/0"
+        ],
+        "reason": "본 시험의 상태 거르기 '정지'(stop) 선택 한 번이 TC 절차와 일치한다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10/source_text",
+          "EXECUTION_INTERFACE/operations/10/action_id",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "준비 전 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 복원 계획과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-020의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-021의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-022의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-023의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4/source_text",
+          "APPROVED_TC/restoration/confirmations/4/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/4/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-024의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5/source_text",
+          "APPROVED_TC/restoration/confirmations/5/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/5/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-025의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6/source_text",
+          "APPROVED_TC/restoration/confirmations/6/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/6/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-026의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/7/source_text",
+          "APPROVED_TC/restoration/confirmations/7/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/7/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-027의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/8/source_text",
+          "APPROVED_TC/restoration/confirmations/8/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/8/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-028의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/9/source_text",
+          "APPROVED_TC/restoration/confirmations/9/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/9/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-029의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/10/source_text",
+          "APPROVED_TC/restoration/confirmations/10/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/10/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-030의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/11/source_text",
+          "APPROVED_TC/restoration/confirmations/11/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/11/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-031의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/12/source_text",
+          "APPROVED_TC/restoration/confirmations/12/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/12/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-032의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/13/source_text",
+          "APPROVED_TC/restoration/confirmations/13/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/13/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-033의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/14/source_text",
+          "APPROVED_TC/restoration/confirmations/14/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/14/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-034의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/15/source_text",
+          "APPROVED_TC/restoration/confirmations/15/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/15/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-035의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/16/source_text",
+          "APPROVED_TC/restoration/confirmations/16/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/16/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-036의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/17/source_text",
+          "APPROVED_TC/restoration/confirmations/17/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/17/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-037의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/18/source_text",
+          "APPROVED_TC/restoration/confirmations/18/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/18/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-038의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/19/source_text",
+          "APPROVED_TC/restoration/confirmations/19/result_ids/0",
+          "APPROVED_TC/restoration/confirmations/19/comparisons/0/basis",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-039의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/source_text",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/observation_target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0/expected_value",
+            "quote": "true"
+          }
+        ],
+        "reason": "통신 연결 상태를 gateway.online 내부값 true 검사로 연결해 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          }
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작 ACT-001이 원문을 구현한다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "운전 현황 표의 '전체' 칸에서 '켬'을 한 번 눌러 모든 장비를 운전으로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "운전 현황 표의 '전체' 칸에서 '켬'을 한 번 눌러 모든 장비를 운전으로 만든다."
+          }
+        ],
+        "reason": "전체 칸의 '켬'을 한 번 누르는 ACT-002가 원문과 일치하고, 결과 상태는 준비 후 내부 전원 검사로 확인한다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끈다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "복수 선택을 끈다."
+          }
+        ],
+        "reason": "복수 선택을 해제하는 ACT-003이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다."
+          }
+        ],
+        "reason": "2번 장비 카드를 눌러 고르는 ACT-004가 대상과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널에서 2번 장비(IDU-01)의 전원을 정지로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "제어 패널에서 2번 장비(IDU-01)의 전원을 정지로 선택한다."
+          }
+        ],
+        "reason": "제어 패널의 정지 버튼을 누르는 ACT-005가 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 2번 장비(IDU-01)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 2번 장비(IDU-01)에 적용한다."
+          }
+        ],
+        "reason": "적용 버튼을 누르는 ACT-006이 원문과 일치하며 2번 장비 STOP 검사가 뒤따른다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "3번 장비(IDU-02) 카드를 눌러 3번 장비만 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "3번 장비(IDU-02) 카드를 눌러 3번 장비만 고른다."
+          }
+        ],
+        "reason": "3번 장비 카드를 눌러 고르는 ACT-007이 대상과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "제어 패널에서 3번 장비(IDU-02)의 전원을 정지로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/source_text",
+            "quote": "제어 패널에서 3번 장비(IDU-02)의 전원을 정지로 선택한다."
+          }
+        ],
+        "reason": "제어 패널의 정지 버튼을 누르는 ACT-008이 원문과 일치한다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 3번 장비(IDU-02)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 3번 장비(IDU-02)에 적용한다."
+          }
+        ],
+        "reason": "적용 버튼을 누르는 ACT-009가 원문과 일치하며 3번 장비 STOP 검사가 뒤따른다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/observation_target",
+            "quote": "device.status:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/observation_target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2/expected_value",
+            "quote": "STOP"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/observation_target",
+            "quote": "device.status:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/3/expected_value",
+            "quote": "STOP"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/observation_target",
+            "quote": "device.status:4"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/4/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/observation_target",
+            "quote": "device.status:5"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/5/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/observation_target",
+            "quote": "device.status:6"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/6/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/observation_target",
+            "quote": "device.status:7"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/7/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/observation_target",
+            "quote": "device.status:8"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/8/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/observation_target",
+            "quote": "device.status:9"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/9/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/observation_target",
+            "quote": "device.status:10"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/10/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/observation_target",
+            "quote": "device.status:11"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/11/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/observation_target",
+            "quote": "device.status:12"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/12/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/observation_target",
+            "quote": "device.status:13"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/13/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/observation_target",
+            "quote": "device.status:14"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/14/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/observation_target",
+            "quote": "device.status:15"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/15/expected_value",
+            "quote": "OPERATION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/source_text",
+            "quote": "시험 시작 전 2번과 3번 장비의 내부 전원은 정지(STOP)이고, 나머지 14대 장비의 내부 전원은 모두 운전(OPERATION)이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/observation_target",
+            "quote": "device.status:16"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/16/expected_value",
+            "quote": "OPERATION"
+          }
+        ],
+        "reason": "2번·3번은 STOP, 나머지 14대는 OPERATION인 내부 전원 검사 16개가 원문의 대상과 값에 맞다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "'정지'로 거르면 1번 장비(IDU-00) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "card.visible:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "1번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "'정지'로 거르면 2번 장비(IDU-01) 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "card.visible:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "2번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 보임으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "'정지'로 거르면 3번 장비(IDU-02) 카드가 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "card.visible:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/expected_value",
+            "quote": "true"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "3번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 보임으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "'정지'로 거르면 4번 장비(IDU-03) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/target",
+            "quote": "card.visible:4"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "4번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "'정지'로 거르면 5번 장비(IDU-04) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/target",
+            "quote": "card.visible:5"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "5번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "'정지'로 거르면 6번 장비(IDU-05) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/target",
+            "quote": "card.visible:6"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "6번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "'정지'로 거르면 7번 장비(IDU-06) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/target",
+            "quote": "card.visible:7"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "7번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7/statement",
+            "quote": "'정지'로 거르면 8번 장비(IDU-07) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7/target",
+            "quote": "card.visible:8"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "8번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8/statement",
+            "quote": "'정지'로 거르면 9번 장비(IDU-08) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8/target",
+            "quote": "card.visible:9"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "9번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9/statement",
+            "quote": "'정지'로 거르면 10번 장비(IDU-09) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9/target",
+            "quote": "card.visible:10"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "10번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10/statement",
+            "quote": "'정지'로 거르면 11번 장비(IDU-10) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10/target",
+            "quote": "card.visible:11"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "11번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11/statement",
+            "quote": "'정지'로 거르면 12번 장비(IDU-11) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11/target",
+            "quote": "card.visible:12"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "12번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12/statement",
+            "quote": "'정지'로 거르면 13번 장비(IDU-12) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/12/target",
+            "quote": "card.visible:13"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/12/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/12/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "13번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13/statement",
+            "quote": "'정지'로 거르면 14번 장비(IDU-13) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/13/target",
+            "quote": "card.visible:14"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/13/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/13/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "14번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/14/statement",
+            "quote": "'정지'로 거르면 15번 장비(IDU-14) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/14/target",
+            "quote": "card.visible:15"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/14/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/14/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "15번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/15/statement",
+            "quote": "'정지'로 거르면 16번 장비(IDU-15) 카드가 보이지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/15/target",
+            "quote": "card.visible:16"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/15/expected_value",
+            "quote": "false"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/15/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "16번 장비 카드의 화면 표시를 '정지' 거르기 조작(ACT-010) 뒤에 숨김으로 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/16/statement",
+            "quote": "거르는 동안 알림에 ''정지' 장비만 보는 중'이라는 글이 보인다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/16/target",
+            "quote": "filter.note.text"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/16/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "거르기 뒤 알림 글에 ''정지' 장비만 보는 중'이 포함되는지 검사해 기대 문구와 일치한다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/17/statement",
+            "quote": "거르는 중 알림에 적힌 대수는 2대이다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/17/target",
+            "quote": "filter.shown.count"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/17/expected_value",
+            "quote": "2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/17/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "거르기 뒤 알림에 적힌 보이는 장비 수를 2로 검사해 기대 대수와 일치한다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/18/statement",
+            "quote": "'정지'로 거른 뒤 카드가 보이는 2번 장비(IDU-01)의 내부 status는 STOP이다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/18/target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/18/expected_value",
+            "quote": "STOP"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/18/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "거르기 뒤 2번 장비의 내부 전원이 STOP인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/19/statement",
+            "quote": "'정지'로 거른 뒤 카드가 보이는 3번 장비(IDU-02)의 내부 status는 STOP이다."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/19/target",
+            "quote": "device.status:3"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/19/expected_value",
+            "quote": "STOP"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/19/after_action_id",
+            "quote": "ACT-010"
+          }
+        ],
+        "reason": "거르기 뒤 3번 장비의 내부 전원이 STOP인지 검사해 대상·값·시점이 일치한다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/action_id",
+            "quote": "ACT-001"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "filter.state"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "장비 카드를 상태로 거릅니다. 빈 값=모두."
+          }
+        ],
+        "reason": "상태 거르기를 빈 값(모두)으로 두는 준비 조작이며 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "운전 현황 표의 '전체' 칸에서 '켬'을 한 번 눌러 모든 장비를 운전으로 만든다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/action_id",
+            "quote": "ACT-002"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "bulk.on:ALL"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다."
+          }
+        ],
+        "reason": "전체 칸 '켬' 한 번 누름이 원문과 일치한다. 이 버튼은 화면 관찰 목록에는 없고 실행 설명의 지원 표시를 근거로 하며 실제 성공은 실행에서 확인한다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/action_id",
+            "quote": "ACT-003"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "복수 선택을 끄는 준비 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/action_id",
+            "quote": "ACT-004"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "device.select:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "2번 장비 카드를 눌러 2번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "제어 패널에서 2번 장비(IDU-01)의 전원을 정지로 선택한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/action_id",
+            "quote": "ACT-005"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "status.stop"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "고른 2번 장비의 전원을 정지로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 2번 장비(IDU-01)에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "적용 버튼으로 정지를 2번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "3번 장비(IDU-02) 카드를 눌러 3번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "device.select:3"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "3번 장비 카드를 눌러 3번만 고르는 조작이며 대상이 일치한다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/source_text",
+            "quote": "제어 패널에서 3번 장비(IDU-02)의 전원을 정지로 선택한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/action_id",
+            "quote": "ACT-008"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "status.stop"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "고른 3번 장비의 전원을 정지로 선택하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 3번 장비(IDU-02)에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/action_id",
+            "quote": "ACT-009"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "적용 버튼으로 정지를 3번 장비에 적용하는 조작이 원문과 일치한다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/source_text",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "filter.state"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/value",
+            "quote": "stop"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "장비 카드를 상태로 거릅니다. 빈 값=모두."
+          },
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "장비 카드의 상태 거르기에서 '정지'를 고른다."
+          }
+        ],
+        "reason": "본 시험의 상태 거르기 '정지'(stop) 선택 한 번이 TC 절차와 일치한다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/source_text",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/action_id",
+            "quote": "ACT-011"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전 저장 상태로 되돌리고 화면을 새로 여는 복원 조작이며 복원 계획과 일치한다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/result_ids/0",
+            "quote": "ER-020"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-020의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/result_ids/0",
+            "quote": "ER-021"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-021의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 3번 장비(IDU-02) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/result_ids/0",
+            "quote": "ER-022"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-022의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 4번 장비(IDU-03) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/result_ids/0",
+            "quote": "ER-023"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-023의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/source_text",
+            "quote": "복원 후 5번 장비(IDU-04) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/result_ids/0",
+            "quote": "ER-024"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-024의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/source_text",
+            "quote": "복원 후 6번 장비(IDU-05) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/result_ids/0",
+            "quote": "ER-025"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-025의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/source_text",
+            "quote": "복원 후 7번 장비(IDU-06) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/result_ids/0",
+            "quote": "ER-026"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-026의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7/source_text",
+            "quote": "복원 후 8번 장비(IDU-07) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7/result_ids/0",
+            "quote": "ER-027"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-027의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8/source_text",
+            "quote": "복원 후 9번 장비(IDU-08) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8/result_ids/0",
+            "quote": "ER-028"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-028의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/9/source_text",
+            "quote": "복원 후 10번 장비(IDU-09) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/9/result_ids/0",
+            "quote": "ER-029"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/9/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-029의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/10/source_text",
+            "quote": "복원 후 11번 장비(IDU-10) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/10/result_ids/0",
+            "quote": "ER-030"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/10/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-030의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/11/source_text",
+            "quote": "복원 후 12번 장비(IDU-11) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/11/result_ids/0",
+            "quote": "ER-031"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/11/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-031의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/12/source_text",
+            "quote": "복원 후 13번 장비(IDU-12) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/12/result_ids/0",
+            "quote": "ER-032"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/12/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-032의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/13/source_text",
+            "quote": "복원 후 14번 장비(IDU-13) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/13/result_ids/0",
+            "quote": "ER-033"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/13/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-033의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/14/source_text",
+            "quote": "복원 후 15번 장비(IDU-14) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/14/result_ids/0",
+            "quote": "ER-034"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/14/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-034의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/15/source_text",
+            "quote": "복원 후 16번 장비(IDU-15) 카드가 화면에 보이는지 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/15/result_ids/0",
+            "quote": "ER-035"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/15/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-035의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/16/source_text",
+            "quote": "복원 후 거르는 중임을 알리는 글 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/16/result_ids/0",
+            "quote": "ER-036"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/16/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-036의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/17/source_text",
+            "quote": "복원 후 거르는 중임을 알리는 글에 적힌 보이는 장비 수 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/17/result_ids/0",
+            "quote": "ER-037"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/17/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-037의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/18/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 status 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/18/result_ids/0",
+            "quote": "ER-038"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/18/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-038의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/19/source_text",
+            "quote": "복원 후 3번 장비(IDU-02)의 내부 status 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/19/result_ids/0",
+            "quote": "ER-039"
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/19/comparisons/0/basis",
+            "quote": "OBSERVED_BASELINE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-039의 관찰 대상을 준비 전 기록값과 복원 후 비교하도록 연결해 원문과 일치한다. 복원 성공 여부는 실행에서 확인한다."
+      }
+    ]
+  }
+}

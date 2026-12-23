@@ -1,0 +1,14 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_006 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 0
+PRECONDITION_OBSERVED: 2 0
+PRECONDITIONS_VERIFIED: 2
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-113502-8C0002", "tc_id": "TC-CAND-006", "target_device_id": 1, "assertion": {"result_id": "ER-019", "observation_layer": "NOTIFICATION", "strategy": "TOAST_VISIBLE", "selector": "map:notification.toast.warning", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": ["\uc124\uc815 \uc628\ub3c4\ub294 16~30 \uc0ac\uc774 \uc815\uc218(\u00b0C)\uc785\ub2c8\ub2e4."], "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-113502-8C0002", "tc_id": "TC-CAND-006", "target_device_id": 1, "assertion": {"result_id": "ER-021", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.count", "expected_number": null, "expected_text": null, "expected_value": 0, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": 0, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-113502-8C0002", "tc_id": "TC-CAND-006", "target_device_id": 1, "assertion": {"result_id": "ER-020", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.rows", "expected_number": null, "expected_text": null, "expected_value": 0, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": 0, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-113502-8C0002", "tc_id": "TC-CAND-006"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-020,ER-021
+1 passed in 11.20s

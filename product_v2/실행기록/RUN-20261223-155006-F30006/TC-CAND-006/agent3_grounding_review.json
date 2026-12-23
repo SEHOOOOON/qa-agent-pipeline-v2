@@ -1,0 +1,791 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "efd2ed9f6d81239284430d94fc4211e3d2693c58a95abbf75a2d4a538a994ac1",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/operations/3/target"
+        ],
+        "reason": "시험 대상 지정 문장이며 1번 장비는 ACT-004가 고릅니다. 통신 끊기·잇기는 장비 전체에 걸리고, 2번 장비만의 조작이나 판정은 요구되지 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "ACT-001이 게이트웨이 '오프라인' 버튼을 눌러 통신을 끊습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/6/selector",
+          "APPROVED_TC/preconditions/8"
+        ],
+        "reason": "ACT-002가 '온라인' 버튼으로 다시 잇고, 이후 통신 연결 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003이 복수 선택 확인란을 해제합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004가 1번 장비 카드를 골라 1번 장비를 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "APPROVED_TC/preconditions/9"
+        ],
+        "reason": "ACT-005가 선택된 1번 장비에 CH05를 넣고, 오류 코드 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006이 종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "ACT-007이 장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target"
+        ],
+        "reason": "gateway.online이 true인지 확인하여 문장과 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/expected_value"
+        ],
+        "reason": "1번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "EXECUTION_INTERFACE/precondition_verifications/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target"
+        ],
+        "reason": "'알람 IDU-00' 줄과 '통신' 글이 든 줄을 각각 확인해 두 이력을 다룹니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning",
+          "EXECUTION_INTERFACE/verifications/0/after_action_id"
+        ],
+        "reason": "'통신' 선택(ACT-008) 직후 보이는 종류 목록이 '통신'과 같은지 확인하여 다른 종류가 없음을 판정합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning",
+          "EXECUTION_INTERFACE/verifications/1/after_action_id",
+          "APPROVED_TC/expected_results/1/observation_target"
+        ],
+        "reason": "ACT-008 직후 저장 이력에 '통신' 글이 든 줄이 있는지 확인하며 TC의 관찰 대상과 같습니다. 글자 포함 검사이므로 종류 판정은 ER-017이 담당합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "통신 '오프라인' 버튼 클릭으로 끊기를 구현합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "UI_INVENTORY/elements/6/selector"
+        ],
+        "reason": "통신 '온라인' 버튼 클릭으로 다시 잇습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "복수 선택 해제를 #chk-multi-select 해제로 구현합니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "1번 장비 선택을 #device-card-1 카드로 연결합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "1번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "본 시험에서 종류 거르기의 '통신'을 고릅니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "준비 전 저장 상태 복원과 화면 새로 열기로 연결됩니다. 통신 상태도 비교 대상이며 실제 성공은 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 보이는 줄의 종류(ER-017)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 저장 이력의 '통신' 글 줄 유무(ER-018)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "device.select:1"
+          }
+        ],
+        "reason": "시험 대상 지정 문장이며 1번 장비는 ACT-004가 고릅니다. 통신 끊기·잇기는 장비 전체에 걸리고, 2번 장비만의 조작이나 판정은 요구되지 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "시험 도구로 게이트웨이 통신을 끊는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "시험 도구로 게이트웨이 통신을 끊습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"setGatewayState(false)\"]"
+          }
+        ],
+        "reason": "ACT-001이 게이트웨이 '오프라인' 버튼을 눌러 통신을 끊습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "시험 도구로 게이트웨이 통신을 다시 잇는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "시험 도구로 게이트웨이 통신을 잇습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"setGatewayState(true)\"]"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          }
+        ],
+        "reason": "ACT-002가 '온라인' 버튼으로 다시 잇고, 이후 통신 연결 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "장비 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "ACT-003이 복수 선택 확인란을 해제합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "ACT-004가 1번 장비 카드를 골라 1번 장비를 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "마지막에 고른 장비에 CH05 오류를 넣습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "1번 장비의 내부 오류 코드는 CH05이다."
+          }
+        ],
+        "reason": "ACT-005가 선택된 1번 장비에 CH05를 넣고, 오류 코드 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "이력 창의 종류 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "이력을 종류로 거릅니다. 빈 값=전체."
+          }
+        ],
+        "reason": "ACT-006이 종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "이력 창의 장비 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "history.device"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00."
+          }
+        ],
+        "reason": "ACT-007이 장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "gateway.online"
+          }
+        ],
+        "reason": "gateway.online이 true인지 확인하여 문장과 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "1번 장비의 내부 오류 코드는 CH05이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+            "quote": "CH05"
+          }
+        ],
+        "reason": "1번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "저장된 이력에 1번 장비의 알람 이력과 통신 이력이 모두 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/target",
+            "quote": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "history.contains:통신"
+          }
+        ],
+        "reason": "'알람 IDU-00' 줄과 '통신' 글이 든 줄을 각각 확인해 두 이력을 다룹니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "이력 창에 보이는 모든 줄의 종류는 '통신' 하나뿐이다(다른 종류의 이력은 보이지 않는다)."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "history.list.types"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/after_action_id",
+            "quote": "ACT-008"
+          }
+        ],
+        "reason": "'통신' 선택(ACT-008) 직후 보이는 종류 목록이 '통신'과 같은지 확인하여 다른 종류가 없음을 판정합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "내부에 저장된 이력에 통신 이력이 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "history.contains:통신"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/after_action_id",
+            "quote": "ACT-008"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "내부에 저장된 이력 중 '통신' 글이 든 줄"
+          }
+        ],
+        "reason": "ACT-008 직후 저장 이력에 '통신' 글이 든 줄이 있는지 확인하며 TC의 관찰 대상과 같습니다. 글자 포함 검사이므로 종류 판정은 ER-017이 담당합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "시험 도구로 게이트웨이 통신을 끊는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "gateway.offline"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"setGatewayState(false)\"]"
+          }
+        ],
+        "reason": "통신 '오프라인' 버튼 클릭으로 끊기를 구현합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "시험 도구로 게이트웨이 통신을 다시 잇는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "gateway.online"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"setGatewayState(true)\"]"
+          }
+        ],
+        "reason": "통신 '온라인' 버튼 클릭으로 다시 잇습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "장비 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "복수 선택 해제를 #chk-multi-select 해제로 구현합니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "1번 장비 선택을 #device-card-1 카드로 연결합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]"
+          }
+        ],
+        "reason": "1번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "이력 창의 종류 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-hist-filter"
+          }
+        ],
+        "reason": "종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "이력 창의 장비 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "history.device"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#v2-hist-dev"
+          }
+        ],
+        "reason": "장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "이력 창의 종류 거르기에서 '통신'을 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#v2-hist-filter"
+          }
+        ],
+        "reason": "본 시험에서 종류 거르기의 '통신'을 고릅니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "준비 전 저장 상태 복원과 화면 새로 열기로 연결됩니다. 통신 상태도 비교 대상이며 실제 성공은 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "history.list.types"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 보이는 줄의 종류(ER-017)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 내부에 저장된 이력 중 '통신' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "history.contains:통신"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 저장 이력의 '통신' 글 줄 유무(ER-018)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      }
+    ]
+  }
+}

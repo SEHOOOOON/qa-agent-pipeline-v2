@@ -1,0 +1,395 @@
+{
+  "request_id": "V2-S1-GRP",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-GRP-005",
+  "change_summary": "운전 현황 표의 그룹 칸에서 일괄 켜기를 누를 때 눌러만 둔 모드와 온도까지 함께 보내던 화면을 고쳐, 전원만 보내게 한 변경입니다. 고친 뒤 그룹 일괄 켜기·끄기가 현재 SRS의 기준대로 움직이는지 확인합니다.",
+  "before_condition": "고치기 전 화면은 일괄 켜기를 누르면 패널에서 눌러만 둔 모드와 온도까지 함께 보냈습니다.",
+  "after_condition": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "그룹 일괄 켜기는 전원만 보낸다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "일괄 켜기는 전원만 보냅니다.",
+      "requirement_ids": [
+        "REQ-GRP-005"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "그룹 일괄 켜기를 누를 때 사용자가 눌러만 두고 적용하지 않은 모드와 온도는 장비로 보내지 않으며, 그 값이 장비에 적용되지 않는다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "적용하지 않은 모드와 온도는 보내지 않습니다. | 사용자가 눌러만 둔 값이 실수로 장비에 적용되는 일을 막습니다.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-CONTROL-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "켬을 누른 결과, 그룹의 장비 두 대는 모두 운전으로 바뀌고 모드는 냉방, 설정 온도는 24°C로 남는다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "두 대는 운전으로 바뀌고 모드는 냉방, 설정 온도는 24°C로 남습니다.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-BATCH-001",
+        "REQ-POWER-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "그룹 일괄 켜기를 해도 그룹에 없는 장비는 바뀌지 않는다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "그룹에 없는 장비는 바뀌지 않습니다.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-BATCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "화면을 고친 뒤에도 운전 현황 표의 그룹 칸에서 켬과 끔을 누르는 그룹 일괄 켜기·끄기가 요구사항대로 움직인다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "화면을 고친 뒤 그룹 일괄 켜기·끄기가 요구사항대로 움직이는지 확인합니다. 운전 현황 표의 그룹 칸에서 켬과 끔을 누르는 기능입니다.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-AUTH-001",
+        "REQ-LOCK-001",
+        "REQ-ERROR-001",
+        "REQ-CMD-001",
+        "REQ-CMD-002",
+        "REQ-CMD-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "그룹 일괄 켜기가 전원만 보내고 적용하지 않은 모드와 온도를 보내지 않는다는 기준은 현재 SRS에도 적혀 있다. 이번 요청의 변경 후 내용과 같은 기준이다.",
+      "source_type": "SRS",
+      "source_text": "일괄 켜기와 끄기는 전원만 보냅니다. | 적용하지 않은 모드와 온도는 보내지 않습니다.",
+      "requirement_ids": [
+        "REQ-GRP-005"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "그룹 일괄 끄기는 전원만 보낸다. 그룹 장비의 전원만 정지로 바뀌고 전원이 아닌 설정은 바뀌지 않는다.",
+      "source_type": "SRS",
+      "source_text": "일괄 켜기와 끄기는 전원만 보냅니다.",
+      "requirement_ids": [
+        "REQ-GRP-005"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "그룹 일괄 끄기를 누를 때 적용하지 않은 모드와 온도는 장비로 보내지 않는다.",
+      "source_type": "SRS",
+      "source_text": "일괄 켜기와 끄기는 전원만 보냅니다. | 적용하지 않은 모드와 온도는 보내지 않습니다.",
+      "requirement_ids": [
+        "REQ-GRP-005"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-009",
+      "statement": "그룹 일괄 켜기에도 권한 규칙이 그대로 걸린다. VIEWER 역할에서 일괄 켜기를 누르면 명령이 차단되고 그룹 장비의 상태가 유지된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | VIEWER 역할의 중앙 명령을 차단해야 합니다. | VIEWER에서 적용 후 대상 상태가 유지되고",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-AUTH-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-010",
+      "statement": "그룹 일괄 끄기에도 권한 규칙이 그대로 걸린다. VIEWER 역할에서 일괄 끄기를 누르면 명령이 차단되고 그룹 장비의 상태가 유지된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | VIEWER 역할의 중앙 명령을 차단해야 합니다. | VIEWER에서 적용 후 대상 상태가 유지되고",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-AUTH-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-011",
+      "statement": "그룹 일괄 켜기에도 잠금 규칙이 그대로 걸린다. 그룹에 든 잠금 장비는 일괄 켜기가 차단되고 관련 상태가 유지된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다. | 차단 명령 후 관련 상태가 유지되고",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-LOCK-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-012",
+      "statement": "그룹 일괄 끄기에도 잠금 규칙이 그대로 걸린다. 그룹에 든 잠금 장비는 일괄 끄기가 차단되고 관련 상태가 유지된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 잠금 장비의 잠금 해제 외 중앙 관제 제어를 차단해야 합니다. | 차단 명령 후 관련 상태가 유지되고",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-LOCK-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-013",
+      "statement": "그룹 일괄 켜기에도 오류 규칙이 그대로 걸린다. 그룹에 든 오류 장비는 일괄 켜기가 차단되고 ERROR와 오류 코드 표시, 관련 상태가 유지된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 오류 장비의 중앙 관제 제어를 차단해야 합니다. | ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-ERROR-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-014",
+      "statement": "그룹 일괄 끄기에도 오류 규칙이 그대로 걸린다. 그룹에 든 오류 장비는 일괄 끄기가 차단되고 ERROR와 오류 코드 표시, 관련 상태가 유지된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 오류 장비의 중앙 관제 제어를 차단해야 합니다. | ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-ERROR-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-015",
+      "statement": "그룹 일괄 켜기에도 처리 중 규칙이 그대로 걸린다. 일괄 켜기를 누를 때 이미 처리 중인 그룹 장비는 이번 명령에서 빠져 이번 명령으로 값이 바뀌지 않고, 나머지 그룹 장비에만 적용된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 처리 중인 장비는 이번 적용에서 빼고 나머지만 적용해야 합니다 | 처리 중인 장비 값은 그대로, 나머지는 적용.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-CMD-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-016",
+      "statement": "그룹 일괄 끄기에도 처리 중 규칙이 그대로 걸린다. 일괄 끄기를 누를 때 이미 처리 중인 그룹 장비는 이번 명령에서 빠져 이번 명령으로 값이 바뀌지 않고, 나머지 그룹 장비에만 적용된다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 처리 중인 장비는 이번 적용에서 빼고 나머지만 적용해야 합니다 | 처리 중인 장비 값은 그대로, 나머지는 적용.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-CMD-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-017",
+      "statement": "그룹 일괄 켜기에도 일부 실패 규칙이 그대로 걸린다. 일괄 켜기 때 그룹의 일부 장비가 응답하지 않으면 그 장비에만 적용되지 않고, 응답한 장비만 값이 바뀐다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다. | 응답한 장비만 값이 바뀝니다.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-CMD-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-018",
+      "statement": "그룹 일괄 끄기에도 일부 실패 규칙이 그대로 걸린다. 일괄 끄기 때 그룹의 일부 장비가 응답하지 않으면 그 장비에만 적용되지 않고, 응답한 장비만 값이 바뀐다.",
+      "source_type": "SRS",
+      "source_text": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다. | 권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. | 일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다. | 응답한 장비만 값이 바뀝니다.",
+      "requirement_ids": [
+        "REQ-GRP-005",
+        "REQ-CMD-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-019",
+      "statement": "명령은 장비마다 0.3~1.5초 뒤에 반영된다. 적용 직후에는 값이 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라진다. 일괄 켜기·끄기의 결과를 보는 시점과 '처리 중'의 뜻을 정하는 근거이다.",
+      "source_type": "SRS",
+      "source_text": "적용한 명령은 장비마다 0.3~1.5초 뒤에 반영되어야 합니다. | 적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다.",
+      "requirement_ids": [
+        "REQ-CMD-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-GRP-005",
+      "relation": "VERIFY",
+      "reason": "요청의 변경 후 내용(전원만 보냄, 적용하지 않은 모드와 온도는 보내지 않음)은 현재 SRS 인수 기준에 이미 같은 뜻으로 적혀 있습니다. 화면이 SRS와 다르게 움직이던 것을 고친 뒤 기존 기준대로인지 확인하는 시험이므로 SRS를 고칠 필요가 없습니다. 권한·잠금·오류·처리 중·일부 실패 규칙과 일괄 끄기도 대상 요구사항에 적힌 기준이라 함께 확인합니다. 24°C는 섭씨 설정 범위 안의 값입니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-AUTH-001",
+      "relation": "VERIFY",
+      "reason": "대상 인수 기준이 일괄 켜기·끄기에 권한 규칙이 그대로 걸린다고 정합니다. 고친 일괄 명령이 VIEWER에서도 차단되고 장비 상태가 유지되는지가 닿는 부분입니다. 예약과 API 쓰기 차단은 이번 요청이 닿지 않습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-005"
+        ],
+        "srs_source_text": "VIEWER에서 적용 후 대상 상태가 유지되고"
+      }
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "VERIFY",
+      "reason": "일괄 켜기는 그룹의 여러 장비에 같은 전원 값을 적용합니다. 그룹 장비 두 대가 각각 운전으로 바뀌는지가 닿는 부분입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-003"
+        ],
+        "srs_source_text": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-BATCH-002",
+      "relation": "VERIFY",
+      "reason": "요청이 그룹에 없는 장비는 바뀌지 않는다고 직접 적었으며, 이는 비대상 장비의 상태를 바꾸지 않는 기준과 같은 내용입니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-004"
+        ],
+        "srs_source_text": "비대상 장비와 차단 장비의 상태를 변경하지 않아야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-POWER-001",
+      "relation": "VERIFY",
+      "reason": "일괄 켜기가 보내는 값이 전원입니다. 켬 뒤 장비가 운전으로 바뀌는지를 카드 상태와 내부 status로 판정하는 근거입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-003"
+        ],
+        "srs_source_text": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "VERIFY",
+      "reason": "눌러만 둔 모드와 온도는 적용 전의 대기값입니다. 일괄 켜기가 이 대기값을 장비로 보내지 않게 고쳤으므로 장비 상태와 대기값을 구분하는 기준에 닿습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-002"
+        ],
+        "srs_source_text": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "VERIFY",
+      "reason": "일괄 켜기·끄기도 처리 중을 거쳐 반영되므로 결과를 보는 시점의 근거입니다. 대상 인수 기준의 '처리 중 규칙'은 막는 사유들과 나란히 적혀 있어 처리 중 장비를 빼는 규칙(REQ-CMD-002)으로 읽고, 이 기준은 보조 근거로 전달합니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-005"
+        ],
+        "srs_source_text": "적용한 명령은 장비마다 0.3~1.5초 뒤에 반영되어야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CMD-002",
+      "relation": "VERIFY",
+      "reason": "대상 인수 기준이 일괄 켜기·끄기에 처리 중 규칙이 그대로 걸린다고 정합니다. 처리 중인 그룹 장비는 빼고 나머지에만 적용되는지가 닿는 부분입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-005"
+        ],
+        "srs_source_text": "처리 중인 장비 값은 그대로, 나머지는 적용."
+      }
+    },
+    {
+      "requirement_id": "REQ-CMD-003",
+      "relation": "VERIFY",
+      "reason": "대상 인수 기준이 일괄 켜기·끄기에 일부 실패 규칙이 그대로 걸린다고 정합니다. 응답하지 않은 그룹 장비에만 적용되지 않는지가 닿는 부분입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-005"
+        ],
+        "srs_source_text": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "VERIFY",
+      "reason": "대상 인수 기준이 일괄 켜기·끄기에 잠금 규칙이 그대로 걸린다고 정합니다. 잠긴 그룹 장비의 전원이 일괄 명령으로 바뀌지 않는지가 닿는 부분입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-005"
+        ],
+        "srs_source_text": "차단 명령 후 관련 상태가 유지되고"
+      }
+    },
+    {
+      "requirement_id": "REQ-ERROR-001",
+      "relation": "VERIFY",
+      "reason": "대상 인수 기준이 일괄 켜기·끄기에 오류 규칙이 그대로 걸린다고 정합니다. 오류 상태인 그룹 장비가 일괄 명령을 받지 않고 오류 표시를 유지하는지가 닿는 부분입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-005"
+        ],
+        "srs_source_text": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다"
+      }
+    },
+    {
+      "requirement_id": "REQ-SCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "예약 만들기와 예약 목록 표시에 대한 기준입니다. 이번 변경은 사용자가 그룹 칸에서 켬·끔을 누를 때 보내는 값에 한정되어 예약 기준에 닿지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SELECT-001",
+      "relation": "NO_IMPACT",
+      "reason": "단일·복수 장비 선택 방법에 대한 기준입니다. 일괄 켜기·끄기의 대상은 그룹이며, 요청은 선택 동작을 바꾸거나 확인하라고 하지 않았습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GATEWAY-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상 인수 기준이 나열한 규칙은 권한·잠금·오류·처리 중·일부 실패이며 통신 끊김은 그 목록에 없습니다. 요청도 통신 끊김을 말하지 않아 검토 기록만 남깁니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-002",
+      "relation": "NO_IMPACT",
+      "reason": "그룹 만들기에 대한 기준입니다. 요청의 제외 범위이며, '회의실' 그룹을 만드는 것은 시험 준비로만 쓰입니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-006",
+      "relation": "NO_IMPACT",
+      "reason": "건물 전체 끄기는 잠김·처리 중을 무시하는 별도의 비상 기능입니다. 이번 요청은 그룹 칸의 켬·끔만 다루므로 이 기준에 닿지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SRV-001",
+      "relation": "NO_IMPACT",
+      "reason": "서버 모드에 대한 기준이며, 서버 모드는 요청의 제외 범위입니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "그룹 만들기와 지우기",
+    "서버 모드"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [
+    "정지, 냉방, 24°C인 장비 2대로 '회의실' 그룹을 만들고, 난방과 26°C를 눌러만 둔 채 켬을 누릅니다."
+  ],
+  "decision": "PROCEED"
+}

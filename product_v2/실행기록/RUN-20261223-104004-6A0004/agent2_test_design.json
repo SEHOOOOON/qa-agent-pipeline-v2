@@ -1,0 +1,1249 @@
+{
+  "request_id": "V2-S4-FAN",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "풍량 LOW 적용 처리가 끝난 뒤 제어 패널·카드·내부 fanSpeed 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-FAN-001",
+        "REQ-CMD-001",
+        "REQ-STATE-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+        "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+        "준비를 위해 제어 패널에서 대상 장비의 풍량을 MED로 선택한다.",
+        "준비를 위해 제어 패널의 적용 버튼을 눌러 MED 풍량을 대상 장비에 적용한다.",
+        "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다."
+      ],
+      "steps": [
+        "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+        "선택한 장비의 제어 패널에서 풍량을 LOW로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 선택한 LOW 풍량을 대상 장비에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 제어 패널의 풍량 표시는 적용한 LOW 풍량과 같은 동작 의미를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 LOW 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비를 선택한 제어 패널의 풍량 표시"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비 카드의 풍량 표시는 적용한 LOW 풍량과 같은 동작 의미를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-002",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 LOW 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 카드의 풍량 표시"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비의 내부 fanSpeed는 LOW이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-002",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 LOW 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비의 내부 fanSpeed"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "MED 시작 상태를 이 시험 안에서 직접 준비하고 확인하며, 끝나면 준비 전 상태로 되돌리므로 다른 시험의 결과에 기대지 않는다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "적용한 풍량이 화면(제어 패널·카드)과 내부 fanSpeed에 함께 반영되는지 확인해야 한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+        "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 선택, 풍량 선택, 적용, 원래 상태 복원과 제어 패널·카드·내부 풍량 확인이 모두 실행 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널에서 대상 장비의 풍량을 MED로 선택한다.",
+            "target": "fanSpeed.med"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널의 적용 버튼을 눌러 MED 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "선택한 장비의 제어 패널에서 풍량을 LOW로 선택한다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 선택한 LOW 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "LOW"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "panel.fanSpeed"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "LOW"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "card.fanSpeed"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "LOW"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "internal.fanSpeed"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.target_device_visible"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.error_free"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.unlocked"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "MED",
+            "observation_target": "panel.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "MED",
+            "observation_target": "card.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "MED",
+            "observation_target": "internal.fanSpeed"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "풍량 MED 적용 처리가 끝난 뒤 제어 패널·카드·내부 fanSpeed 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-FAN-001",
+        "REQ-CMD-001",
+        "REQ-STATE-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-003",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+        "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+        "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다.",
+        "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다.",
+        "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다."
+      ],
+      "steps": [
+        "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+        "선택한 장비의 제어 패널에서 풍량을 MED로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-004",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 제어 패널의 풍량 표시는 적용한 MED 풍량(중풍)과 같은 동작 의미를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비를 선택한 제어 패널의 풍량 표시"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비 카드의 풍량 표시에 중풍이 표시된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 카드의 풍량 표시"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비의 내부 fanSpeed는 MED이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비의 내부 fanSpeed"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "LOW 시작 상태를 이 시험 안에서 직접 준비하고 확인하며, 끝나면 준비 전 상태로 되돌리므로 다른 시험의 결과에 기대지 않는다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "적용한 풍량이 화면(제어 패널·카드)과 내부 fanSpeed에 함께 반영되는지 확인해야 한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+        "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 선택, 풍량 선택, 적용, 원래 상태 복원과 제어 패널·카드·내부 풍량 확인이 모두 실행 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "선택한 장비의 제어 패널에서 풍량을 MED로 선택한다.",
+            "target": "fanSpeed.med"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "MED"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "panel.fanSpeed"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "MED"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "card.fanSpeed"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "MED"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "internal.fanSpeed"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.target_device_visible"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.error_free"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.unlocked"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "LOW",
+            "observation_target": "panel.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "LOW",
+            "observation_target": "card.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "LOW",
+            "observation_target": "internal.fanSpeed"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "title": "풍량 HIGH 적용 처리가 끝난 뒤 제어 패널·카드·내부 fanSpeed 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-FAN-001",
+        "REQ-CMD-001",
+        "REQ-STATE-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-004",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+        "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+        "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다.",
+        "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다.",
+        "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다."
+      ],
+      "steps": [
+        "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+        "선택한 장비의 제어 패널에서 풍량을 HIGH로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-007",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 제어 패널의 풍량 표시는 적용한 HIGH 풍량(강풍)과 같은 동작 의미를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비를 선택한 제어 패널의 풍량 표시"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비 카드의 풍량 표시에 강풍이 표시된다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-004",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 카드의 풍량 표시"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비의 내부 fanSpeed는 HIGH이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-004",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비의 내부 fanSpeed"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "LOW 시작 상태를 이 시험 안에서 직접 준비하고 확인하며, 끝나면 준비 전 상태로 되돌리므로 다른 시험의 결과에 기대지 않는다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "적용한 풍량이 화면(제어 패널·카드)과 내부 fanSpeed에 함께 반영되는지 확인해야 한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+        "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 선택, 풍량 선택, 적용, 원래 상태 복원과 제어 패널·카드·내부 풍량 확인이 모두 실행 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "선택한 장비의 제어 패널에서 풍량을 HIGH로 선택한다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 선택한 HIGH 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-007",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "HIGH"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "panel.fanSpeed"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "HIGH"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "card.fanSpeed"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "HIGH"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "internal.fanSpeed"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.target_device_visible"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.error_free"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.unlocked"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "LOW",
+            "observation_target": "panel.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "LOW",
+            "observation_target": "card.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "LOW",
+            "observation_target": "internal.fanSpeed"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "title": "풍량 AUTO 적용 처리가 끝난 뒤 제어 패널·카드·내부 fanSpeed 확인",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-FAN-001",
+        "REQ-CMD-001",
+        "REQ-STATE-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-005",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+        "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+        "준비를 위해 제어 패널에서 대상 장비의 풍량을 MED로 선택한다.",
+        "준비를 위해 제어 패널의 적용 버튼을 눌러 MED 풍량을 대상 장비에 적용한다.",
+        "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다."
+      ],
+      "steps": [
+        "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+        "선택한 장비의 제어 패널에서 풍량을 AUTO로 선택한다.",
+        "제어 패널의 적용 버튼을 눌러 선택한 AUTO 풍량을 대상 장비에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-010",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 제어 패널의 풍량 표시는 적용한 AUTO 풍량과 같은 동작 의미를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 AUTO 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비를 선택한 제어 패널의 풍량 표시"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비 카드의 풍량 표시는 적용한 AUTO 풍량과 같은 동작 의미를 나타낸다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 AUTO 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비 카드의 풍량 표시"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비의 내부 fanSpeed는 AUTO이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005",
+            "COND-006",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 선택한 AUTO 풍량을 대상 장비에 적용한다.",
+          "observation_target": "대상 장비의 내부 fanSpeed"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "MED 시작 상태를 이 시험 안에서 직접 준비하고 확인하며, 끝나면 준비 전 상태로 되돌리므로 다른 시험의 결과에 기대지 않는다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "적용한 풍량이 화면(제어 패널·카드)과 내부 fanSpeed에 함께 반영되는지 확인해야 한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+        "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+        "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 선택, 풍량 선택, 적용, 원래 상태 복원과 제어 패널·카드·내부 풍량 확인이 모두 실행 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널에서 대상 장비의 풍량을 MED로 선택한다.",
+            "target": "fanSpeed.med"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "준비를 위해 제어 패널의 적용 버튼을 눌러 MED 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "선택한 장비의 제어 패널에서 풍량을 AUTO로 선택한다.",
+            "target": "fanSpeed.auto"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 선택한 AUTO 풍량을 대상 장비에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "AUTO"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "panel.fanSpeed"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "AUTO"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "card.fanSpeed"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "fanSpeed",
+                "expected_value": "AUTO"
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "internal.fanSpeed"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.target_device_visible"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.error_free"
+          },
+          {
+            "source_text": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다.",
+            "read_kind": "BASELINE_CONTEXT",
+            "expected_value": true,
+            "observation_target": "context.unlocked"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "MED",
+            "observation_target": "panel.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "CONTROLLER_UI_FIELD",
+            "expected_value": "MED",
+            "observation_target": "card.fanSpeed"
+          },
+          {
+            "source_text": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 중풍(MED)에 해당하고 내부 fanSpeed가 MED인지 확인한 다음 시험을 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "MED",
+            "observation_target": "internal.fanSpeed"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "단일 장비 IDU-00에서 LOW·MED·HIGH·AUTO 풍량을 하나씩 선택해 적용하고, 처리가 끝난 뒤 제어 패널 표시·카드 표시·내부 fanSpeed가 적용한 풍량과 맞는지 값마다 TC 하나로 확인한다. MED와 HIGH는 기존 TC-V2-002와 TC-V2-001에 빠진 확인을 보완한 수정 후보이고, LOW와 AUTO는 확인하는 기존 TC가 없어 새로 만든 후보이다.",
+  "coverage_notes": [
+    "요구사항을 바꾸는 요청이 아니라 기존 기준을 다시 확인하는 요청이므로 SRS 개정안은 작성하지 않았다.",
+    "REQ-FAN-001은 MED(중풍)와 HIGH(강풍)의 표시 이름만 정하고 LOW와 AUTO의 표시 이름은 정하지 않았다. 그래서 LOW와 AUTO의 카드 표시는 특정 글자가 아니라 내부 fanSpeed와 같은 동작 의미인지로 확인한다.",
+    "COND-007(처리 시간과 '처리 중' 표시)은 언제 판정할지를 정하는 근거로만 썼다. 적용 직후 값이 그대로인지, '처리 중' 표시가 나타나는지, 1.5초(+여유 0.2초) 안에 끝나는지는 이번 TC에서 따로 재거나 판정하지 않으므로 REQ-CMD-001 전체를 확인한 것이 아니다.",
+    "REQ-STATE-001은 fanSpeed의 화면 표시와 내부값이 같은 의미인지만 확인한다. 전원·모드·온도·잠금 값의 일치는 이번에 확인하지 않는다.",
+    "시작 풍량은 목표와 다른 값으로 준비한다. LOW와 AUTO 시험은 MED에서, MED와 HIGH 시험은 기존 TC와 같이 LOW에서 시작하며, 그 밖의 시작 값에서 바꾸는 경우는 확인하지 않는다.",
+    "TC-V2-001과 TC-V2-002는 제어 패널의 풍량 표시를 확인하지 않고 처리가 끝난 뒤라는 판정 시점도 적혀 있지 않아 그대로 재사용하지 않았다.",
+    "TC-LOCK-001은 HIGH를 적용하는 단계가 있지만 잠긴 장비의 차단을 확인하는 시험이어서 고르지 않았다. 나머지 기존 TC는 모드·오류·온도·API 권한·그룹·예약을 확인하는 시험이어서 이번 풍량 확인에 해당하지 않는다."
+  ],
+  "제외_범위": [
+    "여러 장비 동시 제어",
+    "안내 문구와 색상"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "LOW와 AUTO를 적용했을 때 카드에 실제로 보이는 풍량 이름이 의도한 이름인지 사람이 확인해 주세요. 대상 요구사항에는 두 값의 표시 이름이 없습니다.",
+    "실행 연결표에는 '처리 중' 표시를 읽는 항목이 없습니다. 실행 기록에서 풍량 판정이 처리가 끝난 뒤에 이루어졌는지 확인해 주세요.",
+    "TC-CAND-002와 TC-CAND-003으로 기존 TC-V2-002와 TC-V2-001을 교체할지는 사람이 승인해야 합니다. 승인 전까지 기존 TC는 그대로 남습니다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": [],
+  "기존_TC_수정": [
+    {
+      "tc_id": "TC-V2-002",
+      "revised_by": "TC-CAND-002",
+      "reason": "오류와 잠금이 없는 단일 장비를 LOW로 준비한 뒤 MED를 선택·적용하고 카드의 중풍 표시와 내부 fanSpeed=MED를 확인하는 점이 같다. 빠져 있던 제어 패널의 풍량 표시 확인과 그 복원 비교를 더하고, 판정 시점을 처리가 끝난 뒤로 명시했다."
+    },
+    {
+      "tc_id": "TC-V2-001",
+      "revised_by": "TC-CAND-003",
+      "reason": "오류와 잠금이 없는 단일 장비를 LOW로 준비한 뒤 HIGH를 선택·적용하고 카드의 강풍 표시와 내부 fanSpeed=HIGH를 확인하는 점이 같다. 빠져 있던 제어 패널의 풍량 표시 확인과 그 복원 비교를 더하고, 판정 시점을 처리가 끝난 뒤로 명시했다."
+    }
+  ]
+}

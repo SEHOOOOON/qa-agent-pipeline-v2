@@ -581,6 +581,15 @@ _FORBIDDEN_CODE = re.compile(
     flags=re.IGNORECASE,
 )
 
+def _implementation_code_in(text: str) -> str | None:
+    """Code found in TC prose. Exact connection-table names (page.restore) are vocabulary, not code."""
+    data = product_map()
+    for name in (*data["actions"], *data["readers"]):
+        text = re.sub(rf"(?<![\w.]){re.escape(name)}(?!\s*\(|\w|\.\w)", "", text, flags=re.ASCII)
+    match = _FORBIDDEN_CODE.search(text)
+    return match.group() if match else None
+
+
 def _explicit_behavior_values(text: str) -> set[str]:
     """재사용 비교용 명시 코드·수치만 추출합니다. 자연어 의미 판단을 대체하지 않습니다."""
     text = re.sub(r"\b(?:REQ|TC|COND|ER)-[A-Z0-9-]+", "", text)
@@ -926,8 +935,9 @@ def evaluate_checkpoint2(
             tc.automation_reason,
         ]
     ]
-    if any(_FORBIDDEN_CODE.search(value) for value in text_fields):
-        add("CP2-009", CheckStatus.FAIL, "제품 TC에 자동화 코드 또는 금지 표현이 섞였습니다.")
+    code_in_tc = sorted({found for value in text_fields if (found := _implementation_code_in(value))})
+    if code_in_tc:
+        add("CP2-009", CheckStatus.FAIL, "제품 TC에 자동화 코드 또는 금지 표현이 섞였습니다: " + ", ".join(code_in_tc))
     else:
         add("CP2-009", CheckStatus.PASS, "제품 TC와 자동화 구현의 역할이 분리됐습니다.")
 

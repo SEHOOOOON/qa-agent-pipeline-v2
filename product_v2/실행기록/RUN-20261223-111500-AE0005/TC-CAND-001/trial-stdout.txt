@@ -1,0 +1,157 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_001 _______________________________
+
+    def test_tc_cand_001():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches, restore_problems = [], []
+        original, completed = None, False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            try:
+                page.goto(TARGET_URL, wait_until='load')
+                _ready(page)
+                original = _baseline(page, RESTORABLE)
+                _watch_notifications(page)
+                _watch_commands(page)
+                # ACT-001 PRECONDITION filter.state: 장비 카드의 상태 거르기를 '모두'(거르지 않음)로 둔다.
+                _act(page, 'SELECT_OPTION', '#v2-state-filter', value='')
+                # ACT-002 PRECONDITION bulk.off:ALL: 운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다.
+                _act(page, 'CLICK', "[data-quick='ALL:off']", window='status')
+                # ACT-003 PRECONDITION bulk.off:ALL: 운전 현황 표의 '전체' 칸에서 '끔'을 3초 안에 두 번 눌러 모든 장비를 정지로 만든다.
+                _act(page, 'CLICK', "[data-quick='ALL:off']", window='status')
+                # ACT-004 PRECONDITION selection.single: 복수 선택을 끈다.
+                _act(page, 'UNCHECK', '#chk-multi-select', method='toggle_button', button='#btn-multi-select-trigger')
+                # ACT-005 PRECONDITION device.select:1: 1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다.
+                _act(page, 'SELECT_DEVICE', '#device-card-1 .card-body-split')
+                # ACT-006 PRECONDITION status.operation: 제어 패널에서 1번 장비(IDU-00)의 전원을 운전으로 선택한다.
+                _act(page, 'CLICK', '#det-power-on-btn')
+                # ACT-007 PRECONDITION command.apply: 제어 패널의 적용 버튼을 눌러 운전을 1번 장비(IDU-00)에 적용한다.
+                _act(page, 'APPLY_COMMANDS', '.btn-apply-cmd')
+                # PRECONDITION: 게이트웨이 통신이 이어져 있다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 거르기 전에는 1번(IDU-00)부터 16번(IDU-15)까지 장비 카드 16개가 모두 보인다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                # PRECONDITION: 시험 시작 전 1번 장비의 내부 전원은 운전(OPERATION)이고, 2번부터 16번까지 장비의 내부 전원은 모두 정지(STOP)이다.
+                _verify_preconditions(page, [{'reader': {'kind': 'READ', 'js': 'window.__vccs.isGatewayOnline', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '3', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '4', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '5', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '6', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '7', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '8', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '9', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '10', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '11', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '12', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '13', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '14', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '15', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '16', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '3', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '4', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '5', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '6', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '7', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '8', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '9', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '10', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '11', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '12', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '13', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '14', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '15', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '16', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}], original['reference'])
+                reference = _read(page, REFERENCE)
+                # ACT-008 TEST filter.state: 장비 카드의 상태 거르기에서 '운전'을 고른다.
+                since = len(_notifications(page))
+                _act(page, 'SELECT_OPTION', '#v2-state-filter', value='run', timed=True)
+                # EXPECTED_RESULT: ER-001
+                # EXPECTED_RESULT: ER-002
+                # EXPECTED_RESULT: ER-003
+                # EXPECTED_RESULT: ER-004
+                # EXPECTED_RESULT: ER-005
+                # EXPECTED_RESULT: ER-006
+                # EXPECTED_RESULT: ER-007
+                # EXPECTED_RESULT: ER-008
+                # EXPECTED_RESULT: ER-009
+                # EXPECTED_RESULT: ER-010
+                # EXPECTED_RESULT: ER-011
+                # EXPECTED_RESULT: ER-012
+                # EXPECTED_RESULT: ER-013
+                # EXPECTED_RESULT: ER-014
+                # EXPECTED_RESULT: ER-015
+                # EXPECTED_RESULT: ER-016
+                # EXPECTED_RESULT: ER-017
+                # EXPECTED_RESULT: ER-018
+                # EXPECTED_RESULT: ER-019
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-001', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:1', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'assertion': {'result_id': 'ER-002', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:2', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-003', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:3', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '3', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-004', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:4', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '4', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-005', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:5', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '5', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-006', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:6', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '6', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-007', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:7', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '7', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-008', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:8', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '8', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-009', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:9', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '9', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-010', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:10', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '10', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-011', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:11', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '11', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-012', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:12', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '12', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-013', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:13', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '13', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-014', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:14', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '14', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-015', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:15', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '15', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-016', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.visible:16', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "seen(document.getElementById('device-card-' + param))", 'param': '16', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-017', 'observation_layer': 'UI', 'strategy': 'UI_TEXT_CONTAINS', 'selector': 'map:filter.note.text', 'expected_number': None, 'expected_text': "'운전' 장비만 보는 중", 'expected_value': None, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "text('#v2-filter-note')", 'param': None, 'window': None, 'compare': 'CONTAINS', 'only_class': None}, 'expected': "'운전' 장비만 보는 중"}, {'assertion': {'result_id': 'ER-018', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:filter.shown.count', 'expected_number': None, 'expected_text': None, 'expected_value': 1, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "(e => { if (!seen(e)) return null; const m = e.innerText.match(/\\((\\d+)대\\)/); return m ? Number(m[1]) : null; })(document.querySelector('#v2-filter-note'))", 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 1}, {'assertion': {'result_id': 'ER-019', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.status:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'OPERATION', 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}], reference, since, hold=True)
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-017 expected="'운전' 장비만 보는 중" actual="'운전 중' 장비만 보는 중(1대)\n모두 보기"
+E               assert not ['ER-017 expected="\'운전\' 장비만 보는 중" actual="\'운전 중\' 장비만 보는 중(1대)\\n모두 보기"']
+
+test_tc_cand_001.py:363: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 True
+PRECONDITION_OBSERVED: 3 True
+PRECONDITION_OBSERVED: 4 True
+PRECONDITION_OBSERVED: 5 True
+PRECONDITION_OBSERVED: 6 True
+PRECONDITION_OBSERVED: 7 True
+PRECONDITION_OBSERVED: 8 True
+PRECONDITION_OBSERVED: 9 True
+PRECONDITION_OBSERVED: 10 True
+PRECONDITION_OBSERVED: 11 True
+PRECONDITION_OBSERVED: 12 True
+PRECONDITION_OBSERVED: 13 True
+PRECONDITION_OBSERVED: 14 True
+PRECONDITION_OBSERVED: 15 True
+PRECONDITION_OBSERVED: 16 True
+PRECONDITION_OBSERVED: 17 True
+PRECONDITION_OBSERVED: 18 'OPERATION'
+PRECONDITION_OBSERVED: 19 'STOP'
+PRECONDITION_OBSERVED: 20 'STOP'
+PRECONDITION_OBSERVED: 21 'STOP'
+PRECONDITION_OBSERVED: 22 'STOP'
+PRECONDITION_OBSERVED: 23 'STOP'
+PRECONDITION_OBSERVED: 24 'STOP'
+PRECONDITION_OBSERVED: 25 'STOP'
+PRECONDITION_OBSERVED: 26 'STOP'
+PRECONDITION_OBSERVED: 27 'STOP'
+PRECONDITION_OBSERVED: 28 'STOP'
+PRECONDITION_OBSERVED: 29 'STOP'
+PRECONDITION_OBSERVED: 30 'STOP'
+PRECONDITION_OBSERVED: 31 'STOP'
+PRECONDITION_OBSERVED: 32 'STOP'
+PRECONDITION_OBSERVED: 33 'STOP'
+PRECONDITIONS_VERIFIED: 33
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-001", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:1", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-002", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:2", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-003", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:3", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-004", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:4", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-005", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:5", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-006", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:6", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-007", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:7", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-008", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:8", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-009", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:9", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-010", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:10", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-011", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:11", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-012", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:12", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-013", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:13", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-014", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:14", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-015", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:15", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-016", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.visible:16", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-017", "observation_layer": "UI", "strategy": "UI_TEXT_CONTAINS", "selector": "map:filter.note.text", "expected_number": null, "expected_text": "'\uc6b4\uc804' \uc7a5\ube44\ub9cc \ubcf4\ub294 \uc911", "expected_value": null, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": "'\uc6b4\uc804 \uc911' \uc7a5\ube44\ub9cc \ubcf4\ub294 \uc911(1\ub300)\n\ubaa8\ub450 \ubcf4\uae30", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-018", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:filter.shown.count", "expected_number": null, "expected_text": null, "expected_value": 1, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": 1, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-019", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:1", "expected_number": null, "expected_text": null, "expected_value": "OPERATION", "expected_fields": [], "after_action_id": "ACT-008"}, "actual": "OPERATION", "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-111500-AE0005", "tc_id": "TC-CAND-001"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-001,ER-002,ER-003,ER-004,ER-005,ER-006,ER-007,ER-008,ER-009,ER-010,ER-011,ER-012,ER-013,ER-014,ER-015,ER-016,ER-017,ER-018,ER-019
+1 failed in 18.53s

@@ -1,0 +1,1226 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "6cd2247ed08dfedd9cd396d9ce11a0cc3654b400adb04fa67b1241b1fd83476b",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_014",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target"
+        ],
+        "reason": "앞부분은 그룹에 넣을 시험 대상을 정한 설명이고, 상태로 요구한 게이트웨이 통신 연결은 통신이 이어져 있는지(참) 실행 시 확인합니다. 대상 장비는 뒤의 그룹 구성 확인에서 드러납니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "APPROVED_TC/execution_spec/operations/3/target"
+        ],
+        "reason": "ACT-001·002·003·004가 1번과 2번 장비 체크, '회의실' 이름 입력, 저장을 문장 순서대로 수행합니다. 만들어진 그룹의 장비는 다음 준비 문장에서 따로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target"
+        ],
+        "reason": "저장된 '회의실' 그룹의 장비 번호가 정확히 1,2인지 실행 시 확인합니다. 다른 장비가 섞이거나 빠지면 값이 달라지므로 두 대뿐이라는 문장을 확인할 수 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "APPROVED_TC/execution_spec/operations/7/target",
+          "APPROVED_TC/execution_spec/operations/8/target"
+        ],
+        "reason": "ACT-005·006·007·008·009가 복수 선택 끄기, 1번 카드 누르기, 복수 선택 켜기, 1·2번 넣기를 순서대로 수행합니다. 먼저 한 대만 고른 뒤 더하므로 다른 장비가 섞이지 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/9/target",
+          "APPROVED_TC/execution_spec/operations/10/target",
+          "APPROVED_TC/execution_spec/operations/11/target"
+        ],
+        "reason": "ACT-010·011·012가 제어 패널에서 운전·약풍을 고르고 적용 버튼까지 누릅니다. 적용된 결과는 뒤의 준비 문장에서 따로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/precondition_verifications/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/target",
+          "EXECUTION_INTERFACE/precondition_verifications/6/target",
+          "EXECUTION_INTERFACE/precondition_verifications/7/target",
+          "EXECUTION_INTERFACE/precondition_verifications/8/target",
+          "EXECUTION_INTERFACE/precondition_verifications/9/target",
+          "EXECUTION_INTERFACE/precondition_verifications/10/target",
+          "EXECUTION_INTERFACE/precondition_verifications/11/target",
+          "EXECUTION_INTERFACE/precondition_verifications/12/target",
+          "EXECUTION_INTERFACE/precondition_verifications/13/target"
+        ],
+        "reason": "실행 시 1번은 전원 운전(카드·내부), 풍량 약풍(카드·내부), 잠금 잠기지 않음(내부), 오류 코드 없음(내부) / 2번은 전원 운전(카드·내부), 풍량 약풍(카드·내부), 잠금 잠기지 않음(내부), 오류 코드 없음(내부)인지 확인합니다. 문장이 말한 장비와 상태가 모두 읽는 항목에 연결됐습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/12/target"
+        ],
+        "reason": "ACT-013이 복수 선택 상태에서 1번 장비를 고른 장비에서 뺍니다. 문장이 말한 장비와 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/13/target"
+        ],
+        "reason": "ACT-014가 제어 패널에서 강풍만 누르고 적용은 누르지 않습니다. 강풍을 고른 뒤의 적용은 시험 단계의 첫 조작에 있어 문장과 맞습니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/precondition_verifications/14/target",
+          "EXECUTION_INTERFACE/precondition_verifications/15/target",
+          "EXECUTION_INTERFACE/precondition_verifications/16/target"
+        ],
+        "reason": "실행 시 1번은 골라지지 않은 상태 / 2번은 골라진 상태 / 제어 패널은 풍량 강풍(패널)인지 확인합니다. 문장이 말한 장비와 상태가 모두 읽는 항목에 연결됐습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ER-099는 ACT-016('끔') 뒤 2번 장비의 카드 전원이 운전인지 봅니다. 확인 항목이 같은 장비의 카드 표시를 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ER-100은 ACT-016('끔') 뒤 2번 장비의 내부 전원이 운전인지 봅니다. 확인 항목이 같은 장비의 내부값을 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ER-101은 ACT-016('끔') 뒤 1번 장비의 카드 전원이 정지인지 봅니다. 확인 항목이 같은 장비의 카드 표시를 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/execution_spec/verifications/3/target",
+          "EXECUTION_INTERFACE/verifications/3/meaning"
+        ],
+        "reason": "ER-102는 ACT-016('끔') 뒤 1번 장비의 내부 전원이 정지인지 봅니다. 확인 항목이 같은 장비의 내부값을 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning",
+          "UI_INVENTORY/elements/8/selector"
+        ],
+        "reason": "ACT-001은 그룹 창에서 1번 장비를 체크합니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "ACT-002는 그룹 창에서 2번 장비를 체크합니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/2/target",
+          "EXECUTION_INTERFACE/operations/2/meaning",
+          "UI_INVENTORY/elements/10/selector"
+        ],
+        "reason": "ACT-003은 그룹 창의 이름 칸에 '회의실'을 적습니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/3/target",
+          "EXECUTION_INTERFACE/operations/3/meaning",
+          "UI_INVENTORY/elements/11/selector"
+        ],
+        "reason": "ACT-004는 체크한 장비로 그룹을 만드는 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/4/target",
+          "EXECUTION_INTERFACE/operations/4/meaning",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "ACT-005는 복수 선택 칸의 체크를 풉니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/5/target",
+          "EXECUTION_INTERFACE/operations/5/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "ACT-006은 1번 장비 카드를 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "ACT-007은 복수 선택 칸을 체크합니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "ACT-008은 1번 장비를 고른 장비에 넣습니다. 위치는 같은 번호의 카드이고, 연결표가 이미 그 상태이면 그대로 두는 조작으로 정해 TC의 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/8/target",
+          "EXECUTION_INTERFACE/operations/8/meaning",
+          "UI_INVENTORY/elements/2/selector"
+        ],
+        "reason": "ACT-009는 2번 장비를 고른 장비에 넣습니다. 위치는 같은 번호의 카드이고, 연결표가 이미 그 상태이면 그대로 두는 조작으로 정해 TC의 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "ACT-010은 제어 패널의 운전 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "ACT-011은 제어 패널의 약풍 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/11/target",
+          "EXECUTION_INTERFACE/operations/11/meaning",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "ACT-012는 제어 패널의 적용 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/operations/12/target",
+          "EXECUTION_INTERFACE/operations/12/meaning",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "ACT-013은 1번 장비를 고른 장비에서 뺍니다. 위치는 같은 번호의 카드이고, 연결표가 이미 그 상태이면 그대로 두는 조작으로 정해 TC의 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/operations/13/target",
+          "EXECUTION_INTERFACE/operations/13/meaning",
+          "UI_INVENTORY/elements/6/selector"
+        ],
+        "reason": "ACT-014는 제어 패널의 강풍 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "APPROVED_TC/execution_spec/operations/14/target",
+          "EXECUTION_INTERFACE/operations/14/meaning",
+          "UI_INVENTORY/elements/5/selector",
+          "EXECUTION_INTERFACE/no_wait"
+        ],
+        "reason": "ACT-015는 제어 패널의 적용 버튼을 누르고 끝나기를 기다리지 않습니다. 연결표가 이 조작을 기다리지 않는 적용으로 정했고, 다음 조작 순간에 처리 중이 아니면 실행 오류로 멈춥니다. 기대결과를 여기에 연결하지 않은 것도 TC와 맞습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "APPROVED_TC/execution_spec/operations/15/target",
+          "EXECUTION_INTERFACE/operations/15/meaning"
+        ],
+        "reason": "ACT-016은 운전 현황 표의 '회의실' 칸에서 '끔'을 누릅니다. 이 칸은 준비 단계에서 '회의실' 그룹을 만든 뒤에 생기므로 사전 화면 조사 목록에는 없습니다. 위치의 그룹 이름과 켬·끔 구분은 TC와 같고, 연결표가 지원하는 조작입니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "APPROVED_TC/execution_spec/operations/16/target",
+          "EXECUTION_INTERFACE/operations/16/meaning",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "ACT-017은 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 엽니다. 연결표에서도 이 복원 조작은 화면 전체를 대상으로 하며, 되돌린 뒤 기록과 비교하도록 정해져 있습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "APPROVED_TC/execution_spec/verifications/0/target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비의 카드 전원 비교를 같은 항목을 읽는 ER-099에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "APPROVED_TC/execution_spec/verifications/1/target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "2번 장비의 내부 전원 비교를 같은 항목을 읽는 ER-100에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "APPROVED_TC/execution_spec/verifications/2/target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비의 카드 전원 비교를 같은 항목을 읽는 ER-101에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/4",
+          "APPROVED_TC/execution_spec/verifications/3/target",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "1번 장비의 내부 전원 비교를 같은 항목을 읽는 ER-102에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 관제 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 그룹에 넣을 시험 대상으로 쓴다. 게이트웨이 통신은 이어져 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "gateway.online"
+          }
+        ],
+        "reason": "앞부분은 그룹에 넣을 시험 대상을 정한 설명이고, 상태로 요구한 게이트웨이 통신 연결은 통신이 이어져 있는지(참) 실행 시 확인합니다. 대상 장비는 뒤의 그룹 구성 확인에서 드러납니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고, 이름 칸에 '회의실'을 적은 뒤, 그룹을 저장한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "group.member.check:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "group.member.check:2"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "group.name"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "group.save"
+          }
+        ],
+        "reason": "ACT-001·002·003·004가 1번과 2번 장비 체크, '회의실' 이름 입력, 저장을 문장 순서대로 수행합니다. 만들어진 그룹의 장비는 다음 준비 문장에서 따로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "'회의실' 그룹의 장비는 1번과 2번 두 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "group.members:회의실"
+          }
+        ],
+        "reason": "저장된 '회의실' 그룹의 장비 번호가 정확히 1,2인지 실행 시 확인합니다. 다른 장비가 섞이거나 빠지면 값이 달라지므로 두 대뿐이라는 문장을 확인할 수 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 누른 뒤, 복수 선택을 켜고 1번 장비(IDU-00), 2번 장비(IDU-01)를 차례로 골라 이 장비들만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "selection.multiple"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/target",
+            "quote": "selection.include:1"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/target",
+            "quote": "selection.include:2"
+          }
+        ],
+        "reason": "ACT-005·006·007·008·009가 복수 선택 끄기, 1번 카드 누르기, 복수 선택 켜기, 1·2번 넣기를 순서대로 수행합니다. 먼저 한 대만 고른 뒤 더하므로 다른 장비가 섞이지 않습니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "고른 장비에 제어 패널에서 운전, 약풍을 누르고 적용 버튼을 눌러 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/target",
+            "quote": "status.operation"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/target",
+            "quote": "fanSpeed.low"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11/target",
+            "quote": "command.apply"
+          }
+        ],
+        "reason": "ACT-010·011·012가 제어 패널에서 운전·약풍을 고르고 적용 버튼까지 누릅니다. 적용된 결과는 뒤의 준비 문장에서 따로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "1번과 2번 장비의 카드와 내부값은 운전, 약풍이고, 두 장비에 잠금과 오류가 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/target",
+            "quote": "card.status:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "device.status:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "card.fanSpeed:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/target",
+            "quote": "device.fanSpeed:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/target",
+            "quote": "device.locked:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/8/target",
+            "quote": "card.status:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/9/target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/10/target",
+            "quote": "card.fanSpeed:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/11/target",
+            "quote": "device.fanSpeed:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/12/target",
+            "quote": "device.locked:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/13/target",
+            "quote": "device.errorCode:2"
+          }
+        ],
+        "reason": "실행 시 1번은 전원 운전(카드·내부), 풍량 약풍(카드·내부), 잠금 잠기지 않음(내부), 오류 코드 없음(내부) / 2번은 전원 운전(카드·내부), 풍량 약풍(카드·내부), 잠금 잠기지 않음(내부), 오류 코드 없음(내부)인지 확인합니다. 문장이 말한 장비와 상태가 모두 읽는 항목에 연결됐습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번 장비를 고르기에서 빼 2번 장비만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12/target",
+            "quote": "selection.exclude:1"
+          }
+        ],
+        "reason": "ACT-013이 복수 선택 상태에서 1번 장비를 고른 장비에서 뺍니다. 문장이 말한 장비와 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "2번 장비만 고른 제어 패널에서 강풍을 누르되 적용 버튼은 아직 누르지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13/target",
+            "quote": "fanSpeed.high"
+          }
+        ],
+        "reason": "ACT-014가 제어 패널에서 강풍만 누르고 적용은 누르지 않습니다. 강풍을 고른 뒤의 적용은 시험 단계의 첫 조작에 있어 문장과 맞습니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "고른 장비는 2번이고 1번은 골라져 있지 않으며, 제어 패널에 강풍이 눌러만 둔 값으로 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/14/target",
+            "quote": "device.selected:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/15/target",
+            "quote": "device.selected:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/16/target",
+            "quote": "panel.fanSpeed"
+          }
+        ],
+        "reason": "실행 시 1번은 골라지지 않은 상태 / 2번은 골라진 상태 / 제어 패널은 풍량 강풍(패널)인지 확인합니다. 문장이 말한 장비와 상태가 모두 읽는 항목에 연결됐습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "2번 장비(IDU-01) 카드의 전원 표시는 그대로 운전이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "card.status:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ER-099는 ACT-016('끔') 뒤 2번 장비의 카드 전원이 운전인지 봅니다. 확인 항목이 같은 장비의 카드 표시를 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "2번 장비(IDU-01)의 내부 status는 그대로 OPERATION이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ER-100은 ACT-016('끔') 뒤 2번 장비의 내부 전원이 운전인지 봅니다. 확인 항목이 같은 장비의 내부값을 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "1번 장비(IDU-00) 카드의 전원 표시는 정지이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "card.status:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ER-101은 ACT-016('끔') 뒤 1번 장비의 카드 전원이 정지인지 봅니다. 확인 항목이 같은 장비의 카드 표시를 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "1번 장비(IDU-00)의 내부 status는 STOP이다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/target",
+            "quote": "device.status:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ER-102는 ACT-016('끔') 뒤 1번 장비의 내부 전원이 정지인지 봅니다. 확인 항목이 같은 장비의 내부값을 읽어 기대결과의 대상·값·시점과 맞습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고, 이름 칸에 '회의실'을 적은 뒤, 그룹을 저장한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/target",
+            "quote": "group.member.check:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-group-devs input[value='1']"
+          }
+        ],
+        "reason": "ACT-001은 그룹 창에서 1번 장비를 체크합니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고, 이름 칸에 '회의실'을 적은 뒤, 그룹을 저장한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "group.member.check:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#v2-group-devs input[value='2']"
+          }
+        ],
+        "reason": "ACT-002는 그룹 창에서 2번 장비를 체크합니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고, 이름 칸에 '회의실'을 적은 뒤, 그룹을 저장한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "group.name"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "새 그룹 이름을 적습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10/selector",
+            "quote": "#v2-group-name"
+          }
+        ],
+        "reason": "ACT-003은 그룹 창의 이름 칸에 '회의실'을 적습니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비와 2번 장비를 체크하고, 이름 칸에 '회의실'을 적은 뒤, 그룹을 저장한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/target",
+            "quote": "group.save"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "체크한 장비로 그룹을 만듭니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#v2-group-save"
+          }
+        ],
+        "reason": "ACT-004는 체크한 장비로 그룹을 만드는 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 누른 뒤, 복수 선택을 켜고 1번 장비(IDU-00), 2번 장비(IDU-01)를 차례로 골라 이 장비들만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "복수 선택을 끕니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "ACT-005는 복수 선택 칸의 체크를 풉니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 누른 뒤, 복수 선택을 켜고 1번 장비(IDU-00), 2번 장비(IDU-01)를 차례로 골라 이 장비들만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "ACT-006은 1번 장비 카드를 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 누른 뒤, 복수 선택을 켜고 1번 장비(IDU-00), 2번 장비(IDU-01)를 차례로 골라 이 장비들만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/target",
+            "quote": "selection.multiple"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "복수 선택을 켭니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "ACT-007은 복수 선택 칸을 체크합니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 누른 뒤, 복수 선택을 켜고 1번 장비(IDU-00), 2번 장비(IDU-01)를 차례로 골라 이 장비들만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/target",
+            "quote": "selection.include:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "ACT-008은 1번 장비를 고른 장비에 넣습니다. 위치는 같은 번호의 카드이고, 연결표가 이미 그 상태이면 그대로 두는 조작으로 정해 TC의 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "복수 선택을 끄고 1번 장비 카드를 누른 뒤, 복수 선택을 켜고 1번 장비(IDU-00), 2번 장비(IDU-01)를 차례로 골라 이 장비들만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/target",
+            "quote": "selection.include:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#device-card-2 .card-body-split"
+          }
+        ],
+        "reason": "ACT-009는 2번 장비를 고른 장비에 넣습니다. 위치는 같은 번호의 카드이고, 연결표가 이미 그 상태이면 그대로 두는 조작으로 정해 TC의 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "고른 장비에 제어 패널에서 운전, 약풍을 누르고 적용 버튼을 눌러 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/target",
+            "quote": "status.operation"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": "#det-power-on-btn"
+          }
+        ],
+        "reason": "ACT-010은 제어 패널의 운전 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "고른 장비에 제어 패널에서 운전, 약풍을 누르고 적용 버튼을 눌러 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/target",
+            "quote": "fanSpeed.low"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#det-fan-low"
+          }
+        ],
+        "reason": "ACT-011은 제어 패널의 약풍 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "고른 장비에 제어 패널에서 운전, 약풍을 누르고 적용 버튼을 눌러 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "ACT-012는 제어 패널의 적용 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번 장비를 고르기에서 빼 2번 장비만 고른 상태로 만든다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12/target",
+            "quote": "selection.exclude:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "ACT-013은 1번 장비를 고른 장비에서 뺍니다. 위치는 같은 번호의 카드이고, 연결표가 이미 그 상태이면 그대로 두는 조작으로 정해 TC의 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "2번 장비만 고른 제어 패널에서 강풍을 누르되 적용 버튼은 아직 누르지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13/target",
+            "quote": "fanSpeed.high"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6/selector",
+            "quote": "#det-fan-high"
+          }
+        ],
+        "reason": "ACT-014는 제어 패널의 강풍 버튼을 누릅니다. 위치가 화면에서 하나만 찾아졌고, 대상과 순서가 TC의 준비 문장과 맞습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "제어 패널의 적용 버튼을 눌러 2번 장비에 강풍 명령을 보내고, 끝나기를 기다리지 않는다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14/target",
+            "quote": "command.apply.no_wait"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "제어 패널의 적용을 누르고 처리가 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 그 장비의 '처리 중'에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 처리가 이미 끝났으면 실행 오류로 멈춥니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/no_wait",
+            "quote": ".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다."
+          }
+        ],
+        "reason": "ACT-015는 제어 패널의 적용 버튼을 누르고 끝나기를 기다리지 않습니다. 연결표가 이 조작을 기다리지 않는 적용으로 정했고, 다음 조작 순간에 처리 중이 아니면 실행 오류로 멈춥니다. 기대결과를 여기에 연결하지 않은 것도 TC와 맞습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "2번 장비가 처리 중인 동안 바로 운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15/target",
+            "quote": "bulk.off:G:회의실"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다. 전체(ALL)는 선택을 바꾸지 않으며, 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다."
+          }
+        ],
+        "reason": "ACT-016은 운전 현황 표의 '회의실' 칸에서 '끔'을 누릅니다. 이 칸은 준비 단계에서 '회의실' 그룹을 만든 뒤에 생기므로 사전 화면 조사 목록에는 없습니다. 위치의 그룹 이름과 켬·끔 구분은 TC와 같고, 연결표가 지원하는 조작입니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "body"
+          }
+        ],
+        "reason": "ACT-017은 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 엽니다. 연결표에서도 이 복원 조작은 화면 전체를 대상으로 하며, 되돌린 뒤 기록과 비교하도록 정해져 있습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0/target",
+            "quote": "card.status:2"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비의 카드 전원 비교를 같은 항목을 읽는 ER-099에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1/target",
+            "quote": "device.status:2"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "2번 장비의 내부 전원 비교를 같은 항목을 읽는 ER-100에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2/target",
+            "quote": "card.status:1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비의 카드 전원 비교를 같은 항목을 읽는 ER-101에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3/target",
+            "quote": "device.status:1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "1번 장비의 내부 전원 비교를 같은 항목을 읽는 ER-102에 연결했습니다. 준비 전에 실제로 기록한 값과 복원 뒤 값을 비교하므로 TC의 복원 문장과 맞습니다."
+      }
+    ]
+  }
+}

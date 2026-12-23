@@ -1,0 +1,640 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "b28d4785e762493da7627d2cdaa130df368afa2a1bd5a78aa522a775a34535f3",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_006",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "UI_INVENTORY/verified_execution_context/target_device_id",
+          "UI_INVENTORY/elements/1/text"
+        ],
+        "reason": "대상 표시·오류 없음·잠금 해제를 각각 기준 상태 확인으로 연결했고, 관찰된 카드 IDU-00은 대상 장비 ID 1의 카드입니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "APPROVED_TC/execution_spec/operations/0/action_type"
+        ],
+        "reason": "준비 조작 지시이며 ACT-001의 장비 선택으로 수행됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "APPROVED_TC/execution_spec/operations/1/target"
+        ],
+        "reason": "LOW 선택 지시가 ACT-002의 LOW 버튼 조작으로 구현됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "APPROVED_TC/execution_spec/operations/2/target"
+        ],
+        "reason": "LOW 적용 지시가 ACT-003의 적용 버튼 조작으로 구현됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/runtime_id_guard"
+        ],
+        "reason": "패널·카드·내부 fanSpeed가 각각 LOW인지 실행 시 확인하며, 내부값 읽기에는 장비 ID 보호가 있습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "EXECUTION_INTERFACE/readers/0/plan_anchor",
+          "EXECUTION_INTERFACE/readers/0/after_action_id"
+        ],
+        "reason": "제어 패널의 풍량 표시가 MED인지 마지막 적용(ACT-006) 뒤에 확인하며 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "EXECUTION_INTERFACE/readers/1/plan_anchor",
+          "EXECUTION_INTERFACE/readers/1/after_action_id"
+        ],
+        "reason": "대상 장비 카드의 풍량 표시가 MED인지 마지막 적용(ACT-006) 뒤에 확인하며 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "EXECUTION_INTERFACE/readers/2/plan_anchor",
+          "EXECUTION_INTERFACE/readers/2/after_action_id"
+        ],
+        "reason": "대상 장비의 내부 fanSpeed가 MED인지 마지막 적용(ACT-006) 뒤에 확인하며 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "APPROVED_TC/execution_spec/operations/0/phase",
+          "APPROVED_TC/execution_spec/operations/0/action_type",
+          "UI_INVENTORY/elements/11/selector"
+        ],
+        "reason": "대상 장비 카드를 선택하는 준비 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "APPROVED_TC/execution_spec/operations/1/phase",
+          "APPROVED_TC/execution_spec/operations/1/action_type",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "LOW 풍량 버튼을 누르는 준비 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "APPROVED_TC/execution_spec/operations/2/phase",
+          "APPROVED_TC/execution_spec/operations/2/action_type",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "준비값 LOW를 적용하는 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/source_text",
+          "APPROVED_TC/execution_spec/operations/3/phase",
+          "APPROVED_TC/execution_spec/operations/3/action_type",
+          "UI_INVENTORY/elements/11/selector"
+        ],
+        "reason": "본 시험의 대상 장비 선택 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "APPROVED_TC/execution_spec/operations/4/phase",
+          "APPROVED_TC/execution_spec/operations/4/action_type",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "MED 풍량 버튼을 누르는 시험 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "APPROVED_TC/execution_spec/operations/5/phase",
+          "APPROVED_TC/execution_spec/operations/5/action_type",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "선택한 MED를 적용하는 시험 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "APPROVED_TC/execution_spec/operations/6/phase",
+          "APPROVED_TC/execution_spec/operations/6/action_type",
+          "COMPILER_PLAN_FACTS/controller_recovery/action_id"
+        ],
+        "reason": "준비 전 관찰 상태로 되돌리는 복원 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/reader/selector"
+        ],
+        "reason": "제어 패널 풍량 표시를 준비 전에 기록한 값과 같은 위치에서 복원 후 비교합니다. 실제 성공 여부는 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/reader/selector"
+        ],
+        "reason": "대상 장비 카드 풍량 표시를 준비 전에 기록한 값과 같은 위치에서 복원 후 비교합니다. 실제 성공 여부는 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/reader/selector"
+        ],
+        "reason": "내부 fanSpeed를 준비 전에 기록한 값과 같은 위치에서 복원 후 비교합니다. 실제 성공 여부는 실행에서 확인합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 관제 화면에서 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/verified_execution_context/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/text",
+            "quote": "❄️ 냉방\n약풍\n25.0°C\n24.0°C\n16.0 ~ 30.0\nIDU-00"
+          }
+        ],
+        "reason": "대상 표시·오류 없음·잠금 해제를 각각 기준 상태 확인으로 연결했고, 관찰된 카드 IDU-00은 대상 장비 ID 1의 카드입니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "SELECT_DEVICE"
+          }
+        ],
+        "reason": "준비 조작 지시이며 ACT-001의 장비 선택으로 수행됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/target",
+            "quote": "fanSpeed.low"
+          }
+        ],
+        "reason": "LOW 선택 지시가 ACT-002의 LOW 버튼 조작으로 구현됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/target",
+            "quote": "command.apply"
+          }
+        ],
+        "reason": "LOW 적용 지시가 ACT-003의 적용 버튼 조작으로 구현됩니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "준비 적용의 처리가 끝난 뒤, 제어 패널의 풍량 표시와 대상 장비 카드의 풍량 표시가 LOW 풍량에 해당하고 내부 fanSpeed가 LOW인지 확인한 다음 시험을 시작한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/runtime_id_guard",
+            "quote": "true"
+          }
+        ],
+        "reason": "패널·카드·내부 fanSpeed가 각각 LOW인지 실행 시 확인하며, 내부값 읽기에는 장비 ID 보호가 있습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 제어 패널의 풍량 표시는 적용한 MED 풍량(중풍)과 같은 동작 의미를 나타낸다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "대상 장비를 선택한 제어 패널의 풍량 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/plan_anchor",
+            "quote": ".detail-panel"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "제어 패널의 풍량 표시가 MED인지 마지막 적용(ACT-006) 뒤에 확인하며 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비 카드의 풍량 표시에 중풍이 표시된다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "대상 장비 카드의 풍량 표시"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/plan_anchor",
+            "quote": "#device-card-1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "대상 장비 카드의 풍량 표시가 MED인지 마지막 적용(ACT-006) 뒤에 확인하며 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "적용한 풍량의 처리가 끝난 뒤(카드의 '처리 중' 표시가 사라진 뒤), 대상 장비의 내부 fanSpeed는 MED이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "대상 장비의 내부 fanSpeed"
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/plan_anchor",
+            "quote": "window.__vccs.devices"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/after_action_id",
+            "quote": "ACT-006"
+          }
+        ],
+        "reason": "대상 장비의 내부 fanSpeed가 MED인지 마지막 적용(ACT-006) 뒤에 확인하며 대상·값·시점이 기대결과와 일치합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "준비를 위해 중앙 관제 화면에서 대상 장비 IDU-00의 카드를 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/phase",
+            "quote": "PRECONDITION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "대상 장비 카드를 선택하는 준비 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "준비를 위해 제어 패널에서 대상 장비의 풍량을 LOW로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/phase",
+            "quote": "PRECONDITION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#det-fan-med"
+          }
+        ],
+        "reason": "LOW 풍량 버튼을 누르는 준비 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "준비를 위해 제어 패널의 적용 버튼을 눌러 LOW 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/phase",
+            "quote": "PRECONDITION"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "준비값 LOW를 적용하는 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "중앙 관제 화면에서 시험할 대상 장비 IDU-00의 카드를 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/phase",
+            "quote": "TEST"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "본 시험의 대상 장비 선택 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "선택한 장비의 제어 패널에서 풍량을 MED로 선택한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/phase",
+            "quote": "TEST"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#det-fan-low"
+          }
+        ],
+        "reason": "MED 풍량 버튼을 누르는 시험 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 선택한 MED 풍량을 대상 장비에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/phase",
+            "quote": "TEST"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "선택한 MED를 적용하는 시험 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "준비와 시험으로 바뀐 대상 장비의 풍량을 준비 전에 관찰한 원래 상태로 복원하고 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/phase",
+            "quote": "RESTORE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/action_type",
+            "quote": "RESTORE_OBSERVED_CONTROLLER"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/action_id",
+            "quote": "ACT-007"
+          }
+        ],
+        "reason": "준비 전 관찰 상태로 되돌리는 복원 조작이며 TC의 순서·단계·대상과 일치합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 처리가 끝난 뒤 대상 장비를 선택한 제어 패널의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/reader/selector",
+            "quote": ".detail-panel"
+          }
+        ],
+        "reason": "제어 패널 풍량 표시를 준비 전에 기록한 값과 같은 위치에서 복원 후 비교합니다. 실제 성공 여부는 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 처리가 끝난 뒤 대상 장비 카드의 풍량 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/reader/selector",
+            "quote": "#device-card-1"
+          }
+        ],
+        "reason": "대상 장비 카드 풍량 표시를 준비 전에 기록한 값과 같은 위치에서 복원 후 비교합니다. 실제 성공 여부는 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 처리가 끝난 뒤 대상 장비의 내부 fanSpeed를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/reader/selector",
+            "quote": "window.__vccs.devices"
+          }
+        ],
+        "reason": "내부 fanSpeed를 준비 전에 기록한 값과 같은 위치에서 복원 후 비교합니다. 실제 성공 여부는 실행에서 확인합니다."
+      }
+    ]
+  }
+}

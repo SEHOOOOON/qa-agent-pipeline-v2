@@ -1,0 +1,37 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-155006-F30006",
+  "stage": "AGENT_4_ANALYSIS",
+  "validation_execution_sha256": "a315daf78ff7c4cf89f2bf738bbe21d781fb70cf5afaecb037732688d219a999",
+  "total_results": 7,
+  "status_counts": {
+    "PASSED": 7,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 6,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: 종류와 장비를 함께 고른 경우의 결과는 요청과 SRS에 따로 풀어 적혀 있지 않아 시험하지 않았다. 두 조건을 모두 만족하는 이력만 보여야 하는지 확인이 필요하다.",
+    "CP2: TC-CAND-007(접속)은 사람이 화면 권한을 바꾸어 직접 확인해야 한다."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-007",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "접속 이력은 화면의 권한 바꾸기로 남는데, 연결표에 화면 권한을 바꾸는 조작이 없어 자동으로 준비할 수 없다. 사람이 권한을 바꾼 뒤 같은 절차로 확인한다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "created_at": "2026-12-23T06:46:20.030579+00:00"
+}

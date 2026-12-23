@@ -1,0 +1,165 @@
+{
+  "request_id": "V2-S4-FAN",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-FAN-001",
+  "change_summary": "명령이 처리 시간을 거쳐 늦게 반영되도록 바뀌고 화면이 새로 바뀐 뒤에도, 단일 장비 IDU-00의 풍량 선택(LOW·MED·HIGH·AUTO)이 기존 요구사항대로 되는지 다시 확인합니다. 처리가 끝난 뒤 카드 표시와 내부 fanSpeed가 함께 맞는지가 핵심이며, 요구사항을 바꾸는 요청은 아닙니다.",
+  "before_condition": "명령 처리 방식이 바뀌기 전에는 적용을 누르면 풍량이 바로 바뀌었습니다.",
+  "after_condition": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "화면이 새로 바뀐 뒤에도 오류와 잠금이 없는 단일 장비 IDU-00에서, 적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영된다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "적용한 풍량은 처리가 끝난 뒤 카드와 내부 fanSpeed에 함께 반영됩니다. | 오류와 잠금이 없는 단일 장비 IDU-00을 대상으로 합니다. | 화면이 새로 바뀐 뒤 풍량 선택이 요구사항대로 되는지 다시 확인합니다.",
+      "requirement_ids": [
+        "REQ-FAN-001",
+        "REQ-CMD-001",
+        "REQ-STATE-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "풍량 LOW를 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 LOW이다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "풍량 MED를 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 MED이며 화면에는 중풍으로 표시된다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "풍량 HIGH를 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 HIGH이며 화면에는 강풍으로 표시된다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고, MED는 중풍, HIGH는 강풍으로 표시됩니다.",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "풍량 AUTO를 선택할 수 있고, 처리가 끝난 뒤 내부 fanSpeed는 AUTO이다.",
+      "source_type": "SRS",
+      "source_text": "LOW·MED·HIGH·AUTO 풍량을 선택할 수 있어야 합니다. | 처리가 끝난 뒤 내부 fanSpeed는 선택한 코드와 같고",
+      "requirement_ids": [
+        "REQ-FAN-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "처리 중이 아니고 화면 갱신이 끝난 뒤, 화면의 풍량 표시와 내부 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타낸다.",
+      "source_type": "SRS",
+      "source_text": "처리 중이 아니고 화면 갱신이 끝난 뒤(REQ-UI-001), status·mode·currentTemp·setTemp·locked 등 공통 값이 일치하고 fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다.",
+      "requirement_ids": [
+        "REQ-STATE-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "'처리가 끝난 뒤'를 판단하는 기준: 적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 그 표시가 사라진다.",
+      "source_type": "SRS",
+      "source_text": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다.",
+      "requirement_ids": [
+        "REQ-CMD-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-FAN-001",
+      "relation": "VERIFY",
+      "reason": "요청 설명에 '요구사항을 바꾸는 요청이 아닙니다'라고 적혀 있고, 처리가 끝난 뒤 풍량이 반영된다는 내용은 이미 이 기준에 있습니다. 따라서 정책 변경이 아니라 기존 기준 안에서 LOW·MED·HIGH·AUTO 선택을 다시 확인하는 시험입니다. 판정 시점은 이 기준과 요청에 적힌 대로 처리가 끝난 뒤입니다. 이 기준은 MED(중풍)와 HIGH(강풍)의 표시 이름만 정하고 LOW와 AUTO의 표시 이름은 적지 않았습니다. LOW와 AUTO도 카드 반영은 요청 원문과 REQ-STATE-001의 '같은 동작 의미' 기준으로 확인하는 범위이며, 표시 이름을 여기서 새로 정하지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "VERIFY",
+      "reason": "요청은 명령이 늦게 반영되도록 바뀐 뒤의 풍량 반영을 확인합니다. 풍량이 언제 반영되는지는 이 기준의 처리 시간과 '처리 중' 표시로 정해지므로, 풍량 적용의 처리 완료 시점을 판단하는 부분만 연결합니다. 다른 제어 항목의 처리 시간 시험으로 넓히지 않습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-STATE-001",
+      "relation": "VERIFY",
+      "reason": "요청 이유가 화면과 내부값이 어긋날 수 있다는 것이고, 요청은 카드와 내부 fanSpeed에 함께 반영되는지를 직접 묻습니다. 이 기준 가운데 fanSpeed의 화면 표시와 내부값이 같은 의미인지에 해당하는 부분만 확인합니다. 모드·온도·잠금 등 다른 공통 값의 일치 시험으로 넓히지 않습니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "사용자 화면과 내부 장비 상태가 일치해야 합니다. | fanSpeed는 표시 규칙에 따라 같은 동작 의미를 나타냅니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 적용 전 대기값 구분이나 차단된 대기값 제거 규칙을 다루지 않습니다. 풍량 적용 뒤 제어 패널의 풍량 표시 확인은 확정 규칙 F-1에 따라 REQ-FAN-001 시험 안에서 그대로 합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-UI-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 화면 갱신 시간 0.2초 기준 자체의 확인을 요구하지 않습니다. 화면 갱신이 끝난 뒤 판정한다는 시점은 REQ-STATE-001 인용에 이미 들어 있습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-NOTIFY-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청의 제외 범위에 '안내 문구와 색상'이 있어 적용 결과 안내는 이번 확인 대상이 아닙니다. 카드의 풍량 표시 이름(중풍·강풍)은 안내 문구가 아니므로 이 제외에 들어가지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상이 단일 장비 IDU-00이고 요청의 제외 범위에 '여러 장비 동시 제어'가 있습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-ERROR-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상 장비가 오류 없는 IDU-00으로 정해져 있고, 요청은 오류 장비의 제어 차단을 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "NO_IMPACT",
+      "reason": "대상 장비가 잠금 없는 IDU-00으로 정해져 있고, 요청은 잠금 장비의 제어 차단을 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 예약을 다루지 않습니다. 참고로 제공된 SRS에서 풍량의 한글 이름 네 가지(약풍·중풍·강풍·자동)가 함께 적힌 곳은 이 예약 표시 기준뿐이며, 장비 카드 표시를 직접 정한 문장은 아닙니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "여러 장비 동시 제어",
+    "안내 문구와 색상"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

@@ -1,0 +1,1064 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "c76c4e546b82ec344ef386c1e4a4d0f5f579f4d980fbcf11564c715c4b67b1e5",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-index-1.0",
+  "index_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          1,
+          4,
+          74,
+          64,
+          1464,
+          1465,
+          189,
+          218,
+          288
+        ],
+        "reason": "요청의 '잠긴 장비 1대, 현장 리모컨 온도 1 올림'과 같습니다. 잠금 적용(ACT-007) 뒤 카드·내부 잠김과 24°C를 확인하고, 현장 온도 올림(ACT-009) 직후 같은 장비 1의 카드·내부·패널 24(ER-001~003)와 이력 '무시'(ER-004·005)를 봅니다. 시험 전에 '무시' 줄이 없음을 확인하므로 이번 조작 뒤 생긴 줄임을 구분할 수 있습니다. 조작 직후 잠금이 유지되는지는 요구된 판정이 아닙니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          73,
+          74,
+          1464,
+          1465,
+          328,
+          339,
+          438
+        ],
+        "reason": "SRS의 오류 장비 규칙입니다. 장비 1을 고른 뒤 CH05 오류를 넣고(ACT-006) 카드·내부 전원 ERROR, 잠김 아님, 24°C를 확인해 막히는 사유가 오류 하나로 준비됩니다. 현장 온도 올림(ACT-008) 직후 카드·내부·패널 24(ER-006~008)와 이력 '무시'(ER-009·010)를 확인해 기대값이 SRS와 같습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          73,
+          74,
+          1464,
+          1465,
+          484,
+          489,
+          580,
+          582
+        ],
+        "reason": "SRS의 재부팅 중 규칙입니다. local.device로 장비 1을 고르고 기다리지 않는 재부팅(ACT-007) 바로 다음에 현장 온도 올림(ACT-008)을 합니다. 실행기가 누르기 직전에 재부팅 중인지 확인하고 이미 끝났으면 실행 오류로 멈추므로 시점이 맞습니다. 결과는 올림 조작에 연결해 카드·내부·패널 24(ER-011~013)와 '무시'(ER-014·015)를 봅니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          72,
+          73,
+          74,
+          1464,
+          1465,
+          622,
+          633,
+          662,
+          720
+        ],
+        "reason": "통신을 끊고(ACT-006) 내부 통신 상태가 끊김인지 확인한 뒤 현장 온도 올림(ACT-008)을 합니다. 직후 카드·내부·패널 24(ER-016~018)와 저장된 이력에 '현장' 줄 없음(ER-019)을 확인해 SRS의 '값 그대로, 이력에도 남기지 않음'과 같습니다. 시험 전에도 '현장' 줄이 없음을 확인합니다. 이력 창 화면의 부재는 자동 확인하지 않지만 이력에 남지 않는지는 저장된 이력으로 판정됩니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          46,
+          73,
+          74,
+          1464,
+          1465,
+          760,
+          771,
+          776,
+          863
+        ],
+        "reason": "통신 끊기 → 현장 온도 올림(ACT-008) → 다시 잇기(ACT-009) 순서이고, 다시 이은 직후 카드·내부·패널 24(ER-020~022)와 '현장' 이력 없음(ER-023)을 봅니다. SRS의 '다시 연결돼도 반영 안 함'과 대상·값·시점이 같습니다. 끊긴 동안의 값은 TC-CAND-004가 따로 확인합니다. 복구 뒤 정지로 바뀌는 것은 다른 기준이라 판정하지 않아도 됩니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          2,
+          4,
+          71,
+          73,
+          74,
+          1465
+        ],
+        "reason": "실제 TC 다섯 건의 대상(장비 1), 시작값(24°C), 조작(온도 1 올림), 값·이력 확인과 일치합니다. 현장 전원 조작을 다루지 않는다고 밝혀 확인 범위를 넘는 완료 주장을 하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          5
+        ],
+        "reason": "요청의 범위 밖 항목 '서버 모드'와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          6
+        ],
+        "reason": "요청의 범위 밖 항목 '안내 글의 정확한 문구'와 같습니다. TC는 이력에 '무시'가 들었는지만 보고 문구 전체를 판정하지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          0,
+          2,
+          4,
+          71,
+          73,
+          74,
+          1465
+        ],
+        "reason": "TC 다섯 건은 모두 온도 올리기만 합니다. 현장 조작에는 전원도 있지만(REQ-LOCAL-001), 대상 요구사항은 막는 사유만 나열하고 조작 종류는 나열하지 않으며 요청의 확인 방법은 온도 1 올림입니다. 그래서 전원 조작은 필수 누락으로 단정하지 않으며, 전원 차단이 미확인임을 밝히고 확인 여부를 사람에게 묻는 이 문장은 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          74,
+          218,
+          368,
+          518
+        ],
+        "reason": "'무시' 확인은 저장된 이력에 그 글이 든 줄이 있는지(ER-004·009·014)와 이력 창의 글(ER-005·010·015)만 봅니다. 줄의 장비 이름과 종류까지 대조하지 않으므로 설명이 실제 검사 범위와 같습니다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          74,
+          662,
+          805
+        ],
+        "reason": "통신 끊김의 이력 부재는 ER-019·ER-023이 저장된 이력(내부)으로만 확인하고 화면 관찰은 없으므로 자동 확인 범위 설명이 맞습니다. 다만 '연결표에 없다'는 부분은 이번 입력에 연결표 전체가 없어 따로 확인하지 못했습니다. 이력에 남지 않는지는 저장된 이력으로 판정되므로 필수 검사를 뺀 것은 아닙니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          74,
+          292,
+          293,
+          294,
+          444,
+          588,
+          726,
+          869,
+          1465,
+          1470
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 다섯 건 모두 장비 선택 → COOL·24°C 적용 → 막히는 조건 준비와 확인 → 현장 조작 → 직후 판정 순서이고, 재부팅은 '재부팅 중'이어야 해서 본시험에 있습니다. 한 흐름이라 중간 초기화는 필요 없습니다. 준비 전 저장 상태 기록·복원과 장비·이력·선택·통신 비교가 계획돼 있고 각 ER도 준비 전 관찰값과 비교하므로 잠금·오류·통신 끊김도 복원 확인에 들어갑니다. 실제 복원 성공 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          1,
+          4,
+          74
+        ],
+        "reason": "TC-CAND-001에서 잠김을 확인한 장비 1에 현장 온도 1 올림(ACT-009)을 한 직후 카드 24(ER-001)와 내부 setTemp 24(ER-002)를 확인합니다. 패널(ER-003)도 봅니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          64,
+          74
+        ],
+        "reason": "TC-CAND-001의 현장 온도 올림(ACT-009) 직후 저장된 이력(ER-004)과 이력 창(ER-005)에서 '무시'를 확인하고, 조작 전에는 '무시' 줄이 없음을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          73,
+          74,
+          1465
+        ],
+        "reason": "TC-CAND-001이 잠김 준비를 확인하고 ACT-009 뒤 값 그대로(ER-001~003)와 이력 '무시'(ER-004·005)를 함께 확인합니다. 확인한 현장 조작은 온도 올리기이며 전원 조작은 미확인으로 따로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          73,
+          74,
+          1465
+        ],
+        "reason": "TC-CAND-002가 ERROR 상태를 카드·내부에서 확인한 뒤 현장 온도 올림(ACT-008) 직후 값 24(ER-006~008)와 이력 '무시'(ER-009·010)를 확인합니다. 확인한 현장 조작은 온도 올리기이며 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          73,
+          74,
+          484,
+          580,
+          1465
+        ],
+        "reason": "TC-CAND-003이 재부팅(ACT-007)이 끝나기 전에 현장 온도 올림(ACT-008)을 하고 직후 값 24(ER-011~013)와 이력 '무시'(ER-014·015)를 확인합니다. 재부팅 중인지는 실행기가 누르기 직전에 확인합니다. 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_indices": [
+          73,
+          74,
+          1465
+        ],
+        "reason": "TC-CAND-004가 통신 끊김을 확인한 뒤 현장 온도 올림(ACT-008) 직후 값 24(ER-016~018)와 저장된 이력에 '현장' 줄 없음(ER-019)을 확인합니다. TC-CAND-005의 ER-023은 다시 연결된 뒤에도 이력이 없는지 더 봅니다. 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          73,
+          74,
+          1465
+        ],
+        "reason": "TC-CAND-005가 끊긴 동안 현장 온도 올림(ACT-008)을 하고 통신을 다시 이은(ACT-009) 직후 카드·내부·패널 24(ER-020~022)를 확인합니다. 앞선 시점의 확인으로 대신하지 않습니다."
+      }
+    ]
+  },
+  "wire_input_sha256": "40c30432e55436f0ed161fba5f53116c28cf128c1aa0325a1e03177a3d1d3219",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS/REQ-HIST-001/acceptance",
+          "CONFIRMED_RULES",
+          "SRS_SCOPE_RULES",
+          "PRODUCT_INTERFACE/0/operations/8/meaning",
+          "PRODUCT_INTERFACE/0/verifications/3/meaning",
+          "PRODUCT_INTERFACE/0/timing"
+        ],
+        "reason": "요청의 '잠긴 장비 1대, 현장 리모컨 온도 1 올림'과 같습니다. 잠금 적용(ACT-007) 뒤 카드·내부 잠김과 24°C를 확인하고, 현장 온도 올림(ACT-009) 직후 같은 장비 1의 카드·내부·패널 24(ER-001~003)와 이력 '무시'(ER-004·005)를 봅니다. 시험 전에 '무시' 줄이 없음을 확인하므로 이번 조작 뒤 생긴 줄임을 구분할 수 있습니다. 조작 직후 잠금이 유지되는지는 요구된 판정이 아닙니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "CONFIRMED_RULES",
+          "SRS_SCOPE_RULES",
+          "PRODUCT_INTERFACE/1/operations/5/meaning",
+          "PRODUCT_INTERFACE/1/operations/7/meaning",
+          "PRODUCT_INTERFACE/1/timing"
+        ],
+        "reason": "SRS의 오류 장비 규칙입니다. 장비 1을 고른 뒤 CH05 오류를 넣고(ACT-006) 카드·내부 전원 ERROR, 잠김 아님, 24°C를 확인해 막히는 사유가 오류 하나로 준비됩니다. 현장 온도 올림(ACT-008) 직후 카드·내부·패널 24(ER-006~008)와 이력 '무시'(ER-009·010)를 확인해 기대값이 SRS와 같습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "CONFIRMED_RULES",
+          "SRS_SCOPE_RULES",
+          "PRODUCT_INTERFACE/2/operations/6/meaning",
+          "PRODUCT_INTERFACE/2/operations/7/meaning",
+          "PRODUCT_INTERFACE/2/no_wait",
+          "PRODUCT_INTERFACE/2/timing"
+        ],
+        "reason": "SRS의 재부팅 중 규칙입니다. local.device로 장비 1을 고르고 기다리지 않는 재부팅(ACT-007) 바로 다음에 현장 온도 올림(ACT-008)을 합니다. 실행기가 누르기 직전에 재부팅 중인지 확인하고 이미 끝났으면 실행 오류로 멈추므로 시점이 맞습니다. 결과는 올림 조작에 연결해 카드·내부·패널 24(ER-011~013)와 '무시'(ER-014·015)를 봅니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-001/acceptance",
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "CONFIRMED_RULES",
+          "SRS_SCOPE_RULES",
+          "PRODUCT_INTERFACE/3/operations/5/meaning",
+          "PRODUCT_INTERFACE/3/operations/7/meaning",
+          "PRODUCT_INTERFACE/3/verifications/3/meaning",
+          "PRODUCT_INTERFACE/3/timing"
+        ],
+        "reason": "통신을 끊고(ACT-006) 내부 통신 상태가 끊김인지 확인한 뒤 현장 온도 올림(ACT-008)을 합니다. 직후 카드·내부·패널 24(ER-016~018)와 저장된 이력에 '현장' 줄 없음(ER-019)을 확인해 SRS의 '값 그대로, 이력에도 남기지 않음'과 같습니다. 시험 전에도 '현장' 줄이 없음을 확인합니다. 이력 창 화면의 부재는 자동 확인하지 않지만 이력에 남지 않는지는 저장된 이력으로 판정됩니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GATEWAY-002/acceptance",
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "CONFIRMED_RULES",
+          "SRS_SCOPE_RULES",
+          "PRODUCT_INTERFACE/4/operations/5/meaning",
+          "PRODUCT_INTERFACE/4/operations/7/meaning",
+          "PRODUCT_INTERFACE/4/operations/8/meaning",
+          "PRODUCT_INTERFACE/4/timing"
+        ],
+        "reason": "통신 끊기 → 현장 온도 올림(ACT-008) → 다시 잇기(ACT-009) 순서이고, 다시 이은 직후 카드·내부·패널 24(ER-020~022)와 '현장' 이력 없음(ER-023)을 봅니다. SRS의 '다시 연결돼도 반영 안 함'과 대상·값·시점이 같습니다. 끊긴 동안의 값은 TC-CAND-004가 따로 확인합니다. 복구 뒤 정지로 바뀌는 것은 다른 기준이라 판정하지 않아도 됩니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCAL-001/statement",
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "실제 TC 다섯 건의 대상(장비 1), 시작값(24°C), 조작(온도 1 올림), 값·이력 확인과 일치합니다. 현장 전원 조작을 다루지 않는다고 밝혀 확인 범위를 넘는 완료 주장을 하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 범위 밖 항목 '서버 모드'와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 범위 밖 항목 '안내 글의 정확한 문구'와 같습니다. TC는 이력에 '무시'가 들었는지만 보고 문구 전체를 판정하지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/before_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCAL-001/statement",
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC 다섯 건은 모두 온도 올리기만 합니다. 현장 조작에는 전원도 있지만(REQ-LOCAL-001), 대상 요구사항은 막는 사유만 나열하고 조작 종류는 나열하지 않으며 요청의 확인 방법은 온도 1 올림입니다. 그래서 전원 조작은 필수 누락으로 단정하지 않으며, 전원 차단이 미확인임을 밝히고 확인 여부를 사람에게 묻는 이 문장은 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/acceptance",
+          "PRODUCT_INTERFACE/0/verifications/3/meaning",
+          "PRODUCT_INTERFACE/1/verifications/3/meaning",
+          "PRODUCT_INTERFACE/2/verifications/3/meaning"
+        ],
+        "reason": "'무시' 확인은 저장된 이력에 그 글이 든 줄이 있는지(ER-004·009·014)와 이력 창의 글(ER-005·010·015)만 봅니다. 줄의 장비 이름과 종류까지 대조하지 않으므로 설명이 실제 검사 범위와 같습니다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/acceptance",
+          "PRODUCT_INTERFACE/3/verifications/3/meaning",
+          "PRODUCT_INTERFACE/4/verifications/3/meaning"
+        ],
+        "reason": "통신 끊김의 이력 부재는 ER-019·ER-023이 저장된 이력(내부)으로만 확인하고 화면 관찰은 없으므로 자동 확인 범위 설명이 맞습니다. 다만 '연결표에 없다'는 부분은 이번 입력에 연결표 전체가 없어 따로 확인하지 못했습니다. 이력에 남지 않는지는 저장된 이력으로 판정되므로 필수 검사를 뺀 것은 아닙니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/acceptance",
+          "PRODUCT_INTERFACE/0/restoration/capture_timing",
+          "PRODUCT_INTERFACE/0/restoration/comparison_timing",
+          "PRODUCT_INTERFACE/0/restoration/behavior",
+          "PRODUCT_INTERFACE/1/restoration/behavior",
+          "PRODUCT_INTERFACE/2/restoration/behavior",
+          "PRODUCT_INTERFACE/3/restoration/behavior",
+          "PRODUCT_INTERFACE/4/restoration/behavior",
+          "SRS_SCOPE_RULES",
+          "ESSENTIAL_VALIDATION"
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 다섯 건 모두 장비 선택 → COOL·24°C 적용 → 막히는 조건 준비와 확인 → 현장 조작 → 직후 판정 순서이고, 재부팅은 '재부팅 중'이어야 해서 본시험에 있습니다. 한 흐름이라 중간 초기화는 필요 없습니다. 준비 전 저장 상태 기록·복원과 장비·이력·선택·통신 비교가 계획돼 있고 각 ER도 준비 전 관찰값과 비교하므로 잠금·오류·통신 끊김도 복원 확인에 들어갑니다. 실제 복원 성공 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-LOCAL-002/acceptance"
+        ],
+        "reason": "TC-CAND-001에서 잠김을 확인한 장비 1에 현장 온도 1 올림(ACT-009)을 한 직후 카드 24(ER-001)와 내부 setTemp 24(ER-002)를 확인합니다. 패널(ER-003)도 봅니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-HIST-001/acceptance",
+          "SRS/REQ-LOCAL-002/acceptance"
+        ],
+        "reason": "TC-CAND-001의 현장 온도 올림(ACT-009) 직후 저장된 이력(ER-004)과 이력 창(ER-005)에서 '무시'를 확인하고, 조작 전에는 '무시' 줄이 없음을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-001이 잠김 준비를 확인하고 ACT-009 뒤 값 그대로(ER-001~003)와 이력 '무시'(ER-004·005)를 함께 확인합니다. 확인한 현장 조작은 온도 올리기이며 전원 조작은 미확인으로 따로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-002가 ERROR 상태를 카드·내부에서 확인한 뒤 현장 온도 올림(ACT-008) 직후 값 24(ER-006~008)와 이력 '무시'(ER-009·010)를 확인합니다. 확인한 현장 조작은 온도 올리기이며 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "PRODUCT_INTERFACE/2/operations/6/meaning",
+          "PRODUCT_INTERFACE/2/no_wait",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-003이 재부팅(ACT-007)이 끝나기 전에 현장 온도 올림(ACT-008)을 하고 직후 값 24(ER-011~013)와 이력 '무시'(ER-014·015)를 확인합니다. 재부팅 중인지는 실행기가 누르기 직전에 확인합니다. 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-004가 통신 끊김을 확인한 뒤 현장 온도 올림(ACT-008) 직후 값 24(ER-016~018)와 저장된 이력에 '현장' 줄 없음(ER-019)을 확인합니다. TC-CAND-005의 ER-023은 다시 연결된 뒤에도 이력이 없는지 더 봅니다. 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-LOCAL-002/statement",
+          "SRS/REQ-LOCAL-002/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "TC-CAND-005가 끊긴 동안 현장 온도 올림(ACT-008)을 하고 통신을 다시 이은(ACT-009) 직후 카드·내부·패널 24(ER-020~022)를 확인합니다. 앞선 시점의 확인으로 대신하지 않습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠긴 장비는 현장 리모컨으로 온도를 올려도 값이 그대로이고, 이력에 '무시'가 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "잠긴 장비 1대에서 현장 리모컨으로 온도를 1 올립니다. 카드와 내부 설정 온도가 그대로인지 봅니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/acceptance",
+            "quote": "각 종류가 이력에 나타납니다. '접속'은 권한(관리자·보기 전용) 바꾸기. **(답 8)**"
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/operations/8/meaning",
+            "quote": "현장 리모컨으로 설정 온도를 1 올립니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "요청의 '잠긴 장비 1대, 현장 리모컨 온도 1 올림'과 같습니다. 잠금 적용(ACT-007) 뒤 카드·내부 잠김과 24°C를 확인하고, 현장 온도 올림(ACT-009) 직후 같은 장비 1의 카드·내부·패널 24(ER-001~003)와 이력 '무시'(ER-004·005)를 봅니다. 시험 전에 '무시' 줄이 없음을 확인하므로 이번 조작 뒤 생긴 줄임을 구분할 수 있습니다. 조작 직후 잠금이 유지되는지는 요구된 판정이 아닙니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/operations/5/meaning",
+            "quote": "마지막에 고른 장비에 CH05 오류를 넣습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/operations/7/meaning",
+            "quote": "현장 리모컨으로 설정 온도를 1 올립니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "SRS의 오류 장비 규칙입니다. 장비 1을 고른 뒤 CH05 오류를 넣고(ACT-006) 카드·내부 전원 ERROR, 잠김 아님, 24°C를 확인해 막히는 사유가 오류 하나로 준비됩니다. 현장 온도 올림(ACT-008) 직후 카드·내부·패널 24(ER-006~008)와 이력 '무시'(ER-009·010)를 확인해 기대값이 SRS와 같습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/operations/6/meaning",
+            "quote": "local.device로 고른 장비를 재부팅하고 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 '재부팅 중'(약 2초)에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 재부팅이 이미 끝났으면 실행 오류로 멈춥니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/operations/7/meaning",
+            "quote": "현장 리모컨으로 설정 온도를 1 올립니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/no_wait",
+            "quote": ".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 누르기 직전에 처리 중·재부팅 중인지 확인하며, 이미 끝났으면 제품 판정 없이 실행 오류로 멈춥니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "SRS의 재부팅 중 규칙입니다. local.device로 장비 1을 고르고 기다리지 않는 재부팅(ACT-007) 바로 다음에 현장 온도 올림(ACT-008)을 합니다. 실행기가 누르기 직전에 재부팅 중인지 확인하고 이미 끝났으면 실행 오류로 멈추므로 시점이 맞습니다. 결과는 올림 조작에 연결해 카드·내부·패널 24(ER-011~013)와 '무시'(ER-014·015)를 봅니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-001/acceptance",
+            "quote": "카드·패널 값이 바뀌고 이력 '현장'."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/operations/5/meaning",
+            "quote": "시험 도구로 게이트웨이 통신을 끊습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/operations/7/meaning",
+            "quote": "현장 리모컨으로 설정 온도를 1 올립니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "통신을 끊고(ACT-006) 내부 통신 상태가 끊김인지 확인한 뒤 현장 온도 올림(ACT-008)을 합니다. 직후 카드·내부·패널 24(ER-016~018)와 저장된 이력에 '현장' 줄 없음(ER-019)을 확인해 SRS의 '값 그대로, 이력에도 남기지 않음'과 같습니다. 시험 전에도 '현장' 줄이 없음을 확인합니다. 이력 창 화면의 부재는 자동 확인하지 않지만 이력에 남지 않는지는 저장된 이력으로 판정됩니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GATEWAY-002/acceptance",
+            "quote": "오류 장비는 ERROR, 그 밖의 장비는 STOP입니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/operations/5/meaning",
+            "quote": "시험 도구로 게이트웨이 통신을 끊습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/operations/7/meaning",
+            "quote": "현장 리모컨으로 설정 온도를 1 올립니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/operations/8/meaning",
+            "quote": "시험 도구로 게이트웨이 통신을 잇습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/timing",
+            "quote": "조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다."
+          }
+        ],
+        "reason": "통신 끊기 → 현장 온도 올림(ACT-008) → 다시 잇기(ACT-009) 순서이고, 다시 이은 직후 카드·내부·패널 24(ER-020~022)와 '현장' 이력 없음(ER-023)을 봅니다. SRS의 '다시 연결돼도 반영 안 함'과 대상·값·시점이 같습니다. 끊긴 동안의 값은 TC-CAND-004가 따로 확인합니다. 복구 뒤 정지로 바뀌는 것은 다른 기준이라 판정하지 않아도 됩니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "현장 리모컨 조작을 받지 않아야 하는 때에 정말 받지 않는지 릴리스 전에 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "잠긴 장비 1대에서 현장 리모컨으로 온도를 1 올립니다. 카드와 내부 설정 온도가 그대로인지 봅니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-001/statement",
+            "quote": "현장 리모컨의 설정 온도·전원 조작이 중앙 화면에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "실제 TC 다섯 건의 대상(장비 1), 시작값(24°C), 조작(온도 1 올림), 값·이력 확인과 일치합니다. 현장 전원 조작을 다루지 않는다고 밝혀 확인 범위를 넘는 완료 주장을 하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청의 범위 밖 항목 '서버 모드'와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "안내 글의 정확한 문구"
+          }
+        ],
+        "reason": "요청의 범위 밖 항목 '안내 글의 정확한 문구'와 같습니다. TC는 이력에 '무시'가 들었는지만 보고 문구 전체를 판정하지 않습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "현장 리모컨은 평소에 설정 온도와 전원을 바꿀 수 있습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "현장 리모컨 조작을 받지 않아야 하는 때에 정말 받지 않는지 릴리스 전에 다시 확인합니다. 요구사항을 바꾸는 요청이 아닙니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "잠긴 장비 1대에서 현장 리모컨으로 온도를 1 올립니다. 카드와 내부 설정 온도가 그대로인지 봅니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-001/statement",
+            "quote": "현장 리모컨의 설정 온도·전원 조작이 중앙 화면에 반영되어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC 다섯 건은 모두 온도 올리기만 합니다. 현장 조작에는 전원도 있지만(REQ-LOCAL-001), 대상 요구사항은 막는 사유만 나열하고 조작 종류는 나열하지 않으며 요청의 확인 방법은 온도 1 올림입니다. 그래서 전원 조작은 필수 누락으로 단정하지 않으며, 전원 차단이 미확인임을 밝히고 확인 여부를 사람에게 묻는 이 문장은 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          }
+        ],
+        "reason": "'무시' 확인은 저장된 이력에 그 글이 든 줄이 있는지(ER-004·009·014)와 이력 창의 글(ER-005·010·015)만 봅니다. 줄의 장비 이름과 종류까지 대조하지 않으므로 설명이 실제 검사 범위와 같습니다."
+      },
+      {
+        "item_id": "final_review_notes/2",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          }
+        ],
+        "reason": "통신 끊김의 이력 부재는 ER-019·ER-023이 저장된 이력(내부)으로만 확인하고 화면 관찰은 없으므로 자동 확인 범위 설명이 맞습니다. 다만 '연결표에 없다'는 부분은 이번 입력에 연결표 전체가 없어 따로 확인하지 못했습니다. 이력에 남지 않는지는 저장된 이력으로 판정되므로 필수 검사를 뺀 것은 아닙니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/0/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/1/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/3/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/4/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          },
+          {
+            "source_id": "ESSENTIAL_VALIDATION",
+            "quote": "제목·purpose·test_type·grouping_reason은 설명이며 이름만으로 반려하거나 검사를 추가하지 않습니다. 실제 범위·조작·입력/기대값·확인 시점·중간 초기화는 요청/SRS와 execution_spec을 대조합니다. test_data는 선택 요약으로 별도 실행 계획이 아닙니다. 생략·동일값 중복은 반려하지 않되 실제 값 충돌은 확인합니다. 여러 필드를 함께 확인한 결과도 필요한 검사가 모두 연결되면 문장 분리만 강제하지 않습니다. 값 기록과 복원은 COMPILER_RECOVERY 근거로 확인하며 새 제품 기대결과를 추가하지 않습니다. 다른 TC를 언급했다는 이유만으로 의존이라고 하지 않되, 실제로 다른 시험의 결과가 필요한 절차는 반려합니다. VERIFY/유지 분류만으로 신규 시험을 금지하지 않습니다. 기존 TC가 요청을 실제로 전부 확인하는지 대조하여 불필요한 복제와 검사 누락·범위 확대를 확인합니다. 한 시점에 여러 결과를 확인해도 되지만 요구된 중간 검사는 생략할 수 없습니다."
+          }
+        ],
+        "reason": "요청에 따로 정한 절차 순서는 없습니다. 다섯 건 모두 장비 선택 → COOL·24°C 적용 → 막히는 조건 준비와 확인 → 현장 조작 → 직후 판정 순서이고, 재부팅은 '재부팅 중'이어야 해서 본시험에 있습니다. 한 흐름이라 중간 초기화는 필요 없습니다. 준비 전 저장 상태 기록·복원과 장비·이력·선택·통신 비교가 계획돼 있고 각 ER도 준비 전 관찰값과 비교하므로 잠금·오류·통신 끊김도 복원 확인에 들어갑니다. 실제 복원 성공 증거는 아닙니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠긴 장비는 현장 리모컨으로 온도를 올려도 값이 그대로이고, 이력에 '무시'가 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "잠긴 장비 1대에서 현장 리모컨으로 온도를 1 올립니다. 카드와 내부 설정 온도가 그대로인지 봅니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          }
+        ],
+        "reason": "TC-CAND-001에서 잠김을 확인한 장비 1에 현장 온도 1 올림(ACT-009)을 한 직후 카드 24(ER-001)와 내부 setTemp 24(ER-002)를 확인합니다. 패널(ER-003)도 봅니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "잠긴 장비는 현장 리모컨으로 온도를 올려도 값이 그대로이고, 이력에 '무시'가 남습니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/acceptance",
+            "quote": "각 종류가 이력에 나타납니다. '접속'은 권한(관리자·보기 전용) 바꾸기. **(답 8)**"
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          }
+        ],
+        "reason": "TC-CAND-001의 현장 온도 올림(ACT-009) 직후 저장된 이력(ER-004)과 이력 창(ER-005)에서 '무시'를 확인하고, 조작 전에는 '무시' 줄이 없음을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-001이 잠김 준비를 확인하고 ACT-009 뒤 값 그대로(ER-001~003)와 이력 '무시'(ER-004·005)를 함께 확인합니다. 확인한 현장 조작은 온도 올리기이며 전원 조작은 미확인으로 따로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-002가 ERROR 상태를 카드·내부에서 확인한 뒤 현장 온도 올림(ACT-008) 직후 값 24(ER-006~008)와 이력 '무시'(ER-009·010)를 확인합니다. 확인한 현장 조작은 온도 올리기이며 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/operations/6/meaning",
+            "quote": "local.device로 고른 장비를 재부팅하고 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 '재부팅 중'(약 2초)에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 재부팅이 이미 끝났으면 실행 오류로 멈춥니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/2/no_wait",
+            "quote": ".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 누르기 직전에 처리 중·재부팅 중인지 확인하며, 이미 끝났으면 제품 판정 없이 실행 오류로 멈춥니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-003이 재부팅(ACT-007)이 끝나기 전에 현장 온도 올림(ACT-008)을 하고 직후 값 24(ER-011~013)와 이력 '무시'(ER-014·015)를 확인합니다. 재부팅 중인지는 실행기가 누르기 직전에 확인합니다. 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-004가 통신 끊김을 확인한 뒤 현장 온도 올림(ACT-008) 직후 값 24(ER-016~018)와 저장된 이력에 '현장' 줄 없음(ER-019)을 확인합니다. TC-CAND-005의 ER-023은 다시 연결된 뒤에도 이력이 없는지 더 봅니다. 전원 조작은 미확인으로 밝혀져 있습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-LOCAL-002/statement",
+            "quote": "잠김·오류·재부팅 중 장비는 현장 조작을 받지 않고, 통신이 끊긴 동안의 현장 조작은 중앙에서 알 수 없어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCAL-002/acceptance",
+            "quote": "잠김·오류·재부팅 중: 값 그대로, 이력에 '무시'. 통신이 끊긴 동안: 값 그대로, **이력에도 남기지 않음**(다시 연결돼도 반영 안 함). **(D-92·2차 답 6)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-005가 끊긴 동안 현장 온도 올림(ACT-008)을 하고 통신을 다시 이은(ACT-009) 직후 카드·내부·패널 24(ER-020~022)를 확인합니다. 앞선 시점의 확인으로 대신하지 않습니다."
+      }
+    ]
+  }
+}

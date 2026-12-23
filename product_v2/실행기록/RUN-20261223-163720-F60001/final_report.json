@@ -1,0 +1,48 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-163720-F60001",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "6e1426b2c018baf6edec8efb184b2ce56f03a7121f66a20a889885d605f86058",
+  "checkpoint4_sha256": "daf41dcf910dda18431e8d7cb79cb70a7d2b3822615b2fc45917bec962ee6687",
+  "total_results": 11,
+  "status_counts": {
+    "PASSED": 11,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 10,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "그룹 만들기와 지우기",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: TC-CAND-003과 TC-CAND-004는 화면 역할을 바꾸고 읽는 수단이 연결표에 없어 사람이 시험해야 합니다. 복원 도구는 화면 역할을 비교하지 않으므로, 준비 전에 적어 둔 역할로 되돌리고 같은지 확인하는 일은 복원 절차의 첫 문장대로 사람이 해 주세요.",
+    "CP2: 일괄 켜기·끄기 뒤 제어 패널에 눌러만 둔 난방과 26°C가 계속 보여야 하는지, 장비의 실제 값으로 돌아가야 하는지는 요청과 SRS에 분명하지 않아 판정하지 않습니다.",
+    "CP2: 처리 중 장비를 뺄 때의 장비 이름 안내(REQ-CMD-002)와 응답 없음 안내(REQ-CMD-003)는 확정된 조건에 없어 판정하지 않습니다. 일괄 켜기·끄기에서도 확인할지 정해 주세요.",
+    "CP2: 2번 장비를 응답하지 않게 한 설정은 준비 단계에서 읽을 관찰 항목이 없습니다. TC-CAND-011과 TC-CAND-012가 실패하면 이 설정이 실제로 걸렸는지 먼저 확인해 주세요."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-003",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "중앙 화면의 역할을 VIEWER로 바꾸는 조작과 현재 역할을 읽는 관찰이 연결표에 없다. 연결표의 api.role은 API 요청의 권한이라 화면의 켬·끔 시험을 대신할 수 없으므로 사람이 시험한다. 복원 도구(page.restore)는 화면 역할을 비교하지 않으므로, 원래 역할을 적어 두고 되돌려 확인하는 일도 사람이 한다.",
+      "artifact_dir": null
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "중앙 화면의 역할을 VIEWER로 바꾸는 조작과 현재 역할을 읽는 관찰이 연결표에 없다. 연결표의 api.role은 API 요청의 권한이라 화면의 켬·끔 시험을 대신할 수 없으므로 사람이 시험한다. 복원 도구(page.restore)는 화면 역할을 비교하지 않으므로, 원래 역할을 적어 두고 되돌려 확인하는 일도 사람이 한다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-23T07:48:27.435003+00:00"
+}

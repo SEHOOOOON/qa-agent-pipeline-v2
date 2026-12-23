@@ -1,0 +1,1297 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "2cc5a4771878aabab651591b767abe5a0d4427cbb91c35b05c4e10f0f0b577c7",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/7/target"
+        ],
+        "reason": "시험 대상 지정 문장이며, ACT-002와 ACT-008이 1번·2번 장비를 각각 골라 사용합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001이 복수 선택 확인란을 해제합니다. 준비 조작으로 구현되어 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002가 1번 장비 카드를 골라 1번 장비를 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "UI_INVENTORY/elements/2/selector"
+        ],
+        "reason": "ACT-003이 고른 1번 장비의 정지 버튼을 누릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "ACT-004가 적용을 눌러 정지를 1번 장비에 반영합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "ACT-005가 1번 장비의 운전 버튼을 누릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "ACT-006이 적용을 눌러 운전을 1번 장비에 반영합니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "EXECUTION_INTERFACE/operations/6/meaning",
+          "APPROVED_TC/preconditions/13"
+        ],
+        "reason": "ACT-007이 마지막에 고른 1번 장비에 CH05를 넣고, 이어지는 내부 오류 코드 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "ACT-008이 2번 장비 카드를 골라 2번 장비만 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "EXECUTION_INTERFACE/operations/8/meaning",
+          "APPROVED_TC/preconditions/14"
+        ],
+        "reason": "ACT-009가 마지막에 고른 2번 장비에 CH05를 넣고, 2번 장비 오류 코드 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "ACT-010이 종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/11",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "ACT-011이 장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/12",
+          "EXECUTION_INTERFACE/precondition_verifications/0/target"
+        ],
+        "reason": "gateway.online이 true인지 실행 시 확인하여 문장과 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/13",
+          "EXECUTION_INTERFACE/precondition_verifications/1/target",
+          "EXECUTION_INTERFACE/precondition_verifications/1/expected_value"
+        ],
+        "reason": "1번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/14",
+          "EXECUTION_INTERFACE/precondition_verifications/2/target",
+          "EXECUTION_INTERFACE/precondition_verifications/2/expected_value"
+        ],
+        "reason": "2번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/15",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/15",
+          "EXECUTION_INTERFACE/precondition_verifications/3/target",
+          "EXECUTION_INTERFACE/precondition_verifications/4/target",
+          "EXECUTION_INTERFACE/precondition_verifications/5/target"
+        ],
+        "reason": "저장 이력의 IDU-00 알람, IDU-01 알람, IDU-00 제어 줄을 각각 확인해 문장의 세 가지를 모두 다룹니다."
+      },
+      {
+        "item_id": "PRECONDITION/16",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/preconditions/16",
+          "EXECUTION_INTERFACE/precondition_verifications/6/expected_value",
+          "EXECUTION_INTERFACE/precondition_verifications/7/expected_value"
+        ],
+        "reason": "거르기를 전체로 둔 상태의 이력 창 글에 IDU-00과 IDU-01이 있는지 각각 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/verifications/0/meaning",
+          "EXECUTION_INTERFACE/verifications/0/after_action_id"
+        ],
+        "reason": "'알람' 선택(ACT-012) 직후 보이는 모든 줄의 종류 목록이 '알람'과 같은지 확인하여 다른 종류가 없음을 판정합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/verifications/1/meaning",
+          "EXECUTION_INTERFACE/verifications/1/after_action_id"
+        ],
+        "reason": "ACT-012 직후 이력 창 글에 IDU-00이 있는지 확인합니다. 종류가 알람뿐임은 ER-001이 함께 봅니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/target",
+          "EXECUTION_INTERFACE/verifications/2/meaning",
+          "EXECUTION_INTERFACE/verifications/2/after_action_id"
+        ],
+        "reason": "ACT-012 직후 이력 창 글에 IDU-01이 있는지 확인합니다. 종류가 알람뿐임은 ER-001이 함께 봅니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "EXECUTION_INTERFACE/verifications/3/target",
+          "EXECUTION_INTERFACE/verifications/3/meaning",
+          "EXECUTION_INTERFACE/verifications/3/after_action_id"
+        ],
+        "reason": "ACT-012 직후 저장 이력에 '알람 IDU-00' 줄이 있는지(true) 확인합니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "EXECUTION_INTERFACE/verifications/4/target",
+          "EXECUTION_INTERFACE/verifications/4/meaning",
+          "EXECUTION_INTERFACE/verifications/4/after_action_id"
+        ],
+        "reason": "ACT-012 직후 저장 이력에 '알람 IDU-01' 줄이 있는지(true) 확인합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/target",
+          "UI_INVENTORY/elements/0/selector"
+        ],
+        "reason": "복수 선택 해제를 확인란 #chk-multi-select의 해제로 구현합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/1/target",
+          "UI_INVENTORY/elements/1/selector"
+        ],
+        "reason": "1번 장비 카드 선택을 #device-card-1로 연결합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/2/target",
+          "UI_INVENTORY/elements/2/selector"
+        ],
+        "reason": "'정지' 버튼 #det-power-off-btn 클릭으로 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/3/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "'적용' 버튼 클릭으로 정지를 반영합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/4/target",
+          "UI_INVENTORY/elements/4/selector"
+        ],
+        "reason": "'운전' 버튼 #det-power-on-btn 클릭으로 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/5/target",
+          "UI_INVENTORY/elements/3/selector"
+        ],
+        "reason": "'적용' 버튼 클릭으로 운전을 반영합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "EXECUTION_INTERFACE/operations/6/target",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "1번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/8",
+          "EXECUTION_INTERFACE/operations/7/target",
+          "UI_INVENTORY/elements/5/selector"
+        ],
+        "reason": "2번 장비 카드 선택을 #device-card-2로 연결합니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/9",
+          "EXECUTION_INTERFACE/operations/8/target",
+          "UI_INVENTORY/elements/9/selector"
+        ],
+        "reason": "2번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/10",
+          "EXECUTION_INTERFACE/operations/9/target",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "종류 거르기 #v2-hist-filter를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/11",
+          "EXECUTION_INTERFACE/operations/10/target",
+          "UI_INVENTORY/elements/8/selector"
+        ],
+        "reason": "장비 거르기 #v2-hist-dev를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/11/target",
+          "UI_INVENTORY/elements/7/selector"
+        ],
+        "reason": "본 시험에서 종류 거르기의 '알람'을 고릅니다. 화면 선택 목록에 '알람'이 있습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/12/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 단계가 준비 전 저장 상태로 되돌리고 화면을 새로 여는 동작으로 연결됩니다. 실제 복원 성공은 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "EXECUTION_INTERFACE/verifications/0/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 보이는 줄의 종류(ER-001)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "EXECUTION_INTERFACE/verifications/1/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 이력 창의 IDU-00 포함 여부(ER-002)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "EXECUTION_INTERFACE/verifications/2/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 이력 창의 IDU-01 포함 여부(ER-003)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/4",
+          "EXECUTION_INTERFACE/verifications/3/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 저장 이력의 '알람 IDU-00' 줄 유무(ER-004)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/5",
+          "EXECUTION_INTERFACE/verifications/4/target",
+          "EXECUTION_INTERFACE/restoration/behavior"
+        ],
+        "reason": "복원 뒤 저장 이력의 '알람 IDU-01' 줄 유무(ER-005)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "device.select:2"
+          }
+        ],
+        "reason": "시험 대상 지정 문장이며, ACT-002와 ACT-008이 1번·2번 장비를 각각 골라 사용합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "장비 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "ACT-001이 복수 선택 확인란을 해제합니다. 준비 조작으로 구현되어 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "ACT-002가 1번 장비 카드를 골라 1번 장비를 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 1번 장비의 전원을 정지로 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "status.stop"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#det-power-off-btn"
+          }
+        ],
+        "reason": "ACT-003이 고른 1번 장비의 정지 버튼을 누릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "ACT-004가 적용을 눌러 정지를 1번 장비에 반영합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널에서 1번 장비의 전원을 운전으로 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "status.operation"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#det-power-on-btn"
+          }
+        ],
+        "reason": "ACT-005가 1번 장비의 운전 버튼을 누릅니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "ACT-006이 적용을 눌러 운전을 1번 장비에 반영합니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "마지막에 고른 장비에 CH05 오류를 넣습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/13",
+            "quote": "1번 장비의 내부 오류 코드는 CH05이다."
+          }
+        ],
+        "reason": "ACT-007이 마지막에 고른 1번 장비에 CH05를 넣고, 이어지는 내부 오류 코드 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "device.select:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "ACT-008이 2번 장비 카드를 골라 2번 장비만 선택합니다."
+      },
+      {
+        "item_id": "PRECONDITION/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "시험 도구로 마지막에 고른 2번 장비(IDU-01)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "마지막에 고른 장비에 CH05 오류를 넣습니다."
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/14",
+            "quote": "2번 장비의 내부 오류 코드는 CH05이다."
+          }
+        ],
+        "reason": "ACT-009가 마지막에 고른 2번 장비에 CH05를 넣고, 2번 장비 오류 코드 확인이 있습니다."
+      },
+      {
+        "item_id": "PRECONDITION/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "이력 창의 종류 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "이력을 종류로 거릅니다. 빈 값=전체."
+          }
+        ],
+        "reason": "ACT-010이 종류 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/11",
+            "quote": "이력 창의 장비 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "history.device"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "이력을 장비로 거릅니다. 빈 값=전체, 장비 1은 IDU-00."
+          }
+        ],
+        "reason": "ACT-011이 장비 거르기를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "PRECONDITION/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/12",
+            "quote": "게이트웨이 통신이 이어져 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/target",
+            "quote": "gateway.online"
+          }
+        ],
+        "reason": "gateway.online이 true인지 실행 시 확인하여 문장과 일치합니다."
+      },
+      {
+        "item_id": "PRECONDITION/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/13",
+            "quote": "1번 장비의 내부 오류 코드는 CH05이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/target",
+            "quote": "device.errorCode:1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/expected_value",
+            "quote": "CH05"
+          }
+        ],
+        "reason": "1번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/14",
+            "quote": "2번 장비의 내부 오류 코드는 CH05이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/target",
+            "quote": "device.errorCode:2"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/expected_value",
+            "quote": "CH05"
+          }
+        ],
+        "reason": "2번 장비 내부 오류 코드가 CH05인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/15",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/15",
+            "quote": "저장된 이력에 1번 장비의 알람, 2번 장비의 알람, 1번 장비의 제어 이력이 모두 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/3/target",
+            "quote": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/4/target",
+            "quote": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/target",
+            "quote": "history.contains:제어 IDU-00"
+          }
+        ],
+        "reason": "저장 이력의 IDU-00 알람, IDU-01 알람, IDU-00 제어 줄을 각각 확인해 문장의 세 가지를 모두 다룹니다."
+      },
+      {
+        "item_id": "PRECONDITION/16",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/16",
+            "quote": "거르기 전 이력 창에는 IDU-00과 IDU-01의 이력이 모두 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/6/expected_value",
+            "quote": "IDU-00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/7/expected_value",
+            "quote": "IDU-01"
+          }
+        ],
+        "reason": "거르기를 전체로 둔 상태의 이력 창 글에 IDU-00과 IDU-01이 있는지 각각 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "이력 창에 보이는 모든 줄의 종류는 '알람' 하나뿐이다(다른 종류의 이력은 보이지 않는다)."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "history.list.types"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "이력 창에 지금 보이는 모든 줄의 종류를 겹치지 않게 가나다순으로 쉼표로 이은 글. 예: 한 종류만 보이면 '알람'. 보이는 줄이 없으면 빈 글입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/after_action_id",
+            "quote": "ACT-012"
+          }
+        ],
+        "reason": "'알람' 선택(ACT-012) 직후 보이는 모든 줄의 종류 목록이 '알람'과 같은지 확인하여 다른 종류가 없음을 판정합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "알람으로 거른 이력 창에 1번 장비(IDU-00)의 이력이 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "history.list.text"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "이력 창에 보이는 글"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/after_action_id",
+            "quote": "ACT-012"
+          }
+        ],
+        "reason": "ACT-012 직후 이력 창 글에 IDU-00이 있는지 확인합니다. 종류가 알람뿐임은 ER-001이 함께 봅니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "알람으로 거른 이력 창에 2번 장비(IDU-01)의 이력이 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/target",
+            "quote": "history.list.text"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "이력 창에 보이는 글"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/after_action_id",
+            "quote": "ACT-012"
+          }
+        ],
+        "reason": "ACT-012 직후 이력 창 글에 IDU-01이 있는지 확인합니다. 종류가 알람뿐임은 ER-001이 함께 봅니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "내부에 저장된 이력에 1번 장비(IDU-00)의 알람 이력이 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/target",
+            "quote": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/after_action_id",
+            "quote": "ACT-012"
+          }
+        ],
+        "reason": "ACT-012 직후 저장 이력에 '알람 IDU-00' 줄이 있는지(true) 확인합니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "내부에 저장된 이력에 2번 장비(IDU-01)의 알람 이력이 있다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/target",
+            "quote": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/meaning",
+            "quote": "저장된 이력에 그 글이 든 줄이 있는지(true/false). 한 줄은 '종류 장비 내용'입니다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/after_action_id",
+            "quote": "ACT-012"
+          }
+        ],
+        "reason": "ACT-012 직후 저장 이력에 '알람 IDU-01' 줄이 있는지(true) 확인합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "장비 화면에서 복수 선택을 끈다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/target",
+            "quote": "selection.single"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0/selector",
+            "quote": "#chk-multi-select"
+          }
+        ],
+        "reason": "복수 선택 해제를 확인란 #chk-multi-select의 해제로 구현합니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "1번 장비(IDU-00) 카드를 눌러 1번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/target",
+            "quote": "device.select:1"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "1번 장비 카드 선택을 #device-card-1로 연결합니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널에서 1번 장비의 전원을 정지로 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/target",
+            "quote": "status.stop"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2/selector",
+            "quote": "#det-power-off-btn"
+          }
+        ],
+        "reason": "'정지' 버튼 #det-power-off-btn 클릭으로 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "제어 패널의 적용 버튼을 눌러 정지를 1번 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "'적용' 버튼 클릭으로 정지를 반영합니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "제어 패널에서 1번 장비의 전원을 운전으로 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/target",
+            "quote": "status.operation"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4/selector",
+            "quote": "#det-power-on-btn"
+          }
+        ],
+        "reason": "'운전' 버튼 #det-power-on-btn 클릭으로 원문과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "제어 패널의 적용 버튼을 눌러 운전을 1번 장비에 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/target",
+            "quote": "command.apply"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "'적용' 버튼 클릭으로 운전을 반영합니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "시험 도구로 마지막에 고른 1번 장비(IDU-00)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]"
+          }
+        ],
+        "reason": "1번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/8",
+            "quote": "2번 장비(IDU-01) 카드를 눌러 2번 장비만 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/target",
+            "quote": "device.select:2"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5/selector",
+            "quote": "#device-card-2 .card-body-split"
+          }
+        ],
+        "reason": "2번 장비 카드 선택을 #device-card-2로 연결합니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/9",
+            "quote": "시험 도구로 마지막에 고른 2번 장비(IDU-01)에 CH05 오류를 넣는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/target",
+            "quote": "fault.ch05"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9/selector",
+            "quote": "#qa-drawer-panel button[onclick=\"injectSelectedError('CH05')\"]"
+          }
+        ],
+        "reason": "2번 장비가 선택된 상태에서 CH05 주입 버튼을 누릅니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/10",
+            "quote": "이력 창의 종류 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-hist-filter"
+          }
+        ],
+        "reason": "종류 거르기 #v2-hist-filter를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/11",
+            "quote": "이력 창의 장비 거르기를 전체로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/target",
+            "quote": "history.device"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8/selector",
+            "quote": "#v2-hist-dev"
+          }
+        ],
+        "reason": "장비 거르기 #v2-hist-dev를 빈 값(전체)으로 둡니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "이력 창의 종류 거르기에서 '알람'을 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/target",
+            "quote": "history.filter"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7/selector",
+            "quote": "#v2-hist-filter"
+          }
+        ],
+        "reason": "본 시험에서 종류 거르기의 '알람'을 고릅니다. 화면 선택 목록에 '알람'이 있습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/target",
+            "quote": "page.restore"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 단계가 준비 전 저장 상태로 되돌리고 화면을 새로 여는 동작으로 연결됩니다. 실제 복원 성공은 실행에서 확인합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 이력 창에 지금 보이는 모든 줄의 종류를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/target",
+            "quote": "history.list.types"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 보이는 줄의 종류(ER-001)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 이력 창에 보이는 글에 'IDU-00'가 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/target",
+            "quote": "history.list.text"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 이력 창의 IDU-00 포함 여부(ER-002)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "복원 후 이력 창에 보이는 글에 'IDU-01'가 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/target",
+            "quote": "history.list.text"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 이력 창의 IDU-01 포함 여부(ER-003)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "복원 후 내부에 저장된 이력 중 '알람 IDU-00' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/target",
+            "quote": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 저장 이력의 '알람 IDU-00' 줄 유무(ER-004)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/5",
+            "quote": "복원 후 내부에 저장된 이력 중 '알람 IDU-01' 글이 든 줄이 있는지를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/target",
+            "quote": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 뒤 저장 이력의 '알람 IDU-01' 줄 유무(ER-005)를 준비 전 관찰값과 비교하며, 같은 관찰 대상에 연결됩니다."
+      }
+    ]
+  }
+}

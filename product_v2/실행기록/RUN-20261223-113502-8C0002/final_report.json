@@ -1,0 +1,49 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-113502-8C0002",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "fde7da57d69eb761fbc5765e59630072d9d9155b87a36412d281d2005397d940",
+  "checkpoint4_sha256": "cc514053361e791823d119cceac1d20d99ae8ddb60f4ccaeda74e7eda236d6c5",
+  "total_results": 14,
+  "status_counts": {
+    "PASSED": 14,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 13,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "예약 실행 결과",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: API 예약 만들기의 방법·경로와 본문 항목 이름이 입력에 없습니다. TC-CAND-012와 TC-CAND-013을 시험할 사람은 SRS의 '경로 표'에서 형식을 확인하고, 400이 이름 때문인지 답 내용도 함께 봐 주세요.",
+    "CP2: 자동 확인은 거부 안내가 떴는지만 보므로 어떤 사유로 막혔는지는 구분하지 못합니다. 각 거부 TC에서 뜬 안내가 시험한 사유에 맞는지 실행 기록으로 확인해 주세요.",
+    "CP2: TC-CAND-004에서 장비가 하나도 체크되지 않았는지 읽는 관찰이 연결표에 없습니다. 실행 화면에서 체크된 장비가 없었는지 확인해 주세요.",
+    "CP2: 화면의 온도 단위를 읽는 관찰이 연결표에 없습니다. TC-CAND-005의 15와 31은 °C 화면을 기준으로 정한 값이므로 실행 화면의 단위가 °C였는지 확인해 주세요.",
+    "CP2: '9시'나 '25:00'처럼 글자가 있는 틀린 시각을 막는지는 화면에서 시험할 수 없습니다. API로도 확인할지 정해 주세요."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-012",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "API 화면의 조작과 답 관찰은 연결표에 있지만, 예약 만들기의 경로와 본문 항목 이름이 이번 입력에 없습니다. 추측한 본문으로 보내면 본문 형식이 틀려 나온 400을 이름 때문에 거부한 것으로 잘못 볼 수 있어, 형식을 확인한 사람이 시험하도록 남깁니다.",
+      "artifact_dir": null
+    },
+    {
+      "tc_id": "TC-CAND-013",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "API 화면의 조작과 답 관찰은 연결표에 있지만, 예약 만들기의 경로와 본문 항목 이름이 이번 입력에 없습니다. 추측한 본문으로 보내면 본문 형식이 틀려 나온 400을 이름 때문에 거부한 것으로 잘못 볼 수 있어, 형식을 확인한 사람이 시험하도록 남깁니다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-23T02:05:05.830826+00:00"
+}

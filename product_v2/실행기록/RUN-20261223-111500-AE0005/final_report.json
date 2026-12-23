@@ -1,0 +1,56 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-111500-AE0005",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "d2bb0d1ecc5ee1a6bdb0ec67955035ce62552412f782b282cc2212e1be4ad1a4",
+  "checkpoint4_sha256": "ee559eb887d99b698d16ed3843182e4612580ec4549e994f802225d09e449116",
+  "total_results": 10,
+  "status_counts": {
+    "PASSED": 9,
+    "ASSERTION_FAILED": 1,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 9,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [
+    {
+      "finding_id": "FIND-001",
+      "category": "PRODUCT_MISMATCH_CANDIDATE",
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-GRP-007"
+      ],
+      "status": "ASSERTION_FAILED",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "rationale": "기대 결과와 관찰 결과가 달라 제품 불일치 후보로 분류합니다. 제품 결함 확정은 아닙니다."
+    }
+  ],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: TC-CAND-006('처리 중' 거르기)은 처리 중인 짧은 시간 안에 사람이 직접 화면을 확인해야 합니다. 자동 실행 결과에는 이 규칙의 확인이 들어가지 않습니다."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-006",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "'처리 중'은 적용 뒤 0.3~1.5초만 이어지는데, 자동 확인은 명령 처리가 끝난 뒤에 카드와 알림을 읽으므로 처리 중인 동안의 카드·알림을 볼 수 없습니다. 장비가 처리 중인지 읽는 내부 관찰도 연결표에 없습니다. 사람이 적용을 누르자마자 화면을 보며(필요하면 화면 녹화로) 확인해야 합니다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-23T02:10:33.937930+00:00"
+}
