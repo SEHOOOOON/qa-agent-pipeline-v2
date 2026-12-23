@@ -1,0 +1,468 @@
+{
+  "contract_version": "1.0",
+  "official_tc_id": "TC-V2-017",
+  "source_run_id": "RUN-20261223-205500-A10001",
+  "source_tc_id": "TC-CAND-012",
+  "reviewer": "프로젝트 사용자(대화 지시, 작업자 대행)",
+  "approval_note": "2026-12-23 사용자가 '그룹과 이력에서 통과한 TC를 공식 목록에 저장'하는 계획에 '진행해'라고 지시. 작업자가 정식 등록 절차로 대신 실행. TC 정답을 사람이 하나씩 검수하지는 않음.",
+  "approved_at": "2026-12-23T12:07:23.779074+00:00",
+  "srs_revision_applied": false,
+  "srs_revision_file": null,
+  "test_case": {
+    "tc_id": "TC-CAND-012",
+    "title": "일괄 끄기 때 응답하지 않은 그룹 장비에만 적용되지 않고 응답한 장비만 바뀐다",
+    "purpose": "CHANGE_VALIDATION",
+    "test_type": "EXCEPTION",
+    "requirement_ids": [
+      "REQ-GRP-005",
+      "REQ-CMD-003"
+    ],
+    "source_condition_ids": [
+      "COND-005",
+      "COND-018"
+    ],
+    "control_path": "CENTRAL",
+    "target_role": "PRIMARY_TEST_DEVICE",
+    "test_data": {
+      "initial_mode": null,
+      "requested_mode": null,
+      "requested_modes": [],
+      "initial_temperature_c": null,
+      "requested_temperature_c": null,
+      "requested_temperatures_c": [],
+      "restore_observed_hvac_state": false
+    },
+    "condition_execution": "SINGLE_FLOW",
+    "grouping_reason": null,
+    "intermediate_reset_steps": [],
+    "preconditions": [
+      "게이트웨이 통신이 이어져 있는 상태에서 시험한다.",
+      "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다.",
+      "복수 선택으로 1번과 2번 장비를 고른다.",
+      "고른 두 장비에 제어 패널에서 운전 상태를 누르고 적용한다.",
+      "시험 도구에서 2번 장비를 골라 명령에 응답하지 않게 한다. 2번은 응답하지 않는 설정이고 1번은 응답하는 설정이다.",
+      "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다."
+    ],
+    "steps": [
+      "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다."
+    ],
+    "expected_results": [
+      {
+        "result_id": "ER-094",
+        "statement": "2번 장비(IDU-01) 카드의 전원 표시는 그대로 운전 상태이다.",
+        "observation_layer": "UI",
+        "source_condition_ids": [
+          "COND-018"
+        ],
+        "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+        "observation_target": "2번 장비(IDU-01) 카드의 전원 표시"
+      },
+      {
+        "result_id": "ER-095",
+        "statement": "2번 장비(IDU-01)의 내부 status 값은 그대로 OPERATION이다.",
+        "observation_layer": "INTERNAL_STATE",
+        "source_condition_ids": [
+          "COND-018"
+        ],
+        "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+        "observation_target": "2번 장비(IDU-01)의 내부 status"
+      },
+      {
+        "result_id": "ER-096",
+        "statement": "1번 장비(IDU-00) 카드의 전원 표시는 정지 상태이다.",
+        "observation_layer": "UI",
+        "source_condition_ids": [
+          "COND-018"
+        ],
+        "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+        "observation_target": "1번 장비(IDU-00) 카드의 전원 표시"
+      },
+      {
+        "result_id": "ER-097",
+        "statement": "1번 장비(IDU-00)의 내부 status 값은 STOP이다.",
+        "observation_layer": "INTERNAL_STATE",
+        "source_condition_ids": [
+          "COND-018"
+        ],
+        "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+        "observation_target": "1번 장비(IDU-00)의 내부 status"
+      },
+      {
+        "result_id": "ER-098",
+        "statement": "일괄 명령 뒤에 뜬 안내에 보낸 2대 중 1대가 응답하지 않아 적용되지 않았다는 내용이 들어 있다.",
+        "observation_layer": "NOTIFICATION",
+        "source_condition_ids": [
+          "COND-005",
+          "COND-018"
+        ],
+        "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+        "observation_target": "일괄 끄기를 누른 뒤 뜬 안내의 대수"
+      },
+      {
+        "result_id": "ER-099",
+        "statement": "일괄 명령 뒤에 뜬 안내에 응답하지 않은 2번 장비의 이름 IDU-01이 들어 있다.",
+        "observation_layer": "NOTIFICATION",
+        "source_condition_ids": [
+          "COND-005",
+          "COND-018"
+        ],
+        "verify_after_step": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+        "observation_target": "일괄 끄기를 누른 뒤 뜬 안내의 장비 이름"
+      }
+    ],
+    "common_qa_criteria": [
+      "EXCEPTION_HANDLING",
+      "USER_FEEDBACK"
+    ],
+    "domain_qa_criteria": [
+      "MULTI_DEVICE_CONTROL",
+      "PARTIAL_FAILURE_ISOLATION",
+      "UI_INTERNAL_STATE_CONSISTENCY"
+    ],
+    "feature_requirement_ids": [
+      "REQ-GRP-005"
+    ],
+    "independent_execution": true,
+    "independence_reason": "그룹과 장비의 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+    "double_assert_policy": "REQUIRED",
+    "double_assert_reason": "일괄 명령 뒤 장비 상태를 카드 화면과 내부값에서 같은 시점에 확인한다.",
+    "restore_required": true,
+    "state_effect": "STATE_CHANGE",
+    "restore_steps": [
+      "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+      "복원 후 2번 장비(IDU-01) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다.",
+      "복원 후 2번 장비(IDU-01)의 내부 status 항목을 준비 전 관찰값과 비교한다.",
+      "복원 후 1번 장비(IDU-00) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다.",
+      "복원 후 1번 장비(IDU-00)의 내부 status 항목을 준비 전 관찰값과 비교한다."
+    ],
+    "restoration": {
+      "operation_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+      ],
+      "confirmations": [
+        {
+          "source_text": "복원 후 2번 장비(IDU-01) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다.",
+          "result_ids": [
+            "ER-094"
+          ],
+          "comparisons": [
+            {
+              "result_id": "ER-094",
+              "source_excerpt": "복원 후 2번 장비(IDU-01) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다.",
+              "basis": "OBSERVED_BASELINE"
+            }
+          ]
+        },
+        {
+          "source_text": "복원 후 2번 장비(IDU-01)의 내부 status 항목을 준비 전 관찰값과 비교한다.",
+          "result_ids": [
+            "ER-095"
+          ],
+          "comparisons": [
+            {
+              "result_id": "ER-095",
+              "source_excerpt": "복원 후 2번 장비(IDU-01)의 내부 status 항목을 준비 전 관찰값과 비교한다.",
+              "basis": "OBSERVED_BASELINE"
+            }
+          ]
+        },
+        {
+          "source_text": "복원 후 1번 장비(IDU-00) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다.",
+          "result_ids": [
+            "ER-096"
+          ],
+          "comparisons": [
+            {
+              "result_id": "ER-096",
+              "source_excerpt": "복원 후 1번 장비(IDU-00) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다.",
+              "basis": "OBSERVED_BASELINE"
+            }
+          ]
+        },
+        {
+          "source_text": "복원 후 1번 장비(IDU-00)의 내부 status 항목을 준비 전 관찰값과 비교한다.",
+          "result_ids": [
+            "ER-097"
+          ],
+          "comparisons": [
+            {
+              "result_id": "ER-097",
+              "source_excerpt": "복원 후 1번 장비(IDU-00)의 내부 status 항목을 준비 전 관찰값과 비교한다.",
+              "basis": "OBSERVED_BASELINE"
+            }
+          ]
+        }
+      ],
+      "verify_when": "AFTER_RESTORE"
+    },
+    "automation_candidate": true,
+    "automation_reason": "필요한 준비, 일괄 명령, 화면·내부값 관찰, 복원이 모두 새 기능 연결표에 있다.",
+    "execution_spec": {
+      "operations": [
+        {
+          "action_id": "ACT-001",
+          "phase": "PRECONDITION",
+          "action_type": "CHECK",
+          "value": null,
+          "source_text": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다.",
+          "target": "group.member.check:1"
+        },
+        {
+          "action_id": "ACT-002",
+          "phase": "PRECONDITION",
+          "action_type": "CHECK",
+          "value": null,
+          "source_text": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다.",
+          "target": "group.member.check:2"
+        },
+        {
+          "action_id": "ACT-003",
+          "phase": "PRECONDITION",
+          "action_type": "FILL",
+          "value": "회의실",
+          "source_text": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다.",
+          "target": "group.name"
+        },
+        {
+          "action_id": "ACT-004",
+          "phase": "PRECONDITION",
+          "action_type": "CLICK",
+          "value": null,
+          "source_text": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다.",
+          "target": "group.save"
+        },
+        {
+          "action_id": "ACT-005",
+          "phase": "PRECONDITION",
+          "action_type": "UNCHECK",
+          "value": null,
+          "source_text": "복수 선택으로 1번과 2번 장비를 고른다.",
+          "target": "selection.single"
+        },
+        {
+          "action_id": "ACT-006",
+          "phase": "PRECONDITION",
+          "action_type": "SELECT_DEVICE",
+          "value": null,
+          "source_text": "복수 선택으로 1번과 2번 장비를 고른다.",
+          "target": "device.select:1"
+        },
+        {
+          "action_id": "ACT-007",
+          "phase": "PRECONDITION",
+          "action_type": "CHECK",
+          "value": null,
+          "source_text": "복수 선택으로 1번과 2번 장비를 고른다.",
+          "target": "selection.multiple"
+        },
+        {
+          "action_id": "ACT-008",
+          "phase": "PRECONDITION",
+          "action_type": "CHECK",
+          "value": null,
+          "source_text": "복수 선택으로 1번과 2번 장비를 고른다.",
+          "target": "selection.include:1"
+        },
+        {
+          "action_id": "ACT-009",
+          "phase": "PRECONDITION",
+          "action_type": "CHECK",
+          "value": null,
+          "source_text": "복수 선택으로 1번과 2번 장비를 고른다.",
+          "target": "selection.include:2"
+        },
+        {
+          "action_id": "ACT-010",
+          "phase": "PRECONDITION",
+          "action_type": "CLICK",
+          "value": null,
+          "source_text": "고른 두 장비에 제어 패널에서 운전 상태를 누르고 적용한다.",
+          "target": "status.operation"
+        },
+        {
+          "action_id": "ACT-011",
+          "phase": "PRECONDITION",
+          "action_type": "APPLY_COMMANDS",
+          "value": null,
+          "source_text": "고른 두 장비에 제어 패널에서 운전 상태를 누르고 적용한다.",
+          "target": "command.apply"
+        },
+        {
+          "action_id": "ACT-012",
+          "phase": "PRECONDITION",
+          "action_type": "SELECT_OPTION",
+          "value": "2",
+          "source_text": "시험 도구에서 2번 장비를 골라 명령에 응답하지 않게 한다. 2번은 응답하지 않는 설정이고 1번은 응답하는 설정이다.",
+          "target": "local.device"
+        },
+        {
+          "action_id": "ACT-013",
+          "phase": "PRECONDITION",
+          "action_type": "CLICK",
+          "value": null,
+          "source_text": "시험 도구에서 2번 장비를 골라 명령에 응답하지 않게 한다. 2번은 응답하지 않는 설정이고 1번은 응답하는 설정이다.",
+          "target": "response.none"
+        },
+        {
+          "action_id": "ACT-014",
+          "phase": "TEST",
+          "action_type": "CLICK",
+          "value": null,
+          "source_text": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다.",
+          "target": "bulk.off:G:회의실"
+        },
+        {
+          "action_id": "ACT-015",
+          "phase": "RESTORE",
+          "action_type": "RESTORE_SAVED_STATE",
+          "value": null,
+          "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+          "target": "page.restore"
+        }
+      ],
+      "verifications": [
+        {
+          "result_id": "ER-094",
+          "observation_layer": "UI",
+          "strategy": "UI_VALUE_EQUALS",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": "OPERATION",
+          "expected_fields": [],
+          "after_action_id": "ACT-014",
+          "target": "card.status:2"
+        },
+        {
+          "result_id": "ER-095",
+          "observation_layer": "INTERNAL_STATE",
+          "strategy": "INTERNAL_VALUE_EQUALS",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": "OPERATION",
+          "expected_fields": [],
+          "after_action_id": "ACT-014",
+          "target": "device.status:2"
+        },
+        {
+          "result_id": "ER-096",
+          "observation_layer": "UI",
+          "strategy": "UI_VALUE_EQUALS",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": "STOP",
+          "expected_fields": [],
+          "after_action_id": "ACT-014",
+          "target": "card.status:1"
+        },
+        {
+          "result_id": "ER-097",
+          "observation_layer": "INTERNAL_STATE",
+          "strategy": "INTERNAL_VALUE_EQUALS",
+          "expected_number": null,
+          "expected_text": null,
+          "expected_value": "STOP",
+          "expected_fields": [],
+          "after_action_id": "ACT-014",
+          "target": "device.status:1"
+        },
+        {
+          "result_id": "ER-098",
+          "observation_layer": "NOTIFICATION",
+          "strategy": "UI_TEXT_CONTAINS",
+          "expected_number": null,
+          "expected_text": "2대 중 1대가 응답하지 않아 적용되지 않았습니다",
+          "expected_value": null,
+          "expected_fields": [],
+          "after_action_id": "ACT-014",
+          "target": "notification.toast"
+        },
+        {
+          "result_id": "ER-099",
+          "observation_layer": "NOTIFICATION",
+          "strategy": "UI_TEXT_CONTAINS",
+          "expected_number": null,
+          "expected_text": "IDU-01",
+          "expected_value": null,
+          "expected_fields": [],
+          "after_action_id": "ACT-014",
+          "target": "notification.toast"
+        }
+      ],
+      "precondition_verifications": [
+        {
+          "source_text": "게이트웨이 통신이 이어져 있는 상태에서 시험한다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": true,
+          "observation_target": "gateway.online"
+        },
+        {
+          "source_text": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": "1,2",
+          "observation_target": "group.members:회의실"
+        },
+        {
+          "source_text": "시험 도구에서 2번 장비를 골라 명령에 응답하지 않게 한다. 2번은 응답하지 않는 설정이고 1번은 응답하는 설정이다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": true,
+          "observation_target": "device.no_response:2"
+        },
+        {
+          "source_text": "시험 도구에서 2번 장비를 골라 명령에 응답하지 않게 한다. 2번은 응답하지 않는 설정이고 1번은 응답하는 설정이다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": false,
+          "observation_target": "device.no_response:1"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "UI_VALUE",
+          "expected_value": "OPERATION",
+          "observation_target": "card.status:1"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": "OPERATION",
+          "observation_target": "device.status:1"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "UI_VALUE",
+          "expected_value": "OPERATION",
+          "observation_target": "card.status:2"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": "OPERATION",
+          "observation_target": "device.status:2"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": false,
+          "observation_target": "device.locked:1"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": "NONE",
+          "observation_target": "device.errorCode:1"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": false,
+          "observation_target": "device.locked:2"
+        },
+        {
+          "source_text": "시험 시작 때 두 장비의 카드와 내부 전원은 운전이고, 두 장비에 잠김과 오류가 없다.",
+          "read_kind": "INTERNAL_VALUE",
+          "expected_value": "NONE",
+          "observation_target": "device.errorCode:2"
+        }
+      ],
+      "binding_contract": "product-map-1.0"
+    }
+  }
+}

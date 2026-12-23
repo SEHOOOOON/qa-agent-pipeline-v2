@@ -1,0 +1,469 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "1fa654ffa7b684921ffc996eca59e8bcb7b68f9f9e3bb9122698631001601167",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "저장된 예약 수 0과 화면 예약 줄 수 0을 각각 읽어 빈 목록에서 시작함을 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-010 직후 예약 추가 뒤에 뜬 경고 안내을(를) notification.toast.warning로 읽어 경고 안내가 떴는지 확인합니다. ER-007의 대상·값·시점과 같습니다. SRS가 문구를 정하지 않아 경고 여부만 봅니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-010 직후 예약 창 목록에 보이는 예약 줄 수을(를) schedule.rows로 읽어 0인지 확인합니다. ER-008의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-010 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 0인지 확인합니다. ER-009의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001는 schedule.day.check:1 조작을 #v2-sch-days input[value='1']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002는 schedule.time 조작을 #v2-sch-time에 시험 단계로 연결합니다. 값은 \"09:00\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003는 schedule.name 조작을 #v2-sch-name에 시험 단계로 연결합니다. 값은 \"동작없음\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004는 schedule.target 조작을 #v2-sch-target에 시험 단계로 연결합니다. 값은 \"ALL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "ACT-005는 schedule.power 조작을 #v2-sch-power에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다. 빈 값은 이 칸의 '그대로'입니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006는 schedule.mode 조작을 #v2-sch-mode에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/6",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "ACT-007는 schedule.fan 조작을 #v2-sch-fan에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/7",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "ACT-008는 schedule.lock 조작을 #v2-sch-lock에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/8",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "ACT-009는 schedule.temperature 조작을 #v2-sch-temp에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다. 빈 온도 칸도 '그대로'라는 뜻이라 다섯 동작이 모두 정해지지 않은 상태가 됩니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/9",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "ACT-010는 schedule.add 조작을 #v2-sch-add에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 요일·시각·이름·대상은 채워져 있어 동작 없음만 틀린 입력입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "ACT-011는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-008의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-009의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "저장된 예약이 하나도 없는지(저장된 예약 수 0, 예약 창의 예약 줄 수 0) 확인한 뒤 시작한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "저장된 예약 수 0과 화면 예약 줄 수 0을 각각 읽어 빈 목록에서 시작함을 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "동작이 하나도 없는 예약을 추가하면 거부 안내가 표시된다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "연결한 조작 뒤에 경고 모양(제품이 '하지 못했다'고 알릴 때 쓰는 모양)으로 뜬 안내만 봅니다. 성공 안내는 세지 않습니다. 원문이 거부·실패 안내를 요구하고 문구는 정하지 않았으면 notification.toast 대신 이것을 TOAST_VISIBLE로 씁니다."
+          }
+        ],
+        "reason": "ACT-010 직후 예약 추가 뒤에 뜬 경고 안내을(를) notification.toast.warning로 읽어 경고 안내가 떴는지 확인합니다. ER-007의 대상·값·시점과 같습니다. SRS가 문구를 정하지 않아 경고 여부만 봅니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "예약 창 목록의 예약 줄 수는 추가 전과 같은 0이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "ACT-010 직후 예약 창 목록에 보이는 예약 줄 수을(를) schedule.rows로 읽어 0인지 확인합니다. ER-008의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "내부에 저장된 예약 수는 추가 전과 같은 0이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "ACT-010 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 0인지 확인합니다. ER-009의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          }
+        ],
+        "reason": "ACT-001는 schedule.day.check:1 조작을 #v2-sch-days input[value='1']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \"\")로만 만들 수 있습니다."
+          }
+        ],
+        "reason": "ACT-002는 schedule.time 조작을 #v2-sch-time에 시험 단계로 연결합니다. 값은 \"09:00\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "예약 창의 이름 칸에 '동작없음'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "예약 이름을 적습니다."
+          }
+        ],
+        "reason": "ACT-003는 schedule.name 조작을 #v2-sch-name에 시험 단계로 연결합니다. 값은 \"동작없음\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          }
+        ],
+        "reason": "ACT-004는 schedule.target 조작을 #v2-sch-target에 시험 단계로 연결합니다. 값은 \"ALL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "예약 창의 동작 중 전원을 '그대로'로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "예약 동작의 전원. 빈 값=그대로."
+          }
+        ],
+        "reason": "ACT-005는 schedule.power 조작을 #v2-sch-power에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다. 빈 값은 이 칸의 '그대로'입니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "예약 창의 동작 중 모드를 '그대로'로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "예약 동작의 모드. 빈 값=그대로."
+          }
+        ],
+        "reason": "ACT-006는 schedule.mode 조작을 #v2-sch-mode에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/6",
+            "quote": "예약 창의 동작 중 풍량을 '그대로'로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "예약 동작의 풍량. 빈 값=그대로."
+          }
+        ],
+        "reason": "ACT-007는 schedule.fan 조작을 #v2-sch-fan에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/7",
+            "quote": "예약 창의 동작 중 잠금을 '그대로'로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "예약 동작의 잠금. 빈 값=그대로."
+          }
+        ],
+        "reason": "ACT-008는 schedule.lock 조작을 #v2-sch-lock에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/8",
+            "quote": "예약 창의 동작 중 설정 온도 칸을 비운다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다."
+          }
+        ],
+        "reason": "ACT-009는 schedule.temperature 조작을 #v2-sch-temp에 시험 단계로 연결합니다. 값은 \"\"입니다. TC 문장의 대상·값과 같습니다. 빈 온도 칸도 '그대로'라는 뜻이라 다섯 동작이 모두 정해지지 않은 상태가 됩니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/9",
+            "quote": "예약 창에서 예약 추가 단추를 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "예약 추가를 누릅니다."
+          }
+        ],
+        "reason": "ACT-010는 schedule.add 조작을 #v2-sch-add에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 요일·시각·이름·대상은 채워져 있어 동작 없음만 틀린 입력입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          }
+        ],
+        "reason": "ACT-011는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-008의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-009의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  }
+}

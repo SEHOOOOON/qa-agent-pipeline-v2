@@ -1,0 +1,942 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "27241df1b2ceea888efd524259cae5ae1629f2d1c4506460db84b6edaef736b5",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "일~토 체크를 모두 풀고 나머지 입력은 맞게 채운 뒤 추가를 누릅니다. 같은 조작 뒤 경고 안내(ER-001), 목록 줄 수 0(ER-002), 저장 수 0(ER-003)을 확인해 '요일 없음 → 거부 안내, 목록 그대로'와 일치합니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "PRODUCT_INTERFACE/actions/schedule.time"
+        ],
+        "reason": "시각 칸만 비우고 나머지는 맞게 채웁니다. 화면에서 시각 형식이 틀린 상태는 빈 칸으로만 만들 수 있어 입력이 타당합니다. 추가 직후 ER-004~006이 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "전원·모드·풍량·잠금을 '그대로'로 두고 온도 칸을 비워 동작 없음 조건을 만듭니다. 추가 직후 ER-007~009로 거부 안내와 목록·저장 수 0을 확인합니다. 온도 칸을 비운 것만으로 거부를 기대한 것이 아니라 다섯 동작이 모두 없는 경우입니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "대상을 장비 고르기로 두고 체크된 장비 수 0을 준비 확인으로 실제 읽습니다. 다른 입력은 맞고, 추가 직후 ER-010~012로 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "RANGE_CHANGE_RULES"
+        ],
+        "reason": "15·31은 거부 안내와 목록·저장 수 0(ER-013~018), 16·30은 목록·저장 여부와 저장된 온도(ER-019~024)를 각각의 추가 조작 직후 확인합니다. 거부 조건을 먼저 두어 0의 기준이 흔들리지 않고, 조건마다 입력을 다시 채웁니다. 16~30 범위와 맞습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "범위 안이지만 정수가 아닌 24.5만 틀린 입력으로 둡니다. 추가 직후 ER-025~027로 거부 안내와 목록·저장 수 0을 확인해 정수 조건을 범위 조건과 따로 판정합니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "빈칸 없는 13자 이름만 틀린 입력입니다. 추가 직후 ER-028~030으로 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "API로 예약 20개를 만들고 저장 수와 화면 줄 수가 모두 20인지 확인한 뒤, 예약 창에서 맞는 입력으로 21번째를 추가합니다. ER-031~033이 거부 안내와 20 유지를 확인합니다. API 전송은 준비에만 쓰였습니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "이름 칸만 비우고 추가합니다. 직후 ER-034~036이 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "이름 칸에 빈칸 세 개만 넣고 추가합니다. 직후 ER-037~039가 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/10/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "PRODUCT_INTERFACE/actions/api.body"
+        ],
+        "reason": "ADMIN 권한으로 이름만 빈 예약을 POST /api/schedules로 보냅니다. 전송 직후 상태 번호 400(ER-040)과 목록·저장 수 0(ER-041·042)을 확인합니다."
+      },
+      {
+        "item_id": "TC/11/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "PRODUCT_INTERFACE/actions/api.body"
+        ],
+        "reason": "ADMIN 권한으로 이름이 빈칸 세 개뿐인 예약을 보냅니다. 전송 직후 상태 번호 400(ER-043)과 목록·저장 수 0(ER-044·045)을 확인합니다."
+      },
+      {
+        "item_id": "TC/12/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "12자 이름 앞뒤에 빈칸을 두 개씩 붙여 16자로 넣습니다. 추가 직후 빈칸 없는 12자 이름이 목록과 저장에 있고(ER-046·047) 저장 수가 1(ER-048)인지 확인해 '앞뒤 빈칸은 지우고 12자'와 맞습니다."
+      },
+      {
+        "item_id": "related_existing_tests/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "CATALOG/TC-V2-006"
+        ],
+        "reason": "TC-V2-006은 온도 칸에 '2-'를 치고 추가한 직후 설정 온도 범위 안내, 화면 예약 줄 수 0, 저장 수 0을 확인합니다. 요청의 입력·안내·목록 유지를 모두 확인합니다."
+      },
+      {
+        "item_id": "related_existing_tests/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "CATALOG/TC-V2-007"
+        ],
+        "reason": "TC-V2-007은 온도 칸만 비우고 추가한 뒤 목록 표시, 저장 여부, 저장 온도가 정해지지 않음을 확인합니다. 빈 칸을 '그대로'로 보고 예약을 만드는 기준과 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-SCH-002/acceptance",
+          "CATALOG/TC-V2-006",
+          "CATALOG/TC-V2-007"
+        ],
+        "reason": "요청 입력은 TC-V2-006, 빈 온도 칸 허용은 TC-V2-007, 나머지 규칙은 TC-CAND-001~013이 맡습니다. 요약에 적은 13건의 항목과 실제 후보의 조작·확인이 일치합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 예약 실행 결과를 제외했고, 후보는 예약 생성 여부만 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청이 서버 모드를 제외했고, 후보에 서버 모드 시험이 없습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "CATALOG/TC-V2-006"
+        ],
+        "reason": "요청 확인 문장과 TC-V2-006의 입력이 모두 '2-'입니다. 다른 글자 조합을 확인하지 않는다는 설명은 실제 범위와 같습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "EXECUTION_CONTRACT",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "13건 모두 준비 확인 → 시험 → 저장 상태 복원 → 연결 결과 비교 순서입니다. 별도의 요청 절차는 없습니다. TC-CAND-008의 예약 20개도 준비 전 기록과 복원 비교 범위에 들어갑니다. TC-CAND-005의 네 조건은 거부 두 번 뒤 허용 두 번으로 이어져 중간 초기화 없이 판정할 수 있습니다. 실제 복원 성공은 실행에서 확인할 일입니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "CATALOG/TC-V2-006"
+        ],
+        "reason": "TC-V2-006이 '2-' 입력 후 추가 직후에 범위 안내, 화면 목록 0, 저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "CATALOG/TC-V2-006"
+        ],
+        "reason": "SRS의 숫자가 아닌 글 거부와 범위 안내를 TC-V2-006의 같은 조작과 세 확인이 다룹니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-001이 모든 요일을 푼 뒤 추가하고 ER-001~003으로 거부 안내와 목록 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "PRODUCT_INTERFACE/actions/schedule.time"
+        ],
+        "reason": "TC-CAND-002가 시각 칸을 비워 추가하고 ER-004~006으로 거부 안내와 목록 유지를 확인합니다. 화면에서 만들 수 있는 형식 오류는 빈 칸뿐입니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-003이 다섯 동작을 모두 정하지 않고 추가하며 ER-007~009로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-004가 장비 고르기·체크 0대를 준비해 추가하고 ER-010~012로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-005가 15·31 거부(ER-013~018)와 16·30 허용(ER-019~024)을 각 추가 직후 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-006이 24.5로 추가하고 ER-025~027로 거부 안내와 목록 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-007이 빈칸 없는 13자 이름으로 추가하고 ER-028~030으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-008이 20개 상태를 확인한 뒤 21번째를 추가하고 ER-031~033으로 거부 안내와 20 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "CATALOG/TC-V2-007"
+        ],
+        "reason": "TC-V2-007이 온도 칸을 비우고 추가한 뒤 예약 표시·저장과 온도 미지정을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-009가 이름 칸을 비워 추가하고 ER-034~036으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-010이 빈칸 세 개 이름으로 추가하고 ER-037~039로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-014",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-011이 빈 이름, TC-CAND-012가 빈칸뿐인 이름을 API로 보내고 400과 목록·저장 수 0을 확인합니다(ER-040~045)."
+      },
+      {
+        "item_id": "CONDITION/COND-015",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-SCH-002/statement",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-013이 앞뒤 빈칸 포함 16자를 넣고 지운 12자 이름으로 목록과 저장에 남는지 ER-046~048로 확인합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "일~토 체크를 모두 풀고 나머지 입력은 맞게 채운 뒤 추가를 누릅니다. 같은 조작 뒤 경고 안내(ER-001), 목록 줄 수 0(ER-002), 저장 수 0(ER-003)을 확인해 '요일 없음 → 거부 안내, 목록 그대로'와 일치합니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "시각 칸만 비우고 나머지는 맞게 채웁니다. 화면에서 시각 형식이 틀린 상태는 빈 칸으로만 만들 수 있어 입력이 타당합니다. 추가 직후 ER-004~006이 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "전원·모드·풍량·잠금을 '그대로'로 두고 온도 칸을 비워 동작 없음 조건을 만듭니다. 추가 직후 ER-007~009로 거부 안내와 목록·저장 수 0을 확인합니다. 온도 칸을 비운 것만으로 거부를 기대한 것이 아니라 다섯 동작이 모두 없는 경우입니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "대상을 장비 고르기로 두고 체크된 장비 수 0을 준비 확인으로 실제 읽습니다. 다른 입력은 맞고, 추가 직후 ER-010~012로 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "RANGE_CHANGE_RULES",
+            "quote": "사람 판단 확정 규칙 v1 (2026-10-15, 허용 범위 변경 요청의 설계·검토 공통 기준):\n아래 L·U는 현재 요청/SRS가 정한 바뀐 모드의 새 하한·상한을 뜻하는 표기입니다. 값을 이 문서에서 가져오지 말고 현재 요청/SRS에서 확인하세요. 요청이 시험 범위를 명시적으로 한정했다면 그 한정을 우선합니다.\nT-1 범위가 바뀐 각 모드에서 새 하한 L 적용과 새 상한 U 적용을 각각 별도 ExpectedResult로 확인합니다. 한쪽 끝만 확인하거나 두 적용을 한 결과로 합치면 누락입니다.\nT-2 범위가 바뀐 각 모드에서 L-1과 U+1이 적용되지 않는 차단 시험이 모두 필요합니다. 한쪽 차단만 있으면 누락입니다. 범위가 바뀌지 않은 모드의 경계 차단은 권장일 뿐 필수로 확대하지 않습니다.\nT-5 모드 전환 시 기존 설정 온도가 새 모드의 범위 밖일 때의 동작(자동 조정·유지·차단 등)을 요청/SRS가 정하지 않았다면 기대값을 만들지 말고 확인 사항(질문)으로 남깁니다. 제품 관찰값을 정답으로 쓰지 않습니다.\nT-7 한 모드의 경계 시험(L 적용·U 적용·L-1 차단·U+1 차단)은 한 TC에 모읍니다. 여러 모드를 한 TC에 섞지 않습니다.\nT-8 차단 판정은 조작 뒤 값이 그대로인지(패널·카드·내부값)만으로 합니다. 요청에 없는 안내 문구·알림·색상·비활성화를 기대결과로 추가하지 않습니다.\nC-3 적용 결과는 같은 조작 시점의 패널·카드·내부값 세 곳을 TC 기대결과에 직접 적습니다. 내부값 확인이 빠지면 누락입니다.\nC-9 화면값과 내부값은 같은 대상 장비끼리 대조합니다. 다른 장비의 값으로 확인하면 수정 대상입니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "15·31은 거부 안내와 목록·저장 수 0(ER-013~018), 16·30은 목록·저장 여부와 저장된 온도(ER-019~024)를 각각의 추가 조작 직후 확인합니다. 거부 조건을 먼저 두어 0의 기준이 흔들리지 않고, 조건마다 입력을 다시 채웁니다. 16~30 범위와 맞습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "범위 안이지만 정수가 아닌 24.5만 틀린 입력으로 둡니다. 추가 직후 ER-025~027로 거부 안내와 목록·저장 수 0을 확인해 정수 조건을 범위 조건과 따로 판정합니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "빈칸 없는 13자 이름만 틀린 입력입니다. 추가 직후 ER-028~030으로 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "API로 예약 20개를 만들고 저장 수와 화면 줄 수가 모두 20인지 확인한 뒤, 예약 창에서 맞는 입력으로 21번째를 추가합니다. ER-031~033이 거부 안내와 20 유지를 확인합니다. API 전송은 준비에만 쓰였습니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "이름 칸만 비우고 추가합니다. 직후 ER-034~036이 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "이름 칸에 빈칸 세 개만 넣고 추가합니다. 직후 ER-037~039가 거부 안내와 목록·저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "TC/10/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          }
+        ],
+        "reason": "ADMIN 권한으로 이름만 빈 예약을 POST /api/schedules로 보냅니다. 전송 직후 상태 번호 400(ER-040)과 목록·저장 수 0(ER-041·042)을 확인합니다."
+      },
+      {
+        "item_id": "TC/11/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          }
+        ],
+        "reason": "ADMIN 권한으로 이름이 빈칸 세 개뿐인 예약을 보냅니다. 전송 직후 상태 번호 400(ER-043)과 목록·저장 수 0(ER-044·045)을 확인합니다."
+      },
+      {
+        "item_id": "TC/12/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "12자 이름 앞뒤에 빈칸을 두 개씩 붙여 16자로 넣습니다. 추가 직후 빈칸 없는 12자 이름이 목록과 저장에 있고(ER-046·047) 저장 수가 1(ER-048)인지 확인해 '앞뒤 빈칸은 지우고 12자'와 맞습니다."
+      },
+      {
+        "item_id": "related_existing_tests/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "온도 칸에 '2-'를 적고 추가를 누르면 예약 목록이 그대로입니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-006",
+            "quote": "{\"tc_id\": \"TC-V2-006\", \"requirement_ids\": [\"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"내부에 저장된 예약 수는 0이다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도글자'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"observation_layer\": \"NOTIFICATION\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 추가 뒤에 뜬 안내\"}, {\"statement\": \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}, {\"statement\": \"내부에 저장된 예약 수는 0이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.\", \"복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-006은 온도 칸에 '2-'를 치고 추가한 직후 설정 온도 범위 안내, 화면 예약 줄 수 0, 저장 수 0을 확인합니다. 요청의 입력·안내·목록 유지를 모두 확인합니다."
+      },
+      {
+        "item_id": "related_existing_tests/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "CATALOG/TC-V2-007",
+            "quote": "{\"tc_id\": \"TC-V2-007\", \"requirement_ids\": [\"REQ-SCH-001\", \"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.\", \"'온도빈칸' 예약이 내부에 저장되어 있다.\", \"'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도빈칸'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸을 비운다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '온도빈칸' 예약\"}, {\"statement\": \"'온도빈칸' 예약이 내부에 저장되어 있다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '온도빈칸' 예약\"}, {\"statement\": \"'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"'온도빈칸' 예약에 저장된 설정 온도\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다.\", \"복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다.\", \"복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-007은 온도 칸만 비우고 추가한 뒤 목록 표시, 저장 여부, 저장 온도가 정해지지 않음을 확인합니다. 빈 칸을 '그대로'로 보고 예약을 만드는 기준과 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "CATALOG/TC-V2-006",
+            "quote": "{\"tc_id\": \"TC-V2-006\", \"requirement_ids\": [\"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"내부에 저장된 예약 수는 0이다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도글자'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"observation_layer\": \"NOTIFICATION\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 추가 뒤에 뜬 안내\"}, {\"statement\": \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}, {\"statement\": \"내부에 저장된 예약 수는 0이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.\", \"복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          },
+          {
+            "source_id": "CATALOG/TC-V2-007",
+            "quote": "{\"tc_id\": \"TC-V2-007\", \"requirement_ids\": [\"REQ-SCH-001\", \"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.\", \"'온도빈칸' 예약이 내부에 저장되어 있다.\", \"'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도빈칸'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸을 비운다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '온도빈칸' 예약\"}, {\"statement\": \"'온도빈칸' 예약이 내부에 저장되어 있다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '온도빈칸' 예약\"}, {\"statement\": \"'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"'온도빈칸' 예약에 저장된 설정 온도\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다.\", \"복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다.\", \"복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "요청 입력은 TC-V2-006, 빈 온도 칸 허용은 TC-V2-007, 나머지 규칙은 TC-CAND-001~013이 맡습니다. 요약에 적은 13건의 항목과 실제 후보의 조작·확인이 일치합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "예약 실행 결과"
+          }
+        ],
+        "reason": "요청이 예약 실행 결과를 제외했고, 후보는 예약 생성 여부만 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청이 서버 모드를 제외했고, 후보에 서버 모드 시험이 없습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "온도 칸에 '2-'를 적고 추가를 누르면 예약 목록이 그대로입니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-006",
+            "quote": "{\"tc_id\": \"TC-V2-006\", \"requirement_ids\": [\"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"내부에 저장된 예약 수는 0이다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도글자'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"observation_layer\": \"NOTIFICATION\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 추가 뒤에 뜬 안내\"}, {\"statement\": \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}, {\"statement\": \"내부에 저장된 예약 수는 0이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.\", \"복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "요청 확인 문장과 TC-V2-006의 입력이 모두 '2-'입니다. 다른 글자 조합을 확인하지 않는다는 설명은 실제 범위와 같습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "13건 모두 준비 확인 → 시험 → 저장 상태 복원 → 연결 결과 비교 순서입니다. 별도의 요청 절차는 없습니다. TC-CAND-008의 예약 20개도 준비 전 기록과 복원 비교 범위에 들어갑니다. TC-CAND-005의 네 조건은 거부 두 번 뒤 허용 두 번으로 이어져 중간 초기화 없이 판정할 수 있습니다. 실제 복원 성공은 실행에서 확인할 일입니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "온도 칸에 '2-'를 적고 추가를 누르면 예약 목록이 그대로입니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-006",
+            "quote": "{\"tc_id\": \"TC-V2-006\", \"requirement_ids\": [\"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"내부에 저장된 예약 수는 0이다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도글자'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"observation_layer\": \"NOTIFICATION\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 추가 뒤에 뜬 안내\"}, {\"statement\": \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}, {\"statement\": \"내부에 저장된 예약 수는 0이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.\", \"복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-006이 '2-' 입력 후 추가 직후에 범위 안내, 화면 목록 0, 저장 수 0을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "CATALOG/TC-V2-006",
+            "quote": "{\"tc_id\": \"TC-V2-006\", \"requirement_ids\": [\"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"내부에 저장된 예약 수는 0이다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도글자'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸에 숫자가 아닌 글 '2-'를 친다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 추가를 누른 뒤 설정 온도 범위 안내가 표시된다.\", \"observation_layer\": \"NOTIFICATION\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 추가 뒤에 뜬 안내\"}, {\"statement\": \"예약 창의 예약 목록은 비어 있다(예약 줄 수 0).\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}, {\"statement\": \"내부에 저장된 예약 수는 0이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다.\", \"복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "SRS의 숫자가 아닌 글 거부와 범위 안내를 TC-V2-006의 같은 조작과 세 확인이 다룹니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-001이 모든 요일을 푼 뒤 추가하고 ER-001~003으로 거부 안내와 목록 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "TC-CAND-002가 시각 칸을 비워 추가하고 ER-004~006으로 거부 안내와 목록 유지를 확인합니다. 화면에서 만들 수 있는 형식 오류는 빈 칸뿐입니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-003이 다섯 동작을 모두 정하지 않고 추가하며 ER-007~009로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-004가 장비 고르기·체크 0대를 준비해 추가하고 ER-010~012로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-005가 15·31 거부(ER-013~018)와 16·30 허용(ER-019~024)을 각 추가 직후 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-006이 24.5로 추가하고 ER-025~027로 거부 안내와 목록 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-007이 빈칸 없는 13자 이름으로 추가하고 ER-028~030으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-008이 20개 상태를 확인한 뒤 21번째를 추가하고 ER-031~033으로 거부 안내와 20 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "CATALOG/TC-V2-007",
+            "quote": "{\"tc_id\": \"TC-V2-007\", \"requirement_ids\": [\"REQ-SCH-001\", \"REQ-SCH-002\"], \"covered_behaviors\": [\"예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.\", \"'온도빈칸' 예약이 내부에 저장되어 있다.\", \"'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": null, \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": null, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"저장된 예약이 하나도 없는 상태(저장된 예약 수 0)인지 확인한 뒤 시작합니다.\", \"예약 창의 예약 목록이 비어 있는지(예약 줄 수 0) 확인한 뒤 시작합니다.\"], \"steps\": [\"예약 창에서 요일 '월'을 체크한다.\", \"예약 창의 시각 칸에 '09:00'을 적는다.\", \"예약 창의 이름 칸에 '온도빈칸'을 적는다.\", \"예약 창의 대상에서 '전체'를 고른다.\", \"예약 창의 동작 중 전원에서 '켜기'를 고른다.\", \"예약 창의 동작 중 설정 온도 칸을 비운다.\", \"예약 창에서 예약 추가 버튼을 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"예약 창의 예약 목록에 '온도빈칸' 예약이 보인다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '온도빈칸' 예약\"}, {\"statement\": \"'온도빈칸' 예약이 내부에 저장되어 있다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '온도빈칸' 예약\"}, {\"statement\": \"'온도빈칸' 예약에 저장된 설정 온도는 정해져 있지 않다('그대로').\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"예약 창에서 예약 추가 버튼을 누른다.\", \"observation_target\": \"'온도빈칸' 예약에 저장된 설정 온도\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"복원 후 예약 창 목록에 '온도빈칸' 예약이 보이는지를 준비 전 관찰값과 비교한다.\", \"복원 후 '온도빈칸' 예약이 내부에 저장되어 있는지를 준비 전 관찰값과 비교한다.\", \"복원 후 '온도빈칸' 예약에 저장된 설정 온도를 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"예약이 없는 시작 상태를 직접 확인하고 필요한 입력을 이 TC 안에서 모두 넣으며, 끝나면 준비 전 저장 상태로 되돌립니다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-007이 온도 칸을 비우고 추가한 뒤 예약 표시·저장과 온도 미지정을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-009가 이름 칸을 비워 추가하고 ER-034~036으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-010이 빈칸 세 개 이름으로 추가하고 ER-037~039로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-014",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-011이 빈 이름, TC-CAND-012가 빈칸뿐인 이름을 API로 보내고 400과 목록·저장 수 0을 확인합니다(ER-040~045)."
+      },
+      {
+        "item_id": "CONDITION/COND-015",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/statement",
+            "quote": "입력이 틀리면 만들지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-013이 앞뒤 빈칸 포함 16자를 넣고 지운 12자 이름으로 목록과 저장에 남는지 ER-046~048로 확인합니다."
+      }
+    ]
+  }
+}

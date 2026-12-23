@@ -1,0 +1,27 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_012 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 '1,2'
+PRECONDITION_OBSERVED: 3 True
+PRECONDITION_OBSERVED: 4 False
+PRECONDITION_OBSERVED: 5 'OPERATION'
+PRECONDITION_OBSERVED: 6 'OPERATION'
+PRECONDITION_OBSERVED: 7 'OPERATION'
+PRECONDITION_OBSERVED: 8 'OPERATION'
+PRECONDITION_OBSERVED: 9 False
+PRECONDITION_OBSERVED: 10 'NONE'
+PRECONDITION_OBSERVED: 11 False
+PRECONDITION_OBSERVED: 12 'NONE'
+PRECONDITIONS_VERIFIED: 12
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012", "target_device_id": 1, "assertion": {"result_id": "ER-094", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:2", "expected_number": null, "expected_text": null, "expected_value": "OPERATION", "expected_fields": [], "after_action_id": "ACT-014"}, "actual": "OPERATION", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012", "target_device_id": 1, "assertion": {"result_id": "ER-095", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:2", "expected_number": null, "expected_text": null, "expected_value": "OPERATION", "expected_fields": [], "after_action_id": "ACT-014"}, "actual": "OPERATION", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012", "target_device_id": 1, "assertion": {"result_id": "ER-096", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-014"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012", "target_device_id": 1, "assertion": {"result_id": "ER-097", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-014"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012", "target_device_id": 1, "assertion": {"result_id": "ER-098", "observation_layer": "NOTIFICATION", "strategy": "UI_TEXT_CONTAINS", "selector": "map:notification.toast", "expected_number": null, "expected_text": "2\ub300 \uc911 1\ub300\uac00 \uc751\ub2f5\ud558\uc9c0 \uc54a\uc544 \uc801\uc6a9\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4", "expected_value": null, "expected_fields": [], "after_action_id": "ACT-014"}, "actual": ["2\ub300\uc5d0 \uba85\ub839\uc744 \ubcf4\ub0c8\uc2b5\ub2c8\ub2e4. \ucc98\ub9ac \uc911\u2026", "2\ub300 \uc911 1\ub300\uac00 \uc751\ub2f5\ud558\uc9c0 \uc54a\uc544 \uc801\uc6a9\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4(IDU-01)."], "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012", "target_device_id": 1, "assertion": {"result_id": "ER-099", "observation_layer": "NOTIFICATION", "strategy": "UI_TEXT_CONTAINS", "selector": "map:notification.toast", "expected_number": null, "expected_text": "IDU-01", "expected_value": null, "expected_fields": [], "after_action_id": "ACT-014"}, "actual": ["2\ub300\uc5d0 \uba85\ub839\uc744 \ubcf4\ub0c8\uc2b5\ub2c8\ub2e4. \ucc98\ub9ac \uc911\u2026", "2\ub300 \uc911 1\ub300\uac00 \uc751\ub2f5\ud558\uc9c0 \uc54a\uc544 \uc801\uc6a9\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4(IDU-01)."], "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261223-205500-A10001", "tc_id": "TC-CAND-012"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-094,ER-095,ER-096,ER-097
+1 passed in 15.69s

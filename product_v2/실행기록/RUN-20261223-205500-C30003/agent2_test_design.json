@@ -1,0 +1,2837 @@
+{
+  "request_id": "V2-S7-CMD",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "정지한 장비 3대 중 1대가 응답하지 않을 때 운전 적용 결과와 안내",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-CMD-003",
+        "REQ-BATCH-001",
+        "REQ-BATCH-002",
+        "REQ-POWER-001",
+        "REQ-NOTIFY-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-005",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+        "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+        "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+        "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+        "시험 도구에서 장비 2(IDU-01)를 골라 명령에 응답하지 않게 한다. 1·3번 장비는 정상으로 응답한다."
+      ],
+      "steps": [
+        "골라 둔 장비 1·2·3에 보낼 전원으로 제어 패널에서 운전을 누른다.",
+        "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "장비 1(IDU-00) 카드의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 1(IDU-00) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "장비 1(IDU-00)의 내부 status는 OPERATION이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 1(IDU-00)의 내부 status"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "장비 3(IDU-02) 카드의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 3(IDU-02) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "장비 3(IDU-02)의 내부 status는 OPERATION이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 3(IDU-02)의 내부 status"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "장비 2(IDU-01) 카드의 전원 표시는 정지이다. 응답하지 않아 적용되지 않는다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 2(IDU-01) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "장비 2(IDU-01)의 내부 status는 STOP이다. 응답하지 않아 적용되지 않는다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 2(IDU-01)의 내부 status"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "처리가 끝난 뒤 제어 패널의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "제어 패널의 전원 표시"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "고르지 않은 장비 4~16의 카드 표시는 운전을 보내기 전과 같다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 1·2·3을 뺀 나머지 장비 카드의 표시"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "고르지 않은 장비 4~16의 내부 전원·모드·설정 온도·풍량·잠금은 운전을 보내기 전과 같다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "장비 1·2·3을 뺀 나머지 장비의 내부 전원·모드·설정 온도·풍량·잠금"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "안내에 '3대 중 1대가 응답하지 않아 적용되지 않았습니다'가 들어 있다. 보낸 대수는 3, 응답하지 않은 대수는 1이다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "명령 뒤에 뜬 안내의 보낸 대수와 응답하지 않은 대수"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "안내의 괄호 안에 응답하지 않은 장비 이름 IDU-01가 나온다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+          "observation_target": "명령 뒤에 뜬 안내의 장비 이름"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "USER_FEEDBACK"
+      ],
+      "domain_qa_criteria": [
+        "MULTI_DEVICE_CONTROL",
+        "NON_TARGET_STATE_PRESERVATION",
+        "PARTIAL_FAILURE_ISOLATION"
+      ],
+      "feature_requirement_ids": [],
+      "independent_execution": true,
+      "independence_reason": "고른 장비, 정지 상태, 응답하지 않는 장비를 이 TC에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1·2·3을 뺀 나머지 장비 카드의 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1·2·3을 뺀 나머지 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1·2·3을 뺀 나머지 장비 카드의 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 장비 1·2·3을 뺀 나머지 장비 카드의 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1·2·3을 뺀 나머지 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 장비 1·2·3을 뺀 나머지 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 고르기, 응답 없음 만들기, 적용, 카드·내부 전원과 안내 글 확인이 모두 새 기능 연결표에 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.multiple"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:5"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:6"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:7"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:8"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:9"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:10"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:11"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:12"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:13"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:14"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:15"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:16"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:1"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:2"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:3"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:4"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "target": "selection.exclude:4"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "2",
+            "source_text": "시험 도구에서 장비 2(IDU-01)를 골라 명령에 응답하지 않게 한다. 1·3번 장비는 정상으로 응답한다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구에서 장비 2(IDU-01)를 골라 명령에 응답하지 않게 한다. 1·3번 장비는 정상으로 응답한다.",
+            "target": "response.none"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "골라 둔 장비 1·2·3에 보낼 전원으로 제어 패널에서 운전을 누른다.",
+            "target": "status.operation"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 단추를 눌러 장비 1·2·3에 운전을 보낸다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "card.status:1"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "device.status:1"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "card.status:3"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "device.status:3"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "card.status:2"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "device.status:2"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "panel.status"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "cards.unchanged_except:1,2,3"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "devices.unchanged_except:1,2,3"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "3대 중 1대가 응답하지 않아 적용되지 않았습니다",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "notification.toast"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "(IDU-01)",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-024",
+            "target": "notification.toast"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:3"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없다. 장비 4는 고르지 않은 장비가 그대로인지 가려내려고 함께 정지로 둔다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:4"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:2"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:3"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:4"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:5"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:6"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:7"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:8"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:9"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:10"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:11"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:12"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:13"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:14"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:15"
+          },
+          {
+            "source_text": "장비 4를 고르기에서 뺀다. 고른 장비는 장비 1·2·3 세 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:16"
+          },
+          {
+            "source_text": "시험 도구에서 장비 2(IDU-01)를 골라 명령에 응답하지 않게 한다. 1·3번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.no_response:2"
+          },
+          {
+            "source_text": "시험 도구에서 장비 2(IDU-01)를 골라 명령에 응답하지 않게 한다. 1·3번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:1"
+          },
+          {
+            "source_text": "시험 도구에서 장비 2(IDU-01)를 골라 명령에 응답하지 않게 한다. 1·3번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:3"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "잠긴 장비가 섞였을 때 응답 없음 안내의 보낸 대수에서 잠긴 장비를 뺌",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-CMD-003",
+        "REQ-BATCH-001",
+        "REQ-BATCH-002",
+        "REQ-POWER-001",
+        "REQ-NOTIFY-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-005",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+        "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+        "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+        "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+        "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+        "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+        "제어 패널에서 잠금을 켬으로 눌러 두고 적용하지 않는다. 패널의 잠금이 꺼짐이면 장비 2에 잠금 해제를 함께 보내 막히는 조건이 달라질 수 있기 때문이다."
+      ],
+      "steps": [
+        "골라 둔 장비 1·2·3·4에 보낼 전원으로 제어 패널에서 운전을 누른다.",
+        "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-012",
+          "statement": "안내에 '3대 중 1대가 응답하지 않아 적용되지 않았습니다'가 들어 있다. 보낸 대수는 3, 응답하지 않은 대수는 1이다. 고른 장비는 4대이지만 잠겨서 막힌 장비 2는 셈에서 빠진다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "명령 뒤에 뜬 안내의 보낸 대수와 응답하지 않은 대수"
+        },
+        {
+          "result_id": "ER-013",
+          "statement": "안내의 괄호 안에 응답하지 않은 장비 이름 IDU-02가 나온다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "명령 뒤에 뜬 안내의 장비 이름"
+        },
+        {
+          "result_id": "ER-014",
+          "statement": "장비 2(IDU-01) 카드의 전원 표시는 정지이다. 잠겨 있어 명령이 가지 않는다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 2(IDU-01) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-015",
+          "statement": "장비 2(IDU-01)의 내부 status는 STOP이다. 잠겨 있어 명령이 가지 않는다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 2(IDU-01)의 내부 status"
+        },
+        {
+          "result_id": "ER-016",
+          "statement": "장비 1(IDU-00) 카드의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 1(IDU-00) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-017",
+          "statement": "장비 1(IDU-00)의 내부 status는 OPERATION이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 1(IDU-00)의 내부 status"
+        },
+        {
+          "result_id": "ER-018",
+          "statement": "장비 4(IDU-03) 카드의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 4(IDU-03) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-019",
+          "statement": "장비 4(IDU-03)의 내부 status는 OPERATION이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 4(IDU-03)의 내부 status"
+        },
+        {
+          "result_id": "ER-020",
+          "statement": "장비 3(IDU-02) 카드의 전원 표시는 정지이다. 응답하지 않아 적용되지 않는다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 3(IDU-02) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-021",
+          "statement": "장비 3(IDU-02)의 내부 status는 STOP이다. 응답하지 않아 적용되지 않는다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "장비 3(IDU-02)의 내부 status"
+        },
+        {
+          "result_id": "ER-022",
+          "statement": "처리가 끝난 뒤 제어 패널의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+          "observation_target": "제어 패널의 전원 표시"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "USER_FEEDBACK"
+      ],
+      "domain_qa_criteria": [
+        "MULTI_DEVICE_CONTROL",
+        "PARTIAL_FAILURE_ISOLATION"
+      ],
+      "feature_requirement_ids": [],
+      "independent_execution": true,
+      "independence_reason": "잠긴 장비, 정지 상태, 응답하지 않는 장비를 이 TC에서 직접 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-014"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-014",
+                "source_excerpt": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-015"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-015",
+                "source_excerpt": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-016"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-016",
+                "source_excerpt": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-017"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-017",
+                "source_excerpt": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-018"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-018",
+                "source_excerpt": "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-019"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-019",
+                "source_excerpt": "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-020"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-020",
+                "source_excerpt": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-021"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-021",
+                "source_excerpt": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-022"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-022",
+                "source_excerpt": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 고르기, 응답 없음 만들기, 적용, 카드·내부 전원과 안내 글 확인이 모두 새 기능 연결표에 있다. 잠긴 장비도 잠금 적용으로 만들 수 있다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.multiple"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:5"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:6"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:7"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:8"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:9"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:10"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:11"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:12"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:13"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:14"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:15"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:16"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:1"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:2"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:3"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:4"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "target": "selection.exclude:1"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "target": "selection.exclude:3"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "target": "selection.exclude:4"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "target": "locked.on"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "target": "selection.include:1"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "target": "selection.exclude:2"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "target": "selection.include:2"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "target": "selection.include:3"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "target": "selection.include:4"
+          },
+          {
+            "action_id": "ACT-030",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "3",
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-031",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "target": "response.none"
+          },
+          {
+            "action_id": "ACT-032",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널에서 잠금을 켬으로 눌러 두고 적용하지 않는다. 패널의 잠금이 꺼짐이면 장비 2에 잠금 해제를 함께 보내 막히는 조건이 달라질 수 있기 때문이다.",
+            "target": "locked.on"
+          },
+          {
+            "action_id": "ACT-033",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "골라 둔 장비 1·2·3·4에 보낼 전원으로 제어 패널에서 운전을 누른다.",
+            "target": "status.operation"
+          },
+          {
+            "action_id": "ACT-034",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 단추를 눌러 고른 네 장비에 명령을 보낸다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-035",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-012",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "3대 중 1대가 응답하지 않아 적용되지 않았습니다",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "notification.toast"
+          },
+          {
+            "result_id": "ER-013",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "(IDU-02)",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "notification.toast"
+          },
+          {
+            "result_id": "ER-014",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:2"
+          },
+          {
+            "result_id": "ER-015",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:2"
+          },
+          {
+            "result_id": "ER-016",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:1"
+          },
+          {
+            "result_id": "ER-017",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:1"
+          },
+          {
+            "result_id": "ER-018",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:4"
+          },
+          {
+            "result_id": "ER-019",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:4"
+          },
+          {
+            "result_id": "ER-020",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:3"
+          },
+          {
+            "result_id": "ER-021",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:3"
+          },
+          {
+            "result_id": "ER-022",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "panel.status"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:3"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지를 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:4"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": true,
+            "observation_target": "card.locked:2"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.locked:2"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:3"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 빼고, 남은 장비 2에 제어 패널에서 잠금을 켜서 적용한다. 장비 2만 잠기고 장비 1·3·4는 잠기지 않는다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:4"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:2"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:3"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:4"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:5"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:6"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:7"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:8"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:9"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:10"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:11"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:12"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:13"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:14"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:15"
+          },
+          {
+            "source_text": "장비 1을 고르고 장비 2를 뺀 뒤, 장비 2·3·4를 차례로 다시 고른다. 고른 장비는 장비 1·2·3·4 네 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:16"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.no_response:3"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:1"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:2"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:4"
+          },
+          {
+            "source_text": "제어 패널에서 잠금을 켬으로 눌러 두고 적용하지 않는다. 패널의 잠금이 꺼짐이면 장비 2에 잠금 해제를 함께 보내 막히는 조건이 달라질 수 있기 때문이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": true,
+            "observation_target": "panel.locked"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "title": "처리 중인 장비가 섞였을 때 응답 없음 안내의 보낸 대수에서 처리 중 장비를 뺌",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-CMD-003",
+        "REQ-BATCH-001",
+        "REQ-BATCH-002",
+        "REQ-POWER-001",
+        "REQ-NOTIFY-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+        "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+        "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+        "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+        "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+        "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+        "장비 2에 보낼 값으로 제어 패널에서 강풍을 눌러 두고 적용하지 않는다."
+      ],
+      "steps": [
+        "제어 패널의 적용 단추를 눌러 장비 2에 강풍을 보낸다.",
+        "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-023",
+          "statement": "안내에 '3대 중 1대가 응답하지 않아 적용되지 않았습니다'가 들어 있다. 보낸 대수는 3, 응답하지 않은 대수는 1이다. 대상은 4대이지만 처리 중이라 뺀 장비 2는 셈에서 빠진다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-004",
+            "COND-006"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "명령 뒤에 뜬 안내의 보낸 대수와 응답하지 않은 대수"
+        },
+        {
+          "result_id": "ER-024",
+          "statement": "안내의 괄호 안에 응답하지 않은 장비 이름 IDU-02가 나온다.",
+          "observation_layer": "NOTIFICATION",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-006"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "명령 뒤에 뜬 안내의 장비 이름"
+        },
+        {
+          "result_id": "ER-025",
+          "statement": "장비 2(IDU-01) 카드의 전원 표시는 정지이다. 처리 중이라 이번 운전 명령에서 빠진다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 2(IDU-01) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-026",
+          "statement": "장비 2(IDU-01)의 내부 status는 STOP이다. 처리 중이라 이번 운전 명령에서 빠진다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 2(IDU-01)의 내부 status"
+        },
+        {
+          "result_id": "ER-027",
+          "statement": "장비 1(IDU-00) 카드의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 1(IDU-00) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-028",
+          "statement": "장비 1(IDU-00)의 내부 status는 OPERATION이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 1(IDU-00)의 내부 status"
+        },
+        {
+          "result_id": "ER-029",
+          "statement": "장비 4(IDU-03) 카드의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 4(IDU-03) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-030",
+          "statement": "장비 4(IDU-03)의 내부 status는 OPERATION이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-007"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 4(IDU-03)의 내부 status"
+        },
+        {
+          "result_id": "ER-031",
+          "statement": "장비 3(IDU-02) 카드의 전원 표시는 정지이다. 응답하지 않아 적용되지 않는다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 3(IDU-02) 카드의 전원 표시"
+        },
+        {
+          "result_id": "ER-032",
+          "statement": "장비 3(IDU-02)의 내부 status는 STOP이다. 응답하지 않아 적용되지 않는다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-005"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "장비 3(IDU-02)의 내부 status"
+        },
+        {
+          "result_id": "ER-033",
+          "statement": "처리가 끝난 뒤 제어 패널의 전원 표시는 운전이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+          "observation_target": "제어 패널의 전원 표시"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING",
+        "USER_FEEDBACK"
+      ],
+      "domain_qa_criteria": [
+        "MULTI_DEVICE_CONTROL",
+        "PARTIAL_FAILURE_ISOLATION"
+      ],
+      "feature_requirement_ids": [],
+      "independent_execution": true,
+      "independence_reason": "그룹, 정지·약풍 상태, 응답하지 않는 장비, 처리 중 장비를 이 TC에서 직접 만들며, 끝나면 준비 전 저장 상태로 되돌린다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인한다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+        "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+        "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-025"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-025",
+                "source_excerpt": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-026"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-026",
+                "source_excerpt": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-027"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-027",
+                "source_excerpt": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-028"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-028",
+                "source_excerpt": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-029"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-029",
+                "source_excerpt": "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-030"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-030",
+                "source_excerpt": "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-031"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-031",
+                "source_excerpt": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-032"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-032",
+                "source_excerpt": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-033"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-033",
+                "source_excerpt": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "장비 2의 처리 중 상태는 기다리지 않는 적용으로 만들 수 있다. 처리 중인 짧은 시간 안에 장비를 다시 고르고 운전을 눌러 적용할 수는 없으므로, 한 번 눌러 네 대에 운전을 보내는 그룹 '켬'으로 명령을 보낸다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.multiple"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:5"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:6"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:7"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:8"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:9"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:10"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:11"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:12"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:13"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:14"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:15"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.exclude:16"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:1"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:2"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:3"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다.",
+            "target": "selection.include:4"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "target": "status.stop"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "target": "group.member.check:1"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "target": "group.member.check:2"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "target": "group.member.check:3"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "target": "group.member.check:4"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "셈확인",
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "target": "group.name"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "target": "group.save"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "3",
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "target": "response.none"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "target": "selection.exclude:1"
+          },
+          {
+            "action_id": "ACT-030",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "target": "selection.exclude:3"
+          },
+          {
+            "action_id": "ACT-031",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "target": "selection.exclude:4"
+          },
+          {
+            "action_id": "ACT-032",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "장비 2에 보낼 값으로 제어 패널에서 강풍을 눌러 두고 적용하지 않는다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-033",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "제어 패널의 적용 단추를 눌러 장비 2에 강풍을 보낸다.",
+            "target": "command.apply.no_wait"
+          },
+          {
+            "action_id": "ACT-034",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다.",
+            "target": "bulk.on:G:셈확인"
+          },
+          {
+            "action_id": "ACT-035",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-023",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "3대 중 1대가 응답하지 않아 적용되지 않았습니다",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "notification.toast"
+          },
+          {
+            "result_id": "ER-024",
+            "observation_layer": "NOTIFICATION",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "(IDU-02)",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "notification.toast"
+          },
+          {
+            "result_id": "ER-025",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:2"
+          },
+          {
+            "result_id": "ER-026",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:2"
+          },
+          {
+            "result_id": "ER-027",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:1"
+          },
+          {
+            "result_id": "ER-028",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:1"
+          },
+          {
+            "result_id": "ER-029",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:4"
+          },
+          {
+            "result_id": "ER-030",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:4"
+          },
+          {
+            "result_id": "ER-031",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "card.status:3"
+          },
+          {
+            "result_id": "ER-032",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "STOP",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "device.status:3"
+          },
+          {
+            "result_id": "ER-033",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "OPERATION",
+            "expected_fields": [],
+            "after_action_id": "ACT-034",
+            "target": "panel.status"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:3"
+          },
+          {
+            "source_text": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "NONE",
+            "observation_target": "device.errorCode:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "card.status:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "STOP",
+            "observation_target": "device.status:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:1"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:2"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:3"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.locked:4"
+          },
+          {
+            "source_text": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "LOW",
+            "observation_target": "device.fanSpeed:2"
+          },
+          {
+            "source_text": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "1,2,3,4",
+            "observation_target": "group.members:셈확인"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.no_response:3"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:1"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:2"
+          },
+          {
+            "source_text": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.no_response:4"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:2"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:3"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:4"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:5"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:6"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:7"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:8"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:9"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:10"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:11"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:12"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:13"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:14"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:15"
+          },
+          {
+            "source_text": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": false,
+            "observation_target": "device.selected:16"
+          },
+          {
+            "source_text": "장비 2에 보낼 값으로 제어 패널에서 강풍을 눌러 두고 적용하지 않는다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "panel.fanSpeed"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "새 후보 3건으로 확인합니다. TC-CAND-001은 정지한 3대 중 1대가 응답하지 않을 때의 장비 상태와 안내(대수·이름), TC-CAND-002는 잠긴 장비를 뺀 보낸 대수, TC-CAND-003은 처리 중 장비를 뺀 보낸 대수를 확인합니다. 그대로 재사용할 기존 TC는 없습니다.",
+  "coverage_notes": [
+    "기존 TC는 응답하지 않는 장비를 다루지 않아 선택하지 않았습니다. TC-V2-005는 그룹 일괄 켜기로 모두 응답하는 경우이고, TC-LOCK-001과 TC-ERR-001은 막힘만 확인하며 보낸 대수 안내를 보지 않습니다.",
+    "요청이 장비 번호를 정하지 않아 장비 1~4를 썼습니다. 응답하지 않는 장비는 TC-CAND-001에서 장비 2(IDU-01), 나머지 두 건에서 장비 3(IDU-02)입니다.",
+    "SRS는 막힌 장비를 '잠김 등으로 막힌 장비'로 적었습니다. 이름이 적힌 사유인 잠김으로 확인하며, 고장처럼 적히지 않은 다른 막힘 사유의 셈은 확인하지 않습니다.",
+    "TC-CAND-002는 잠긴 장비 2에 잠금 해제가 함께 가지 않도록 패널의 잠금을 켬으로 둡니다. 그 결과 응답한 장비 1과 4도 잠길 수 있으나 이 값은 판정하지 않습니다.",
+    "TC-CAND-003은 제어 패널의 적용이 아니라 그룹 '켬'으로 네 대에 운전을 보냅니다. REQ-GRP-005가 그룹 일괄 켜기에도 처리 중·일부 실패 규칙이 그대로 걸린다고 정한 것을 근거로 했으며, 그룹 기능 자체의 시험은 아닙니다.",
+    "SRS는 결과가 섞인 여러 장비를 골랐을 때 패널이 어느 장비를 표시 기준으로 삼는지 정하지 않습니다. 그래서 번호와 고른 순서의 처음과 끝이 모두 응답하는 장비가 되도록 준비했습니다."
+  ],
+  "제외_범위": [
+    "API로 보내는 명령",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "처리 중 장비를 보낸 대수에서 빼는 규칙은 그룹 '켬'으로 확인합니다. 요청이 말한 제어 패널의 적용 단추로는 처리 중인 짧은 시간 안에 장비를 다시 골라 보낼 수 없어 직접 확인하지 못합니다. 이 대체를 받아들일지 확인해 주세요.",
+    "여러 장비를 고른 뒤 결과가 섞이면 패널이 어느 장비의 전원을 보여야 하는지 SRS에 없습니다. 패널 전원의 기대값(운전)은 표시 기준이 응답한 장비라는 전제입니다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": []
+}

@@ -1,0 +1,365 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "dab78f36f1b3ae3ab32b18f60ce4955c7b6efc7045e07b0209e5b6903dda5427",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_017",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "시험 직전에 저장된 예약 수 0과 예약 창의 예약 줄 수 0을 각각 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-005 직후 API 화면에 보이는 마지막 답의 상태 번호을(를) api.status로 읽어 400인지 확인합니다. ER-043의 대상·값·시점과 같습니다. 보내기는 이 요청 하나뿐이라 마지막 답이 곧 이 요청의 답입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-005 직후 예약 창 목록에 보이는 예약 줄 수을(를) schedule.rows로 읽어 0인지 확인합니다. ER-044의 대상·값·시점과 같습니다. 시작 때 0임을 사전조건에서 확인하므로 추가 전과 같다는 뜻도 확인됩니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-005 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 0인지 확인합니다. ER-045의 대상·값·시점과 같습니다. 시작 때 0임을 사전조건에서 확인하므로 추가 전과 같다는 뜻도 확인됩니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001는 api.role 조작을 #v2-api-role에 시험 단계로 연결합니다. 값은 \"ADMIN\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002는 api.method 조작을 #v2-api-method에 시험 단계로 연결합니다. 값은 \"POST\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003는 api.path 조작을 #v2-api-path에 시험 단계로 연결합니다. 값은 \"/api/schedules\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004는 api.body 조작을 #v2-api-body에 시험 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다. 항목 이름이 연결표의 예약 만들기 형식과 같고 이름만 빈칸 세 개입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "ACT-005는 api.send 조작을 #v2-api-send에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-043의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-044의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-045의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "저장된 예약이 하나도 없는지(저장된 예약 수 0, 예약 창의 예약 줄 수 0) 확인한 뒤 시작한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "시험 직전에 저장된 예약 수 0과 예약 창의 예약 줄 수 0을 각각 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "이름이 빈칸 세 개뿐인 예약 만들기 요청의 답 상태 번호는 400이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "API 창에 보이는 마지막 답의 상태 번호. 예: 403"
+          }
+        ],
+        "reason": "ACT-005 직후 API 화면에 보이는 마지막 답의 상태 번호을(를) api.status로 읽어 400인지 확인합니다. ER-043의 대상·값·시점과 같습니다. 보내기는 이 요청 하나뿐이라 마지막 답이 곧 이 요청의 답입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "예약 창 목록의 예약 줄 수는 추가 전과 같은 0이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "ACT-005 직후 예약 창 목록에 보이는 예약 줄 수을(를) schedule.rows로 읽어 0인지 확인합니다. ER-044의 대상·값·시점과 같습니다. 시작 때 0임을 사전조건에서 확인하므로 추가 전과 같다는 뜻도 확인됩니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "내부에 저장된 예약 수는 추가 전과 같은 0이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "ACT-005 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 0인지 확인합니다. ER-045의 대상·값·시점과 같습니다. 시작 때 0임을 사전조건에서 확인하므로 추가 전과 같다는 뜻도 확인됩니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "API 화면에서 보낼 권한을 ADMIN(관리자)으로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          }
+        ],
+        "reason": "ACT-001는 api.role 조작을 #v2-api-role에 시험 단계로 연결합니다. 값은 \"ADMIN\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "API 화면에서 보낼 방법을 POST로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "보낼 방법."
+          }
+        ],
+        "reason": "ACT-002는 api.method 조작을 #v2-api-method에 시험 단계로 연결합니다. 값은 \"POST\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "API 화면에서 보낼 경로에 /api/schedules를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1"
+          }
+        ],
+        "reason": "ACT-003는 api.path 조작을 #v2-api-path에 시험 단계로 연결합니다. 값은 \"/api/schedules\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "API 화면에서 보낼 본문에 이름이 빈칸 세 개뿐인 예약 {\"name\": \"   \", \"days\": [1], \"time\": \"09:00\", \"set\": {\"status\": \"OPERATION\"}, \"target\": \"ALL\"}을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-004는 api.body 조작을 #v2-api-body에 시험 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다. 항목 이름이 연결표의 예약 만들기 형식과 같고 이름만 빈칸 세 개입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "API 화면에서 보내기를 눌러 예약 만들기 요청을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-005는 api.send 조작을 #v2-api-send에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          }
+        ],
+        "reason": "ACT-006는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 API 화면에 보이는 마지막 답의 상태 번호를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-043의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-044의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-045의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  }
+}

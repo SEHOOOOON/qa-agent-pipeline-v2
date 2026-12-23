@@ -297,6 +297,23 @@ def test_registered_source_without_local_decision_cannot_record_new_intent(tmp_p
     assert before == {p.relative_to(assets): p.read_bytes() for p in assets.rglob("*") if p.is_file()}
 
 
+def test_local_approval_without_the_official_asset_is_not_reported_as_registered(tmp_path, monkeypatch):
+    runs, assets, target, run_id, tc_id, _ = build_approvable_ui_run(tmp_path, monkeypatch)
+    registry = assets / "registry.json"
+    kwargs = dict(decision="APPROVE", reviewer="검토자", note="승인")
+    record = pipeline_ui.decide_candidate_asset(runs, assets, target, run_id, tc_id, **kwargs)
+    # Both records agree: the same approval is returned again.
+    assert pipeline_ui.decide_candidate_asset(runs, assets, target, run_id, tc_id, **kwargs) == record
+    # This isolated copy goes back to a list without the approved asset.
+    _write_json(registry, {**json.loads(registry.read_text(encoding="utf-8")), "assets": []})
+    before = registry.read_bytes()
+    decisions = (runs / run_id / "asset_decisions.json").read_bytes()
+    with pytest.raises(ValueError, match="공식 목록에는 이 후보가 없습니다"):
+        pipeline_ui.decide_candidate_asset(runs, assets, target, run_id, tc_id, **kwargs)
+    assert registry.read_bytes() == before
+    assert (runs / run_id / "asset_decisions.json").read_bytes() == decisions
+
+
 @pytest.mark.parametrize("fail_write", [False, True])
 def test_multiple_replacements_preserve_existing_assets_and_rollback(tmp_path, monkeypatch, fail_write):
     import shutil

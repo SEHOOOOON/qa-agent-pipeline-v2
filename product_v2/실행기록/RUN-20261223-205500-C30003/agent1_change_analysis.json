@@ -1,0 +1,193 @@
+{
+  "request_id": "V2-S7-CMD",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-CMD-003",
+  "change_summary": "제어 패널의 적용 단추로 여러 장비에 운전을 보낼 때 일부가 응답하지 않으면, 응답한 장비만 바뀌고 응답하지 않은 장비의 대수와 이름이 안내되는지 확인합니다. 같은 요구사항의 보낸 대수 셈 규칙(막힌 장비·처리 중 장비 제외)도 함께 확인합니다.",
+  "before_condition": "예전 화면은 적용을 누르면 고른 장비가 모두 바로 바뀌었고, 응답하지 않는 장비가 없었습니다.",
+  "after_condition": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "제어 패널의 적용 단추로 여러 장비에 운전을 보냈을 때 응답한 2대만 운전으로 바뀌고, 응답하지 않은 1대는 정지로 남습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "응답하지 않은 장비만 적용되지 않고 | 응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다. | 제어 패널의 적용 단추로 보내는 명령입니다.",
+      "requirement_ids": [
+        "REQ-CMD-003",
+        "REQ-BATCH-001",
+        "REQ-BATCH-002",
+        "REQ-POWER-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "적용 결과 안내에 보낸 대수, 응답하지 않은 대수, 응답하지 않은 장비의 이름이 나옵니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "화면이 그 장비가 몇 대인지와 이름을 알려 줍니다. | 안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다.",
+      "requirement_ids": [
+        "REQ-CMD-003",
+        "REQ-NOTIFY-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "고른 장비에 잠김 등으로 막힌 장비가 섞여 있으면, 응답 없음 안내의 보낸 대수 N은 막힌 장비를 뺀 실제로 명령을 보낸 장비 수입니다.",
+      "source_type": "SRS",
+      "source_text": "N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌).",
+      "requirement_ids": [
+        "REQ-CMD-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "고른 장비에 처리 중이라 뺀 장비가 섞여 있으면, 응답 없음 안내의 보낸 대수 N은 그 장비를 뺀 실제로 명령을 보낸 장비 수입니다.",
+      "source_type": "SRS",
+      "source_text": "N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌).",
+      "requirement_ids": [
+        "REQ-CMD-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않고 응답한 장비만 값이 바뀐다는 현재 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다. | 응답한 장비만 값이 바뀝니다.",
+      "requirement_ids": [
+        "REQ-CMD-003"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "응답 없음 안내는 보낸 대수 N, 응답하지 않은 대수 M, 장비 이름을 담아 적용되지 않았음을 알린다는 현재 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내",
+      "requirement_ids": [
+        "REQ-CMD-003"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "전원 적용 결과는 처리가 끝난 뒤 카드 상태와 내부 status로 확인한다는 현재 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다.",
+      "requirement_ids": [
+        "REQ-POWER-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-CMD-003",
+      "relation": "VERIFY",
+      "reason": "요청은 새 정책을 정하는 것이 아니라 일부 장비가 응답하지 않을 때 현재 SRS대로 처리되는지 확인하는 시험입니다. 요청의 부분 적용 결과와 대수·이름 안내는 이 요구사항의 기준과 일치하며, 같은 요구사항에 적힌 보낸 대수 셈 규칙도 시험 범위입니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "VERIFY",
+      "reason": "복수 장비에 운전을 한 번에 적용하므로, 응답한 장비 각각이 운전으로 바뀌는 부분이 요청 결과에 닿습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-BATCH-002",
+      "relation": "VERIFY",
+      "reason": "요청이 응답하지 않은 1대가 정지로 남는다고 하므로, 응답 없음 대상의 상태 유지 부분이 요청 결과에 닿습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-POWER-001",
+      "relation": "VERIFY",
+      "reason": "요청의 조작이 정지 장비에 운전을 적용하는 것이므로 응답한 장비의 전원 결과 확인에 이 기준이 쓰입니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-NOTIFY-001",
+      "relation": "VERIFY",
+      "reason": "요청이 일부 미적용 사실을 대수와 이름으로 알리는지 확인하므로, 일부만 처리된 명령의 안내 기준이 요청 결과에 닿습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-002"
+        ],
+        "srs_source_text": "일부만 처리된 명령은 전체 성공으로 안내하지 않습니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-API-003",
+      "relation": "NO_IMPACT",
+      "reason": "API 명령의 접수와 결과 조회 기준이며, 요청이 'API로 보내는 명령'을 제외했습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "NO_IMPACT",
+      "reason": "적용 단추는 요청의 조작 수단이며, 대기값 구분과 차단된 대기값 처리 기준은 이번 요청으로 달라지지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-HIST-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청은 장비 값과 화면 안내를 다루며 이력 기록 기준에는 닿지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "반영 시간 기준은 결과를 볼 시점의 참고이며, 이번 요청으로 달라지지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-002",
+      "relation": "NO_IMPACT",
+      "reason": "처리 중 장비를 빼는 동작은 보낸 대수 셈 규칙을 시험할 때의 준비 상태이며, 이 요구사항 자체의 안내·이력 기준은 요청이 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-004",
+      "relation": "NO_IMPACT",
+      "reason": "'응답 없음' 카드 표시의 생성과 제거 기준이며, 요청은 값의 부분 적용과 안내의 대수·이름을 다룹니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "NO_IMPACT",
+      "reason": "잠김 장비는 보낸 대수 셈 규칙을 시험할 때의 준비 상태이며, 잠금 차단 기준 자체는 이번 요청으로 달라지지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "API로 보내는 명령",
+    "서버 모드"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [
+    "정지 상태인 장비 3대를 고르고 1대는 응답하지 않게 한 뒤 운전을 적용합니다."
+  ],
+  "decision": "PROCEED"
+}

@@ -1,0 +1,391 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "aea1b93ac072f9d528089316c4e393418fd64fdabc1028fbfe76d5610a70caf7",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_015",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "시험 직전에 저장된 예약 수 0과 예약 창의 예약 줄 수 0을 각각 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-006 직후 예약 창 목록의 '가나다라마바사아자차카타' 예약을(를) schedule.listed:가나다라마바사아자차카타로 읽어 true인지 확인합니다. ER-046의 대상·값·시점과 같습니다. 화면 목록에서 그 이름이 보이는지 봅니다. 화면 글의 앞뒤 빈칸까지 가려내는지는 관찰 설명에 없으며, 저장된 이름은 ER-047이 따로 확인합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-006 직후 내부에 저장된 '가나다라마바사아자차카타' 예약을(를) schedule.exists:가나다라마바사아자차카타로 읽어 true인지 확인합니다. ER-047의 대상·값·시점과 같습니다. 빈칸이 붙은 이름이 아니라 12자 이름의 예약이 저장됐는지를 봅니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-006 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 1인지 확인합니다. ER-048의 대상·값·시점과 같습니다. 시작 때 0임을 확인했으므로 이번에 추가된 한 건입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001는 schedule.day.check:1 조작을 #v2-sch-days input[value='1']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002는 schedule.time 조작을 #v2-sch-time에 시험 단계로 연결합니다. 값은 \"09:00\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003는 schedule.name 조작을 #v2-sch-name에 시험 단계로 연결합니다. 값은 \"  가나다라마바사아자차카타  \"입니다. TC 문장의 대상·값과 같습니다. 12자 이름의 앞뒤에 빈칸이 두 개씩 붙은 16자입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004는 schedule.target 조작을 #v2-sch-target에 시험 단계로 연결합니다. 값은 \"ALL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "ACT-005는 schedule.power 조작을 #v2-sch-power에 시험 단계로 연결합니다. 값은 \"OPERATION\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006는 schedule.add 조작을 #v2-sch-add에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "ACT-007는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-046의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-047의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-048의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "저장된 예약이 하나도 없는지(저장된 예약 수 0, 예약 창의 예약 줄 수 0) 확인한 뒤 시작한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "시험 직전에 저장된 예약 수 0과 예약 창의 예약 줄 수 0을 각각 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "예약 창 목록에 앞뒤 빈칸이 없는 이름 '가나다라마바사아자차카타' 예약이 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "예약 창 목록에 그 이름이 보이는지(true/false)"
+          }
+        ],
+        "reason": "ACT-006 직후 예약 창 목록의 '가나다라마바사아자차카타' 예약을(를) schedule.listed:가나다라마바사아자차카타로 읽어 true인지 확인합니다. ER-046의 대상·값·시점과 같습니다. 화면 목록에서 그 이름이 보이는지 봅니다. 화면 글의 앞뒤 빈칸까지 가려내는지는 관찰 설명에 없으며, 저장된 이름은 ER-047이 따로 확인합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "내부에 저장된 예약의 이름은 앞뒤 빈칸이 없는 '가나다라마바사아자차카타'이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "그 이름의 예약이 저장되어 있는지(true/false)"
+          }
+        ],
+        "reason": "ACT-006 직후 내부에 저장된 '가나다라마바사아자차카타' 예약을(를) schedule.exists:가나다라마바사아자차카타로 읽어 true인지 확인합니다. ER-047의 대상·값·시점과 같습니다. 빈칸이 붙은 이름이 아니라 12자 이름의 예약이 저장됐는지를 봅니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "내부에 저장된 예약 수는 1이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "ACT-006 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 1인지 확인합니다. ER-048의 대상·값·시점과 같습니다. 시작 때 0임을 확인했으므로 이번에 추가된 한 건입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          }
+        ],
+        "reason": "ACT-001는 schedule.day.check:1 조작을 #v2-sch-days input[value='1']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \"\")로만 만들 수 있습니다."
+          }
+        ],
+        "reason": "ACT-002는 schedule.time 조작을 #v2-sch-time에 시험 단계로 연결합니다. 값은 \"09:00\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "예약 창의 이름 칸에 12자 '가나다라마바사아자차카타'의 앞과 뒤에 빈칸을 두 개씩 붙인 16자 글을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "예약 이름을 적습니다."
+          }
+        ],
+        "reason": "ACT-003는 schedule.name 조작을 #v2-sch-name에 시험 단계로 연결합니다. 값은 \"  가나다라마바사아자차카타  \"입니다. TC 문장의 대상·값과 같습니다. 12자 이름의 앞뒤에 빈칸이 두 개씩 붙은 16자입니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          }
+        ],
+        "reason": "ACT-004는 schedule.target 조작을 #v2-sch-target에 시험 단계로 연결합니다. 값은 \"ALL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "예약 창의 동작 중 전원에서 '켜기'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "예약 동작의 전원. 빈 값=그대로."
+          }
+        ],
+        "reason": "ACT-005는 schedule.power 조작을 #v2-sch-power에 시험 단계로 연결합니다. 값은 \"OPERATION\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "예약 창에서 예약 추가 단추를 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "예약 추가를 누릅니다."
+          }
+        ],
+        "reason": "ACT-006는 schedule.add 조작을 #v2-sch-add에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          }
+        ],
+        "reason": "ACT-007는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 예약 창 목록의 '가나다라마바사아자차카타' 예약을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-046의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 내부에 저장된 '가나다라마바사아자차카타' 예약을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-047의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-048의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  }
+}

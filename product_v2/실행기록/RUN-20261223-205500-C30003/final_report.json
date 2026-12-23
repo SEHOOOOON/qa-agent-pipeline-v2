@@ -1,0 +1,33 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261223-205500-C30003",
+  "stage": "FINAL_REPORT",
+  "analysis_sha256": "4db7af051906d29682e04c3a373dad8494ffc8cdfccd7f0a5b155d04a9c5861d",
+  "checkpoint4_sha256": "1c39a05408f673ba5b7927a724b6a6da748c12ec70caa11839de3657a3694e97",
+  "total_results": 4,
+  "status_counts": {
+    "PASSED": 4,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 3,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "API로 보내는 명령",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: 처리 중 장비를 보낸 대수에서 빼는 규칙은 그룹 '켬'으로 확인합니다. 요청이 말한 제어 패널의 적용 단추로는 처리 중인 짧은 시간 안에 장비를 다시 골라 보낼 수 없어 직접 확인하지 못합니다. 이 대체를 받아들일지 확인해 주세요.",
+    "CP2: 여러 장비를 고른 뒤 결과가 섞이면 패널이 어느 장비의 전원을 보여야 하는지 SRS에 없습니다. 패널 전원의 기대값(운전)은 표시 기준이 응답한 장비라는 전제입니다."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [],
+  "recommendation": "PASS",
+  "checkpoint_status": "PASS",
+  "created_at": "2026-12-23T11:53:20.430039+00:00"
+}

@@ -1,0 +1,1035 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "d3990222246c6848fcf1a07bd0e7a80485587243dfc56595387138ae94af72d6",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-GRP-005/acceptance",
+          "REQUEST/acceptance_notes/2"
+        ],
+        "reason": "정지·냉방·24°C·약풍인 두 대를 그룹으로 두고 강풍과 잠금을 눌러만 둔 채 '켬'을 누릅니다. 두 대의 전원만 운전으로 바뀌고(ER-001~005) 풍량 약풍·잠금 꺼짐이 카드와 내부값에 그대로인지(ER-006~013) 봅니다. 정지한 3번을 포함한 그룹 밖 장비 유지도 확인합니다(ER-014·015). 모드와 온도는 TC-V2-005가 맡습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-001/acceptance"
+        ],
+        "reason": "운전·냉방·24°C·약풍인 두 대에 난방·26°C·강풍·잠금을 눌러만 두고 '끔'을 누릅니다. 전원은 정지(ER-017~021), 나머지 네 값은 장비별 카드·내부에서 그대로(ER-022~037), 그룹 밖 장비 유지(ER-038·039), 1.7초 안에 처리(ER-016)를 확인해 '전원만 보낸다'와 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "관리자 권한으로 두 대를 정지로 만든 뒤 VIEWER로 바꾸고 다시 골라 '켬'을 누릅니다. 두 대의 카드·내부 전원과 패널이 정지 그대로인지 확인합니다(ER-040~044). 권한·그룹·선택 상태도 준비 확인으로 읽습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "두 대를 운전으로 만든 뒤 VIEWER로 바꾸고 '끔'을 누릅니다. 바뀌면 드러나는 운전 상태에서 시작해 카드·내부·패널이 운전 그대로인지 확인합니다(ER-045~049)."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "두 대를 정지로 두고 2번만 잠근 뒤 '켬'을 누릅니다. 2번은 정지와 잠김이 그대로이고(ER-050~053), 잠기지 않은 1번만 운전으로 바뀌는지(ER-054·055) 확인합니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "두 대를 운전으로 두고 2번만 잠근 뒤 '끔'을 누릅니다. 2번은 운전과 잠김이 그대로이고(ER-056~059), 1번만 정지로 바뀌는지(ER-060·061) 확인합니다. 잠김을 무시하는 것은 건물 전체 끄기뿐이라 그룹 끄기의 기대값이 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-ERROR-001/acceptance"
+        ],
+        "reason": "2번만 고른 상태에서 CH05를 넣고 준비 확인으로 읽은 뒤 '켬'을 누릅니다. 2번의 에러 상태와 오류 코드가 카드·내부에 그대로이고(ER-062~065), 1번은 운전으로 바뀌는지(ER-066·067) 확인합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-ERROR-001/acceptance"
+        ],
+        "reason": "1번은 운전, 2번은 CH05 오류로 준비하고 '끔'을 누릅니다. 2번의 에러 상태와 오류 코드 유지(ER-068~071), 1번의 정지 전환(ER-072·073)을 확인합니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-002/acceptance",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "2번에 26°C를 보내 처리 중으로 만들고 바로 '켬'을 누릅니다. 2번 전원은 정지로 남고(ER-074·075) 앞서 보낸 26°C는 반영되며(ER-078·079), 1번만 운전으로 바뀝니다(ER-076·077). 안내의 IDU-01 확인(ER-080)은 앞 명령의 안내와 구분되지 않을 수 있지만, 빠졌는지는 장비 값으로 따로 판정하고 그 한계를 확인 사항에 적었습니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-002/acceptance",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "운전 중인 2번에 26°C를 보내 처리 중으로 만들고 바로 '끔'을 누릅니다. 2번은 운전으로 남고(ER-081·082) 26°C가 반영되며(ER-085·086), 1번만 정지합니다(ER-083·084). 안내 이름 확인(ER-087)의 구분 한계는 확인 사항에 적혀 있고, 빠졌는지는 장비 값으로 판정합니다."
+      },
+      {
+        "item_id": "TC/10/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "정지한 두 대 중 2번만 응답하지 않게 하고 '켬'을 누릅니다. 2번 정지 유지(ER-088·089), 1번 운전(ER-090·091), 안내의 '2대 중 1대'와 이름 IDU-01(ER-092·093)을 같은 조작 뒤 확인합니다."
+      },
+      {
+        "item_id": "TC/11/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "운전 중인 두 대 중 2번만 응답하지 않게 하고 '끔'을 누릅니다. 2번 운전 유지(ER-094·095), 1번 정지(ER-096·097), 안내의 '2대 중 1대'와 이름 IDU-01(ER-098·099)을 확인합니다."
+      },
+      {
+        "item_id": "related_existing_tests/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "TC-V2-005는 정지·냉방·24°C인 두 대로 '회의실'을 만들고 난방·26°C를 눌러만 둔 채 '켬'을 누릅니다. 두 대의 전원·모드·온도, 그룹 밖 14대, 1.7초 기한을 확인해 요청과 같습니다. 풍량·잠금은 다루지 않으며 그 몫을 TC-CAND-001에 둔다는 설명도 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "REQUEST/after_value",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "요청의 켜기 동작은 TC-V2-005가, 나머지는 12건이 맡습니다. 켜기·끄기마다 전원만 보냄, 권한, 잠금, 오류, 처리 중, 일부 실패가 한 건씩 있어 요약과 실제 후보가 일치합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 그룹 만들기와 지우기를 제외했고, 후보는 그룹 만들기를 준비에만 쓰며 그 기능을 판정하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청이 서버 모드를 제외했고, 후보에 서버 모드 시험이 없습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "요청의 준비 절차가 TC-V2-005의 준비 문장과 조작에 그대로 있습니다. 실제 수행 여부를 실행 기록에서 확인하라는 안내도 타당합니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-CMD-002/acceptance",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "두 후보의 안내 확인은 IDU-01 포함 여부만 봅니다. 안내는 연결한 조작 뒤에 뜬 것을 모두 모으므로 앞 명령의 안내와 섞일 수 있다는 한계를 사실대로 적었습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "EXECUTION_CONTRACT",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "요청 절차는 TC-V2-005가 정지·냉방·24°C 준비 → 그룹 → 난방·26°C 눌러 둠 → '켬' 순서로 담습니다. 후보 12건도 상태 준비 → 막히는 조건 준비 → 준비 확인 → 일괄 명령 순서입니다. 권한 변경 뒤에는 장비를 다시 고릅니다. 준비 전 저장 상태로 되돌린 뒤 그룹·선택·장비·통신 상태까지 비교합니다. 실제 복원 성공은 실행에서 확인할 일입니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "TC-V2-005가 전원 변경과 모드·온도 유지를, TC-CAND-001이 풍량·잠금 유지(ER-006~013)를 '켬' 뒤에 확인해 함께 전원만 보내는지 판정합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/reason",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "TC-V2-005가 난방·26°C를 적용하지 않고 '켬'을 누른 뒤, 두 대의 카드·내부 모드와 온도가 냉방·24°C인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "TC-V2-005가 두 대 각각의 운전, 냉방, 24°C를 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "TC-V2-005가 그룹 밖 14대를, TC-CAND-001이 정지한 3번을 포함한 그룹 밖 장비의 유지(ER-014·015)를 '켬' 직전과 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-GRP-005/statement",
+          "SRS/REQ-GRP-005/acceptance"
+        ],
+        "reason": "켜기는 TC-V2-005와 TC-CAND-001, 끄기는 TC-CAND-002가 정상 동작을 확인합니다. 권한은 TC-CAND-003·004, 잠금·오류·처리 중·일부 실패는 TC-CAND-005~012가 켜기·끄기마다 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "SRS의 같은 기준을 TC-V2-005의 모드·온도 유지 확인이 다룹니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance"
+        ],
+        "reason": "TC-CAND-002가 '끔' 뒤 전원 정지(ER-017~021)와 모드·온도·풍량·잠금 유지(ER-022~037)를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance"
+        ],
+        "reason": "TC-CAND-002가 난방·26°C를 눌러만 두고 '끔'을 누른 뒤, 두 대가 냉방·24°C 그대로인지 확인합니다(ER-022~025, ER-030~033)."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "TC-CAND-003이 VIEWER에서 '켬'을 누르고 정지 상태 유지를 확인합니다(ER-040~044)."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-AUTH-001/acceptance"
+        ],
+        "reason": "TC-CAND-004가 VIEWER에서 '끔'을 누르고 운전 상태 유지를 확인합니다(ER-045~049)."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "TC-CAND-005가 잠긴 2번의 정지·잠김 유지와 1번의 운전 전환을 '켬' 뒤에 확인합니다(ER-050~055)."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "TC-CAND-006이 잠긴 2번의 운전·잠김 유지와 1번의 정지 전환을 '끔' 뒤에 확인합니다(ER-056~061)."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-ERROR-001/acceptance"
+        ],
+        "reason": "TC-CAND-007이 '켬' 뒤 2번의 ERROR와 CH05 유지를 카드·내부에서 확인합니다(ER-062~065)."
+      },
+      {
+        "item_id": "CONDITION/COND-014",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-ERROR-001/acceptance"
+        ],
+        "reason": "TC-CAND-008이 '끔' 뒤 2번의 ERROR와 CH05 유지를 카드·내부에서 확인합니다(ER-068~071)."
+      },
+      {
+        "item_id": "CONDITION/COND-015",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-002/acceptance"
+        ],
+        "reason": "TC-CAND-009가 처리 중인 2번이 '켬'에서 빠져 정지로 남고(ER-074·075) 1번만 운전으로 바뀌는지(ER-076·077) 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-016",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-002/acceptance"
+        ],
+        "reason": "TC-CAND-010이 처리 중인 2번이 '끔'에서 빠져 운전으로 남고(ER-081·082) 1번만 정지하는지(ER-083·084) 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-017",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "TC-CAND-011이 '켬' 뒤 응답 없는 2번은 정지, 응답한 1번은 운전인지와 안내의 대수·이름을 확인합니다(ER-088~093)."
+      },
+      {
+        "item_id": "CONDITION/COND-018",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-GRP-005/acceptance",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "TC-CAND-012가 '끔' 뒤 응답 없는 2번은 운전, 응답한 1번은 정지인지와 안내의 대수·이름을 확인합니다(ER-094~099)."
+      },
+      {
+        "item_id": "CONDITION/COND-019",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "source_ids": [
+          "SRS/REQ-CMD-001/acceptance",
+          "CATALOG/TC-V2-005"
+        ],
+        "reason": "TC-V2-005와 TC-CAND-002의 ER-016이 켜기·끄기 처리가 1.7초 안에 끝나는지 확인합니다. TC-CAND-009·010은 처리 중인 동안 다음 명령을 누르는 데 이 기준을 씁니다. 이 조건은 관찰 시점을 정하는 보조 근거입니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "그룹에 없는 장비는 바뀌지 않습니다."
+          }
+        ],
+        "reason": "정지·냉방·24°C·약풍인 두 대를 그룹으로 두고 강풍과 잠금을 눌러만 둔 채 '켬'을 누릅니다. 두 대의 전원만 운전으로 바뀌고(ER-001~005) 풍량 약풍·잠금 꺼짐이 카드와 내부값에 그대로인지(ER-006~013) 봅니다. 정지한 3번을 포함한 그룹 밖 장비 유지도 확인합니다(ER-014·015). 모드와 온도는 TC-V2-005가 맡습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          }
+        ],
+        "reason": "운전·냉방·24°C·약풍인 두 대에 난방·26°C·강풍·잠금을 눌러만 두고 '끔'을 누릅니다. 전원은 정지(ER-017~021), 나머지 네 값은 장비별 카드·내부에서 그대로(ER-022~037), 그룹 밖 장비 유지(ER-038·039), 1.7초 안에 처리(ER-016)를 확인해 '전원만 보낸다'와 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "관리자 권한으로 두 대를 정지로 만든 뒤 VIEWER로 바꾸고 다시 골라 '켬'을 누릅니다. 두 대의 카드·내부 전원과 패널이 정지 그대로인지 확인합니다(ER-040~044). 권한·그룹·선택 상태도 준비 확인으로 읽습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "두 대를 운전으로 만든 뒤 VIEWER로 바꾸고 '끔'을 누릅니다. 바뀌면 드러나는 운전 상태에서 시작해 카드·내부·패널이 운전 그대로인지 확인합니다(ER-045~049)."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "두 대를 정지로 두고 2번만 잠근 뒤 '켬'을 누릅니다. 2번은 정지와 잠김이 그대로이고(ER-050~053), 잠기지 않은 1번만 운전으로 바뀌는지(ER-054·055) 확인합니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "두 대를 운전으로 두고 2번만 잠근 뒤 '끔'을 누릅니다. 2번은 운전과 잠김이 그대로이고(ER-056~059), 1번만 정지로 바뀌는지(ER-060·061) 확인합니다. 잠김을 무시하는 것은 건물 전체 끄기뿐이라 그룹 끄기의 기대값이 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          }
+        ],
+        "reason": "2번만 고른 상태에서 CH05를 넣고 준비 확인으로 읽은 뒤 '켬'을 누릅니다. 2번의 에러 상태와 오류 코드가 카드·내부에 그대로이고(ER-062~065), 1번은 운전으로 바뀌는지(ER-066·067) 확인합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          }
+        ],
+        "reason": "1번은 운전, 2번은 CH05 오류로 준비하고 '끔'을 누릅니다. 2번의 에러 상태와 오류 코드 유지(ER-068~071), 1번의 정지 전환(ER-072·073)을 확인합니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "2번에 26°C를 보내 처리 중으로 만들고 바로 '켬'을 누릅니다. 2번 전원은 정지로 남고(ER-074·075) 앞서 보낸 26°C는 반영되며(ER-078·079), 1번만 운전으로 바뀝니다(ER-076·077). 안내의 IDU-01 확인(ER-080)은 앞 명령의 안내와 구분되지 않을 수 있지만, 빠졌는지는 장비 값으로 따로 판정하고 그 한계를 확인 사항에 적었습니다."
+      },
+      {
+        "item_id": "TC/9/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "운전 중인 2번에 26°C를 보내 처리 중으로 만들고 바로 '끔'을 누릅니다. 2번은 운전으로 남고(ER-081·082) 26°C가 반영되며(ER-085·086), 1번만 정지합니다(ER-083·084). 안내 이름 확인(ER-087)의 구분 한계는 확인 사항에 적혀 있고, 빠졌는지는 장비 값으로 판정합니다."
+      },
+      {
+        "item_id": "TC/10/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "정지한 두 대 중 2번만 응답하지 않게 하고 '켬'을 누릅니다. 2번 정지 유지(ER-088·089), 1번 운전(ER-090·091), 안내의 '2대 중 1대'와 이름 IDU-01(ER-092·093)을 같은 조작 뒤 확인합니다."
+      },
+      {
+        "item_id": "TC/11/design",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "운전 중인 두 대 중 2번만 응답하지 않게 하고 '끔'을 누릅니다. 2번 운전 유지(ER-094·095), 1번 정지(ER-096·097), 안내의 '2대 중 1대'와 이름 IDU-01(ER-098·099)을 확인합니다."
+      },
+      {
+        "item_id": "related_existing_tests/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지, 냉방, 24°C인 장비 2대로 '회의실' 그룹을 만들고, 난방과 26°C를 눌러만 둔 채 켬을 누릅니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "두 대는 운전으로 바뀌고 모드는 냉방, 설정 온도는 24°C로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "그룹에 없는 장비는 바뀌지 않습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-005는 정지·냉방·24°C인 두 대로 '회의실'을 만들고 난방·26°C를 눌러만 둔 채 '켬'을 누릅니다. 두 대의 전원·모드·온도, 그룹 밖 14대, 1.7초 기한을 확인해 요청과 같습니다. 풍량·잠금은 다루지 않으며 그 몫을 TC-CAND-001에 둔다는 설명도 맞습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "요청의 켜기 동작은 TC-V2-005가, 나머지는 12건이 맡습니다. 켜기·끄기마다 전원만 보냄, 권한, 잠금, 오류, 처리 중, 일부 실패가 한 건씩 있어 요약과 실제 후보가 일치합니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "그룹 만들기와 지우기"
+          }
+        ],
+        "reason": "요청이 그룹 만들기와 지우기를 제외했고, 후보는 그룹 만들기를 준비에만 쓰며 그 기능을 판정하지 않습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청이 서버 모드를 제외했고, 후보에 서버 모드 시험이 없습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지, 냉방, 24°C인 장비 2대로 '회의실' 그룹을 만들고, 난방과 26°C를 눌러만 둔 채 켬을 누릅니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "요청의 준비 절차가 TC-V2-005의 준비 문장과 조작에 그대로 있습니다. 실제 수행 여부를 실행 기록에서 확인하라는 안내도 타당합니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "두 후보의 안내 확인은 IDU-01 포함 여부만 봅니다. 안내는 연결한 조작 뒤에 뜬 것을 모두 모으므로 앞 명령의 안내와 섞일 수 있다는 한계를 사실대로 적었습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지, 냉방, 24°C인 장비 2대로 '회의실' 그룹을 만들고, 난방과 26°C를 눌러만 둔 채 켬을 누릅니다."
+          },
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "요청 절차는 TC-V2-005가 정지·냉방·24°C 준비 → 그룹 → 난방·26°C 눌러 둠 → '켬' 순서로 담습니다. 후보 12건도 상태 준비 → 막히는 조건 준비 → 준비 확인 → 일괄 명령 순서입니다. 권한 변경 뒤에는 장비를 다시 고릅니다. 준비 전 저장 상태로 되돌린 뒤 그룹·선택·장비·통신 상태까지 비교합니다. 실제 복원 성공은 실행에서 확인할 일입니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-005가 전원 변경과 모드·온도 유지를, TC-CAND-001이 풍량·잠금 유지(ER-006~013)를 '켬' 뒤에 확인해 함께 전원만 보내는지 판정합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "일괄 켜기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "REQUEST/reason",
+            "quote": "사용자가 눌러만 둔 값이 실수로 장비에 적용되는 일을 막습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-005가 난방·26°C를 적용하지 않고 '켬'을 누른 뒤, 두 대의 카드·내부 모드와 온도가 냉방·24°C인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "두 대는 운전으로 바뀌고 모드는 냉방, 설정 온도는 24°C로 남습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-005가 두 대 각각의 운전, 냉방, 24°C를 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "그룹에 없는 장비는 바뀌지 않습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-005가 그룹 밖 14대를, TC-CAND-001이 정지한 3번을 포함한 그룹 밖 장비의 유지(ER-014·015)를 '켬' 직전과 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "화면을 고친 뒤 그룹 일괄 켜기·끄기가 요구사항대로 움직이는지 확인합니다. 운전 현황 표의 그룹 칸에서 켬과 끔을 누르는 기능입니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/statement",
+            "quote": "그룹 일괄 켜기·끄기는 일반 적용과 같은 규칙을 따라야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          }
+        ],
+        "reason": "켜기는 TC-V2-005와 TC-CAND-001, 끄기는 TC-CAND-002가 정상 동작을 확인합니다. 권한은 TC-CAND-003·004, 잠금·오류·처리 중·일부 실패는 TC-CAND-005~012가 켜기·끄기마다 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "SRS의 같은 기준을 TC-V2-005의 모드·온도 유지 확인이 다룹니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          }
+        ],
+        "reason": "TC-CAND-002가 '끔' 뒤 전원 정지(ER-017~021)와 모드·온도·풍량·잠금 유지(ER-022~037)를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          }
+        ],
+        "reason": "TC-CAND-002가 난방·26°C를 눌러만 두고 '끔'을 누른 뒤, 두 대가 냉방·24°C 그대로인지 확인합니다(ER-022~025, ER-030~033)."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "TC-CAND-003이 VIEWER에서 '켬'을 누르고 정지 상태 유지를 확인합니다(ER-040~044)."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-AUTH-001/acceptance",
+            "quote": "VIEWER에서 적용 후 대상 상태가 유지되고 차단 안내가 표시됩니다. **(v2 바뀜)** 그룹·예약 만들기·바꾸기·지우기와 API 쓰기 요청도 차단합니다(API는 403)."
+          }
+        ],
+        "reason": "TC-CAND-004가 VIEWER에서 '끔'을 누르고 운전 상태 유지를 확인합니다(ER-045~049)."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "TC-CAND-005가 잠긴 2번의 정지·잠김 유지와 1번의 운전 전환을 '켬' 뒤에 확인합니다(ER-050~055)."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "TC-CAND-006이 잠긴 2번의 운전·잠김 유지와 1번의 정지 전환을 '끔' 뒤에 확인합니다(ER-056~061)."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          }
+        ],
+        "reason": "TC-CAND-007이 '켬' 뒤 2번의 ERROR와 CH05 유지를 카드·내부에서 확인합니다(ER-062~065)."
+      },
+      {
+        "item_id": "CONDITION/COND-014",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          }
+        ],
+        "reason": "TC-CAND-008이 '끔' 뒤 2번의 ERROR와 CH05 유지를 카드·내부에서 확인합니다(ER-068~071)."
+      },
+      {
+        "item_id": "CONDITION/COND-015",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-009가 처리 중인 2번이 '켬'에서 빠져 정지로 남고(ER-074·075) 1번만 운전으로 바뀌는지(ER-076·077) 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-016",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "TC-CAND-010이 처리 중인 2번이 '끔'에서 빠져 운전으로 남고(ER-081·082) 1번만 정지하는지(ER-083·084) 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-017",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "TC-CAND-011이 '켬' 뒤 응답 없는 2번은 정지, 응답한 1번은 운전인지와 안내의 대수·이름을 확인합니다(ER-088~093)."
+      },
+      {
+        "item_id": "CONDITION/COND-018",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "TC-CAND-012가 '끔' 뒤 응답 없는 2번은 운전, 응답한 1번은 정지인지와 안내의 대수·이름을 확인합니다(ER-094~099)."
+      },
+      {
+        "item_id": "CONDITION/COND-019",
+        "verdict": "SUPPORTED",
+        "single_fact": false,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "CATALOG/TC-V2-005",
+            "quote": "{\"tc_id\": \"TC-V2-005\", \"requirement_ids\": [\"REQ-GRP-005\", \"REQ-CONTROL-001\", \"REQ-POWER-001\", \"REQ-BATCH-001\", \"REQ-BATCH-002\", \"REQ-CMD-001\"], \"covered_behaviors\": [\"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\"], \"approved_spec\": {\"control_path\": \"CENTRAL\", \"target_role\": \"PRIMARY_TEST_DEVICE\", \"test_data\": {\"initial_mode\": \"COOL\", \"requested_mode\": null, \"requested_modes\": [], \"initial_temperature_c\": 24.0, \"requested_temperature_c\": null, \"requested_temperatures_c\": [], \"restore_observed_hvac_state\": false}, \"preconditions\": [\"중앙 화면에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 시험 대상으로 쓴다. 두 장비는 잠김과 오류가 없다.\", \"그룹 창에서 1번 장비와 2번 장비를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번 두 대이다.\", \"복수 선택을 켜고 1번 장비와 2번 장비를 고른 뒤, 3번부터 16번까지의 장비는 고르기에서 뺀다. 고른 장비는 1번과 2번 두 대뿐이다.\", \"고른 두 장비에 제어 패널에서 정지, 냉방, 24°C를 차례로 누르고 적용한다. 두 장비의 카드와 내부값은 정지, 냉방, 24°C이다.\", \"두 장비를 고른 그대로 제어 패널에서 난방과 26°C를 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 난방과 26°C가 눌러만 둔 값으로 보인다.\"], \"steps\": [\"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\"], \"condition_execution\": \"SINGLE_FLOW\", \"intermediate_reset_steps\": [], \"expected_results\": [{\"statement\": \"'회의실' 칸의 '켬'을 누른 때부터 1.7초 안에 일괄 켜기 명령 처리가 끝난다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"'회의실' 일괄 켜기 명령의 처리 시간(1.7초 안에 끝났는지)\"}, {\"statement\": \"1번 장비(IDU-00) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 전원 표시\"}, {\"statement\": \"1번 장비(IDU-00)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 status\"}, {\"statement\": \"2번 장비(IDU-01) 카드의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 전원 표시\"}, {\"statement\": \"2번 장비(IDU-01)의 내부 status는 OPERATION이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 status\"}, {\"statement\": \"두 장비를 고른 제어 패널의 전원 표시는 운전이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"제어 패널의 전원 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 1번 장비(IDU-00)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 모드 표시는 냉방이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 모드 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 mode는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 mode\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01) 카드의 설정 온도 표시는 24°C이다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01) 카드의 설정 온도 표시\"}, {\"statement\": \"일괄 켜기 뒤 1.7초가 지난 시점에 2번 장비(IDU-01)의 내부 setTemp는 24이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"2번 장비(IDU-01)의 내부 setTemp\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 카드 표시는 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"UI\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비 카드의 표시\"}, {\"statement\": \"1번과 2번을 뺀 다른 14대의 내부 전원·모드·설정 온도·풍량·잠금은 '켬'을 누르기 직전과 같다.\", \"observation_layer\": \"INTERNAL_STATE\", \"verify_after_step\": \"운전 현황 표의 '회의실' 칸에서 '켬'을 한 번 누른다.\", \"observation_target\": \"1번과 2번을 뺀 나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금\"}], \"restore_required\": true, \"restore_steps\": [\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"일괄 켜기 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다.\", \"1번 장비(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다.\", \"제어 패널의 전원 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"1번 장비(IDU-00)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 모드 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 mode를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01) 카드의 설정 온도 표시를 준비 전 관찰값과 비교한다.\", \"2번 장비(IDU-01)의 내부 setTemp를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비 카드의 표시를 준비 전 관찰값과 비교한다.\", \"나머지 14대 장비의 내부 전원·모드·설정 온도·풍량·잠금을 준비 전 관찰값과 비교한다.\"], \"independent_execution\": true, \"independence_reason\": \"그룹, 고른 장비, 두 장비의 시작 상태, 눌러만 둔 값을 모두 이 TC에서 만들고 확인하므로 다른 TC의 결과를 쓰지 않는다.\"}}"
+          }
+        ],
+        "reason": "TC-V2-005와 TC-CAND-002의 ER-016이 켜기·끄기 처리가 1.7초 안에 끝나는지 확인합니다. TC-CAND-009·010은 처리 중인 동안 다음 명령을 누르는 데 이 기준을 씁니다. 이 조건은 관찰 시점을 정하는 보조 근거입니다."
+      }
+    ]
+  }
+}

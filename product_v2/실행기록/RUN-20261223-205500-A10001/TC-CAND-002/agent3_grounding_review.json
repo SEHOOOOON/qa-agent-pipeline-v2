@@ -1,0 +1,2792 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "7ca84c02f9205f6223432a533625bd491b370af9b8576b86fd301cefc01d51de",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-index-1.0",
+  "index_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          19,
+          1157
+        ],
+        "reason": "gateway.online이 true인지 시험 직전에 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          20,
+          1163
+        ],
+        "reason": "1·2번 체크, 이름 입력, 저장 조작이 있고 group.members:회의실이 \"1,2\"인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21
+        ],
+        "reason": "복수 선택을 켜고 1·2·3번을 고르는 조작이 순서대로 있습니다. 고른 직후의 별도 확인은 없지만, 적용 결과가 세 장비 모두에 나타났는지를 시작 상태 사전조건이 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22
+        ],
+        "reason": "운전·냉방·24°C·약풍·적용 조작이 적힌 순서대로 있고, 결과값은 시작 상태 사전조건이 장비 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          1169
+        ],
+        "reason": "3번 해제 조작 뒤 1·2번이 골라짐, 3번이 골라지지 않음을 device.selected로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          24,
+          1187
+        ],
+        "reason": "각 장비마다 카드와 내부의 전원·모드·온도·풍량, 내부 잠금과 오류 코드를 모두 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          1367
+        ],
+        "reason": "난방·26°C·강풍·잠금 조작 뒤 적용 조작이 없고, 제어 패널의 HEAT·26·HIGH·잠금 true를 모두 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          28,
+          1013
+        ],
+        "reason": "ACT-021 직후 '회의실' 일괄 끄기 명령의 처리 시간(1.7초 안에 끝났는지)을(를) command.finished_within:1700로 읽어 true인지 확인합니다. ER-016의 대상·값·시점과 같습니다. 기한은 단추를 누른 순간부터 재는 관찰이라 1.7초와 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          34,
+          1019
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 전원 표시을(를) card.status:1로 읽어 \"STOP\"인지 확인합니다. ER-017의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          41,
+          1025
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 status을(를) device.status:1로 읽어 \"STOP\"인지 확인합니다. ER-018의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          48,
+          1031
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 전원 표시을(를) card.status:2로 읽어 \"STOP\"인지 확인합니다. ER-019의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          55,
+          1037
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 status을(를) device.status:2로 읽어 \"STOP\"인지 확인합니다. ER-020의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          62,
+          1043
+        ],
+        "reason": "ACT-021 직후 제어 패널의 전원 표시을(를) panel.status로 읽어 \"STOP\"인지 확인합니다. ER-021의 대상·값·시점과 같습니다. 제어 패널 값은 이 ER이 직접 정한 관찰 대상입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          69,
+          1049
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 모드 표시을(를) card.mode:1로 읽어 \"COOL\"인지 확인합니다. ER-022의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          76,
+          1055
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 mode을(를) device.mode:1로 읽어 \"COOL\"인지 확인합니다. ER-023의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          83,
+          1061
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 설정 온도 표시을(를) card.setTemp:1로 읽어 24인지 확인합니다. ER-024의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          90,
+          1067
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 setTemp을(를) device.setTemp:1로 읽어 24인지 확인합니다. ER-025의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          97,
+          1073
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 풍량 표시을(를) card.fanSpeed:1로 읽어 \"LOW\"인지 확인합니다. ER-026의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          103,
+          1079
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 fanSpeed을(를) device.fanSpeed:1로 읽어 \"LOW\"인지 확인합니다. ER-027의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          109,
+          1085
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 잠금 표시을(를) card.locked:1로 읽어 false인지 확인합니다. ER-028의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          115,
+          1091
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 locked을(를) device.locked:1로 읽어 false인지 확인합니다. ER-029의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          121,
+          1097
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 모드 표시을(를) card.mode:2로 읽어 \"COOL\"인지 확인합니다. ER-030의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          128,
+          1103
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 mode을(를) device.mode:2로 읽어 \"COOL\"인지 확인합니다. ER-031의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          135,
+          1109
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 설정 온도 표시을(를) card.setTemp:2로 읽어 24인지 확인합니다. ER-032의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          142,
+          1115
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 setTemp을(를) device.setTemp:2로 읽어 24인지 확인합니다. ER-033의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          149,
+          1121
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 풍량 표시을(를) card.fanSpeed:2로 읽어 \"LOW\"인지 확인합니다. ER-034의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          155,
+          1127
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 fanSpeed을(를) device.fanSpeed:2로 읽어 \"LOW\"인지 확인합니다. ER-035의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          161,
+          1133
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 잠금 표시을(를) card.locked:2로 읽어 false인지 확인합니다. ER-036의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          167,
+          1139
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 locked을(를) device.locked:2로 읽어 false인지 확인합니다. ER-037의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          173,
+          1145
+        ],
+        "reason": "ACT-021 직후 1번과 2번을 뺀 나머지 모든 장비 카드의 표시을(를) cards.unchanged_except:1,2로 읽어 true인지 확인합니다. ER-038의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          179,
+          1151
+        ],
+        "reason": "ACT-021 직후 1번과 2번을 뺀 나머지 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을(를) devices.unchanged_except:1,2로 읽어 true인지 확인합니다. ER-039의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          20,
+          897
+        ],
+        "reason": "ACT-001는 group.member.check:1 조작을 #v2-group-devs input[value='1']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          20,
+          902
+        ],
+        "reason": "ACT-002는 group.member.check:2 조작을 #v2-group-devs input[value='2']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          20,
+          908
+        ],
+        "reason": "ACT-003는 group.name 조작을 #v2-group-name에 PRECONDITION 단계로 연결합니다. 값은 \"회의실\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          20,
+          913
+        ],
+        "reason": "ACT-004는 group.save 조작을 #v2-group-save에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          918
+        ],
+        "reason": "ACT-005는 selection.single 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          923
+        ],
+        "reason": "ACT-006는 device.select:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          928
+        ],
+        "reason": "ACT-007는 selection.multiple 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          933
+        ],
+        "reason": "ACT-008는 selection.include:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          938
+        ],
+        "reason": "ACT-009는 selection.include:2 조작을 #device-card-2 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          21,
+          943
+        ],
+        "reason": "ACT-010는 selection.include:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22,
+          948
+        ],
+        "reason": "ACT-011는 status.operation 조작을 #det-power-on-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22,
+          954
+        ],
+        "reason": "ACT-012는 mode.cool 조작을 #det-mode-cool에 PRECONDITION 단계로 연결합니다. 값은 \"COOL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22,
+          960
+        ],
+        "reason": "ACT-013는 temperature.set 조작을 #det-temp-display에 PRECONDITION 단계로 연결합니다. 값은 24입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22,
+          965
+        ],
+        "reason": "ACT-014는 fanSpeed.low 조작을 #det-fan-low에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22,
+          970
+        ],
+        "reason": "ACT-015는 command.apply 조작을 .btn-apply-cmd에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          975
+        ],
+        "reason": "ACT-016는 selection.exclude:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          981
+        ],
+        "reason": "ACT-017는 mode.heat 조작을 #det-mode-heat에 PRECONDITION 단계로 연결합니다. 값은 \"HEAT\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          987
+        ],
+        "reason": "ACT-018는 temperature.set 조작을 #det-temp-display에 PRECONDITION 단계로 연결합니다. 값은 26입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          992
+        ],
+        "reason": "ACT-019는 fanSpeed.high 조작을 #det-fan-high에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          997
+        ],
+        "reason": "ACT-020는 locked.on 조작을 #det-lock-on-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          26,
+          1002
+        ],
+        "reason": "ACT-021는 bulk.off:G:회의실 조작을 [data-quick='G:회의실:off']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이 단추는 그룹을 만든 뒤에만 생겨 첫 화면 관찰 목록에는 없습니다. 준비에서 그룹을 먼저 저장하고 구성원을 확인하므로 순서가 맞고, 실제 존재는 실행에서 확인됩니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          220,
+          195,
+          1007
+        ],
+        "reason": "ACT-022는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          221,
+          1399
+        ],
+        "reason": "처리 시간은 되돌릴 상태값이 아니므로 TC 문장대로 준비 전에 기록한 전체 저장 상태와 비교합니다. 계획 사실에도 복원 뒤 전체 상태를 준비 전 기록과 비교한다고 적혀 있습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          226,
+          1399
+        ],
+        "reason": "ER-017의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          231,
+          1399
+        ],
+        "reason": "ER-018의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          236,
+          1399
+        ],
+        "reason": "ER-019의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          241,
+          1399
+        ],
+        "reason": "ER-020의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          246,
+          1399
+        ],
+        "reason": "ER-021의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          251,
+          1399
+        ],
+        "reason": "ER-022의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          256,
+          1399
+        ],
+        "reason": "ER-023의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          261,
+          1399
+        ],
+        "reason": "ER-024의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          266,
+          1399
+        ],
+        "reason": "ER-025의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          271,
+          1399
+        ],
+        "reason": "ER-026의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          276,
+          1399
+        ],
+        "reason": "ER-027의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          281,
+          1399
+        ],
+        "reason": "ER-028의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          286,
+          1399
+        ],
+        "reason": "ER-029의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          291,
+          1399
+        ],
+        "reason": "ER-030의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          296,
+          1399
+        ],
+        "reason": "ER-031의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          301,
+          1399
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          306,
+          1399
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          311,
+          1399
+        ],
+        "reason": "ER-034의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          316,
+          1399
+        ],
+        "reason": "ER-035의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          321,
+          1399
+        ],
+        "reason": "ER-036의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          326,
+          1399
+        ],
+        "reason": "ER-037의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          331,
+          1399
+        ],
+        "reason": "ER-038의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          336,
+          1399
+        ],
+        "reason": "ER-039의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "wire_input_sha256": "bbc0249c0ff635ad548263825706734ac10c12212c1efa14fa67837a00ca304b",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "gateway.online이 true인지 시험 직전에 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/precondition_verifications/1/meaning"
+        ],
+        "reason": "1·2번 체크, 이름 입력, 저장 조작이 있고 group.members:회의실이 \"1,2\"인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2"
+        ],
+        "reason": "복수 선택을 켜고 1·2·3번을 고르는 조작이 순서대로 있습니다. 고른 직후의 별도 확인은 없지만, 적용 결과가 세 장비 모두에 나타났는지를 시작 상태 사전조건이 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3"
+        ],
+        "reason": "운전·냉방·24°C·약풍·적용 조작이 적힌 순서대로 있고, 결과값은 시작 상태 사전조건이 장비 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/precondition_verifications/2/meaning"
+        ],
+        "reason": "3번 해제 조작 뒤 1·2번이 골라짐, 3번이 골라지지 않음을 device.selected로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/precondition_verifications/5/meaning"
+        ],
+        "reason": "각 장비마다 카드와 내부의 전원·모드·온도·풍량, 내부 잠금과 오류 코드를 모두 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/precondition_verifications/35/meaning"
+        ],
+        "reason": "난방·26°C·강풍·잠금 조작 뒤 적용 조작이 없고, 제어 패널의 HEAT·26·HIGH·잠금 true를 모두 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-021 직후 '회의실' 일괄 끄기 명령의 처리 시간(1.7초 안에 끝났는지)을(를) command.finished_within:1700로 읽어 true인지 확인합니다. ER-016의 대상·값·시점과 같습니다. 기한은 단추를 누른 순간부터 재는 관찰이라 1.7초와 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 전원 표시을(를) card.status:1로 읽어 \"STOP\"인지 확인합니다. ER-017의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 status을(를) device.status:1로 읽어 \"STOP\"인지 확인합니다. ER-018의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "EXECUTION_INTERFACE/verifications/3/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 전원 표시을(를) card.status:2로 읽어 \"STOP\"인지 확인합니다. ER-019의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "EXECUTION_INTERFACE/verifications/4/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 status을(를) device.status:2로 읽어 \"STOP\"인지 확인합니다. ER-020의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "EXECUTION_INTERFACE/verifications/5/meaning"
+        ],
+        "reason": "ACT-021 직후 제어 패널의 전원 표시을(를) panel.status로 읽어 \"STOP\"인지 확인합니다. ER-021의 대상·값·시점과 같습니다. 제어 패널 값은 이 ER이 직접 정한 관찰 대상입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "EXECUTION_INTERFACE/verifications/6/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 모드 표시을(를) card.mode:1로 읽어 \"COOL\"인지 확인합니다. ER-022의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7/statement",
+          "EXECUTION_INTERFACE/verifications/7/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 mode을(를) device.mode:1로 읽어 \"COOL\"인지 확인합니다. ER-023의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8/statement",
+          "EXECUTION_INTERFACE/verifications/8/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 설정 온도 표시을(를) card.setTemp:1로 읽어 24인지 확인합니다. ER-024의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9/statement",
+          "EXECUTION_INTERFACE/verifications/9/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 setTemp을(를) device.setTemp:1로 읽어 24인지 확인합니다. ER-025의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10/statement",
+          "EXECUTION_INTERFACE/verifications/10/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 풍량 표시을(를) card.fanSpeed:1로 읽어 \"LOW\"인지 확인합니다. ER-026의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11/statement",
+          "EXECUTION_INTERFACE/verifications/11/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 fanSpeed을(를) device.fanSpeed:1로 읽어 \"LOW\"인지 확인합니다. ER-027의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12/statement",
+          "EXECUTION_INTERFACE/verifications/12/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 잠금 표시을(를) card.locked:1로 읽어 false인지 확인합니다. ER-028의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13/statement",
+          "EXECUTION_INTERFACE/verifications/13/meaning"
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 locked을(를) device.locked:1로 읽어 false인지 확인합니다. ER-029의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/14/statement",
+          "EXECUTION_INTERFACE/verifications/14/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 모드 표시을(를) card.mode:2로 읽어 \"COOL\"인지 확인합니다. ER-030의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/15/statement",
+          "EXECUTION_INTERFACE/verifications/15/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 mode을(를) device.mode:2로 읽어 \"COOL\"인지 확인합니다. ER-031의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/16/statement",
+          "EXECUTION_INTERFACE/verifications/16/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 설정 온도 표시을(를) card.setTemp:2로 읽어 24인지 확인합니다. ER-032의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/17/statement",
+          "EXECUTION_INTERFACE/verifications/17/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 setTemp을(를) device.setTemp:2로 읽어 24인지 확인합니다. ER-033의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/18/statement",
+          "EXECUTION_INTERFACE/verifications/18/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 풍량 표시을(를) card.fanSpeed:2로 읽어 \"LOW\"인지 확인합니다. ER-034의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/19/statement",
+          "EXECUTION_INTERFACE/verifications/19/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 fanSpeed을(를) device.fanSpeed:2로 읽어 \"LOW\"인지 확인합니다. ER-035의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/20/statement",
+          "EXECUTION_INTERFACE/verifications/20/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 잠금 표시을(를) card.locked:2로 읽어 false인지 확인합니다. ER-036의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/21/statement",
+          "EXECUTION_INTERFACE/verifications/21/meaning"
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 locked을(를) device.locked:2로 읽어 false인지 확인합니다. ER-037의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/22/statement",
+          "EXECUTION_INTERFACE/verifications/22/meaning"
+        ],
+        "reason": "ACT-021 직후 1번과 2번을 뺀 나머지 모든 장비 카드의 표시을(를) cards.unchanged_except:1,2로 읽어 true인지 확인합니다. ER-038의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/23/statement",
+          "EXECUTION_INTERFACE/verifications/23/meaning"
+        ],
+        "reason": "ACT-021 직후 1번과 2번을 뺀 나머지 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을(를) devices.unchanged_except:1,2로 읽어 true인지 확인합니다. ER-039의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001는 group.member.check:1 조작을 #v2-group-devs input[value='1']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002는 group.member.check:2 조작을 #v2-group-devs input[value='2']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003는 group.name 조작을 #v2-group-name에 PRECONDITION 단계로 연결합니다. 값은 \"회의실\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004는 group.save 조작을 #v2-group-save에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "ACT-005는 selection.single 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006는 device.select:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "ACT-007는 selection.multiple 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "ACT-008는 selection.include:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "ACT-009는 selection.include:2 조작을 #device-card-2 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "ACT-010는 selection.include:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "ACT-011는 status.operation 조작을 #det-power-on-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/11/meaning"
+        ],
+        "reason": "ACT-012는 mode.cool 조작을 #det-mode-cool에 PRECONDITION 단계로 연결합니다. 값은 \"COOL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/12/meaning"
+        ],
+        "reason": "ACT-013는 temperature.set 조작을 #det-temp-display에 PRECONDITION 단계로 연결합니다. 값은 24입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/13/meaning"
+        ],
+        "reason": "ACT-014는 fanSpeed.low 조작을 #det-fan-low에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/14/meaning"
+        ],
+        "reason": "ACT-015는 command.apply 조작을 .btn-apply-cmd에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/15/meaning"
+        ],
+        "reason": "ACT-016는 selection.exclude:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/16/meaning"
+        ],
+        "reason": "ACT-017는 mode.heat 조작을 #det-mode-heat에 PRECONDITION 단계로 연결합니다. 값은 \"HEAT\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/17/meaning"
+        ],
+        "reason": "ACT-018는 temperature.set 조작을 #det-temp-display에 PRECONDITION 단계로 연결합니다. 값은 26입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/18/meaning"
+        ],
+        "reason": "ACT-019는 fanSpeed.high 조작을 #det-fan-high에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/19/meaning"
+        ],
+        "reason": "ACT-020는 locked.on 조작을 #det-lock-on-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/20/meaning"
+        ],
+        "reason": "ACT-021는 bulk.off:G:회의실 조작을 [data-quick='G:회의실:off']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이 단추는 그룹을 만든 뒤에만 생겨 첫 화면 관찰 목록에는 없습니다. 준비에서 그룹을 먼저 저장하고 구성원을 확인하므로 순서가 맞고, 실제 존재는 실행에서 확인됩니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/21/meaning"
+        ],
+        "reason": "ACT-022는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "처리 시간은 되돌릴 상태값이 아니므로 TC 문장대로 준비 전에 기록한 전체 저장 상태와 비교합니다. 계획 사실에도 복원 뒤 전체 상태를 준비 전 기록과 비교한다고 적혀 있습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-017의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-018의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-019의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-020의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-021의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-022의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/7/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-023의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/8/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-024의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/9/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-025의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/10/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-026의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/11/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-027의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/12/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-028의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/13/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-029의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/14/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-030의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/15/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-031의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/16/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/17/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/18/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-034의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/19/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-035의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/20/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-036의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/21/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-037의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/22/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-038의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/23/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-039의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "게이트웨이 통신이 이어져 있는 상태에서 시험한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "게이트웨이 통신이 이어져 있는지(true/false)"
+          }
+        ],
+        "reason": "gateway.online이 true인지 시험 직전에 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/1/meaning",
+            "quote": "그 그룹의 장비 번호를 작은 수부터 쉼표로 이은 글. 예: 1,2. 없으면 NONE."
+          }
+        ],
+        "reason": "1·2번 체크, 이름 입력, 저장 조작이 있고 group.members:회의실이 \"1,2\"인지 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          }
+        ],
+        "reason": "복수 선택을 켜고 1·2·3번을 고르는 조작이 순서대로 있습니다. 고른 직후의 별도 확인은 없지만, 적용 결과가 세 장비 모두에 나타났는지를 시작 상태 사전조건이 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "고른 세 장비에 제어 패널에서 운전, 냉방, 24°C, 약풍을 차례로 누르고 적용한다."
+          }
+        ],
+        "reason": "운전·냉방·24°C·약풍·적용 조작이 적힌 순서대로 있고, 결과값은 시작 상태 사전조건이 장비 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "3번 장비를 고르기에서 뺀다. 1번과 2번은 골라져 있고 3번은 골라져 있지 않다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/2/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          }
+        ],
+        "reason": "3번 해제 조작 뒤 1·2번이 골라짐, 3번이 골라지지 않음을 device.selected로 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "시험 시작 때 세 장비의 카드와 내부값은 운전, 냉방, 24°C, 약풍이고, 세 장비에 잠김과 오류가 없다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "각 장비마다 카드와 내부의 전원·모드·온도·풍량, 내부 잠금과 오류 코드를 모두 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번과 2번을 고른 그대로 제어 패널에서 난방, 26°C, 강풍, 잠금을 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 이 네 값이 눌러만 둔 값으로 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/35/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 모드"
+          }
+        ],
+        "reason": "난방·26°C·강풍·잠금 조작 뒤 적용 조작이 없고, 제어 패널의 HEAT·26·HIGH·잠금 true를 모두 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "'회의실' 칸의 '끔'을 누른 때부터 1.7초 안에 일괄 끄기 명령 처리가 끝난다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "연결한 조작의 명령 처리가 그 시간(밀리초) 안에 끝났는지(true/false). 화면 안에서 누른 순간부터 잽니다. 기한 조건은 이 관찰로 따로 확인합니다. 예: command.finished_within:1700"
+          }
+        ],
+        "reason": "ACT-021 직후 '회의실' 일괄 끄기 명령의 처리 시간(1.7초 안에 끝났는지)을(를) command.finished_within:1700로 읽어 true인지 확인합니다. ER-016의 대상·값·시점과 같습니다. 기한은 단추를 누른 순간부터 재는 관찰이라 1.7초와 맞습니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "1번 장비(IDU-00) 카드의 전원 표시는 정지 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 전원 표시을(를) card.status:1로 읽어 \"STOP\"인지 확인합니다. ER-017의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "1번 장비(IDU-00)의 내부 status 값은 STOP이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 status을(를) device.status:1로 읽어 \"STOP\"인지 확인합니다. ER-018의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "2번 장비(IDU-01) 카드의 전원 표시는 정지 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 전원 표시을(를) card.status:2로 읽어 \"STOP\"인지 확인합니다. ER-019의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "2번 장비(IDU-01)의 내부 status 값은 STOP이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 status을(를) device.status:2로 읽어 \"STOP\"인지 확인합니다. ER-020의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "그룹의 두 장비를 고른 제어 패널의 전원 표시는 정지이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 전원"
+          }
+        ],
+        "reason": "ACT-021 직후 제어 패널의 전원 표시을(를) panel.status로 읽어 \"STOP\"인지 확인합니다. ER-021의 대상·값·시점과 같습니다. 제어 패널 값은 이 ER이 직접 정한 관찰 대상입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "1번 장비(IDU-00) 카드의 모드 표시는 그대로 냉방 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/meaning",
+            "quote": "그 장비 카드에 보이는 모드"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 모드 표시을(를) card.mode:1로 읽어 \"COOL\"인지 확인합니다. ER-022의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7/statement",
+            "quote": "1번 장비(IDU-00)의 내부 mode 값은 그대로 COOL이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/meaning",
+            "quote": "그 장비의 내부 모드"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 mode을(를) device.mode:1로 읽어 \"COOL\"인지 확인합니다. ER-023의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8/statement",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 24°C 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 설정 온도 표시을(를) card.setTemp:1로 읽어 24인지 확인합니다. ER-024의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9/statement",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp 값은 그대로 24이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 setTemp을(를) device.setTemp:1로 읽어 24인지 확인합니다. ER-025의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10/statement",
+            "quote": "1번 장비(IDU-00) 카드의 풍량 표시는 그대로 약풍 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/meaning",
+            "quote": "그 장비 카드에 보이는 풍량"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 풍량 표시을(를) card.fanSpeed:1로 읽어 \"LOW\"인지 확인합니다. ER-026의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11/statement",
+            "quote": "1번 장비(IDU-00)의 내부 fanSpeed 값은 그대로 LOW이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/11/meaning",
+            "quote": "그 장비의 내부 풍량"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 fanSpeed을(를) device.fanSpeed:1로 읽어 \"LOW\"인지 확인합니다. ER-027의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12/statement",
+            "quote": "1번 장비(IDU-00) 카드의 잠금 표시는 그대로 잠기지 않음 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/12/meaning",
+            "quote": "그 장비 카드에 보이는 잠금(true/false)"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00) 카드의 잠금 표시을(를) card.locked:1로 읽어 false인지 확인합니다. ER-028의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13/statement",
+            "quote": "1번 장비(IDU-00)의 내부 locked 값은 그대로 false이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/13/meaning",
+            "quote": "그 장비의 내부 잠금(true/false)"
+          }
+        ],
+        "reason": "ACT-021 직후 1번 장비(IDU-00)의 내부 locked을(를) device.locked:1로 읽어 false인지 확인합니다. ER-029의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/14/statement",
+            "quote": "2번 장비(IDU-01) 카드의 모드 표시는 그대로 냉방 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/14/meaning",
+            "quote": "그 장비 카드에 보이는 모드"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 모드 표시을(를) card.mode:2로 읽어 \"COOL\"인지 확인합니다. ER-030의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/15/statement",
+            "quote": "2번 장비(IDU-01)의 내부 mode 값은 그대로 COOL이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/15/meaning",
+            "quote": "그 장비의 내부 모드"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 mode을(를) device.mode:2로 읽어 \"COOL\"인지 확인합니다. ER-031의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/16/statement",
+            "quote": "2번 장비(IDU-01) 카드의 설정 온도 표시는 그대로 24°C 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/16/meaning",
+            "quote": "그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다."
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 설정 온도 표시을(를) card.setTemp:2로 읽어 24인지 확인합니다. ER-032의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/17/statement",
+            "quote": "2번 장비(IDU-01)의 내부 setTemp 값은 그대로 24이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/17/meaning",
+            "quote": "그 장비의 내부 설정 온도(숫자, °C)"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 setTemp을(를) device.setTemp:2로 읽어 24인지 확인합니다. ER-033의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/18/statement",
+            "quote": "2번 장비(IDU-01) 카드의 풍량 표시는 그대로 약풍 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/18/meaning",
+            "quote": "그 장비 카드에 보이는 풍량"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 풍량 표시을(를) card.fanSpeed:2로 읽어 \"LOW\"인지 확인합니다. ER-034의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/19/statement",
+            "quote": "2번 장비(IDU-01)의 내부 fanSpeed 값은 그대로 LOW이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/19/meaning",
+            "quote": "그 장비의 내부 풍량"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 fanSpeed을(를) device.fanSpeed:2로 읽어 \"LOW\"인지 확인합니다. ER-035의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/20/statement",
+            "quote": "2번 장비(IDU-01) 카드의 잠금 표시는 그대로 잠기지 않음 상태이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/20/meaning",
+            "quote": "그 장비 카드에 보이는 잠금(true/false)"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01) 카드의 잠금 표시을(를) card.locked:2로 읽어 false인지 확인합니다. ER-036의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/21/statement",
+            "quote": "2번 장비(IDU-01)의 내부 locked 값은 그대로 false이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/21/meaning",
+            "quote": "그 장비의 내부 잠금(true/false)"
+          }
+        ],
+        "reason": "ACT-021 직후 2번 장비(IDU-01)의 내부 locked을(를) device.locked:2로 읽어 false인지 확인합니다. ER-037의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/22/statement",
+            "quote": "1번과 2번을 뺀 그룹 밖 장비들의 카드 표시는 '끔'을 누르기 직전과 같다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/22/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비 카드의 표시가 첫 시험 조작 직전과 같은지(true/false)"
+          }
+        ],
+        "reason": "ACT-021 직후 1번과 2번을 뺀 나머지 모든 장비 카드의 표시을(를) cards.unchanged_except:1,2로 읽어 true인지 확인합니다. ER-038의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/23/statement",
+            "quote": "1번과 2번을 뺀 그룹 밖 장비들의 내부 전원·모드·설정 온도·풍량·잠금은 '끔'을 누르기 직전과 같다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/23/meaning",
+            "quote": "적은 장비(쉼표로 구분, 없으면 none)를 뺀 나머지 모든 장비의 내부 전원·모드·온도·풍량·잠금이 첫 시험 조작 직전과 같은지(true/false)"
+          }
+        ],
+        "reason": "ACT-021 직후 1번과 2번을 뺀 나머지 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금을(를) devices.unchanged_except:1,2로 읽어 true인지 확인합니다. ER-039의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          }
+        ],
+        "reason": "ACT-001는 group.member.check:1 조작을 #v2-group-devs input[value='1']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          }
+        ],
+        "reason": "ACT-002는 group.member.check:2 조작을 #v2-group-devs input[value='2']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "새 그룹 이름을 적습니다."
+          }
+        ],
+        "reason": "ACT-003는 group.name 조작을 #v2-group-name에 PRECONDITION 단계로 연결합니다. 값은 \"회의실\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "그룹 창에서 1번 장비(IDU-00)와 2번 장비(IDU-01)를 체크하고 이름에 '회의실'을 적은 뒤 그룹을 저장한다. '회의실' 그룹의 장비는 1번과 2번이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "체크한 장비로 그룹을 만듭니다."
+          }
+        ],
+        "reason": "ACT-004는 group.save 조작을 #v2-group-save에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "복수 선택을 끕니다."
+          }
+        ],
+        "reason": "ACT-005는 selection.single 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다."
+          }
+        ],
+        "reason": "ACT-006는 device.select:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "복수 선택을 켭니다."
+          }
+        ],
+        "reason": "ACT-007는 selection.multiple 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-008는 selection.include:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-009는 selection.include:2 조작을 #device-card-2 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "복수 선택으로 1번, 2번, 3번 장비(IDU-02)를 고른다. 3번 장비는 그룹에 없는 장비로 쓴다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-010는 selection.include:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "고른 세 장비에 제어 패널에서 운전, 냉방, 24°C, 약풍을 차례로 누르고 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-011는 status.operation 조작을 #det-power-on-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "고른 세 장비에 제어 패널에서 운전, 냉방, 24°C, 약풍을 차례로 누르고 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          }
+        ],
+        "reason": "ACT-012는 mode.cool 조작을 #det-mode-cool에 PRECONDITION 단계로 연결합니다. 값은 \"COOL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "고른 세 장비에 제어 패널에서 운전, 냉방, 24°C, 약풍을 차례로 누르고 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-013는 temperature.set 조작을 #det-temp-display에 PRECONDITION 단계로 연결합니다. 값은 24입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "고른 세 장비에 제어 패널에서 운전, 냉방, 24°C, 약풍을 차례로 누르고 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-014는 fanSpeed.low 조작을 #det-fan-low에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "고른 세 장비에 제어 패널에서 운전, 냉방, 24°C, 약풍을 차례로 누르고 적용한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-015는 command.apply 조작을 .btn-apply-cmd에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "3번 장비를 고르기에서 뺀다. 1번과 2번은 골라져 있고 3번은 골라져 있지 않다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-016는 selection.exclude:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번과 2번을 고른 그대로 제어 패널에서 난방, 26°C, 강풍, 잠금을 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 이 네 값이 눌러만 둔 값으로 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다."
+          }
+        ],
+        "reason": "ACT-017는 mode.heat 조작을 #det-mode-heat에 PRECONDITION 단계로 연결합니다. 값은 \"HEAT\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번과 2번을 고른 그대로 제어 패널에서 난방, 26°C, 강풍, 잠금을 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 이 네 값이 눌러만 둔 값으로 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-018는 temperature.set 조작을 #det-temp-display에 PRECONDITION 단계로 연결합니다. 값은 26입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번과 2번을 고른 그대로 제어 패널에서 난방, 26°C, 강풍, 잠금을 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 이 네 값이 눌러만 둔 값으로 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-019는 fanSpeed.high 조작을 #det-fan-high에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "1번과 2번을 고른 그대로 제어 패널에서 난방, 26°C, 강풍, 잠금을 누르되 적용 버튼은 누르지 않는다. 제어 패널에는 이 네 값이 눌러만 둔 값으로 보인다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-020는 locked.on 조작을 #det-lock-on-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "운전 현황 표의 '회의실' 칸에서 '끔'을 한 번 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '끔'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다. 전체(ALL)는 선택을 바꾸지 않으며, 3초 안에 두 번 눌러야 하므로 조작도 두 개로 씁니다."
+          }
+        ],
+        "reason": "ACT-021는 bulk.off:G:회의실 조작을 [data-quick='G:회의실:off']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이 단추는 그룹을 만든 뒤에만 생겨 첫 화면 관찰 목록에는 없습니다. 준비에서 그룹을 먼저 저장하고 구성원을 확인하므로 순서가 맞고, 실제 존재는 실행에서 확인됩니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/21/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          }
+        ],
+        "reason": "ACT-022는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "일괄 명령의 처리 시간 항목은 준비 전에 기록한 전체 저장 상태와 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "처리 시간은 되돌릴 상태값이 아니므로 TC 문장대로 준비 전에 기록한 전체 저장 상태와 비교합니다. 계획 사실에도 복원 뒤 전체 상태를 준비 전 기록과 비교한다고 적혀 있습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-017의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 status 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-018의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 전원 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-019의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 status 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-020의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/source_text",
+            "quote": "복원 후 제어 패널의 전원 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-021의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 모드 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-022의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 mode 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-023의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 설정 온도 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-024의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/9/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 setTemp 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-025의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/10/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 풍량 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-026의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/11/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 fanSpeed 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-027의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/12/source_text",
+            "quote": "복원 후 1번 장비(IDU-00) 카드의 잠금 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-028의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/13/source_text",
+            "quote": "복원 후 1번 장비(IDU-00)의 내부 locked 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-029의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/14/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 모드 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-030의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/15/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 mode 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-031의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/16/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 설정 온도 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/17/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 setTemp 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/18/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 풍량 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-034의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/19/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 fanSpeed 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-035의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/20/source_text",
+            "quote": "복원 후 2번 장비(IDU-01) 카드의 잠금 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-036의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/21/source_text",
+            "quote": "복원 후 2번 장비(IDU-01)의 내부 locked 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-037의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/22/source_text",
+            "quote": "복원 후 1번과 2번을 뺀 나머지 모든 장비 카드의 표시 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-038의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/23/source_text",
+            "quote": "복원 후 1번과 2번을 뺀 나머지 모든 장비의 내부 전원·모드·설정 온도·풍량·잠금 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-039의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  }
+}

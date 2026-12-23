@@ -1,0 +1,2258 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "f19ac953cee8beaf99133133515a0a6c00a32ef560d0599fbd27eba63088e5a2",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_007",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-index-1.0",
+  "index_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          22,
+          1051
+        ],
+        "reason": "통신 연결과 장비 1~4 오류 없음을 직접 읽습니다. 네 대의 잠김 없음은 뒤 준비 문장의 device.locked 1~4 false가 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23
+        ],
+        "reason": "고르기 준비 지시입니다. ACT-001~017이 복수 선택을 켜고 5~16을 뺀 뒤 1·2·3·4를 고릅니다. 네 대에 정지가 반영됐다는 뒤 확인이 이 선택의 결과를 보여 줍니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          24,
+          1081
+        ],
+        "reason": "ACT-018~020이 정지와 약풍을 적용합니다. 네 대의 카드·내부 전원 STOP, 내부 잠금 false, 장비 2의 내부 풍량 LOW를 모두 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          1159
+        ],
+        "reason": "ACT-021~026이 네 대를 체크해 '셈확인'으로 저장하고, 구성원이 \"1,2,3,4\"인지 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          26,
+          1165
+        ],
+        "reason": "ACT-027·028이 장비 3을 응답하지 않게 합니다. 3번 true와 1·2·4번 false를 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          27,
+          1189
+        ],
+        "reason": "ACT-029~031로 1·3·4번을 뺍니다. 2번만 선택됨, 나머지 15대는 선택 안 됨을 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          28,
+          1285
+        ],
+        "reason": "ACT-032로 강풍을 눌러 두고 패널 풍량 HIGH를 읽습니다. 장비 2의 내부 풍량은 아직 LOW로 확인되므로 적용 전입니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          32,
+          985
+        ],
+        "reason": "ACT-034 직후 명령 뒤에 뜬 안내의 보낸 대수와 응답하지 않은 대수을(를) notification.toast로 읽어 \"3대 중 1대가 응답하지 않아 적용되지 않았습니다\"이(가) 들어 있는지 확인합니다. ER-023의 대상·값·시점과 같습니다. 대상 4대에서 처리 중인 2번을 뺀 3이어야 통과합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          40,
+          991
+        ],
+        "reason": "ACT-034 직후 명령 뒤에 뜬 안내의 장비 이름을(를) notification.toast로 읽어 \"(IDU-02)\"이(가) 들어 있는지 확인합니다. ER-024의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          47,
+          997
+        ],
+        "reason": "ACT-034 직후 장비 2(IDU-01) 카드의 전원 표시을(를) card.status:2로 읽어 \"STOP\"인지 확인합니다. ER-025의 대상·값·시점과 같습니다. 처리 중이라 빠진 장비입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          53,
+          1003
+        ],
+        "reason": "ACT-034 직후 장비 2(IDU-01)의 내부 status을(를) device.status:2로 읽어 \"STOP\"인지 확인합니다. ER-026의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          59,
+          1009
+        ],
+        "reason": "ACT-034 직후 장비 1(IDU-00) 카드의 전원 표시을(를) card.status:1로 읽어 \"OPERATION\"인지 확인합니다. ER-027의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          66,
+          1015
+        ],
+        "reason": "ACT-034 직후 장비 1(IDU-00)의 내부 status을(를) device.status:1로 읽어 \"OPERATION\"인지 확인합니다. ER-028의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          73,
+          1021
+        ],
+        "reason": "ACT-034 직후 장비 4(IDU-03) 카드의 전원 표시을(를) card.status:4로 읽어 \"OPERATION\"인지 확인합니다. ER-029의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          80,
+          1027
+        ],
+        "reason": "ACT-034 직후 장비 4(IDU-03)의 내부 status을(를) device.status:4로 읽어 \"OPERATION\"인지 확인합니다. ER-030의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          87,
+          1033
+        ],
+        "reason": "ACT-034 직후 장비 3(IDU-02) 카드의 전원 표시을(를) card.status:3로 읽어 \"STOP\"인지 확인합니다. ER-031의 대상·값·시점과 같습니다. 응답하지 않게 만든 장비입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          94,
+          1039
+        ],
+        "reason": "ACT-034 직후 장비 3(IDU-02)의 내부 status을(를) device.status:3로 읽어 \"STOP\"인지 확인합니다. ER-032의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          101,
+          1045
+        ],
+        "reason": "ACT-034 직후 제어 패널의 전원 표시을(를) panel.status로 읽어 \"OPERATION\"인지 확인합니다. ER-033의 대상·값·시점과 같습니다. '켬'을 누르면 네 대가 모두 골라진 상태로 바뀌며, 표시 기준 장비의 전제는 설계의 확인 사항에 남아 있습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          807
+        ],
+        "reason": "ACT-001는 selection.multiple 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          812
+        ],
+        "reason": "ACT-002는 selection.exclude:5 조작을 #device-card-5 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          817
+        ],
+        "reason": "ACT-003는 selection.exclude:6 조작을 #device-card-6 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          822
+        ],
+        "reason": "ACT-004는 selection.exclude:7 조작을 #device-card-7 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          827
+        ],
+        "reason": "ACT-005는 selection.exclude:8 조작을 #device-card-8 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          832
+        ],
+        "reason": "ACT-006는 selection.exclude:9 조작을 #device-card-9 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          837
+        ],
+        "reason": "ACT-007는 selection.exclude:10 조작을 #device-card-10 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          842
+        ],
+        "reason": "ACT-008는 selection.exclude:11 조작을 #device-card-11 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          847
+        ],
+        "reason": "ACT-009는 selection.exclude:12 조작을 #device-card-12 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          852
+        ],
+        "reason": "ACT-010는 selection.exclude:13 조작을 #device-card-13 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          857
+        ],
+        "reason": "ACT-011는 selection.exclude:14 조작을 #device-card-14 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          862
+        ],
+        "reason": "ACT-012는 selection.exclude:15 조작을 #device-card-15 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          867
+        ],
+        "reason": "ACT-013는 selection.exclude:16 조작을 #device-card-16 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          872
+        ],
+        "reason": "ACT-014는 selection.include:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          877
+        ],
+        "reason": "ACT-015는 selection.include:2 조작을 #device-card-2 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          882
+        ],
+        "reason": "ACT-016는 selection.include:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          23,
+          887
+        ],
+        "reason": "ACT-017는 selection.include:4 조작을 #device-card-4 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          24,
+          892
+        ],
+        "reason": "ACT-018는 status.stop 조작을 #det-power-off-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          24,
+          897
+        ],
+        "reason": "ACT-019는 fanSpeed.low 조작을 #det-fan-low에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          24,
+          902
+        ],
+        "reason": "ACT-020는 command.apply 조작을 .btn-apply-cmd에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          907
+        ],
+        "reason": "ACT-021는 group.member.check:1 조작을 #v2-group-devs input[value='1']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          912
+        ],
+        "reason": "ACT-022는 group.member.check:2 조작을 #v2-group-devs input[value='2']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          917
+        ],
+        "reason": "ACT-023는 group.member.check:3 조작을 #v2-group-devs input[value='3']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          922
+        ],
+        "reason": "ACT-024는 group.member.check:4 조작을 #v2-group-devs input[value='4']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          928
+        ],
+        "reason": "ACT-025는 group.name 조작을 #v2-group-name에 PRECONDITION 단계로 연결합니다. 값은 \"셈확인\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          933
+        ],
+        "reason": "ACT-026는 group.save 조작을 #v2-group-save에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          26,
+          939
+        ],
+        "reason": "ACT-027는 local.device 조작을 #v2-local-dev에 PRECONDITION 단계로 연결합니다. 값은 \"3\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          26,
+          944
+        ],
+        "reason": "ACT-028는 response.none 조작을 #qa-drawer-panel button[onclick=\"v2SetFail(true)\"]에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          27,
+          949
+        ],
+        "reason": "ACT-029는 selection.exclude:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          27,
+          954
+        ],
+        "reason": "ACT-030는 selection.exclude:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          27,
+          959
+        ],
+        "reason": "ACT-031는 selection.exclude:4 조작을 #device-card-4 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          28,
+          964
+        ],
+        "reason": "ACT-032는 fanSpeed.high 조작을 #det-fan-high에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          29,
+          969
+        ],
+        "reason": "ACT-033는 command.apply.no_wait 조작을 .btn-apply-cmd에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 기다리지 않는 적용이라 다음 조작이 장비 2의 처리 중에 들어갑니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          30,
+          974
+        ],
+        "reason": "ACT-034는 bulk.on:G:셈확인 조작을 [data-quick='G:셈확인:on']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이 단추는 그룹을 만든 뒤에만 생겨 첫 화면 관찰 목록에는 없습니다. 준비에서 그룹을 먼저 저장하고 구성원을 확인하므로 순서가 맞고, 실제 존재는 실행에서 확인됩니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          126,
+          116,
+          979
+        ],
+        "reason": "ACT-035는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          127,
+          1299
+        ],
+        "reason": "ER-025의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          132,
+          1299
+        ],
+        "reason": "ER-026의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          137,
+          1299
+        ],
+        "reason": "ER-027의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          142,
+          1299
+        ],
+        "reason": "ER-028의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          147,
+          1299
+        ],
+        "reason": "ER-029의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          152,
+          1299
+        ],
+        "reason": "ER-030의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          157,
+          1299
+        ],
+        "reason": "ER-031의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          162,
+          1299
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          167,
+          1299
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "wire_input_sha256": "41bfd5a73150abaff5a886c3b3c7902fd3b59ebfea47720cf811327555a5a240",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "통신 연결과 장비 1~4 오류 없음을 직접 읽습니다. 네 대의 잠김 없음은 뒤 준비 문장의 device.locked 1~4 false가 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1"
+        ],
+        "reason": "고르기 준비 지시입니다. ACT-001~017이 복수 선택을 켜고 5~16을 뺀 뒤 1·2·3·4를 고릅니다. 네 대에 정지가 반영됐다는 뒤 확인이 이 선택의 결과를 보여 줍니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/precondition_verifications/5/meaning"
+        ],
+        "reason": "ACT-018~020이 정지와 약풍을 적용합니다. 네 대의 카드·내부 전원 STOP, 내부 잠금 false, 장비 2의 내부 풍량 LOW를 모두 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/precondition_verifications/18/meaning"
+        ],
+        "reason": "ACT-021~026이 네 대를 체크해 '셈확인'으로 저장하고, 구성원이 \"1,2,3,4\"인지 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/precondition_verifications/19/meaning"
+        ],
+        "reason": "ACT-027·028이 장비 3을 응답하지 않게 합니다. 3번 true와 1·2·4번 false를 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/precondition_verifications/23/meaning"
+        ],
+        "reason": "ACT-029~031로 1·3·4번을 뺍니다. 2번만 선택됨, 나머지 15대는 선택 안 됨을 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/precondition_verifications/39/meaning"
+        ],
+        "reason": "ACT-032로 강풍을 눌러 두고 패널 풍량 HIGH를 읽습니다. 장비 2의 내부 풍량은 아직 LOW로 확인되므로 적용 전입니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-034 직후 명령 뒤에 뜬 안내의 보낸 대수와 응답하지 않은 대수을(를) notification.toast로 읽어 \"3대 중 1대가 응답하지 않아 적용되지 않았습니다\"이(가) 들어 있는지 확인합니다. ER-023의 대상·값·시점과 같습니다. 대상 4대에서 처리 중인 2번을 뺀 3이어야 통과합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-034 직후 명령 뒤에 뜬 안내의 장비 이름을(를) notification.toast로 읽어 \"(IDU-02)\"이(가) 들어 있는지 확인합니다. ER-024의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 2(IDU-01) 카드의 전원 표시을(를) card.status:2로 읽어 \"STOP\"인지 확인합니다. ER-025의 대상·값·시점과 같습니다. 처리 중이라 빠진 장비입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "EXECUTION_INTERFACE/verifications/3/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 2(IDU-01)의 내부 status을(를) device.status:2로 읽어 \"STOP\"인지 확인합니다. ER-026의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "EXECUTION_INTERFACE/verifications/4/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 1(IDU-00) 카드의 전원 표시을(를) card.status:1로 읽어 \"OPERATION\"인지 확인합니다. ER-027의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "EXECUTION_INTERFACE/verifications/5/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 1(IDU-00)의 내부 status을(를) device.status:1로 읽어 \"OPERATION\"인지 확인합니다. ER-028의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "EXECUTION_INTERFACE/verifications/6/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 4(IDU-03) 카드의 전원 표시을(를) card.status:4로 읽어 \"OPERATION\"인지 확인합니다. ER-029의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7/statement",
+          "EXECUTION_INTERFACE/verifications/7/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 4(IDU-03)의 내부 status을(를) device.status:4로 읽어 \"OPERATION\"인지 확인합니다. ER-030의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8/statement",
+          "EXECUTION_INTERFACE/verifications/8/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 3(IDU-02) 카드의 전원 표시을(를) card.status:3로 읽어 \"STOP\"인지 확인합니다. ER-031의 대상·값·시점과 같습니다. 응답하지 않게 만든 장비입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9/statement",
+          "EXECUTION_INTERFACE/verifications/9/meaning"
+        ],
+        "reason": "ACT-034 직후 장비 3(IDU-02)의 내부 status을(를) device.status:3로 읽어 \"STOP\"인지 확인합니다. ER-032의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10/statement",
+          "EXECUTION_INTERFACE/verifications/10/meaning"
+        ],
+        "reason": "ACT-034 직후 제어 패널의 전원 표시을(를) panel.status로 읽어 \"OPERATION\"인지 확인합니다. ER-033의 대상·값·시점과 같습니다. '켬'을 누르면 네 대가 모두 골라진 상태로 바뀌며, 표시 기준 장비의 전제는 설계의 확인 사항에 남아 있습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001는 selection.multiple 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002는 selection.exclude:5 조작을 #device-card-5 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003는 selection.exclude:6 조작을 #device-card-6 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004는 selection.exclude:7 조작을 #device-card-7 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "ACT-005는 selection.exclude:8 조작을 #device-card-8 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006는 selection.exclude:9 조작을 #device-card-9 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "ACT-007는 selection.exclude:10 조작을 #device-card-10 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "ACT-008는 selection.exclude:11 조작을 #device-card-11 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "ACT-009는 selection.exclude:12 조작을 #device-card-12 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "ACT-010는 selection.exclude:13 조작을 #device-card-13 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "ACT-011는 selection.exclude:14 조작을 #device-card-14 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/11/meaning"
+        ],
+        "reason": "ACT-012는 selection.exclude:15 조작을 #device-card-15 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/12/meaning"
+        ],
+        "reason": "ACT-013는 selection.exclude:16 조작을 #device-card-16 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/13/meaning"
+        ],
+        "reason": "ACT-014는 selection.include:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/14/meaning"
+        ],
+        "reason": "ACT-015는 selection.include:2 조작을 #device-card-2 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/15/meaning"
+        ],
+        "reason": "ACT-016는 selection.include:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/16/meaning"
+        ],
+        "reason": "ACT-017는 selection.include:4 조작을 #device-card-4 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/17/meaning"
+        ],
+        "reason": "ACT-018는 status.stop 조작을 #det-power-off-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/18/meaning"
+        ],
+        "reason": "ACT-019는 fanSpeed.low 조작을 #det-fan-low에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "EXECUTION_INTERFACE/operations/19/meaning"
+        ],
+        "reason": "ACT-020는 command.apply 조작을 .btn-apply-cmd에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/20/meaning"
+        ],
+        "reason": "ACT-021는 group.member.check:1 조작을 #v2-group-devs input[value='1']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/21/meaning"
+        ],
+        "reason": "ACT-022는 group.member.check:2 조작을 #v2-group-devs input[value='2']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/22/meaning"
+        ],
+        "reason": "ACT-023는 group.member.check:3 조작을 #v2-group-devs input[value='3']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/23/meaning"
+        ],
+        "reason": "ACT-024는 group.member.check:4 조작을 #v2-group-devs input[value='4']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/24/meaning"
+        ],
+        "reason": "ACT-025는 group.name 조작을 #v2-group-name에 PRECONDITION 단계로 연결합니다. 값은 \"셈확인\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "EXECUTION_INTERFACE/operations/25/meaning"
+        ],
+        "reason": "ACT-026는 group.save 조작을 #v2-group-save에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/26/meaning"
+        ],
+        "reason": "ACT-027는 local.device 조작을 #v2-local-dev에 PRECONDITION 단계로 연결합니다. 값은 \"3\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "EXECUTION_INTERFACE/operations/27/meaning"
+        ],
+        "reason": "ACT-028는 response.none 조작을 #qa-drawer-panel button[onclick=\"v2SetFail(true)\"]에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/28/meaning"
+        ],
+        "reason": "ACT-029는 selection.exclude:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/29/meaning"
+        ],
+        "reason": "ACT-030는 selection.exclude:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "EXECUTION_INTERFACE/operations/30/meaning"
+        ],
+        "reason": "ACT-031는 selection.exclude:4 조작을 #device-card-4 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "EXECUTION_INTERFACE/operations/31/meaning"
+        ],
+        "reason": "ACT-032는 fanSpeed.high 조작을 #det-fan-high에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/32/meaning"
+        ],
+        "reason": "ACT-033는 command.apply.no_wait 조작을 .btn-apply-cmd에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 기다리지 않는 적용이라 다음 조작이 장비 2의 처리 중에 들어갑니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/33/meaning"
+        ],
+        "reason": "ACT-034는 bulk.on:G:셈확인 조작을 [data-quick='G:셈확인:on']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이 단추는 그룹을 만든 뒤에만 생겨 첫 화면 관찰 목록에는 없습니다. 준비에서 그룹을 먼저 저장하고 구성원을 확인하므로 순서가 맞고, 실제 존재는 실행에서 확인됩니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/34/meaning"
+        ],
+        "reason": "ACT-035는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-025의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-026의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-027의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-028의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-029의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-030의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-031의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/7/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/8/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "통신이 이어져 있고, 장비 1(IDU-00), 장비 2(IDU-01), 장비 3(IDU-02), 장비 4(IDU-03)에 잠김과 오류가 없는 상태에서 시작한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "게이트웨이 통신이 이어져 있는지(true/false)"
+          }
+        ],
+        "reason": "통신 연결과 장비 1~4 오류 없음을 직접 읽습니다. 네 대의 잠김 없음은 뒤 준비 문장의 device.locked 1~4 false가 확인합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          }
+        ],
+        "reason": "고르기 준비 지시입니다. ACT-001~017이 복수 선택을 켜고 5~16을 뺀 뒤 1·2·3·4를 고릅니다. 네 대에 정지가 반영됐다는 뒤 확인이 이 선택의 결과를 보여 줍니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/5/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-018~020이 정지와 약풍을 적용합니다. 네 대의 카드·내부 전원 STOP, 내부 잠금 false, 장비 2의 내부 풍량 LOW를 모두 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/18/meaning",
+            "quote": "그 그룹의 장비 번호를 작은 수부터 쉼표로 이은 글. 예: 1,2. 없으면 NONE."
+          }
+        ],
+        "reason": "ACT-021~026이 네 대를 체크해 '셈확인'으로 저장하고, 구성원이 \"1,2,3,4\"인지 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/19/meaning",
+            "quote": "그 장비가 명령에 응답하지 않게 설정돼 있는지(true/false). 준비가 걸렸는지 확인할 때 씁니다."
+          }
+        ],
+        "reason": "ACT-027·028이 장비 3을 응답하지 않게 합니다. 3번 true와 1·2·4번 false를 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/23/meaning",
+            "quote": "그 장비가 골라져 있는지(true/false)"
+          }
+        ],
+        "reason": "ACT-029~031로 1·3·4번을 뺍니다. 2번만 선택됨, 나머지 15대는 선택 안 됨을 읽습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "장비 2에 보낼 값으로 제어 패널에서 강풍을 눌러 두고 적용하지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/39/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 풍량"
+          }
+        ],
+        "reason": "ACT-032로 강풍을 눌러 두고 패널 풍량 HIGH를 읽습니다. 장비 2의 내부 풍량은 아직 LOW로 확인되므로 적용 전입니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "안내에 '3대 중 1대가 응답하지 않아 적용되지 않았습니다'가 들어 있다. 보낸 대수는 3, 응답하지 않은 대수는 1이다. 대상은 4대이지만 처리 중이라 뺀 장비 2는 셈에서 빠진다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "연결한 조작 뒤에 잠깐 뜬 안내. 여러 개면 모두 모아 봅니다."
+          }
+        ],
+        "reason": "ACT-034 직후 명령 뒤에 뜬 안내의 보낸 대수와 응답하지 않은 대수을(를) notification.toast로 읽어 \"3대 중 1대가 응답하지 않아 적용되지 않았습니다\"이(가) 들어 있는지 확인합니다. ER-023의 대상·값·시점과 같습니다. 대상 4대에서 처리 중인 2번을 뺀 3이어야 통과합니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "안내의 괄호 안에 응답하지 않은 장비 이름 IDU-02가 나온다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "연결한 조작 뒤에 잠깐 뜬 안내. 여러 개면 모두 모아 봅니다."
+          }
+        ],
+        "reason": "ACT-034 직후 명령 뒤에 뜬 안내의 장비 이름을(를) notification.toast로 읽어 \"(IDU-02)\"이(가) 들어 있는지 확인합니다. ER-024의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "장비 2(IDU-01) 카드의 전원 표시는 정지이다. 처리 중이라 이번 운전 명령에서 빠진다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 2(IDU-01) 카드의 전원 표시을(를) card.status:2로 읽어 \"STOP\"인지 확인합니다. ER-025의 대상·값·시점과 같습니다. 처리 중이라 빠진 장비입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "장비 2(IDU-01)의 내부 status는 STOP이다. 처리 중이라 이번 운전 명령에서 빠진다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/3/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 2(IDU-01)의 내부 status을(를) device.status:2로 읽어 \"STOP\"인지 확인합니다. ER-026의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "장비 1(IDU-00) 카드의 전원 표시는 운전이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/4/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 1(IDU-00) 카드의 전원 표시을(를) card.status:1로 읽어 \"OPERATION\"인지 확인합니다. ER-027의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "장비 1(IDU-00)의 내부 status는 OPERATION이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/5/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 1(IDU-00)의 내부 status을(를) device.status:1로 읽어 \"OPERATION\"인지 확인합니다. ER-028의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "장비 4(IDU-03) 카드의 전원 표시는 운전이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/6/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 4(IDU-03) 카드의 전원 표시을(를) card.status:4로 읽어 \"OPERATION\"인지 확인합니다. ER-029의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7/statement",
+            "quote": "장비 4(IDU-03)의 내부 status는 OPERATION이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/7/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 4(IDU-03)의 내부 status을(를) device.status:4로 읽어 \"OPERATION\"인지 확인합니다. ER-030의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8/statement",
+            "quote": "장비 3(IDU-02) 카드의 전원 표시는 정지이다. 응답하지 않아 적용되지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/8/meaning",
+            "quote": "그 장비 카드에 보이는 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 3(IDU-02) 카드의 전원 표시을(를) card.status:3로 읽어 \"STOP\"인지 확인합니다. ER-031의 대상·값·시점과 같습니다. 응답하지 않게 만든 장비입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9/statement",
+            "quote": "장비 3(IDU-02)의 내부 status는 STOP이다. 응답하지 않아 적용되지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/9/meaning",
+            "quote": "그 장비의 내부 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 장비 3(IDU-02)의 내부 status을(를) device.status:3로 읽어 \"STOP\"인지 확인합니다. ER-032의 대상·값·시점과 같습니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10/statement",
+            "quote": "처리가 끝난 뒤 제어 패널의 전원 표시는 운전이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/10/meaning",
+            "quote": "제어 패널에서 고른(적용 전일 수 있는) 전원"
+          }
+        ],
+        "reason": "ACT-034 직후 제어 패널의 전원 표시을(를) panel.status로 읽어 \"OPERATION\"인지 확인합니다. ER-033의 대상·값·시점과 같습니다. '켬'을 누르면 네 대가 모두 골라진 상태로 바뀌며, 표시 기준 장비의 전제는 설계의 확인 사항에 남아 있습니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "복수 선택을 켭니다."
+          }
+        ],
+        "reason": "ACT-001는 selection.multiple 조작을 #chk-multi-select에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-002는 selection.exclude:5 조작을 #device-card-5 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-003는 selection.exclude:6 조작을 #device-card-6 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-004는 selection.exclude:7 조작을 #device-card-7 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-005는 selection.exclude:8 조작을 #device-card-8 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-006는 selection.exclude:9 조작을 #device-card-9 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-007는 selection.exclude:10 조작을 #device-card-10 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-008는 selection.exclude:11 조작을 #device-card-11 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-009는 selection.exclude:12 조작을 #device-card-12 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-010는 selection.exclude:13 조작을 #device-card-13 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-011는 selection.exclude:14 조작을 #device-card-14 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-012는 selection.exclude:15 조작을 #device-card-15 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-013는 selection.exclude:16 조작을 #device-card-16 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-014는 selection.include:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-015는 selection.include:2 조작을 #device-card-2 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-016는 selection.include:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "복수 선택을 켜고 장비 5~16을 고르기에서 뺀 뒤, 장비 1·2·3·4를 차례로 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고릅니다. 이미 골라져 있으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-017는 selection.include:4 조작을 #device-card-4 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-018는 status.stop 조작을 #det-power-off-btn에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-019는 fanSpeed.low 조작을 #det-fan-low에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "고른 네 장비에 제어 패널에서 정지와 약풍을 누르고 적용한다. 장비 1~4의 카드와 내부 전원은 모두 정지이고 잠김이 없으며, 장비 2의 내부 풍량은 LOW이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-020는 command.apply 조작을 .btn-apply-cmd에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          }
+        ],
+        "reason": "ACT-021는 group.member.check:1 조작을 #v2-group-devs input[value='1']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/21/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          }
+        ],
+        "reason": "ACT-022는 group.member.check:2 조작을 #v2-group-devs input[value='2']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/22/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          }
+        ],
+        "reason": "ACT-023는 group.member.check:3 조작을 #v2-group-devs input[value='3']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/23/meaning",
+            "quote": "그룹에 넣을 장비를 체크합니다."
+          }
+        ],
+        "reason": "ACT-024는 group.member.check:4 조작을 #v2-group-devs input[value='4']에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/24/meaning",
+            "quote": "새 그룹 이름을 적습니다."
+          }
+        ],
+        "reason": "ACT-025는 group.name 조작을 #v2-group-name에 PRECONDITION 단계로 연결합니다. 값은 \"셈확인\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "그룹 창에서 장비 1·2·3·4를 체크하고 이름에 '셈확인'을 적은 뒤 그룹을 저장한다. '셈확인' 그룹의 장비는 1·2·3·4 네 대이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/25/meaning",
+            "quote": "체크한 장비로 그룹을 만듭니다."
+          }
+        ],
+        "reason": "ACT-026는 group.save 조작을 #v2-group-save에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/26/meaning",
+            "quote": "현장 조작·재부팅·응답 없음 도구가 쓸 장비 번호(글자로 1~16)."
+          }
+        ],
+        "reason": "ACT-027는 local.device 조작을 #v2-local-dev에 PRECONDITION 단계로 연결합니다. 값은 \"3\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "시험 도구에서 장비 3(IDU-02)를 골라 명령에 응답하지 않게 한다. 1·2·4번 장비는 정상으로 응답한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/27/meaning",
+            "quote": "local.device로 고른 장비가 명령에 응답하지 않게 합니다. 카드에서 고른 장비가 아닙니다. 걸렸는지는 device.no_response로 준비 확인합니다."
+          }
+        ],
+        "reason": "ACT-028는 response.none 조작을 #qa-drawer-panel button[onclick=\"v2SetFail(true)\"]에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/28/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-029는 selection.exclude:1 조작을 #device-card-1 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/29/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-030는 selection.exclude:3 조작을 #device-card-3 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "장비 1·3·4를 고르기에서 뺀다. 고른 장비는 장비 2 한 대뿐이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/30/meaning",
+            "quote": "복수 선택이 켜진 상태에서 그 장비를 고르기에서 뺍니다. 골라져 있지 않으면 그대로 둡니다. 화면을 처음 열 때 골라진 장비는 정해져 있지 않으니, 고른 장비가 중요하면 이 조작으로 만들고 device.selected로 확인합니다."
+          }
+        ],
+        "reason": "ACT-031는 selection.exclude:4 조작을 #device-card-4 .card-body-split에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "장비 2에 보낼 값으로 제어 패널에서 강풍을 눌러 두고 적용하지 않는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/31/meaning",
+            "quote": "제어 패널 조작. 고른 장비 모두에 해당합니다."
+          }
+        ],
+        "reason": "ACT-032는 fanSpeed.high 조작을 #det-fan-high에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "제어 패널의 적용 단추를 눌러 장비 2에 강풍을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/32/meaning",
+            "quote": "제어 패널의 적용을 누르고 처리가 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 그 장비의 '처리 중'에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 처리가 이미 끝났으면 실행 오류로 멈춥니다."
+          }
+        ],
+        "reason": "ACT-033는 command.apply.no_wait 조작을 .btn-apply-cmd에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 기다리지 않는 적용이라 다음 조작이 장비 2의 처리 중에 들어갑니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "장비 2가 처리 중인 동안 곧바로 운전 현황 표의 '셈확인' 칸에서 '켬'을 한 번 눌러 장비 1·2·3·4에 운전을 보낸다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/33/meaning",
+            "quote": "운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다."
+          }
+        ],
+        "reason": "ACT-034는 bulk.on:G:셈확인 조작을 [data-quick='G:셈확인:on']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이 단추는 그룹을 만든 뒤에만 생겨 첫 화면 관찰 목록에는 없습니다. 준비에서 그룹을 먼저 저장하고 구성원을 확인하므로 순서가 맞고, 실제 존재는 실행에서 확인됩니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/34/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          }
+        ],
+        "reason": "ACT-035는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 장비 2(IDU-01) 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-025의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 장비 2(IDU-01)의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-026의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 장비 1(IDU-00) 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-027의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 장비 1(IDU-00)의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-028의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4/source_text",
+            "quote": "복원 후 장비 4(IDU-03) 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-029의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5/source_text",
+            "quote": "복원 후 장비 4(IDU-03)의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-030의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6/source_text",
+            "quote": "복원 후 장비 3(IDU-02) 카드의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-031의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7/source_text",
+            "quote": "복원 후 장비 3(IDU-02)의 내부 status를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8/source_text",
+            "quote": "복원 후 제어 패널의 전원 표시를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  }
+}

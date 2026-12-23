@@ -835,6 +835,11 @@ def _decide_candidate_asset_impl(
     if existing and existing.get("decision") == "APPROVED":
         if normalized_decision != "APPROVE":
             raise ValueError("이미 공식 등록된 자산은 화면에서 보류로 되돌릴 수 없습니다.")
+        if not registered_source:
+            raise ValueError(
+                "승인 판단 기록은 있는데 공식 목록에는 이 후보가 없습니다. "
+                "공식 목록과 기존 판단 기록을 확인하세요. 등록된 것으로 답하지 않습니다."
+            )
         return existing
 
     comparison = None

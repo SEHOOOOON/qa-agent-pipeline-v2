@@ -1,0 +1,56 @@
+{
+  "contract_version": "1.0",
+  "run_id": "RUN-20261223-205500-B20002",
+  "stage": "ORCHESTRATOR_AGENT_1_TO_3",
+  "status": "PASS",
+  "selected_tc_id": "TC-CAND-005",
+  "target_file": "virtual-controller.html",
+  "stage_exit_codes": {
+    "agent1": 0,
+    "agent2": 0,
+    "agent3": 0
+  },
+  "completed_stages": [
+    "agent1",
+    "agent2",
+    "agent3"
+  ],
+  "stopped_at": null,
+  "created_at": "2026-12-23T11:58:05.330905+00:00",
+  "agent1_manifest_sha256": "f299c094555d6d6a682d32bced6c2c39e60ed9398babd9b618424c0c2b710f47",
+  "agent2_manifest_sha256": "ecba7ca7bc2f2cb5150a05e4fef31ae7a88d08e272ac2bcada48285fbbd12f0a",
+  "agent3_manifest_sha256": null,
+  "agent3_selection_sha256": "b3d4cccd3a88466200f8988e54282a4ffb5cbddd5bd91cb2c0afa5fd4df993cf",
+  "selected_tc_ids": [
+    "TC-CAND-005",
+    "TC-CAND-007",
+    "TC-CAND-008",
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-003",
+    "TC-CAND-004",
+    "TC-CAND-006",
+    "TC-CAND-009",
+    "TC-CAND-010",
+    "TC-CAND-013",
+    "TC-CAND-011",
+    "TC-CAND-012"
+  ],
+  "agent3_run_summary_sha256": "a0c33b68e95c4326f03f1686f3fff766aa3a59feaea11a389433d05a813d8003",
+  "executed_tc_ids": [
+    "TC-CAND-005",
+    "TC-CAND-007",
+    "TC-CAND-008",
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-003",
+    "TC-CAND-004",
+    "TC-CAND-006",
+    "TC-CAND-009",
+    "TC-CAND-010",
+    "TC-CAND-013",
+    "TC-CAND-011",
+    "TC-CAND-012"
+  ],
+  "자동화_제외_TC": []
+}

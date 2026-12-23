@@ -1,0 +1,1504 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "6be6bdff256fbc27435a4a37583e18c6b59c40d5fd832c6826c86cd0976e2894",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_007",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0"
+        ],
+        "reason": "API 화면 설정 지시입니다. ACT-001~003이 권한 ADMIN, 방법 POST, 경로 /api/schedules를 차례로 넣습니다. 설정이 맞았는지는 이어서 만든 예약이 실제로 20개인지로 드러납니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/precondition_verifications/0/meaning"
+        ],
+        "reason": "ACT-004~043이 '채움01'~'채움20' 본문을 하나씩 적고 보내기를 20번 누릅니다. 본문은 모두 월요일 09:00, 전체 대상, 운전입니다. 저장 수 20과 화면 줄 수 20을 모두 읽어 21번째 직전 상태임을 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "EXECUTION_INTERFACE/verifications/0/meaning"
+        ],
+        "reason": "ACT-049 직후 예약 추가 뒤에 뜬 경고 안내을(를) notification.toast.warning로 읽어 경고 안내가 떴는지 확인합니다. ER-031의 대상·값·시점과 같습니다. 준비의 API 전송이 아니라 추가 단추 뒤의 안내만 봅니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "EXECUTION_INTERFACE/verifications/1/meaning"
+        ],
+        "reason": "ACT-049 직후 예약 창 목록에 보이는 예약 줄 수을(를) schedule.rows로 읽어 20인지 확인합니다. ER-032의 대상·값·시점과 같습니다. 기준이 0이 아니라 준비에서 확인한 20입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "EXECUTION_INTERFACE/verifications/2/meaning"
+        ],
+        "reason": "ACT-049 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 20인지 확인합니다. ER-033의 대상·값·시점과 같습니다. 21이 되면 실패합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/operations/0/meaning"
+        ],
+        "reason": "ACT-001는 api.role 조작을 #v2-api-role에 PRECONDITION 단계로 연결합니다. 값은 \"ADMIN\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/operations/1/meaning"
+        ],
+        "reason": "ACT-002는 api.method 조작을 #v2-api-method에 PRECONDITION 단계로 연결합니다. 값은 \"POST\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "EXECUTION_INTERFACE/operations/2/meaning"
+        ],
+        "reason": "ACT-003는 api.path 조작을 #v2-api-path에 PRECONDITION 단계로 연결합니다. 값은 \"/api/schedules\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/3/meaning"
+        ],
+        "reason": "ACT-004는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/4/meaning"
+        ],
+        "reason": "ACT-005는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/5/meaning"
+        ],
+        "reason": "ACT-006는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/6/meaning"
+        ],
+        "reason": "ACT-007는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/7/meaning"
+        ],
+        "reason": "ACT-008는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/8/meaning"
+        ],
+        "reason": "ACT-009는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/9/meaning"
+        ],
+        "reason": "ACT-010는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/10/meaning"
+        ],
+        "reason": "ACT-011는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/11/meaning"
+        ],
+        "reason": "ACT-012는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/12/meaning"
+        ],
+        "reason": "ACT-013는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/13/meaning"
+        ],
+        "reason": "ACT-014는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/14/meaning"
+        ],
+        "reason": "ACT-015는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/15/meaning"
+        ],
+        "reason": "ACT-016는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/16/meaning"
+        ],
+        "reason": "ACT-017는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/17/meaning"
+        ],
+        "reason": "ACT-018는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/18/meaning"
+        ],
+        "reason": "ACT-019는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/19/meaning"
+        ],
+        "reason": "ACT-020는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/20/meaning"
+        ],
+        "reason": "ACT-021는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/21/meaning"
+        ],
+        "reason": "ACT-022는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/22/meaning"
+        ],
+        "reason": "ACT-023는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/23/meaning"
+        ],
+        "reason": "ACT-024는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/24/meaning"
+        ],
+        "reason": "ACT-025는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/25/meaning"
+        ],
+        "reason": "ACT-026는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/26/meaning"
+        ],
+        "reason": "ACT-027는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/27/meaning"
+        ],
+        "reason": "ACT-028는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/28/meaning"
+        ],
+        "reason": "ACT-029는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/29/meaning"
+        ],
+        "reason": "ACT-030는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/30/meaning"
+        ],
+        "reason": "ACT-031는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/31/meaning"
+        ],
+        "reason": "ACT-032는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/32/meaning"
+        ],
+        "reason": "ACT-033는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/33/meaning"
+        ],
+        "reason": "ACT-034는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/34/meaning"
+        ],
+        "reason": "ACT-035는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/35",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/35/meaning"
+        ],
+        "reason": "ACT-036는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/36",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/36/meaning"
+        ],
+        "reason": "ACT-037는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/37",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/37/meaning"
+        ],
+        "reason": "ACT-038는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/38",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/38/meaning"
+        ],
+        "reason": "ACT-039는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/39",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/39/meaning"
+        ],
+        "reason": "ACT-040는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/40",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/40/meaning"
+        ],
+        "reason": "ACT-041는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/41",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/41/meaning"
+        ],
+        "reason": "ACT-042는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/42",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "EXECUTION_INTERFACE/operations/42/meaning"
+        ],
+        "reason": "ACT-043는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/43",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/0",
+          "EXECUTION_INTERFACE/operations/43/meaning"
+        ],
+        "reason": "ACT-044는 schedule.day.check:1 조작을 #v2-sch-days input[value='1']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/44",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/1",
+          "EXECUTION_INTERFACE/operations/44/meaning"
+        ],
+        "reason": "ACT-045는 schedule.time 조작을 #v2-sch-time에 시험 단계로 연결합니다. 값은 \"09:00\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/45",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/2",
+          "EXECUTION_INTERFACE/operations/45/meaning"
+        ],
+        "reason": "ACT-046는 schedule.name 조작을 #v2-sch-name에 시험 단계로 연결합니다. 값은 \"스물한번째\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/46",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/3",
+          "EXECUTION_INTERFACE/operations/46/meaning"
+        ],
+        "reason": "ACT-047는 schedule.target 조작을 #v2-sch-target에 시험 단계로 연결합니다. 값은 \"ALL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/47",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/4",
+          "EXECUTION_INTERFACE/operations/47/meaning"
+        ],
+        "reason": "ACT-048는 schedule.power 조작을 #v2-sch-power에 시험 단계로 연결합니다. 값은 \"OPERATION\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/48",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/steps/5",
+          "EXECUTION_INTERFACE/operations/48/meaning"
+        ],
+        "reason": "ACT-049는 schedule.add 조작을 #v2-sch-add에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이미 20개인 상태에서 누르는 21번째 추가입니다."
+      },
+      {
+        "item_id": "actions/49",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/operation_steps/0",
+          "APPROVED_TC/restore_steps/0",
+          "EXECUTION_INTERFACE/operations/49/meaning"
+        ],
+        "reason": "ACT-050는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "API 화면에서 권한은 ADMIN, 방법은 POST, 경로는 /api/schedules로 둔다."
+          }
+        ],
+        "reason": "API 화면 설정 지시입니다. ACT-001~003이 권한 ADMIN, 방법 POST, 경로 /api/schedules를 차례로 넣습니다. 설정이 맞았는지는 이어서 만든 예약이 실제로 20개인지로 드러납니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/precondition_verifications/0/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "ACT-004~043이 '채움01'~'채움20' 본문을 하나씩 적고 보내기를 20번 누릅니다. 본문은 모두 월요일 09:00, 전체 대상, 운전입니다. 저장 수 20과 화면 줄 수 20을 모두 읽어 21번째 직전 상태임을 확인합니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "21번째 예약을 추가하면 거부 안내가 표시된다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/0/meaning",
+            "quote": "연결한 조작 뒤에 경고 모양(제품이 '하지 못했다'고 알릴 때 쓰는 모양)으로 뜬 안내만 봅니다. 성공 안내는 세지 않습니다. 원문이 거부·실패 안내를 요구하고 문구는 정하지 않았으면 notification.toast 대신 이것을 TOAST_VISIBLE로 씁니다."
+          }
+        ],
+        "reason": "ACT-049 직후 예약 추가 뒤에 뜬 경고 안내을(를) notification.toast.warning로 읽어 경고 안내가 떴는지 확인합니다. ER-031의 대상·값·시점과 같습니다. 준비의 API 전송이 아니라 추가 단추 뒤의 안내만 봅니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "예약 창 목록의 예약 줄 수는 추가 전과 같은 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/1/meaning",
+            "quote": "예약 창 목록에 보이는 예약 줄 수"
+          }
+        ],
+        "reason": "ACT-049 직후 예약 창 목록에 보이는 예약 줄 수을(를) schedule.rows로 읽어 20인지 확인합니다. ER-032의 대상·값·시점과 같습니다. 기준이 0이 아니라 준비에서 확인한 20입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "내부에 저장된 예약 수는 추가 전과 같은 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/verifications/2/meaning",
+            "quote": "저장된 예약 수"
+          }
+        ],
+        "reason": "ACT-049 직후 내부에 저장된 예약 수을(를) schedule.count로 읽어 20인지 확인합니다. ER-033의 대상·값·시점과 같습니다. 21이 되면 실패합니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "API 화면에서 권한은 ADMIN, 방법은 POST, 경로는 /api/schedules로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/0/meaning",
+            "quote": "보낼 때 쓰는 권한(X-Role 머리글)."
+          }
+        ],
+        "reason": "ACT-001는 api.role 조작을 #v2-api-role에 PRECONDITION 단계로 연결합니다. 값은 \"ADMIN\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "API 화면에서 권한은 ADMIN, 방법은 POST, 경로는 /api/schedules로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/1/meaning",
+            "quote": "보낼 방법."
+          }
+        ],
+        "reason": "ACT-002는 api.method 조작을 #v2-api-method에 PRECONDITION 단계로 연결합니다. 값은 \"POST\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "API 화면에서 권한은 ADMIN, 방법은 POST, 경로는 /api/schedules로 둔다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/2/meaning",
+            "quote": "보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1"
+          }
+        ],
+        "reason": "ACT-003는 api.path 조작을 #v2-api-path에 PRECONDITION 단계로 연결합니다. 값은 \"/api/schedules\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/3/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-004는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/4/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-005는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/5/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-006는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/6/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-007는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/7/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-008는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/8/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-009는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/9/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-010는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/10/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-011는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/11/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-012는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/12/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-013는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/13/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-014는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/14/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-015는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/15/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-016는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/16/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-017는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/17/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-018는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/18/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-019는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/19/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-020는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/20/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-021는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/21/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-022는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/22/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-023는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/23/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-024는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/24/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-025는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/25/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-026는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/26/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-027는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/27/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-028는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/28/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-029는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/29/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-030는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/30",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/30/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-031는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/31",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/31/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-032는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/32",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/32/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-033는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/33",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/33/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-034는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/34",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/34/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-035는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/35",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/35/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-036는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/36",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/36/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-037는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/37",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/37/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-038는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/38",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/38/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-039는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/39",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/39/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-040는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/40",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/40/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-041는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/41",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/41/meaning",
+            "quote": "보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\"setTemp\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\"HH:MM\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false)."
+          }
+        ],
+        "reason": "ACT-042는 api.body 조작을 #v2-api-body에 PRECONDITION 단계로 연결합니다. 값은 본문 원문입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/42",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "API 화면에서 월요일 09:00에 전체 장비를 켜는 예약을 이름 '채움01'부터 '채움20'까지 하나씩 보내 20개를 만든다. 저장된 예약 수와 예약 창의 예약 줄 수는 모두 20이다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/42/meaning",
+            "quote": "요청을 보냅니다."
+          }
+        ],
+        "reason": "ACT-043는 api.send 조작을 #v2-api-send에 PRECONDITION 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/43",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/0",
+            "quote": "예약 창에서 요일 '월'을 체크한다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/43/meaning",
+            "quote": "요일을 체크합니다(0=일 … 6=토)."
+          }
+        ],
+        "reason": "ACT-044는 schedule.day.check:1 조작을 #v2-sch-days input[value='1']에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/44",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/1",
+            "quote": "예약 창의 시각 칸에 '09:00'을 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/44/meaning",
+            "quote": "예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \"\")로만 만들 수 있습니다."
+          }
+        ],
+        "reason": "ACT-045는 schedule.time 조작을 #v2-sch-time에 시험 단계로 연결합니다. 값은 \"09:00\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/45",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/2",
+            "quote": "예약 창의 이름 칸에 '스물한번째'를 적는다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/45/meaning",
+            "quote": "예약 이름을 적습니다."
+          }
+        ],
+        "reason": "ACT-046는 schedule.name 조작을 #v2-sch-name에 시험 단계로 연결합니다. 값은 \"스물한번째\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/46",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/3",
+            "quote": "예약 창의 대상에서 '전체'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/46/meaning",
+            "quote": "예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹."
+          }
+        ],
+        "reason": "ACT-047는 schedule.target 조작을 #v2-sch-target에 시험 단계로 연결합니다. 값은 \"ALL\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/47",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/4",
+            "quote": "예약 창의 동작 중 전원에서 '켜기'를 고른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/47/meaning",
+            "quote": "예약 동작의 전원. 빈 값=그대로."
+          }
+        ],
+        "reason": "ACT-048는 schedule.power 조작을 #v2-sch-power에 시험 단계로 연결합니다. 값은 \"OPERATION\"입니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "actions/48",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/steps/5",
+            "quote": "예약 창에서 예약 추가 단추를 누른다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/48/meaning",
+            "quote": "예약 추가를 누릅니다."
+          }
+        ],
+        "reason": "ACT-049는 schedule.add 조작을 #v2-sch-add에 시험 단계로 연결합니다. TC 문장의 대상·값과 같습니다. 이미 20개인 상태에서 누르는 21번째 추가입니다."
+      },
+      {
+        "item_id": "actions/49",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/operation_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/operations/49/meaning",
+            "quote": "프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택이 기록과 같은지 비교합니다."
+          }
+        ],
+        "reason": "ACT-050는 page.restore 조작을 body에 복원 단계로 연결합니다. TC 문장의 대상·값과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 예약 창 목록에 보이는 예약 줄 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-032의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 내부에 저장된 예약 수를 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-033의 관찰을 복원 뒤 다시 읽어 준비 전 기록값과 비교합니다. 고정값이 아닌 실제 기록이 기준이며 TC 복원 문장과 대상이 같습니다."
+      }
+    ]
+  }
+}
