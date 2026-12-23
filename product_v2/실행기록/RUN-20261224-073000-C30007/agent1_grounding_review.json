@@ -1,0 +1,896 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT1",
+  "input_sha256": "e0cdb908822a6ba7c263dd8d19a6cb5e5a126392bd548ed9093d740d9be0b672",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_002",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "예전 동작은 before_condition에만 적혀 있고 새 기대값으로 쓰이지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "미응답 장비만 미적용은 COND-001, 대수와 이름 안내는 COND-002에 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-CMD-003/statement"
+        ],
+        "reason": "제어 패널 적용 단추로 여러 장비에 보내는 명령이라는 범위와 기존 요구사항 확인 목적이 COND-001과 영향 판단에 반영됐습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/statement",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "미응답 장비만 적용되지 않는 규칙이 변경 조건 COND-001로 옮겨졌습니다. COND-003은 같은 규칙의 근거 문장이라 빠진 규칙이 없습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/acceptance",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "안내의 대수와 이름은 COND-002, 응답 장비만 변경은 COND-001, 막힌 장비 제외는 COND-005, 처리 중 장비 제외는 COND-006으로 나뉘어 변경·유지 조건이 됐습니다. 안내 형식 문장은 COND-004가 COND-002의 근거로 연결합니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/after_value",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "요청한 일부 미응답 처리와 안내 확인, 대상 SRS의 대수 셈 규칙을 함께 요약했습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "요청의 변경 전 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value"
+        ],
+        "reason": "요청의 변경 후 값과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "준비·조작·기대 상태·안내 내용과 셈 규칙이 원문에서 확정되고 충돌이 없어 진행 판단이 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "응답 2대 운전, 미응답 1대 정지라는 요청 결과와 조작 경로가 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "REQUEST/after_value",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "보낸 대수·미응답 대수·장비 이름이 요청과 같고 없는 문구를 더하지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/statement",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "SRS 원문과 같으며 같은 규칙을 COND-001이 변경 조건으로 확인하므로 근거로 둔 것이 범위 축소가 아닙니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "안내 형식이 SRS와 글자대로 같고 실제 확인은 COND-002에 연결돼 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "잠김 등으로 막힌 장비를 N에서 빼는 규칙이 원문과 같고 유지 조건으로 분리됐습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "처리 중이라 뺀 장비를 N에서 빼는 규칙이 원문과 같고 유지 조건으로 분리됐습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "처리 뒤 패널이 마지막에 고른 장비의 실제 상태를 표시한다는 기준과 시점이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "전원 판정 위치와 처리 뒤라는 시점이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-BATCH-001/acceptance",
+          "SRS/REQ-BATCH-002/acceptance"
+        ],
+        "reason": "응답 장비 적용과 응답 없음 대상 유지가 두 SRS 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-NOTIFY-001/acceptance"
+        ],
+        "reason": "일부 처리 명령을 전체 성공으로 안내하지 않는다는 원문과 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-CMD-003/statement",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "요청은 기존 기준대로 처리되는지 확인하는 시험이고 기대결과가 SRS와 같아 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "SRS/REQ-BATCH-001/acceptance"
+        ],
+        "reason": "응답한 선택 장비에 값이 적용되는 부분이 요청 결과와 직접 닿습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "SRS/REQ-BATCH-002/acceptance"
+        ],
+        "reason": "응답 없음 장비의 정지 유지가 요청 결과와 직접 닿습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "정지 장비에 운전을 적용하는 조작이라 전원 결과 확인에 해당합니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "제어 패널 적용 명령이므로 처리 뒤 패널 표시 기준만 확인 범위에 넣은 것이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-NOTIFY-001/acceptance"
+        ],
+        "reason": "일부 미응답 결과의 안내 확인을 요청이 직접 요구합니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0",
+          "SRS/REQ-API-003/statement"
+        ],
+        "reason": "API로 보내는 명령은 요청이 제외했습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "요청이 확인하려는 것은 장비 상태와 안내이며 이력 확인은 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-CMD-001/acceptance",
+          "SRS/REQ-POWER-001/acceptance"
+        ],
+        "reason": "반영 시간 자체는 요청이 확인하지 않으며 처리 뒤 판정 시점은 전원 기준에 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-CMD-002/acceptance"
+        ],
+        "reason": "제외 안내·이력은 요청 범위가 아니고, 처리 중 장비의 대수 제외는 COND-006으로 남아 있어 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-004/acceptance"
+        ],
+        "reason": "요청은 안내의 대수와 이름만 말하며 카드 표시와 해제 규칙은 다루지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-LOCK-001/acceptance"
+        ],
+        "reason": "잠김 차단 정책 자체는 요청이 다루지 않고, 잠긴 장비의 대수 제외는 COND-005로 남아 있습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "요청의 준비와 조작 순서를 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "REQUEST_COVERAGE/before_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "예전 화면은 적용을 누르면 고른 장비가 모두 바로 바뀌었고, 응답하지 않는 장비가 없었습니다."
+          }
+        ],
+        "reason": "예전 동작은 before_condition에만 적혀 있고 새 기대값으로 쓰이지 않았습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/after_value",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "미응답 장비만 미적용은 COND-001, 대수와 이름 안내는 COND-002에 반영됐습니다."
+      },
+      {
+        "item_id": "REQUEST_COVERAGE/description",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/statement",
+            "quote": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다."
+          }
+        ],
+        "reason": "제어 패널 적용 단추로 여러 장비에 보내는 명령이라는 범위와 기존 요구사항 확인 목적이 COND-001과 영향 판단에 반영됐습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/statement",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/statement",
+            "quote": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다."
+          }
+        ],
+        "reason": "미응답 장비만 적용되지 않는 규칙이 변경 조건 COND-001로 옮겨졌습니다. COND-003은 같은 규칙의 근거 문장이라 빠진 규칙이 없습니다."
+      },
+      {
+        "item_id": "SRS_SCOPE/acceptance",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "안내의 대수와 이름은 COND-002, 응답 장비만 변경은 COND-001, 막힌 장비 제외는 COND-005, 처리 중 장비 제외는 COND-006으로 나뉘어 변경·유지 조건이 됐습니다. 안내 형식 문장은 COND-004가 COND-002의 근거로 연결합니다."
+      },
+      {
+        "item_id": "change_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "요청한 일부 미응답 처리와 안내 확인, 대상 SRS의 대수 셈 규칙을 함께 요약했습니다."
+      },
+      {
+        "item_id": "before_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "예전 화면은 적용을 누르면 고른 장비가 모두 바로 바뀌었고, 응답하지 않는 장비가 없었습니다."
+          }
+        ],
+        "reason": "요청의 변경 전 값과 같습니다."
+      },
+      {
+        "item_id": "after_condition",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다."
+          }
+        ],
+        "reason": "요청의 변경 후 값과 같습니다."
+      },
+      {
+        "item_id": "decision",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지 상태인 장비 3대를 고르고 1대는 응답하지 않게 한 뒤 운전을 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "준비·조작·기대 상태·안내 내용과 셈 규칙이 원문에서 확정되고 충돌이 없어 진행 판단이 맞습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          }
+        ],
+        "reason": "응답 2대 운전, 미응답 1대 정지라는 요청 결과와 조작 경로가 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "응답하지 않은 장비만 적용되지 않고, 화면이 그 장비가 몇 대인지와 이름을 알려 줍니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "보낸 대수·미응답 대수·장비 이름이 요청과 같고 없는 문구를 더하지 않았습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/statement",
+            "quote": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "SRS 원문과 같으며 같은 규칙을 COND-001이 변경 조건으로 확인하므로 근거로 둔 것이 범위 축소가 아닙니다."
+      },
+      {
+        "item_id": "confirmed_conditions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "안내 형식이 SRS와 글자대로 같고 실제 확인은 COND-002에 연결돼 있습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "잠김 등으로 막힌 장비를 N에서 빼는 규칙이 원문과 같고 유지 조건으로 분리됐습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "처리 중이라 뺀 장비를 N에서 빼는 규칙이 원문과 같고 유지 조건으로 분리됐습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. 여러 대를 고르면 표시 기준 장비는 고른 장비 가운데 마지막에 고른 장비입니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "처리 뒤 패널이 마지막에 고른 장비의 실제 상태를 표시한다는 기준과 시점이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "전원 판정 위치와 처리 뒤라는 시점이 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-BATCH-001/acceptance",
+            "quote": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          }
+        ],
+        "reason": "응답 장비 적용과 응답 없음 대상 유지가 두 SRS 원문과 같습니다."
+      },
+      {
+        "item_id": "confirmed_conditions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/acceptance",
+            "quote": "처리 결과와 일치하는 Toast가 표시되며 차단 안내 시 대상 상태가 유지됩니다. 일부만 처리된 명령은 전체 성공으로 안내하지 않습니다."
+          }
+        ],
+        "reason": "일부 처리 명령을 전체 성공으로 안내하지 않는다는 원문과 같습니다."
+      },
+      {
+        "item_id": "requirement_effects/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/statement",
+            "quote": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "요청은 기존 기준대로 처리되는지 확인하는 시험이고 기대결과가 SRS와 같아 VERIFY가 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-001/acceptance",
+            "quote": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+          }
+        ],
+        "reason": "응답한 선택 장비에 값이 적용되는 부분이 요청 결과와 직접 닿습니다."
+      },
+      {
+        "item_id": "requirement_effects/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          }
+        ],
+        "reason": "응답 없음 장비의 정지 유지가 요청 결과와 직접 닿습니다."
+      },
+      {
+        "item_id": "requirement_effects/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지 상태인 장비 3대를 고르고 1대는 응답하지 않게 한 뒤 운전을 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "정지 장비에 운전을 적용하는 조작이라 전원 결과 확인에 해당합니다."
+      },
+      {
+        "item_id": "requirement_effects/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. 여러 대를 고르면 표시 기준 장비는 고른 장비 가운데 마지막에 고른 장비입니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "제어 패널 적용 명령이므로 처리 뒤 패널 표시 기준만 확인 범위에 넣은 것이 맞습니다."
+      },
+      {
+        "item_id": "requirement_effects/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/acceptance",
+            "quote": "처리 결과와 일치하는 Toast가 표시되며 차단 안내 시 대상 상태가 유지됩니다. 일부만 처리된 명령은 전체 성공으로 안내하지 않습니다."
+          }
+        ],
+        "reason": "일부 미응답 결과의 안내 확인을 요청이 직접 요구합니다."
+      },
+      {
+        "item_id": "requirement_effects/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "API로 보내는 명령"
+          },
+          {
+            "source_id": "SRS/REQ-API-003/statement",
+            "quote": "제어는 202와 명령 번호로 받고 결과(DONE·PARTIAL·FAILED)를 조회할 수 있어야 합니다."
+          }
+        ],
+        "reason": "API로 보내는 명령은 요청이 제외했습니다."
+      },
+      {
+        "item_id": "requirement_effects/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "요청이 확인하려는 것은 장비 상태와 안내이며 이력 확인은 없습니다."
+      },
+      {
+        "item_id": "requirement_effects/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-001/acceptance",
+            "quote": "적용 직후 값은 그대로이고 카드에 '처리 중'이 보이며, 1.5초(+여유 0.2초) 안에 값이 바뀌고 표시가 사라집니다."
+          },
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          }
+        ],
+        "reason": "반영 시간 자체는 요청이 확인하지 않으며 처리 뒤 판정 시점은 전원 기준에 있습니다."
+      },
+      {
+        "item_id": "requirement_effects/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "제외 안내·이력은 요청 범위가 아니고, 처리 중 장비의 대수 제외는 COND-006으로 남아 있어 빠지지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-004/acceptance",
+            "quote": "카드에 '응답 없음'이 생기고, 다음 성공·재부팅 끝에 사라집니다. 시험 도구로 '정상으로' 돌리면 표시가 바로 사라짐. **(3차 답 2)** '응답 없음' 표시는 새로고침 뒤에도 남음(위 세 경우에만 사라짐). **(2026-12-05 사용자 결정)**"
+          }
+        ],
+        "reason": "요청은 안내의 대수와 이름만 말하며 카드 표시와 해제 규칙은 다루지 않습니다."
+      },
+      {
+        "item_id": "requirement_effects/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          }
+        ],
+        "reason": "잠김 차단 정책 자체는 요청이 다루지 않고, 잠긴 장비의 대수 제외는 COND-005로 남아 있습니다."
+      },
+      {
+        "item_id": "procedure_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지 상태인 장비 3대를 고르고 1대는 응답하지 않게 한 뒤 운전을 적용합니다."
+          }
+        ],
+        "reason": "요청의 준비와 조작 순서를 그대로 옮겼습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "API로 보내는 명령"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      }
+    ]
+  }
+}

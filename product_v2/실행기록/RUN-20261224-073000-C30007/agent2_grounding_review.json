@@ -1,0 +1,591 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "9294f5a2fac7336f59e0391be36862ef320a9fb1427899523a3a188c0a905b5a",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_004",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-BATCH-002/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "PRODUCT_INTERFACE/actions/response.none"
+        ],
+        "reason": "정지 3대를 고르고 3번만 응답하지 않게 한 뒤 패널 적용(ACT-016)을 누르며 모든 ER이 그 조작 뒤입니다. 1·2번 운전, 3번 정지를 카드와 내부값으로, 패널은 마지막에 고른 3번 상태로, 안내는 3대·1대·IDU-02로 확인해 원문과 같습니다. 준비 확인값은 준비 끝에도 모두 참입니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-BATCH-001/acceptance",
+          "SRS/REQ-BATCH-002/acceptance",
+          "SRS/REQ-LOCK-001/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "4대를 고르되 잠긴 4번은 보내지 않아 N이 3이라는 기대가 SRS 셈 규칙과 같습니다. 4번을 마지막에 다시 골라 패널 기대값 정지도 맞고, 막힌 4번의 전원 유지와 잠금 준비를 확인합니다. 패널의 잠금 값이 다른 장비에 함께 전달될 수 있으나 전원·대수 기대값은 달라지지 않습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-BATCH-001/acceptance",
+          "SRS/REQ-BATCH-002/acceptance",
+          "SRS/REQ-ERROR-001/acceptance",
+          "SRS/REQ-CONTROL-001/acceptance",
+          "CONFIRMED_RULES"
+        ],
+        "reason": "오류로 막힌 4번을 뺀 3대가 N이라는 기대가 SRS 셈 규칙과 같습니다. 4번의 ERROR와 CH05 유지, 1·2번 운전, 3번 정지를 적용(ACT-021) 뒤 확인하며, 마지막에 고른 2번 기준으로 패널 운전을 기대한 것도 맞습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-CMD-002/acceptance",
+          "SRS/REQ-GRP-005/acceptance",
+          "PRODUCT_INTERFACE/actions/command.apply.no_wait",
+          "PRODUCT_INTERFACE/actions/bulk.on:G:회의실"
+        ],
+        "reason": "4번을 풍량 변경으로 처리 중으로 만든 직후 그룹 켬으로 4대에 보내 N이 3인지, 4번이 정지로 남는지 확인합니다. 그룹 켬은 일반 적용과 같은 규칙을 따르므로 대상 셈 규칙의 시험 수단으로 맞고, 기대결과는 모두 두 번째 조작 뒤에 연결됐습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "후보 4건의 실제 조작과 확인 내용이 요약과 일치하며 확인하지 않은 범위를 완료했다고 적지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/description",
+          "SRS/REQ-CMD-003/acceptance",
+          "PRODUCT_INTERFACE/actions/command.apply.no_wait"
+        ],
+        "reason": "처리 중 장비의 셈은 TC-CAND-004에서 그룹 켬으로만 확인하고 패널 적용 경로는 자동 시험에 없다는 한계를 사실대로 적었습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "정지 3대 고르기, 1대 미응답 설정, 운전 적용 순서가 TC-CAND-001에 그대로 있습니다. 나머지 TC도 필요한 준비 뒤 시험 조작을 하고 준비 전 저장 상태로 복원해 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "REQUEST/description"
+        ],
+        "reason": "TC-CAND-001의 패널 적용 뒤 ER-001~004가 2대 운전을, ER-005·006이 1대 정지를 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/2",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "TC-CAND-001의 ER-010이 보낸 3대와 미응답 1대를, ER-011이 장비 이름 IDU-02를 안내에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/statement",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "네 TC 모두 응답한 1·2번 변경과 미응답 3번 유지를 명령 뒤 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "ER-010·012·022·034가 SRS 안내 문장의 대수 부분을, ER-011이 괄호 안 이름을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-LOCK-001/acceptance",
+          "SRS/REQ-ERROR-001/acceptance"
+        ],
+        "reason": "잠긴 장비는 TC-CAND-002의 ER-012, 오류 장비는 TC-CAND-003의 ER-022에서 고른 4대 중 보낸 3대로 확인합니다. 통신 끊김과 권한은 명령 전체가 막혀 일부 셈 상황이 되지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CMD-003/acceptance",
+          "SRS/REQ-GRP-005/acceptance"
+        ],
+        "reason": "TC-CAND-004에서 처리 중인 4번을 포함한 4대에 보내고 ER-034가 3대로 세는지, ER-041·042가 4번 제외를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-CONTROL-001/acceptance"
+        ],
+        "reason": "마지막에 고른 장비를 3번, 4번, 2번으로 달리해 ER-007·021·033이 처리 뒤 패널 전원을 그 장비 상태와 대조합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-POWER-001/acceptance",
+          "PRODUCT_INTERFACE/common"
+        ],
+        "reason": "네 TC가 명령 처리가 끝난 뒤 카드 전원과 내부 status를 같은 장비끼리 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-BATCH-001/acceptance",
+          "SRS/REQ-BATCH-002/acceptance"
+        ],
+        "reason": "응답 장비 적용과 미응답·차단 장비 유지를 각 TC가 확인하고, 고르지 않은 나머지 장비 유지는 ER-008·009가 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-NOTIFY-001/acceptance",
+          "SRS/REQ-CMD-003/acceptance"
+        ],
+        "reason": "ER-010이 3대 중 1대가 적용되지 않았다는 안내를 확인해 일부 처리로 알리는지 봅니다. 별도의 전체 성공 안내가 없는지는 따로 읽지 않으며 참고 설명에 그 한계가 적혀 있습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지 상태인 장비 3대를 고르고 1대는 응답하지 않게 한 뒤 운전을 적용합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. 여러 대를 고르면 표시 기준 장비는 고른 장비 가운데 마지막에 고른 장비입니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/response.none",
+            "quote": "{\"meaning\": \"local.device로 고른 장비가 명령에 응답하지 않게 합니다. 카드에서 고른 장비가 아닙니다. 걸렸는지는 device.no_response로 준비 확인합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "정지 3대를 고르고 3번만 응답하지 않게 한 뒤 패널 적용(ACT-016)을 누르며 모든 ER이 그 조작 뒤입니다. 1·2번 운전, 3번 정지를 카드와 내부값으로, 패널은 마지막에 고른 3번 상태로, 안내는 3대·1대·IDU-02로 확인해 원문과 같습니다. 준비 확인값은 준비 끝에도 모두 참입니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-001/acceptance",
+            "quote": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. 여러 대를 고르면 표시 기준 장비는 고른 장비 가운데 마지막에 고른 장비입니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "4대를 고르되 잠긴 4번은 보내지 않아 N이 3이라는 기대가 SRS 셈 규칙과 같습니다. 4번을 마지막에 다시 골라 패널 기대값 정지도 맞고, 막힌 4번의 전원 유지와 잠금 준비를 확인합니다. 패널의 잠금 값이 다른 장비에 함께 전달될 수 있으나 전원·대수 기대값은 달라지지 않습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-001/acceptance",
+            "quote": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          },
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. 여러 대를 고르면 표시 기준 장비는 고른 장비 가운데 마지막에 고른 장비입니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          },
+          {
+            "source_id": "CONFIRMED_RULES",
+            "quote": "사람 판단 확정 규칙 v2 (2026-10-17, 기능별 설계·검토 공통 기준. 요청/SRS가 직접 다루는 기능에만 적용):\nM-1 모드 변경은 적용 직후 패널·카드·내부 mode가 적용한 모드인지 확인합니다.\nM-2 FAN·DRY 적용 후 온도 증가·감소 버튼 비활성과 패널 설정 온도 '---' 표시를 확인합니다.\nM-3 FAN·DRY에서 COOL·HEAT·AUTO로 돌아오는 시험은 온도 버튼이 다시 활성인지 반드시 확인합니다.\nM-4 모드 전환 시 설정 온도 처리를 요청/SRS가 정하지 않았다면 원래 설정 온도 유지를 기대값으로 봅니다. 원래 온도가 새 모드의 허용 범위 밖이면 T-5대로 확인 사항(질문)으로 남깁니다.\nF-1 풍량 변경은 적용 직후 제어 패널 풍량 표시·장비 카드 라벨·내부 fanSpeed 코드 세 곳을 확인합니다(2026-10-18 사람 확정).\nF-2 장비 카드 표시는 SRS의 사용자 라벨로 확인하며 내부 코드 글자를 화면 기대값으로 쓰지 않습니다.\nF-3 표시 라벨을 바꾸는 요청은 화면 라벨과 내부 코드를 각각 따로 판정합니다.\nB-1 잠금·오류·게이트웨이·권한 차단은 명령 뒤 관련 값이 그대로인지(패널·카드·내부값)만으로 판정합니다. 안내 문구·Toast 표시는 판정하지 않습니다.\nB-4 선택하지 않은 장비·차단 장비가 그대로인지는 복수 장비가 요청 범위일 때만 확인합니다.\nP-1 전원 변경은 적용 직후 패널·카드·내부 status 세 곳을 확인합니다.\nP-2 오류 장비의 전원 변경 차단은 값 유지와 함께 ERROR 표시·오류 코드가 계속 보이는지 확인합니다.\n대상 Requirement가 아닌 모드·기능의 경계·회귀 확인은 권장이며 필수로 확대하지 않습니다. 대상 Requirement에 적힌 규칙은 SRS 기준 시험 범위 규칙을 따릅니다(2026-12-23 사용자 요청).\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "오류로 막힌 4번을 뺀 3대가 N이라는 기대가 SRS 셈 규칙과 같습니다. 4번의 ERROR와 CH05 유지, 1·2번 운전, 3번 정지를 적용(ACT-021) 뒤 확인하며, 마지막에 고른 2번 기준으로 패널 운전을 기대한 것도 맞습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-CMD-002/acceptance",
+            "quote": "처리 중인 장비 값은 그대로, 나머지는 적용. 안내에 **뺀 장비 이름이 모두** 들어 있어야 함(1층, 코드로 이름 확인), 문장이 '뺐다'는 뜻인지는 2층(문구 그대로일 필요 없음). 이력에 '처리 중이라 적용에서 뺌'. 고른 장비가 모두 처리 중이면 적용하지 않고 안내·값 변화 없음. API 제어는 처리 중 장비에 409 BUSY. **(답 1·2차 답 1)** 뺀 장비가 재부팅 중이면 '처리 중'이 아니라 **'재부팅 중'**으로 부름(안내 '재부팅 중이라 뺀 장비: …', 모두 재부팅 중이면 '재부팅 중인 장비라 적용할 수 없습니다', 이력 '재부팅 중이라 적용에서 뺌', 패널 안내 '재부팅 중 N대'). 1층은 이름이 그 말 뒤에 있는지 봄. **(2026-12-05 사용자 결정)**"
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply.no_wait",
+            "quote": "{\"meaning\": \"제어 패널의 적용을 누르고 처리가 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 그 장비의 '처리 중'에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 처리가 이미 끝났으면 실행 오류로 멈춥니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/bulk.on:G:회의실",
+            "quote": "{\"meaning\": \"운전 현황 표의 그 대상 칸에서 '켬'을 누릅니다. 누르면 화면이 그 대상의 장비를 모두 고른 상태로 바뀌고, 전에 고른 다른 장비는 풀립니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "4번을 풍량 변경으로 처리 중으로 만든 직후 그룹 켬으로 4대에 보내 N이 3인지, 4번이 정지로 남는지 확인합니다. 그룹 켬은 일반 적용과 같은 규칙을 따르므로 대상 셈 규칙의 시험 수단으로 맞고, 기대결과는 모두 두 번째 조작 뒤에 연결됐습니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "후보 4건의 실제 조작과 확인 내용이 요약과 일치하며 확인하지 않은 범위를 완료했다고 적지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "API로 보내는 명령"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply.no_wait",
+            "quote": "{\"meaning\": \"제어 패널의 적용을 누르고 처리가 끝나기를 기다리지 않습니다. 바로 다음 시험 조작이 그 장비의 '처리 중'에 들어가야 할 때만 씁니다. 이 조작에는 기대결과를 연결하지 않고 다음 조작에 연결합니다. 다음 조작을 누르기 직전에 처리가 이미 끝났으면 실행 오류로 멈춥니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "처리 중 장비의 셈은 TC-CAND-004에서 그룹 켬으로만 확인하고 패널 적용 경로는 자동 시험에 없다는 한계를 사실대로 적었습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "정지 상태인 장비 3대를 고르고 1대는 응답하지 않게 한 뒤 운전을 적용합니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "정지 3대 고르기, 1대 미응답 설정, 운전 적용 순서가 TC-CAND-001에 그대로 있습니다. 나머지 TC도 필요한 준비 뒤 시험 조작을 하고 준비 전 저장 상태로 복원해 비교합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "응답한 2대만 운전으로 바뀌고 응답하지 않은 1대는 정지로 남습니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "여러 장비에 한 번에 적용할 때 일부가 응답하지 않으면 요구사항대로 처리되는지 확인합니다. 제어 패널의 적용 단추로 보내는 명령입니다."
+          }
+        ],
+        "reason": "TC-CAND-001의 패널 적용 뒤 ER-001~004가 2대 운전을, ER-005·006이 1대 정지를 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/2",
+            "quote": "안내에 보낸 대수, 응답하지 않은 대수, 그 장비 이름이 나옵니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "TC-CAND-001의 ER-010이 보낸 3대와 미응답 1대를, ER-011이 장비 이름 IDU-02를 안내에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/statement",
+            "quote": "일부 장비가 응답하지 않으면 그 장비만 적용되지 않아야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "네 TC 모두 응답한 1·2번 변경과 미응답 3번 유지를 명령 뒤 카드와 내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "ER-010·012·022·034가 SRS 안내 문장의 대수 부분을, ER-011이 괄호 안 이름을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-LOCK-001/acceptance",
+            "quote": "차단 명령 후 관련 상태가 유지되고 차단 안내가 표시됩니다(API는 423)."
+          },
+          {
+            "source_id": "SRS/REQ-ERROR-001/acceptance",
+            "quote": "ERROR와 오류 코드가 표시되고 차단 명령 후 관련 상태가 유지됩니다(API는 409)."
+          }
+        ],
+        "reason": "잠긴 장비는 TC-CAND-002의 ER-012, 오류 장비는 TC-CAND-003의 ER-022에서 고른 4대 중 보낸 3대로 확인합니다. 통신 끊김과 권한은 명령 전체가 막혀 일부 셈 상황이 되지 않습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          },
+          {
+            "source_id": "SRS/REQ-GRP-005/acceptance",
+            "quote": "권한·잠금·오류·처리 중·일부 실패 규칙이 그대로 걸립니다. 일괄 켜기와 끄기는 전원만 보냅니다. 적용하지 않은 모드와 온도는 보내지 않습니다."
+          }
+        ],
+        "reason": "TC-CAND-004에서 처리 중인 4번을 포함한 4대에 보내고 ER-034가 3대로 세는지, ER-041·042가 4번 제외를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-CONTROL-001/acceptance",
+            "quote": "적용 전 장비 상태와 편집 중인 대기값을 구분합니다. 적용 처리 후 제어 패널은 표시 기준 장비의 실제 상태를 다시 표시하고, 차단된 대기값은 남기지 않습니다. 여러 대를 고르면 표시 기준 장비는 고른 장비 가운데 마지막에 고른 장비입니다. **(v2 바뀜)** '적용 처리 후'는 처리 중이 끝난 뒤를 뜻합니다(REQ-CMD-001)."
+          }
+        ],
+        "reason": "마지막에 고른 장비를 3번, 4번, 2번으로 달리해 ER-007·021·033이 처리 뒤 패널 전원을 그 장비 상태와 대조합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-POWER-001/acceptance",
+            "quote": "처리가 끝난 뒤 카드 상태와 내부 status가 선택한 값과 같습니다."
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          }
+        ],
+        "reason": "네 TC가 명령 처리가 끝난 뒤 카드 전원과 내부 status를 같은 장비끼리 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-BATCH-001/acceptance",
+            "quote": "허용되고 응답한 선택 장비 각각의 화면·내부 상태가 요청값으로 변경됩니다."
+          },
+          {
+            "source_id": "SRS/REQ-BATCH-002/acceptance",
+            "quote": "실행 전후 비대상·차단·응답 없음 대상의 관련 상태값이 같습니다."
+          }
+        ],
+        "reason": "응답 장비 적용과 미응답·차단 장비 유지를 각 TC가 확인하고, 고르지 않은 나머지 장비 유지는 ER-008·009가 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-NOTIFY-001/acceptance",
+            "quote": "처리 결과와 일치하는 Toast가 표시되며 차단 안내 시 대상 상태가 유지됩니다. 일부만 처리된 명령은 전체 성공으로 안내하지 않습니다."
+          },
+          {
+            "source_id": "SRS/REQ-CMD-003/acceptance",
+            "quote": "'N대 중 M대가 응답하지 않아 적용되지 않았습니다(이름)' 안내, 응답한 장비만 값이 바뀝니다. N은 실제로 명령을 보낸 장비 수(잠김 등으로 막힌 장비·처리 중이라 뺀 장비는 셈에서 뺌). **(답 2)**"
+          }
+        ],
+        "reason": "ER-010이 3대 중 1대가 적용되지 않았다는 안내를 확인해 일부 처리로 알리는지 봅니다. 별도의 전체 성공 안내가 없는지는 따로 읽지 않으며 참고 설명에 그 한계가 적혀 있습니다."
+      }
+    ]
+  }
+}
