@@ -100,9 +100,9 @@ QA_PRODUCT_MAP_GUIDANCE = """이 요청은 다섯 관제점(전원·모드·풍�
 2. control_path는 실제 조작 경로를 씁니다: 중앙 화면=CENTRAL, 현장 리모컨=LOCAL, API=NOT_APPLICABLE. 여러 장비를 다뤄도 되며, target_role은 PRIMARY_TEST_DEVICE로 두고 실제 장비 번호는 매개변수와 준비 문장에 적습니다. 요청이 장비를 정하지 않았으면 조건을 만족하는 번호를 정해 준비 문장에 적습니다.
 3. 창은 프로그램이 알아서 열고 닫습니다. 창을 여는 조작은 연결표에 없으므로 TC 문장으로는 적어도 되지만 operations에 넣지 않습니다. 창을 여는 일만 적은 steps 문장은 만들지 말고 다음 조작 문장에 합칩니다.
 4. 조작 하나에 operations 하나입니다. value는 FILL·SELECT_OPTION·SET_MODE·SET_TEMPERATURE에만 쓰고 나머지는 null입니다. SELECT_DEVICE도 value는 null이고 번호는 매개변수에 씁니다.
-5. 관찰은 값 하나씩입니다. VALUE 계열은 expected_value(글·숫자·true/false), 글 관찰은 expected_text(포함), TOAST_VISIBLE은 기대값 없음입니다. '나머지 장비는 그대로'는 devices.unchanged_except(내부)와 cards.unchanged_except(화면)를 함께 쓰고 expected_value=true입니다. '그대로' 확인은 조작이 잘못 갔을 때 값이 달라지는 대상이 있어야 뜻이 있습니다. 이미 조작 결과와 같은 상태인 대상만 있으면 잘못 적용돼도 통과하므로, 그런 대상을 하나 이상 준비 조작으로 다른 상태에 두고 준비 확인을 합니다. 이 대상은 '나머지'에 그대로 남깁니다. panel.*은 읽는 그때 골라져 있는 장비에 대한 표시입니다. 시험 조작이 고른 장비를 바꾸면(조작의 의미에 적혀 있음) 전에 고른 장비를 패널로 확인하지 않고 그 장비의 card.*·device.*로 확인합니다.
-6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. '처리 중'이나 '재부팅 중'처럼 곧 끝나는 상태에서 하는 조작을 시험하려면 그 상태를 만드는 조작을 이름 끝이 .no_wait인 것(command.apply.no_wait, device.reboot.no_wait)으로 쓰고 바로 다음에 시험할 조작을 둡니다(둘 다 TEST). 두 조작 사이에 다른 조작이나 확인을 넣지 않습니다. 장비 고르기 같은 준비는 그 앞에 끝냅니다. .no_wait가 없는 조작은 모두 끝날 때까지 기다리므로 그 뒤의 조작은 '도중'이 아닙니다. 값 확인은 기한을 재지 않습니다. 요청이나 SRS가 '몇 초 안에'를 정했으면 command.finished_within을 별도 ER로 둡니다. '처리 중' 표시는 card.processing_shown으로 확인합니다. 그 밖에 잠깐 보였다 사라지는 상태는 관찰할 수 없으니 확인이 꼭 필요하면 최종_확인_사항에 적습니다.
-7. 준비로 만들 것(그룹, 예약, 눌러만 둔 값)은 PRECONDITION 조작으로 만들고, 시작 상태는 precondition_verifications로 확인합니다. 준비 확인의 observation_target은 관찰 이름, read_kind는 표에 적힌 것을 씁니다.
+5. 관찰은 값 하나씩입니다. VALUE 계열은 expected_value(글·숫자·true/false), 글 관찰은 expected_text(포함), TOAST_VISIBLE은 기대값 없음입니다. '나머지 장비는 그대로'는 devices.unchanged_except(내부)와 cards.unchanged_except(화면)를 함께 쓰고 expected_value=true입니다. '그대로' 확인은 조작이 잘못 갔을 때 값이 달라지는 대상이 있어야 뜻이 있습니다. 이미 조작 결과와 같은 상태인 대상만 있으면 잘못 적용돼도 통과하므로, 그런 대상을 하나 이상 준비 조작으로 다른 상태에 두고 준비 확인을 합니다. 이 대상은 '나머지'에 그대로 남깁니다. 거르기나 범위처럼 대상을 가려내는 규칙은 들어가야 할 대상뿐 아니라, SRS가 다른 종류로 구분한 빠져야 할 대상도 종류마다 하나씩 준비해 빠졌는지 확인합니다. panel.*은 읽는 그때 골라져 있는 장비에 대한 표시입니다. 시험 조작이 고른 장비를 바꾸면(조작의 의미에 적혀 있음) 전에 고른 장비를 패널로 확인하지 않고 그 장비의 card.*·device.*로 확인합니다.
+6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. '처리 중'이나 '재부팅 중'처럼 곧 끝나는 상태에서 하는 조작을 시험하려면 그 상태를 만드는 조작을 이름 끝이 .no_wait인 것(command.apply.no_wait, device.reboot.no_wait)으로 쓰고 바로 다음에 시험할 조작을 둡니다(둘 다 TEST). 두 조작 사이에 다른 조작이나 확인을 넣지 않습니다. 장비 고르기 같은 준비는 그 앞에 끝냅니다. .no_wait가 없는 조작은 모두 끝날 때까지 기다리므로 그 뒤의 조작은 '도중'이 아닙니다. 값 확인은 기한을 재지 않습니다. 요청이나 SRS가 '몇 초 안에'를 정했으면 command.finished_within을 별도 ER로 둡니다. '처리 중' 표시는 card.processing_shown으로 확인합니다. 도중에 시험할 조작이 새로고침이면 screen.reload를 둡니다. 그 밖에 잠깐 보였다 사라지는 상태는 관찰할 수 없으니 확인이 꼭 필요하면 최종_확인_사항에 적습니다.
+7. 준비로 만들 것(그룹, 예약, 눌러만 둔 값, 보기 전용 권한)은 PRECONDITION 조작으로 만들고, 시작 상태는 precondition_verifications로 확인합니다. 준비 확인의 observation_target은 관찰 이름, read_kind는 표에 적힌 것을 씁니다.
 8. 복원은 page.restore(action_type=RESTORE_SAVED_STATE, value=null) 하나입니다. 프로그램이 준비 전 저장 상태로 되돌리고 화면을 새로 연 뒤 장비·그룹·예약·이력·시계·선택 전체를 비교하므로, 준비로 만든 것까지 함께 확인됩니다. restoration.confirmations에는 NOTIFICATION이 아닌 ER을 모두 한 번씩 연결하고 precondition_indexes는 비워 둡니다.
 9. READ_ONLY는 고르기·거르기만 하는 TC입니다. API 요청을 보내는 TC는 조회 요청이라도 STATE_CHANGE 또는 BLOCKED_CHANGE로 분류합니다.
 10. 연결표에 없는 조작이나 관찰은 비슷한 이름으로 바꾸지 말고 unsupported.<이름>으로 남깁니다.
@@ -215,6 +215,8 @@ def product_spec_errors(tc) -> list[str]:
     operations = tc.execution_spec.operations
     for op in operations:
         entry = _resolve("actions", op.target)[0]
+        if entry is not None and entry.get("preparation_only") and op.phase != AutomationPhase.PRECONDITION:
+            errors.append(f"{op.target}은 시작 상태를 만드는 준비 단계에서만 씁니다")
         if entry is not None and entry.get("value_pattern") and (problem := _value_error(entry, op.value)):
             errors.append(f"{op.action_id}: {problem} ({op.target}={op.value!r}). {entry['meaning']}")
     for op, following in zip(operations, [*operations[1:], None]):
@@ -432,6 +434,19 @@ def _watch_commands(page):
     }""")
 
 
+def _open_again(page, held=False):
+    # Messages seen before the page was opened again stay in the record.
+    seen = page.evaluate('() => window.__qaNotifications || []')
+    page.reload(wait_until='commit')
+    if held:
+        page.clock.resume()
+    page.wait_for_load_state('load')
+    _ready(page)
+    _watch_notifications(page)
+    _watch_commands(page)
+    page.evaluate('seen => { window.__qaNotifications.unshift(...seen); }', seen)
+
+
 def _arm_command(page):
     page.evaluate('() => { window.__qaCommand.armed = true; }')
 
@@ -473,8 +488,21 @@ def _act(page, kind, selector, value=None, window=None, method=None, button=None
         _watch_state(page, during)
     if timed:
         _arm_command(page)
-    target = page.locator(selector)
-    if method == 'toggle_button':
+    target = page.locator(selector) if method not in ('saved_state', 'reload') else None
+    if method == 'saved_state':
+        # A starting state that the page keeps but offers no control for.
+        # Let the page finish saving, change that one saved item and open the page again.
+        _settle(page)
+        page.wait_for_timeout(300)
+        page.evaluate('([key, value]) => localStorage.setItem(key, value)', [state, str(value)])
+        _open_again(page)
+    elif method == 'reload':
+        if during:
+            in_state = page.evaluate('() => window.__qaStateDuring')
+        else:
+            page.wait_for_timeout(300)  # the page saves its state in small batches
+        _open_again(page, held=bool(during))
+    elif method == 'toggle_button':
         if target.is_checked() != (kind == 'CHECK'):
             page.locator(button).click(position={'x': 60, 'y': 12})
     elif method == 'toggle_state':
@@ -498,8 +526,9 @@ def _act(page, kind, selector, value=None, window=None, method=None, button=None
     else:
         target.click()
     if during:
-        in_state = page.evaluate('() => window.__qaStateDuring')
-        page.clock.resume()
+        if method != 'reload':
+            in_state = page.evaluate('() => window.__qaStateDuring')
+            page.clock.resume()
         if not in_state:
             # The state under test was gone: this run says nothing about the product.
             raise RuntimeError('STATE_ALREADY_FINISHED: the state under test ended before this operation')
@@ -693,7 +722,7 @@ def compile_product_candidate(run_id: str, tc, plan) -> str:
             start_test()
         entry, param, _ = _resolve("actions", op.target)
         arguments = {"value": op.value, "window": entry["window"], "method": entry.get("method"), "button": entry.get("button"),
-                     "state": entry["state"].replace("{param}", param) if entry.get("state") else None}
+                     "state": entry["state"].replace("{param}", param or "") if entry.get("state") else None}
         extra = "".join(f", {name}={value!r}" for name, value in arguments.items() if value is not None)
         if op.phase == AutomationPhase.PRECONDITION and entry["type"] == "SET_TEMPERATURE":
             extra += ", strict=True"

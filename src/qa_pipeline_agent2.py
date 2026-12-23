@@ -4,6 +4,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
 from openai import OpenAI
@@ -581,12 +582,16 @@ _FORBIDDEN_CODE = re.compile(
     flags=re.IGNORECASE,
 )
 
+@lru_cache(maxsize=1)
+def _connection_names() -> re.Pattern[str]:
+    data = product_map()
+    names = sorted({*data["actions"], *data["readers"]}, key=len, reverse=True)
+    return re.compile(rf"(?<![\w.])(?:{'|'.join(map(re.escape, names))})(?!\s*\(|\w|\.\w)", re.ASCII)
+
+
 def _implementation_code_in(text: str) -> str | None:
     """Code found in TC prose. Exact connection-table names (page.restore) are vocabulary, not code."""
-    data = product_map()
-    for name in (*data["actions"], *data["readers"]):
-        text = re.sub(rf"(?<![\w.]){re.escape(name)}(?!\s*\(|\w|\.\w)", "", text, flags=re.ASCII)
-    match = _FORBIDDEN_CODE.search(text)
+    match = _FORBIDDEN_CODE.search(_connection_names().sub("", text))
     return match.group() if match else None
 
 

@@ -361,3 +361,68 @@ def test_filtered_history_holds_only_that_type_and_device(tmp_path, old, new, ex
 def test_connection_names_in_tc_prose_are_not_code(text, found):
     from qa_pipeline_agent2 import _implementation_code_in
     assert _implementation_code_in(text) == found
+
+
+def viewer_case(role="VIEWER"):
+    """제품 화면에 권한 단추가 없어, 화면이 저장해 둔 권한으로 시작합니다."""
+    return tc([("SELECT_OPTION", "session.role", role)], [("INTERNAL_VALUE", "session.role", role), ("INTERNAL_VALUE", "group.count", 0)],
+        [("CHECK", "group.member.check:1", None), ("FILL", "group.name", "회의실"), ("CLICK", "group.save", None)],
+        [(3, "NOTIFICATION", "TOAST_VISIBLE", "notification.toast.warning", None),
+         (3, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "group.count", 0)], effect="BLOCKED_CHANGE")
+
+
+@pytest.mark.parametrize("role, screen, expected", [
+    ("VIEWER", "정상", TrialOutcome.PASS),
+    ("ADMIN", "정상", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE),   # 권한이 있으면 저장되므로 기대와 달라야 함
+    ("VIEWER", "권한을 안 보는 화면", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE)])
+def test_view_only_role_is_a_starting_state(tmp_path, role, screen, expected):
+    page = V2
+    if screen != "정상":
+        page = tmp_path / "broken.html"
+        page.write_text(V2.read_text(encoding="utf-8").replace("if (currentUserRole === 'VIEWER') return showToast('보기 전용 권한으로는 그룹을", "if (false) return showToast('보기 전용 권한으로는 그룹을"), encoding="utf-8")
+    outcome, output = run(page, tmp_path, viewer_case(role))
+    assert outcome == expected, output[-3000:]
+    assert "RESTORE_STATUS: RESTORED" in output
+
+
+def test_role_is_changed_only_in_preparation():
+    case = tc([], [], [("SELECT_OPTION", "session.role", "VIEWER")],
+              [(1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "session.role", "VIEWER")])
+    assert any("준비 단계에서만" in problem for problem in product_spec_errors(case))
+
+
+def reload_case(during):
+    """처리 중에 새로고침하면 명령이 취소되고, 처리가 끝난 뒤면 바뀐 값이 남습니다(SRS REQ-PERSIST-001)."""
+    prepare = [("SELECT_DEVICE", "device.select:1", None), ("CLICK", "status.stop", None), ("APPLY_COMMANDS", "command.apply", None)]
+    apply = ("CLICK", "command.apply.no_wait", None) if during else ("APPLY_COMMANDS", "command.apply", None)
+    value = "STOP" if during else "OPERATION"
+    return tc(prepare + [("CLICK", "status.operation", None)], [("INTERNAL_VALUE", "device.status:1", "STOP")],
+              [apply, ("CLICK", "screen.reload", None)],
+              [(2, "UI", "UI_VALUE_EQUALS", "card.status:1", value), (2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:1", value)])
+
+
+@pytest.mark.parametrize("during, old, expected", [
+    (True, None, TrialOutcome.PASS), (False, None, TrialOutcome.PASS),
+    (False, "localStorage.getItem('vccs_simulator_devices')", TrialOutcome.PRODUCT_MISMATCH_CANDIDATE)])  # 저장한 값을 읽지 않는 화면
+def test_reload_keeps_finished_and_cancels_unfinished_commands(tmp_path, during, old, expected):
+    page = V2
+    if old:
+        page = tmp_path / "broken.html"
+        page.write_text(V2.read_text(encoding="utf-8").replace(old, "null"), encoding="utf-8")
+    outcome, output = run(page, tmp_path, reload_case(during))
+    assert outcome == expected, output[-3000:]
+
+
+def test_unit_and_no_response_marks_are_readable(tmp_path):
+    case = tc([("SELECT_DEVICE", "device.select:2", None), ("SELECT_OPTION", "local.device", "2"), ("CLICK", "response.none", None), ("CLICK", "status.operation", None)],
+              [("INTERNAL_VALUE", "device.no_response:2", True), ("INTERNAL_VALUE", "session.temperature_unit", "C"), ("UI_VALUE", "panel.temperature.enabled", True)],
+              [("APPLY_COMMANDS", "command.apply", None), ("CLICK", "unit.fahrenheit", None)],
+              [(1, "UI", "UI_VALUE_EQUALS", "card.no_response_shown:2", True), (1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:2", "STOP"),
+               (2, "UI", "UI_VALUE_EQUALS", "card.setTemp:2", 75), (2, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.setTemp:2", 24)])
+    outcome, output = run(V2, tmp_path, case)
+    assert outcome == TrialOutcome.PASS, output[-3000:]
+
+
+@pytest.mark.parametrize("target, offered", [("REQ-CMD-002", True), ("REQ-PERSIST-001", True), ("REQ-TEMP-002", True), ("REQ-TEMP-001", False), ("REQ-POWER-001", False)])
+def test_new_command_rules_may_use_the_map_and_central_controls_keep_their_path(target, offered):
+    assert product_map_applies(target, pipeline.load_srs_requirements(REPO_ROOT / "product_v2/SRS_v2.md")) is offered

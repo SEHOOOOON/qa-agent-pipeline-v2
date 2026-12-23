@@ -16,7 +16,16 @@
    "REQ-BATCH-",
    "REQ-SELECT-",
    "REQ-OVERVIEW-",
-   "REQ-GATEWAY-"
+   "REQ-GATEWAY-",
+   "REQ-CMD-",
+   "REQ-PERSIST-",
+   "REQ-AUTH-",
+   "REQ-ERROR-",
+   "REQ-NOTIFY-",
+   "REQ-STATE-",
+   "REQ-ENV-",
+   "REQ-CONTROL-",
+   "REQ-TEMP-002"
   ]
  },
  "parameters": {
@@ -103,7 +112,7 @@
   "const panel = () => { const on = s => document.querySelector(s).classList.contains('active'), n = document.querySelector('#det-temp-display').innerText.match(/-?\\d+(?:\\.\\d+)?/), lock = pick({yes: '#det-lock-on-btn', no: '#det-lock-off-btn'}, on); return {status: pick({OPERATION: '#det-power-on-btn', STOP: '#det-power-off-btn'}, on), mode: pick({COOL: '#det-mode-cool', HEAT: '#det-mode-heat', FAN: '#det-mode-fan', DRY: '#det-mode-dry', AUTO: '#det-mode-auto'}, on), fanSpeed: pick({LOW: '#det-fan-low', MED: '#det-fan-med', HIGH: '#det-fan-high', AUTO: '#det-fan-auto'}, on), setTemp: n ? Number(n[0]) : null, locked: lock === null ? null : lock === 'yes'}; };"
  ],
  "reference": "({devices: Object.fromEntries(window.__vccs.devices.map(d => [d.id, control(d.id)])), cards: Object.fromEntries(window.__vccs.devices.map(d => [d.id, card(d.id)]))})",
- "snapshot": "({devices: window.__vccs.devices.map(d => ({...d})), selected: window.__vccs.selectedUnitIds.slice(), multiple: document.querySelector('#chk-multi-select').checked, gateway: window.__vccs.isGatewayOnline, groups: V.groups.map(g => ({...g})), schedules: V.schedules.map(s => ({...s})), history: V.history.map(h => ({...h})), day: V.day, clock: V.clock, no_response: [...V.noResp], fail: [...V.failIds], cards: window.__vccs.devices.map(d => card(d.id))})",
+ "snapshot": "({devices: window.__vccs.devices.map(d => ({...d})), selected: window.__vccs.selectedUnitIds.slice(), multiple: document.querySelector('#chk-multi-select').checked, role: currentUserRole, unit: currentTempUnit, gateway: window.__vccs.isGatewayOnline, groups: V.groups.map(g => ({...g})), schedules: V.schedules.map(s => ({...s})), history: V.history.map(h => ({...h})), day: V.day, clock: V.clock, no_response: [...V.noResp], fail: [...V.failIds], cards: window.__vccs.devices.map(d => card(d.id))})",
  "actions": {
   "device.select": {
    "type": "SELECT_DEVICE",
@@ -545,19 +554,19 @@
   "device.reboot": {
    "type": "CLICK",
    "selector": "#qa-drawer-panel button[onclick=\"v2Reboot()\"]",
-   "meaning": "고른 장비를 재부팅하고 끝날 때까지 기다립니다. 재부팅 중의 동작을 시험하려면 device.reboot.no_wait를 씁니다.",
+   "meaning": "local.device로 고른 장비를 재부팅하고 끝날 때까지 기다립니다. 재부팅 중의 동작을 시험하려면 device.reboot.no_wait를 씁니다.",
    "window": "testtools"
   },
   "response.none": {
    "type": "CLICK",
    "selector": "#qa-drawer-panel button[onclick=\"v2SetFail(true)\"]",
-   "meaning": "고른 장비가 명령에 응답하지 않게 합니다.",
+   "meaning": "local.device로 고른 장비가 명령에 응답하지 않게 합니다. 카드에서 고른 장비가 아닙니다. 걸렸는지는 device.no_response로 준비 확인합니다.",
    "window": "testtools"
   },
   "response.normal": {
    "type": "CLICK",
    "selector": "#qa-drawer-panel button[onclick=\"v2SetFail(false)\"]",
-   "meaning": "고른 장비의 응답을 정상으로 돌립니다.",
+   "meaning": "local.device로 고른 장비의 응답을 정상으로 돌립니다. '응답 없음' 표시도 바로 사라집니다.",
    "window": "testtools"
   },
   "clock.advance.1": {
@@ -604,6 +613,40 @@
    "selector": "#qa-drawer-panel button[onclick=\"v2SetClock()\"]",
    "meaning": "시험 시계를 고른 요일·시각으로 맞춥니다. 그 시각의 예약은 실행되고 사이의 예약은 실행되지 않습니다.",
    "window": "testtools"
+  },
+  "unit.celsius": {
+   "type": "CLICK",
+   "selector": "#unit-c-btn",
+   "meaning": "화면의 온도 단위를 °C로 바꿉니다.",
+   "window": null
+  },
+  "unit.fahrenheit": {
+   "type": "CLICK",
+   "selector": "#unit-f-btn",
+   "meaning": "화면의 온도 단위를 °F로 바꿉니다. 그 뒤 카드·패널의 온도 숫자는 °F이고 device.setTemp는 °C 그대로 읽습니다.",
+   "window": null
+  },
+  "screen.reload": {
+   "type": "CLICK",
+   "selector": "map:screen.reload",
+   "meaning": "사용자가 새로고침하듯 화면을 다시 엽니다. 저장 상태는 바꾸지 않습니다. 새로고침 뒤에 남는지·취소되는지를 시험할 때 씁니다. 되돌리기(page.restore)가 아닙니다.",
+   "window": null,
+   "method": "reload",
+   "dynamic": true
+  },
+  "session.role": {
+   "type": "SELECT_OPTION",
+   "selector": "map:session.role",
+   "method": "saved_state",
+   "state": "vccs_simulator_role",
+   "meaning": "준비 전용. 화면이 저장해 둔 사용 권한을 이 값으로 두고 화면을 새로 엽니다. 제품 화면에는 권한을 바꾸는 단추가 없어 '그 권한이 주어진 경우'의 시작 상태를 만들 때만 씁니다. 새로 열면 눌러만 둔 값이 사라지므로 그룹·예약·장비 상태를 먼저 준비하고 이 조작을 한 뒤 장비 고르기와 값 누르기를 합니다. session.role로 바뀐 것을 준비 확인합니다. 권한을 바꾼 일로 이력이 남는지는 이 조작으로 시험할 수 없습니다.",
+   "window": null,
+   "values": [
+    "ADMIN",
+    "VIEWER"
+   ],
+   "dynamic": true,
+   "preparation_only": true
   },
   "page.restore": {
    "type": "RESTORE_SAVED_STATE",
@@ -1028,6 +1071,15 @@
    "window": null,
    "param": "name"
   },
+  "schedule.device.checked.count": {
+   "layer": "UI",
+   "js": "document.querySelectorAll('#v2-sch-devs input:checked').length",
+   "meaning": "예약 창에서 예약할 장비로 체크된 장비 수(숫자). 하나도 없으면 0.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": "schedule"
+  },
   "schedule.set.status": {
    "layer": "INTERNAL_STATE",
    "js": "(s => s ? (s.set.status === undefined ? 'NONE' : s.set.status) : null)(V.schedules.find(s => s.name === param))",
@@ -1247,6 +1299,82 @@
    "meaning": "제어 패널의 처리 중·재부팅 중·응답 없음 안내 글",
    "strategies": [
     "TEXT"
+   ],
+   "window": null
+  },
+  "device.no_response": {
+   "layer": "INTERNAL_STATE",
+   "js": "V.failIds.has(Number(param))",
+   "meaning": "그 장비가 명령에 응답하지 않게 설정돼 있는지(true/false). 준비가 걸렸는지 확인할 때 씁니다.",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "card.no_response_shown": {
+   "layer": "UI",
+   "js": "[...document.querySelectorAll('#device-card-' + param + ' .v2-badge')].some(e => seen(e) && e.innerText.trim() === '응답 없음')",
+   "meaning": "그 장비 카드에 지금 '응답 없음' 표시가 보이는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "device.currentTemp": {
+   "layer": "INTERNAL_STATE",
+   "js": "dev(param).currentTemp",
+   "meaning": "그 장비의 현재 온도(내부 °C 숫자)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "panel.temperature.enabled": {
+   "layer": "UI",
+   "js": "['#det-temp-up-btn', '#det-temp-down-btn'].every(s => !document.querySelector(s).disabled)",
+   "meaning": "제어 패널의 온도 올림·내림 단추를 둘 다 누를 수 있는지(true/false)",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "panel.temperature.text": {
+   "layer": "UI",
+   "js": "text('#det-temp-display')",
+   "meaning": "제어 패널에 보이는 설정 온도 글",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": null
+  },
+  "card.text": {
+   "layer": "UI",
+   "js": "text('#device-card-' + param)",
+   "meaning": "그 장비 카드에 보이는 글 전체. 그룹 이름처럼 따로 읽는 이름이 없는 표시를 확인할 때만 씁니다.",
+   "strategies": [
+    "TEXT"
+   ],
+   "window": null,
+   "param": "device"
+  },
+  "session.role": {
+   "layer": "INTERNAL_STATE",
+   "js": "currentUserRole",
+   "meaning": "지금 화면의 사용 권한. ADMIN=관리자, VIEWER=보기 전용",
+   "strategies": [
+    "VALUE"
+   ],
+   "window": null
+  },
+  "session.temperature_unit": {
+   "layer": "INTERNAL_STATE",
+   "js": "currentTempUnit",
+   "meaning": "화면의 온도 단위. C 또는 F",
+   "strategies": [
+    "VALUE"
    ],
    "window": null
   },

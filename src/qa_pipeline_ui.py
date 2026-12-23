@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import unquote, urlparse
 from qa_pipeline_execution import _new_run_id
 from qa_pipeline_io import _sha256_file, _write_json as _write_json_atomic
@@ -267,14 +267,38 @@ def _candidate_artifacts(run_dir: Path, tc_id: str) -> tuple[Path, dict, dict]:
     return path.parent, manifest, entry
 
 
-def _verify_candidate_sources(run_dir: Path, tc_id: str) -> None:
-    from qa_pipeline_execution import (_load_verified_agent2_run, _read_json_model, _verify_sha256,
-                                       _recheck_agent3_candidate)
+def _verify_run_sources(run_dir: Path) -> tuple[Any, ...]:
+    """Checks that concern the whole run, not one TC."""
+    from qa_pipeline_execution import _load_verified_agent2_run
     from qa_pipeline_reporting import _verify_final_report_sources
-    from qa_pipeline_contracts import Agent3AutomationPlan, UiObservation, CheckStatus
 
     _verify_final_report_sources(run_dir, run_dir.name)
-    request, requirements, analysis, design, _, source = _load_verified_agent2_run(run_dir, run_dir.name)
+    return _load_verified_agent2_run(run_dir, run_dir.name)
+
+
+def _verify_run_sources_once(run_dir: Path) -> Callable[[], tuple[Any, ...]]:
+    """For showing one run: check it once and give every TC the same result or the same refusal."""
+    outcome: list[Any] = []
+
+    def sources() -> tuple[Any, ...]:
+        if not outcome:
+            try:
+                outcome.append(_verify_run_sources(run_dir))
+            except (ValueError, OSError, StopIteration) as exc:
+                outcome.append(exc)
+        if isinstance(outcome[0], Exception):
+            raise outcome[0]
+        return outcome[0]
+
+    return sources
+
+
+def _verify_candidate_sources(run_dir: Path, tc_id: str,
+                              run_sources: Callable[[], tuple[Any, ...]] | None = None) -> None:
+    from qa_pipeline_execution import _read_json_model, _verify_sha256, _recheck_agent3_candidate
+    from qa_pipeline_contracts import Agent3AutomationPlan, UiObservation, CheckStatus
+
+    _, _, _, design, _, source = run_sources() if run_sources else _verify_run_sources(run_dir)
     test_case = next(item for item in design.test_cases if item.tc_id == tc_id)
     candidate_dir, manifest, _ = _candidate_artifacts(run_dir, tc_id)
     _verify_sha256(run_dir / "agent2_manifest.json", manifest.get("source_agent2_manifest_sha256"), "Agent 2 인계")
@@ -303,8 +327,12 @@ def _candidate_approval_check(
     tc_id: str,
     *,
     target_html: Path,
+    run_sources: Callable[[], tuple[Any, ...]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], Path, list[str]]:
-    """공식 자산 등록 전에 후보·실행·현재 제품 해시를 다시 확인합니다."""
+    """공식 자산 등록 전에 후보·실행·현재 제품 해시를 다시 확인합니다.
+
+    run_sources는 결과를 보여 줄 때만 넘깁니다. 승인할 때는 넘기지 않아 매번 처음부터 확인합니다.
+    """
 
     if not TC_ID_PATTERN.fullmatch(tc_id):
         raise ValueError("올바르지 않은 후보 TC ID입니다.")
@@ -321,7 +349,7 @@ def _candidate_approval_check(
     candidate_file = (candidate_root / str(candidate_name or "")).resolve()
     reasons: list[str] = []
     try:
-        _verify_candidate_sources(run_dir, tc_id)
+        _verify_candidate_sources(run_dir, tc_id, run_sources)
     except (ValueError, OSError, StopIteration) as exc:
         reasons.append(f"승인 원본 연결 검증 실패: {exc}")
     if final_report.get("recommendation") != "PASS":
@@ -1340,6 +1368,7 @@ def summarize_run(
     )
 
     candidate_assets: list[dict[str, Any]] = []
+    run_sources = _verify_run_sources_once(run_dir)
     for test_case in test_cases:
         if not isinstance(test_case, dict) or not test_case.get("automation_candidate"):
             continue
@@ -1351,6 +1380,7 @@ def summarize_run(
                 run_dir,
                 tc_id,
                 target_html=target_html,
+                run_sources=run_sources,
             )
             srs_proposals = [
                 proposal.model_dump(mode="json")

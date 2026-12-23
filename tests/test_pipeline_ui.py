@@ -1924,3 +1924,29 @@ def test_v2_product_ui_routes_agent_buttons_to_real_run_bridge() -> None:
     assert "현재 화면에서 후보 재검증" in product_html
     assert "/asset-revalidation" in product_html
     assert "확인: 공식 자산 등록" in product_html
+
+
+@pytest.mark.parametrize("damaged", [False, True])
+def test_showing_a_run_checks_it_once_but_each_approval_checks_again(tmp_path, monkeypatch, damaged):
+    """TC가 많아도 결과 화면이 늦지 않아야 하고, 승인은 앞선 확인 결과를 쓰지 않아야 합니다."""
+    calls = []
+
+    def whole_run(run_dir):
+        calls.append(run_dir)
+        if damaged:
+            raise ValueError("인계 해시가 다릅니다.")
+        return (None,) * 6
+
+    monkeypatch.setattr(pipeline_ui, "_verify_run_sources", whole_run)
+    sources = pipeline_ui._verify_run_sources_once(tmp_path)
+    for _ in range(5):
+        if damaged:
+            with pytest.raises(ValueError, match="인계 해시"):
+                sources()
+        else:
+            assert sources() == (None,) * 6
+    assert len(calls) == 1
+    for _ in range(2):  # 승인 경로: 넘겨받은 결과가 없으면 매번 새로 확인
+        with pytest.raises((ValueError, AttributeError)):
+            pipeline_ui._verify_candidate_sources(tmp_path, "TC-CAND-001")
+    assert len(calls) == 3
