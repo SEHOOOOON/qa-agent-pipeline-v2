@@ -102,8 +102,8 @@ QA_PRODUCT_MAP_GUIDANCE = """이 요청은 다섯 관제점(전원·모드·풍�
 4. 조작 하나에 operations 하나입니다. value는 FILL·SELECT_OPTION·SET_MODE·SET_TEMPERATURE에만 쓰고 나머지는 null입니다. SELECT_DEVICE도 value는 null이고 번호는 매개변수에 씁니다.
 5. 관찰은 값 하나씩입니다. VALUE 계열은 expected_value(글·숫자·true/false), 글 관찰은 expected_text(포함), TOAST_VISIBLE은 기대값 없음입니다. '나머지 장비는 그대로'는 devices.unchanged_except(내부)와 cards.unchanged_except(화면)를 함께 쓰고 expected_value=true입니다. '그대로' 확인은 조작이 잘못 갔을 때 값이 달라지는 대상이 있어야 뜻이 있습니다. 이미 조작 결과와 같은 상태인 대상만 있으면 잘못 적용돼도 통과하므로, 그런 대상을 하나 이상 준비 조작으로 다른 상태에 두고 준비 확인을 합니다. 이 대상은 '나머지'에 그대로 남깁니다. 거르기나 범위처럼 대상을 가려내는 규칙은 들어가야 할 대상뿐 아니라, SRS가 다른 종류로 구분한 빠져야 할 대상도 종류마다 하나씩 준비해 빠졌는지 확인합니다. panel.*은 읽는 그때 골라져 있는 장비에 대한 표시입니다. 시험 조작이 고른 장비를 바꾸면(조작의 의미에 적혀 있음) 전에 고른 장비를 패널로 확인하지 않고 그 장비의 card.*·device.*로 확인합니다.
 6. 상태를 바꾸거나 막는 TC는 화면과 내부값을 같은 조작 직후에 함께 확인합니다(double_assert_policy=REQUIRED). 프로그램은 명령이 끝나기를 기다렸다가 값을 읽고, 맞은 값이 1.7초 동안 유지되는지 더 봅니다. 따라서 기다리는 조작을 따로 쓰지 않습니다. '처리 중'이나 '재부팅 중'처럼 곧 끝나는 상태에서 하는 조작을 시험하려면 그 상태를 만드는 조작을 이름 끝이 .no_wait인 것(command.apply.no_wait, device.reboot.no_wait)으로 쓰고 바로 다음에 시험할 조작을 둡니다(둘 다 TEST). 두 조작 사이에 다른 조작이나 확인을 넣지 않습니다. 장비 고르기 같은 준비는 그 앞에 끝냅니다. .no_wait가 없는 조작은 모두 끝날 때까지 기다리므로 그 뒤의 조작은 '도중'이 아닙니다. 값 확인은 기한을 재지 않습니다. 요청이나 SRS가 '몇 초 안에'를 정했으면 command.finished_within을 별도 ER로 둡니다. '처리 중' 표시는 card.processing_shown으로 확인합니다. 도중에 시험할 조작이 새로고침이면 screen.reload를 둡니다. 그 밖에 잠깐 보였다 사라지는 상태는 관찰할 수 없으니 확인이 꼭 필요하면 최종_확인_사항에 적습니다.
-7. 준비로 만들 것(그룹, 예약, 눌러만 둔 값, 보기 전용 권한)은 PRECONDITION 조작으로 만들고, 시작 상태는 precondition_verifications로 확인합니다. 준비 확인은 PRECONDITION 조작이 모두 끝난 뒤 한꺼번에 읽습니다. 그러므로 마지막 준비 조작 뒤에도 참인 것만 적고, 준비 도중에만 보이는 모습(예: 거르기 전 목록)은 적지 않습니다. 이 요구사항이 판정할 안내 문구도 준비 확인으로 쓰지 않습니다. 문구가 틀린 화면에서는 시험이 시작되지 못해 제품 판정이 남지 않으므로, 같은 준비를 장비 값이나 보이는 카드로 확인합니다. 준비 확인의 observation_target은 관찰 이름, read_kind는 표에 적힌 것을 씁니다.
-8. 복원은 page.restore(action_type=RESTORE_SAVED_STATE, value=null) 하나입니다. 프로그램이 준비 전 저장 상태로 되돌리고 화면을 새로 연 뒤 장비·그룹·예약·이력·시계·선택 전체를 비교하므로, 준비로 만든 것까지 함께 확인됩니다. restoration.confirmations에는 NOTIFICATION이 아닌 ER을 모두 한 번씩 연결하고 precondition_indexes는 비워 둡니다.
+7. 준비로 만들 것(그룹, 예약, 눌러만 둔 값, 보기 전용 권한)은 PRECONDITION 조작으로 만들고, 시작 상태는 precondition_verifications로 확인합니다. 준비 확인은 PRECONDITION 조작이 모두 끝난 뒤 한꺼번에 읽습니다. 그러므로 마지막 준비 조작 뒤에도 참인 것만 적고, 준비 도중에만 보이는 모습(예: 거르기 전 목록)은 적지 않습니다. 이 요구사항이 판정할 안내 문구도 준비 확인으로 쓰지 않습니다. 문구가 틀린 화면에서는 시험이 시작되지 못해 제품 판정이 남지 않으므로, 같은 준비를 장비 값이나 보이는 카드로 확인합니다. 준비 문장에 적은 장비 상태에는 준비 확인을 하나씩 둡니다. '오류가 없는 상태에서 시작한다'처럼 준비 조작으로 곧 바뀌어 나중에 확인할 수 없는 시작 상태는 적지 않습니다. 시험마다 화면은 새 저장 상태에서 시작합니다. 준비 확인의 observation_target은 관찰 이름, read_kind는 표에 적힌 것을 씁니다.
+8. 복원은 page.restore(action_type=RESTORE_SAVED_STATE, value=null) 하나입니다. 프로그램이 준비 전 저장 상태로 되돌리고 화면을 새로 연 뒤 장비·그룹·예약·이력·시계·선택·사용 권한·온도 단위 전체를 비교하므로, 준비로 만든 것까지 함께 확인됩니다. restoration.confirmations에는 NOTIFICATION이 아닌 ER을 모두 한 번씩 연결하고 precondition_indexes는 비워 둡니다.
 9. READ_ONLY는 고르기·거르기만 하는 TC입니다. API 요청을 보내는 TC는 조회 요청이라도 STATE_CHANGE 또는 BLOCKED_CHANGE로 분류합니다.
 10. 연결표에 없는 조작이나 관찰은 비슷한 이름으로 바꾸지 말고 unsupported.<이름>으로 남깁니다.
 """
@@ -355,7 +355,7 @@ def product_interface_facts(tc) -> dict[str, Any]:
         "unchanged_reference": "'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.",
         "restoration": {"planned": tc.restore_required, "capture_timing": "BEFORE_SETUP", "comparison_timing": "AFTER_RESTORE",
             "behavior": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. "
-                        "장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. "
+                        "장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. "
                         "준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."},
     }
 

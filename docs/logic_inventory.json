@@ -44433,7 +44433,7 @@
       }
     },
     "src/qa_pipeline_feature_map.py": {
-      "sha256": "ae566ad5ebd4a69f4ca91a36cd37299954588f56a15414d86869469b5dc90561",
+      "sha256": "db2de0d78dca036c39e71884434a8786df58ac5c1e0a7d627cf13308eb39d5b9",
       "definitions": [
         {
           "line": 49,
@@ -46439,7 +46439,7 @@
           "end_line": 360,
           "scope": "product_interface_facts",
           "kind": "Return",
-          "condition_or_value": "{'contract': PRODUCT_MAP_CONTRACT, 'trial_success_proved': False, 'applies_instead_of': '이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.', 'operations': [{'action_id': op.action_id, 'phase': op.phase.value, 'value': op.value, **described('actions', op.target)} for op in spec.operations], 'verifications': [{'result_id': v.result_id, 'observation_layer': v.observation_layer.value, 'after_action_id': v.after_action_id, **described('readers', v.target)} for v in spec.verifications], 'precondition_verifications': [{'index': i, 'source_text': c.source_text, 'expected_value': c.expected_value, **described('readers', c.observation_target)} for i, c in enumerate(spec.precondition_verifications)], 'no_wait': '.no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.', 'windows': '필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.', 'timing': f'조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.', 'notification': '연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.', 'unchanged_reference': \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", 'restoration': {'planned': tc.restore_required, 'capture_timing': 'BEFORE_SETUP', 'comparison_timing': 'AFTER_RESTORE', 'behavior': '준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.'}}",
+          "condition_or_value": "{'contract': PRODUCT_MAP_CONTRACT, 'trial_success_proved': False, 'applies_instead_of': '이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.', 'operations': [{'action_id': op.action_id, 'phase': op.phase.value, 'value': op.value, **described('actions', op.target)} for op in spec.operations], 'verifications': [{'result_id': v.result_id, 'observation_layer': v.observation_layer.value, 'after_action_id': v.after_action_id, **described('readers', v.target)} for v in spec.verifications], 'precondition_verifications': [{'index': i, 'source_text': c.source_text, 'expected_value': c.expected_value, **described('readers', c.observation_target)} for i, c in enumerate(spec.precondition_verifications)], 'no_wait': '.no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.', 'windows': '필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.', 'timing': f'조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 {_MATCH_SECONDS}초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 {_HOLD_SECONDS}초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.', 'notification': '연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.', 'unchanged_reference': \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", 'restoration': {'planned': tc.restore_required, 'capture_timing': 'BEFORE_SETUP', 'comparison_timing': 'AFTER_RESTORE', 'behavior': '준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.'}}",
           "guards": [],
           "body_lines": [],
           "else_lines": []
@@ -47335,7 +47335,7 @@
           "end_line": 109,
           "scope": "<module>",
           "kind": "multiline_text_or_embedded_code",
-          "sha256": "32650387d174a8f63ece02851f44a5b1cf4cacfc0cfd1aad9daf1d8bdf3c1cd3"
+          "sha256": "a269d742443737239ece6b0f935f815de5c55c74ca9a3b4445b143dee00ecf91"
         },
         {
           "line": 319,
