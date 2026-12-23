@@ -1,0 +1,550 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "ad1e40d61e3531a1acd652b91cf7bb569a12c9e979cfa4430ddf20db19a03ece",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_006",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance"
+        ],
+        "reason": "ACT-027로 '알람'을 고른 직후 ER-001이 모든 줄의 종류가 알람뿐인지, ER-002·003이 두 장비가 보이는지, ER-004가 저장된 알람 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "ACT-027로 '제어'를 고른 직후 ER-005가 종류가 제어뿐인지, ER-006이 IDU-00 줄을, ER-007이 저장된 제어 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "ACT-027로 '예약'을 고른 직후 ER-008이 종류가 예약뿐인지, ER-009가 저장된 예약 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "ACT-027로 '현장'을 고른 직후 ER-010이 종류가 현장뿐인지, ER-011이 IDU-00 줄을, ER-012가 저장된 현장 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "ACT-027로 '통신'을 고른 직후 ER-013이 종류가 통신뿐인지, ER-014가 저장된 통신 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "SRS/REQ-HIST-001/acceptance"
+        ],
+        "reason": "권한을 보기 전용으로 바꿔 접속 이력을 만들고 저장과 권한값을 확인한 뒤 '접속'을 골라 ER-015로 접속만 보이는지 봅니다. 바꾼 권한은 준비 전에 기록하고 복원 뒤 사람이 같은지 확인합니다. 연결표에 조작이 없어 사람 시험입니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance"
+        ],
+        "reason": "ACT-027로 IDU-00을 고른 직후 ER-017이 모든 줄의 장비가 IDU-00뿐인지 확인합니다. ER-018~020은 준비에서 만든 그 장비의 알람·제어·현장 이력이 남는지, ER-021은 저장된 이력을 봅니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance"
+        ],
+        "reason": "'알람'(ACT-027)과 IDU-00(ACT-028)을 함께 고른 직후 ER-022 종류와 ER-023 장비를 확인합니다. 둘을 함께 건 결과가 판정 대상이므로 시점이 맞습니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "종류와 장비를 전체로 둔 직후(ACT-028) ER-025~029가 준비한 다섯 종류, ER-030·031이 두 장비의 이력이 보이는지 확인합니다. 접속을 뺀 이유는 참고 설명에 있습니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "REQUEST/before_value",
+          "REQUEST/after_value",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "종류 6건, 장비 1건, 함께 거르기 1건, 거르지 않음 1건으로 9건이며 접속만 사람 시험이라는 설명이 실제 TC와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청이 뺀 항목이 '서버 모드'입니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/0",
+          "PROCEDURE_SOURCE/0"
+        ],
+        "reason": "모든 TC가 IDU-01과 IDU-00에 CH05 오류를 하나씩 낸 뒤 종류나 장비를 고릅니다. 복원은 준비 전 저장 상태로 되돌리고 연결된 ER 관찰값을 비교하며, 권한을 바꾸는 TC-CAND-006은 권한도 되돌려 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance"
+        ],
+        "reason": "TC/0의 ACT-027 뒤 ER-001이 알람 외 종류가 없음을 확인하고, TC/7의 ER-022가 장비를 함께 고른 경우를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance"
+        ],
+        "reason": "TC/6의 ACT-027 뒤 ER-017이 IDU-00 외 장비가 없음을 확인하고, TC/7의 ER-023이 종류를 함께 고른 경우를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance",
+          "SRS/REQ-HIST-001/statement"
+        ],
+        "reason": "알람 ER-001, 제어 ER-005, 예약 ER-008, 현장 ER-010, 통신 ER-013, 접속 ER-015(사람 시험)가 여섯 종류를 고른 직후 각각 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-003/statement",
+          "SRS/REQ-HIST-003/acceptance"
+        ],
+        "reason": "TC/6의 ACT-027 뒤 ER-017이 보이는 모든 줄의 장비가 IDU-00뿐인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/before_value"
+        ],
+        "reason": "TC/8이 두 거르기를 전체로 둔 뒤 ER-025~031로 준비한 다섯 종류와 두 장비가 보이는지 확인합니다. 접속은 자동으로 준비할 수 없다고 밝혔습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-HIST-001/statement",
+          "SRS/REQ-HIST-001/acceptance"
+        ],
+        "reason": "SRS가 나열한 다른 종류를 준비에 함께 만들고 저장을 확인합니다. 접속은 TC/5 사람 시험에서 준비합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          }
+        ],
+        "reason": "ACT-027로 '알람'을 고른 직후 ER-001이 모든 줄의 종류가 알람뿐인지, ER-002·003이 두 장비가 보이는지, ER-004가 저장된 알람 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "ACT-027로 '제어'를 고른 직후 ER-005가 종류가 제어뿐인지, ER-006이 IDU-00 줄을, ER-007이 저장된 제어 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "ACT-027로 '예약'을 고른 직후 ER-008이 종류가 예약뿐인지, ER-009가 저장된 예약 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "ACT-027로 '현장'을 고른 직후 ER-010이 종류가 현장뿐인지, ER-011이 IDU-00 줄을, ER-012가 저장된 현장 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "ACT-027로 '통신'을 고른 직후 ER-013이 종류가 통신뿐인지, ER-014가 저장된 통신 이력을 확인합니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/acceptance",
+            "quote": "각 종류가 이력에 나타납니다. '접속'은 권한(관리자·보기 전용) 바꾸기. **(답 8)**"
+          }
+        ],
+        "reason": "권한을 보기 전용으로 바꿔 접속 이력을 만들고 저장과 권한값을 확인한 뒤 '접속'을 골라 ER-015로 접속만 보이는지 봅니다. 바꾼 권한은 준비 전에 기록하고 복원 뒤 사람이 같은지 확인합니다. 연결표에 조작이 없어 사람 시험입니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          }
+        ],
+        "reason": "ACT-027로 IDU-00을 고른 직후 ER-017이 모든 줄의 장비가 IDU-00뿐인지 확인합니다. ER-018~020은 준비에서 만든 그 장비의 알람·제어·현장 이력이 남는지, ER-021은 저장된 이력을 봅니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/7/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          }
+        ],
+        "reason": "'알람'(ACT-027)과 IDU-00(ACT-028)을 함께 고른 직후 ER-022 종류와 ER-023 장비를 확인합니다. 둘을 함께 건 결과가 판정 대상이므로 시점이 맞습니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "TC/8/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다."
+          }
+        ],
+        "reason": "종류와 장비를 전체로 둔 직후(ACT-028) ER-025~029가 준비한 다섯 종류, ER-030·031이 두 장비의 이력이 보이는지 확인합니다. 접속을 뺀 이유는 참고 설명에 있습니다. 준비에서 만든 제어·현장·예약·통신·두 장비의 알람 이력과 통신 이어짐, 두 장비의 CH05를 각각 확인하며, 모두 마지막 준비 조작 뒤에도 성립합니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "종류 6건, 장비 1건, 함께 거르기 1건, 거르지 않음 1건으로 9건이며 접속만 사람 시험이라는 설명이 실제 TC와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "서버 모드"
+          }
+        ],
+        "reason": "요청이 뺀 항목이 '서버 모드'입니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+          },
+          {
+            "source_id": "PROCEDURE_SOURCE/0",
+            "quote": "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+          }
+        ],
+        "reason": "모든 TC가 IDU-01과 IDU-00에 CH05 오류를 하나씩 낸 뒤 종류나 장비를 고릅니다. 복원은 준비 전 저장 상태로 되돌리고 연결된 ER 관찰값을 비교하며, 권한을 바꾸는 TC-CAND-006은 권한도 되돌려 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          }
+        ],
+        "reason": "TC/0의 ACT-027 뒤 ER-001이 알람 외 종류가 없음을 확인하고, TC/7의 ER-022가 장비를 함께 고른 경우를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          }
+        ],
+        "reason": "TC/6의 ACT-027 뒤 ER-017이 IDU-00 외 장비가 없음을 확인하고, TC/7의 ER-023이 종류를 함께 고른 경우를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          }
+        ],
+        "reason": "알람 ER-001, 제어 ER-005, 예약 ER-008, 현장 ER-010, 통신 ER-013, 접속 ER-015(사람 시험)가 여섯 종류를 고른 직후 각각 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-003/statement",
+            "quote": "종류·장비로 거를 수 있어야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-003/acceptance",
+            "quote": "거른 결과는 그 종류·장비만."
+          }
+        ],
+        "reason": "TC/6의 ACT-027 뒤 ER-017이 보이는 모든 줄의 장비가 IDU-00뿐인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/before_value",
+            "quote": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다."
+          }
+        ],
+        "reason": "TC/8이 두 거르기를 전체로 둔 뒤 ER-025~031로 준비한 다섯 종류와 두 장비가 보이는지 확인합니다. 접속은 자동으로 준비할 수 없다고 밝혔습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-HIST-001/statement",
+            "quote": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-HIST-001/acceptance",
+            "quote": "각 종류가 이력에 나타납니다. '접속'은 권한(관리자·보기 전용) 바꾸기. **(답 8)**"
+          }
+        ],
+        "reason": "SRS가 나열한 다른 종류를 준비에 함께 만들고 저장을 확인합니다. 접속은 TC/5 사람 시험에서 준비합니다."
+      }
+    ]
+  }
+}

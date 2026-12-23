@@ -1,0 +1,36 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-031500-B20065",
+  "stage": "AGENT_4_ANALYSIS",
+  "validation_execution_sha256": "4e7c39b6022e639bd7c6656d63c869a41f018d313579f5ac1296c233f32e423e",
+  "total_results": 8,
+  "status_counts": {
+    "PASSED": 8,
+    "ASSERTION_FAILED": 0,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 7,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP2: '접속' 종류로 거른 결과(TC-CAND-008)는 사람이 권한 변경 이력을 준비해 직접 확인해야 합니다."
+  ],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-008",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "권한을 바꿔 '접속' 이력을 남기는 조작이 연결표에 없습니다. 연결표의 권한 설정은 준비 전용이며 이력이 남는지 시험할 수 없어, 사람이 준비하고 확인해야 합니다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "created_at": "2026-12-23T21:42:51.953769+00:00"
+}

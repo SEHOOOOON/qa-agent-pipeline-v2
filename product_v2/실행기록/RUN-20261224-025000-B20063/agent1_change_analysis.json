@@ -1,0 +1,119 @@
+{
+  "request_id": "V2-S6-HIST",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-HIST-003",
+  "change_summary": "이력 창에서 종류와 장비로 거르는 기존 기능이 요구사항대로인지 다시 확인하는 시험입니다. 종류를 고르면 그 종류만, 장비를 고르면 그 장비의 이력만 보여야 하며 요구사항은 바꾸지 않습니다.",
+  "before_condition": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다.",
+  "after_condition": "종류를 '알람'으로 고르면 알람 이력만 보이고, 장비를 고르면 그 장비의 이력만 보입니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "이력 창에서 종류를 '알람'으로 고르면 알람 이력만 보입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "종류를 '알람'으로 고르면 알람 이력만 보이고",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "이력 창에서 장비를 고르면 그 장비의 이력만 보입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "장비를 고르면 그 장비의 이력만 보입니다.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "이력은 종류로 거를 수 있어야 하고, 거른 결과에는 고른 종류의 이력만 있어야 합니다. 알람에만 한정된 규칙이 아닙니다.",
+      "source_type": "SRS",
+      "source_text": "종류·장비로 거를 수 있어야 합니다. | 거른 결과는 그 종류·장비만.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "이력은 장비로 거를 수 있어야 하고, 거른 결과에는 고른 장비의 이력만 있어야 합니다. 요청의 장비 거르기 조건과 같은 내용의 SRS 근거입니다.",
+      "source_type": "SRS",
+      "source_text": "종류·장비로 거를 수 있어야 합니다. | 거른 결과는 그 종류·장비만.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "거르기 전 시작 상태에서는 모든 종류와 모든 장비의 이력이 보입니다. 거른 결과와 비교할 출발 상태입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "이력 창에서 거르지 않으면 모든 종류와 모든 장비의 이력이 보입니다.",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "이력에 남는 종류는 제어·예약·알람·현장·통신·접속입니다. 고른 종류와 섞이면 안 되는 다른 종류를 준비할 때 참고하는 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다.",
+      "requirement_ids": [
+        "REQ-HIST-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-HIST-003",
+      "relation": "VERIFY",
+      "reason": "종류·장비 거르기는 이 요구사항에 이미 있는 기능입니다. 요청은 요구사항을 바꾸지 않고, 거른 결과에 다른 종류나 다른 장비의 이력이 섞이지 않는지 기존 기준 안에서 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-HIST-001",
+      "relation": "VERIFY",
+      "reason": "요청의 '알람' 종류와 거를 때 빠져야 할 다른 종류가 무엇인지 정하는 기준이라 참고로 연결합니다. 종류마다 이력이 남는지를 이 요구사항 전체로 시험한다는 뜻은 아닙니다.",
+      "scope_evidence": {
+        "basis": "REQUEST_TRACE_ONLY",
+        "request_condition_ids": [
+          "COND-001"
+        ],
+        "srs_source_text": "제어·예약·알람·현장·통신·접속 일을 이력에 남겨야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-CMD-002",
+      "relation": "NO_IMPACT",
+      "reason": "처리 중인 장비를 적용에서 빼는 규칙은 이력을 종류·장비로 거르는 기능과 다른 동작이며 요청이 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCAL-001",
+      "relation": "NO_IMPACT",
+      "reason": "현장 조작이 중앙 화면에 반영되는 동작은 바뀌지 않으며 요청이 확인을 요구하지 않았습니다. 현장 이력은 거르기 시험의 준비 자료로만 쓸 수 있습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-004",
+      "relation": "NO_IMPACT",
+      "reason": "예약을 건너뛰는 조건과 그 이력 문구는 거르기 기능과 다른 동작이며 요청이 다루지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "서버 모드"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [
+    "장비 두 대에 오류를 하나씩 낸 뒤 종류와 장비로 거릅니다."
+  ],
+  "decision": "PROCEED"
+}

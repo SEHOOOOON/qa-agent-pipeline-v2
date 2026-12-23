@@ -1,0 +1,235 @@
+{
+  "request_id": "V2-S2-SCH",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-SCH-002",
+  "change_summary": "예약 창의 설정 온도 칸에 '2-'처럼 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보이는지 확인합니다. 같은 요구사항에 적힌 다른 틀린 입력의 거부와 허용 규칙도 그대로인지 함께 확인합니다.",
+  "before_condition": "고치기 전 화면은 온도 칸에 '2-'처럼 숫자가 아닌 글이 있어도 예약을 만들었습니다.",
+  "after_condition": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "예약 창의 설정 온도 칸에 '2-'처럼 숫자가 아닌 글을 적고 추가를 누르면 예약이 만들어지지 않고 예약 목록이 그대로입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다. | 온도 칸에 '2-'를 적고 추가를 누르면 예약 목록이 그대로입니다.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있어 예약을 만들지 않을 때 설정 온도 범위 안내가 보입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "예약 창의 설정 온도 칸에 숫자가 아닌 글이 있으면 예약을 만들지 않고 설정 온도 범위 안내를 보입니다.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "요일을 고르지 않고 예약을 추가하면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 요일 없음 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "시각 형식이 틀린 예약을 추가하면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 시각 형식 틀림 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "동작을 하나도 고르지 않고 예약을 추가하면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 동작 없음 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "대상을 고른 장비로 하면서 고른 장비가 없으면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 고른 장비 없음 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "설정 온도가 16~30 정수 밖이면(16보다 작음, 30보다 큼, 정수가 아님) 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 설정 온도 16~30 정수 밖 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "설정 온도 칸에 숫자가 아닌 글이 있으면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다. 요청의 변경 조건과 같은 내용의 SRS 근거입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-009",
+      "statement": "설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내입니다. 요청의 변경 조건과 같은 내용의 SRS 근거입니다.",
+      "source_type": "SRS",
+      "source_text": "설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-010",
+      "statement": "예약 이름이 12자를 초과하면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 이름 12자 초과 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-011",
+      "statement": "21번째 예약을 추가하면 거부 안내가 보이고 예약은 만들어지지 않아 목록이 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 21번째 예약 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-012",
+      "statement": "설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듭니다.",
+      "source_type": "SRS",
+      "source_text": "설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-013",
+      "statement": "예약 이름이 비어 있으면 예약을 만들지 않고 거부합니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 이름이 비었거나 빈칸뿐이면 거부",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-014",
+      "statement": "예약 이름이 빈칸뿐이면 예약을 만들지 않고 거부합니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 이름이 비었거나 빈칸뿐이면 거부",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-015",
+      "statement": "API로 이름이 비었거나 빈칸뿐인 예약을 만들려고 하면 400으로 거부합니다.",
+      "source_type": "SRS",
+      "source_text": "입력이 틀리면 만들지 않아야 합니다. | 이름이 비었거나 빈칸뿐이면 거부(API 400)",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-016",
+      "statement": "예약 이름은 앞뒤 빈칸을 지운 뒤 12자 기준으로 판정합니다. 앞뒤 빈칸을 뺀 이름이 12자이면 이름 길이 때문에 거부하지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "이름 12자 초과 | 앞뒤 빈칸은 지우고 12자.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-SCH-002",
+      "relation": "VERIFY",
+      "reason": "숫자가 아닌 글을 막고 설정 온도 범위 안내를 보이는 기준이 현재 SRS에 이미 있습니다. 요청은 고친 화면이 이 기준대로인지 확인하는 시험이며, 같은 요구사항의 다른 입력 규칙도 함께 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-AUTH-001",
+      "relation": "NO_IMPACT",
+      "reason": "보기 전용 권한의 차단 기준입니다. 예약 입력값 검사는 권한 차단 규칙을 바꾸지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CONTROL-001",
+      "relation": "NO_IMPACT",
+      "reason": "제어 패널 대기값의 적용 기준입니다. 예약 창의 입력값 검사와 관련이 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-003",
+      "relation": "NO_IMPACT",
+      "reason": "켜진 예약에 쓰이는 그룹의 삭제 기준입니다. 이번 요청은 그룹 삭제를 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-005",
+      "relation": "NO_IMPACT",
+      "reason": "그룹 일괄 켜기·끄기의 적용 기준입니다. 이번 요청은 그룹 일괄 제어를 다루지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-HIST-001",
+      "relation": "NO_IMPACT",
+      "reason": "일의 종류별 이력 기록 기준입니다. 요청과 대상 기준은 거부된 입력의 이력을 정하지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCK-001",
+      "relation": "NO_IMPACT",
+      "reason": "잠긴 장비의 제어 차단 기준입니다. 예약을 만들 때의 입력값 검사와 관련이 없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-MODE-002",
+      "relation": "NO_IMPACT",
+      "reason": "송풍·제습에서 제어 패널의 온도 입력을 막는 기준입니다. 예약 창 온도 칸의 글자 검사는 이 기준을 바꾸지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-TEMP-001",
+      "relation": "NO_IMPACT",
+      "reason": "예약 설정 온도의 허용 범위는 대상 요구사항에도 적혀 있어 거기에서 확인합니다. 이번 요청은 범위 자체나 장비 제어의 온도 규칙을 바꾸지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "예약 실행 결과",
+    "서버 모드"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

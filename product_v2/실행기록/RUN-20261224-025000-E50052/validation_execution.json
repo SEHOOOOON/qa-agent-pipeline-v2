@@ -1,0 +1,565 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-025000-E50052",
+  "stage": "VALIDATION_EXECUTION",
+  "status": "COMPLETED",
+  "candidate_result": {
+    "test_id": "TC-CAND-005",
+    "source": "NEW_AUTOMATION_CANDIDATE",
+    "requirement_ids": [
+      "REQ-SCH-002"
+    ],
+    "status": "PASSED",
+    "source_outcome": "PASS",
+    "exit_code": 0,
+    "duration_ms": 14411,
+    "test_file": "agent3_candidates/TC-CAND-005/candidates/test_tc_cand_005.py",
+    "test_sha256": "f494ba09a6c21e9fc11197827d63065b652258bd50e67b6b84d8ab977366931d",
+    "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+    "reused": true,
+    "stdout_file": "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt",
+    "stderr_file": "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt",
+    "evidence_files": [
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt",
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt",
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-final.png",
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-trace.zip"
+    ],
+    "evidence_sha256": {
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt": "7e582161a26b4a849589377d7601290e75f92117af87e45528aa43271fef3b65",
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-final.png": "7d90d7e07ff5abe6bda932fcd902de10cf3e9b12523dab079c7017423d200997",
+      "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-trace.zip": "abd9f738795db07fa152d4f2fad269f5e602e2aedb0aba830b07cf63763cd190"
+    },
+    "evidence_complete": true,
+    "exception_type": null,
+    "raw_message": "1 passed in 12.80s"
+  },
+  "candidate_results": [
+    {
+      "test_id": "TC-CAND-005",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 14411,
+      "test_file": "agent3_candidates/TC-CAND-005/candidates/test_tc_cand_005.py",
+      "test_sha256": "f494ba09a6c21e9fc11197827d63065b652258bd50e67b6b84d8ab977366931d",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-final.png",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt": "7e582161a26b4a849589377d7601290e75f92117af87e45528aa43271fef3b65",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-final.png": "7d90d7e07ff5abe6bda932fcd902de10cf3e9b12523dab079c7017423d200997",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-trace.zip": "abd9f738795db07fa152d4f2fad269f5e602e2aedb0aba830b07cf63763cd190"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 12.80s"
+    },
+    {
+      "test_id": "TC-CAND-007",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 9795,
+      "test_file": "agent3_candidates/TC-CAND-007/candidates/test_tc_cand_007.py",
+      "test_sha256": "bdb15871f145f0b057f3496c8895e61c09b9682fa9b9dcd295876e2d311acb49",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-final.png",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stdout.txt": "9a68c8d51185cc2478a39442b6697daf19c376441735afdefe75b212386e42d5",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-final.png": "d8416bdd6f904a2aba53a4904bb2561f9201c9418b987956de4ce4a2552a54c8",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-trace.zip": "981ce79ffe875673f82fc786938fb1b7ce5176db805bb0aa02efe8b440562543"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.70s"
+    },
+    {
+      "test_id": "TC-CAND-008",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 22617,
+      "test_file": "agent3_candidates/TC-CAND-008/candidates/test_tc_cand_008.py",
+      "test_sha256": "ffddae1c67e101c2e176d21de691d7ae75e3676965272dccf7a670db8dc97e22",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-final.png",
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-stdout.txt": "6303c2f80702edd9d980e9b91841cf508f9ee77a23bd76afa1a0d87c5f08d7cd",
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-final.png": "a76937f06cd8216b8b28369ca9f1d9635d31e4270f564ff658f8a6db6fd8bdb2",
+        "agent3_candidates/TC-CAND-008/evidence/TC-CAND-008/trial-trace.zip": "3a73116d0602a2a2527ff048b5449eeb7ee987b315fe5af8701a2ea197c06663"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 20.74s"
+    },
+    {
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 10916,
+      "test_file": "agent3_candidates/TC-CAND-001/candidates/test_tc_cand_001.py",
+      "test_sha256": "12509460d8b4a1ad7d90b8b7315192d8e0634ebaec57ac02c0d8f638a24de08e",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt": "1b04bef4afbf40b0b7a142001e659840d4c642faa5e5049e7e2b91c359809ea1",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png": "29ac34d830ed18ef97f0db2c81cedaf71b875fa5b254c10c0abf02560522e835",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip": "2b17fdd3b149a33cc77c8aa1ae13caeb4ae4981473c15cc8403a94649f65572c"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 9.72s"
+    },
+    {
+      "test_id": "TC-CAND-002",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 10091,
+      "test_file": "agent3_candidates/TC-CAND-002/candidates/test_tc_cand_002.py",
+      "test_sha256": "fbc4bb79c99cbe4de2d5ab3c5128bb9d3d57ae5609f0dcc3e2ddc917f7e38e86",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt": "cce6947272fd303d1497e045f04d5832dd5678eb9df2272818b0469a7060f258",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png": "6b29b0d141919cd6c5375376ce0b3074e1942d224d16a0578ec8702dda07e1be",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip": "c68db847504f29d3de327bf2330618fb6ac0f50ad2e344b695bae6da63582dc3"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.92s"
+    },
+    {
+      "test_id": "TC-CAND-003",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 10578,
+      "test_file": "agent3_candidates/TC-CAND-003/candidates/test_tc_cand_003.py",
+      "test_sha256": "cb3cb460296a1092b183f079266957a09ec8cba82541671827b5e70d3501e7c4",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-final.png",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt": "706d8ccb961ffadc88c458d11660f69595992469b2e71cdfe89673121a991de9",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-final.png": "af8567d7a162ef773117fbb3a8fba28fa896ecd1aa6d2437e6c5eed88e633219",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-trace.zip": "f0e9d0ba018b08edaa1b7e7041aaeb1165f874f9a4200fdbfa3254e639e139c8"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 9.30s"
+    },
+    {
+      "test_id": "TC-CAND-004",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 9851,
+      "test_file": "agent3_candidates/TC-CAND-004/candidates/test_tc_cand_004.py",
+      "test_sha256": "3959eca46b761db835c16c230ed00085e1d31bdacfb1a9a9dc2186063021d11b",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-final.png",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stdout.txt": "5cce3e3c895e67d2d0c58a7650c5bd100d12dd8a3e2f9306fb0bfe5994516e6a",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-final.png": "9a7e63d447ddb1fd2dde06bd70878f41cc382009cf1035784aa4ee78e64d5c12",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-trace.zip": "def4bafd083be6bbfb483f8a92ed81a7b07e70e2dae6b68c0dc9d6c2799d1504"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.75s"
+    },
+    {
+      "test_id": "TC-CAND-006",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 9510,
+      "test_file": "agent3_candidates/TC-CAND-006/candidates/test_tc_cand_006.py",
+      "test_sha256": "d0b66217de5e974c0da841d1c1064986e8f107e915b7a1b41f8c1c63d57d19f4",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-final.png",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stdout.txt": "71d3689ba12fd90a3b2be1ab8be2d4873271e48ee80c2ec8f55c35d8804b7992",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-final.png": "964782348590aaab05d051ed337980055f5c380ee962958b249a3bfc7c047e7e",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-trace.zip": "634b16517eac16cacd175ed4018542a249ec7d7112c78718fcaa2844a0175517"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.52s"
+    },
+    {
+      "test_id": "TC-CAND-013",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 8503,
+      "test_file": "agent3_candidates/TC-CAND-013/candidates/test_tc_cand_013.py",
+      "test_sha256": "873d24d190401935ac0ca39548b98c711567f53e0688c6db9e58fd2a1d0d47ae",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-final.png",
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-stdout.txt": "0f79d0f91b2f9a8900a9f36146646e979f82a2f5469e0eb5c4c57adccf5d401e",
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-final.png": "5c9303012aadd7b7b5b082154a4d2f29262175bd53132dd4dbfcd77d5982197d",
+        "agent3_candidates/TC-CAND-013/evidence/TC-CAND-013/trial-trace.zip": "c43dea78066fca45d01d8d82695a2cd274a7c775232e9daaebc4c905eb4cd371"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 7.51s"
+    },
+    {
+      "test_id": "TC-CAND-009",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 8333,
+      "test_file": "agent3_candidates/TC-CAND-009/candidates/test_tc_cand_009.py",
+      "test_sha256": "7f9ee8eafb612934c2ec335aa28a621e86e3d3fd27eea894d2c3bf2842459892",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-final.png",
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-stdout.txt": "174d3522b2d327dc66f83cd5787b7ec6a523ff309b01cdcb6486d1562a114c7b",
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-final.png": "35e99abffc790a63ccce899147ea3da0cb2dbb44f9aa686e12bee642d99d2b18",
+        "agent3_candidates/TC-CAND-009/evidence/TC-CAND-009/trial-trace.zip": "a9aef6d5c54e845aec7c32151d6d6c2d0b3aae8c3aeedb5eec7afcaa8b8d63cb"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 7.41s"
+    },
+    {
+      "test_id": "TC-CAND-010",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 8444,
+      "test_file": "agent3_candidates/TC-CAND-010/candidates/test_tc_cand_010.py",
+      "test_sha256": "00ca09d777f0b9d83d24de2751553a7f5942aef08a37aff29c5ae0a59c99ff0f",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-final.png",
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-stdout.txt": "e823f9d4555232ab45258d028643e1f9149082b98ba392d45f22d00846b4c5a3",
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-final.png": "881e401206a1c8662878dd040ac0bff31feb3b3f526b7f694e3a96eb5c64ecec",
+        "agent3_candidates/TC-CAND-010/evidence/TC-CAND-010/trial-trace.zip": "d90c362a23fb905e28a39f2ae22718906a23a4b12194e14085754a34a84b4d4c"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 7.59s"
+    },
+    {
+      "test_id": "TC-CAND-011",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 9960,
+      "test_file": "agent3_candidates/TC-CAND-011/candidates/test_tc_cand_011.py",
+      "test_sha256": "bcb92fb3e534ce231f4e15195d30a997572d914f52325a1b0bc0128e5381d04e",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-final.png",
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-stdout.txt": "c76ff8544e236f14548c3e4c1bca1c5b94e4212b751d41dc3bb6ee0d4cf4c139",
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-final.png": "2ccffa92cd1083eac070b63cb94af6cccb290acab53bc06c3a466f74f1e9e13b",
+        "agent3_candidates/TC-CAND-011/evidence/TC-CAND-011/trial-trace.zip": "a50c4b301b69317e3eed441f7b1d46f2d8a43df9e788b625387035e1129876d3"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.95s"
+    },
+    {
+      "test_id": "TC-CAND-012",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 9866,
+      "test_file": "agent3_candidates/TC-CAND-012/candidates/test_tc_cand_012.py",
+      "test_sha256": "d5528f9cbbe9a3f4ab55463a0e9e4cad6ab160c4fac84588ecf264c3587892d8",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-final.png",
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-stdout.txt": "b406c846f52ed79fe767c9abb361324cb6fa9e99fc94e64dd1f3f00c34187b7e",
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-final.png": "46a039b114b09aa4b28d5074f63c2ff849a28a444e787163c1ef32045d002173",
+        "agent3_candidates/TC-CAND-012/evidence/TC-CAND-012/trial-trace.zip": "c34082a4dccc5e04a1f0ce9d6d7100bfb2fc27d8d947bee1721201e7ed6f9142"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.81s"
+    }
+  ],
+  "environment_precheck": {
+    "test_id": "TC-ENV-000",
+    "source": "ENVIRONMENT_PRECHECK",
+    "requirement_ids": [
+      "REQ-ENV-001"
+    ],
+    "status": "PASSED",
+    "source_outcome": "PYTEST_PASSED",
+    "exit_code": 0,
+    "duration_ms": 1325,
+    "test_file": "test_controller.py",
+    "test_sha256": "c41ecc54bca9241a3b6c95611ae8de8b34af0a3968ef1dfbe683c080ee686ece",
+    "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+    "reused": false,
+    "stdout_file": "validation_evidence/TC-ENV-000/stdout.txt",
+    "stderr_file": "validation_evidence/TC-ENV-000/stderr.txt",
+    "evidence_files": [
+      "validation_evidence/TC-ENV-000/stdout.txt",
+      "validation_evidence/TC-ENV-000/stderr.txt"
+    ],
+    "evidence_sha256": {
+      "validation_evidence/TC-ENV-000/stdout.txt": "3b6598a414d0fd4c6544b75f19ce205070ceb3f428ffc50b401f7a17f48fb54b",
+      "validation_evidence/TC-ENV-000/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence_complete": true,
+    "exception_type": null,
+    "raw_message": "1 passed in 0.88s"
+  },
+  "selected_regression_ids": [
+    "TC-V2-006",
+    "TC-V2-007"
+  ],
+  "regression_results": [
+    {
+      "test_id": "TC-V2-006",
+      "source": "EXISTING_REGRESSION",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PYTEST_PASSED",
+      "exit_code": 0,
+      "duration_ms": 9745,
+      "test_file": "automation/test_tc_v2_006.py",
+      "test_sha256": "47131669686b5a996e0392e9335cbaa421325ccaf4f9083347e4eea7dcd56c46",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": false,
+      "stdout_file": "validation_evidence/TC-V2-006/stdout.txt",
+      "stderr_file": "validation_evidence/TC-V2-006/stderr.txt",
+      "evidence_files": [
+        "validation_evidence/TC-V2-006/stdout.txt",
+        "validation_evidence/TC-V2-006/stderr.txt",
+        "validation_evidence/TC-V2-006/trial-final.png",
+        "validation_evidence/TC-V2-006/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "validation_evidence/TC-V2-006/stdout.txt": "96e24d3930f75020a8d026741ca205eeba5ce052a5cd263e28491e42c373241a",
+        "validation_evidence/TC-V2-006/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "validation_evidence/TC-V2-006/trial-final.png": "8d923ad3bf26b088796fae32dd60c3e3973ded7bd6f41cbfde49f31634386183",
+        "validation_evidence/TC-V2-006/trial-trace.zip": "52a9f29a5112ed47e8ee641a3b00b34e11ea4d91f02767da469b778cc1ccc836"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 8.80s"
+    },
+    {
+      "test_id": "TC-V2-007",
+      "source": "EXISTING_REGRESSION",
+      "requirement_ids": [
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PYTEST_PASSED",
+      "exit_code": 0,
+      "duration_ms": 10252,
+      "test_file": "automation/test_tc_v2_007.py",
+      "test_sha256": "f01ecedc2946e4a57b0c3f44a1b08005abbfc829447520ad0cf35b74e4cd687e",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": false,
+      "stdout_file": "validation_evidence/TC-V2-007/stdout.txt",
+      "stderr_file": "validation_evidence/TC-V2-007/stderr.txt",
+      "evidence_files": [
+        "validation_evidence/TC-V2-007/stdout.txt",
+        "validation_evidence/TC-V2-007/stderr.txt",
+        "validation_evidence/TC-V2-007/trial-final.png",
+        "validation_evidence/TC-V2-007/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "validation_evidence/TC-V2-007/stdout.txt": "335d2e20f57603ad6e53ecb101e8bcf1188b8e2b7d4f95362b6cb678f88775f4",
+        "validation_evidence/TC-V2-007/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "validation_evidence/TC-V2-007/trial-final.png": "a6452eb10a841d6ac187267d3339770919a199894a30732b6c7900457cc22ef5",
+        "validation_evidence/TC-V2-007/trial-trace.zip": "1cc0e7c4458842e24b1bb5fa34806a78ffdcdc32b736c7012d1e948ceea555a7"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 9.13s"
+    }
+  ],
+  "blocked_reason": null,
+  "제외_범위": [
+    "예약 실행 결과",
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [],
+  "SRS_개정_제안": [],
+  "자동화_제외_TC": [],
+  "created_at": "2026-12-23T17:52:41.322778+00:00"
+}

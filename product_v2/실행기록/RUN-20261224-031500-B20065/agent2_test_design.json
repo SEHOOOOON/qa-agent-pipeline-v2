@@ -1,0 +1,3078 @@
+{
+  "request_id": "V2-S6-HIST",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "종류를 '알람'으로 거르면 알람 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-003",
+        "COND-006"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '알람'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "이력 창에 보이는 이력의 종류는 '알람' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '알람'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "거른 이력 목록에 1번 장비(IDU-00)의 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '알람'을 고른다.",
+          "observation_target": "이력 창 목록에 보이는 글"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "거른 이력 목록에 2번 장비(IDU-01)의 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '알람'을 고른다.",
+          "observation_target": "이력 창 목록에 보이는 글"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [],
+      "feature_requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002",
+              "ER-003"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "알람",
+            "source_text": "이력 창의 종류에서 '알람'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "알람",
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "IDU-00",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "IDU-01",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.text"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "장비를 IDU-00으로 거르면 그 장비의 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-002",
+        "COND-004"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 장비에서 'IDU-00'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-004",
+          "statement": "이력 창에 보이는 이력의 장비는 'IDU-00' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-004"
+          ],
+          "verify_after_step": "이력 창의 장비에서 'IDU-00'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 장비"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "거른 이력 목록에 IDU-00의 '알람' 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "이력 창의 장비에서 'IDU-00'을 고른다.",
+          "observation_target": "이력 창 목록에 보이는 글"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "거른 이력 목록에 IDU-00의 '제어' 이력이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002"
+          ],
+          "verify_after_step": "이력 창의 장비에서 'IDU-00'을 고른다.",
+          "observation_target": "이력 창 목록에 보이는 글"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "TARGET_DEVICE_ACCURACY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 장비의 관찰값을 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 장비의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-004"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 장비의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-005",
+              "ER-006"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 이력 창 목록에 보이는 글의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "IDU-00",
+            "source_text": "이력 창의 장비에서 'IDU-00'을 고른다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "IDU-00",
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.devices"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "알람",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.text"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "UI_TEXT_CONTAINS",
+            "expected_number": null,
+            "expected_text": "제어",
+            "expected_value": null,
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.text"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "title": "종류 '알람'과 장비 IDU-00으로 함께 거르면 그 장비의 알람 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "source_condition_ids": [
+        "COND-005"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '알람'을 고른다.",
+        "이력 창의 장비에서 'IDU-00'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-007",
+          "statement": "이력 창에 보이는 이력의 종류는 '알람' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "이력 창의 장비에서 'IDU-00'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "이력 창에 보이는 이력의 장비는 'IDU-00' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005"
+          ],
+          "verify_after_step": "이력 창의 장비에서 'IDU-00'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 장비"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [
+        "TARGET_DEVICE_ACCURACY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-HIST-003"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+        "복원 후 이력 창에 보이는 모든 줄의 장비의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-007"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 장비의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-008"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 장비의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "알람",
+            "source_text": "이력 창의 종류에서 '알람'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "IDU-00",
+            "source_text": "이력 창의 장비에서 'IDU-00'을 고른다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-030",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-007",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "알람",
+            "expected_fields": [],
+            "after_action_id": "ACT-029",
+            "target": "history.list.types"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "IDU-00",
+            "expected_fields": [],
+            "after_action_id": "ACT-029",
+            "target": "history.list.devices"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "title": "종류를 '제어'로 거르면 제어 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-003",
+        "COND-006"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '제어'를 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-009",
+          "statement": "이력 창에 보이는 이력의 종류는 '제어' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '제어'를 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [],
+      "feature_requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-009"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "제어",
+            "source_text": "이력 창의 종류에서 '제어'를 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-009",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "제어",
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.types"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-005",
+      "title": "종류를 '예약'으로 거르면 예약 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-003",
+        "COND-006"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '예약'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-010",
+          "statement": "이력 창에 보이는 이력의 종류는 '예약' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '예약'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [],
+      "feature_requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-010"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "예약",
+            "source_text": "이력 창의 종류에서 '예약'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-010",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "예약",
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.types"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-006",
+      "title": "종류를 '현장'으로 거르면 현장 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-003",
+        "COND-006"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '현장'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-011",
+          "statement": "이력 창에 보이는 이력의 종류는 '현장' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '현장'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [],
+      "feature_requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-011"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "현장",
+            "source_text": "이력 창의 종류에서 '현장'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-011",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "현장",
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.types"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-007",
+      "title": "종류를 '통신'으로 거르면 통신 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-003",
+        "COND-006"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '통신'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-012",
+          "statement": "이력 창에 보이는 이력의 종류는 '통신' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '통신'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [],
+      "feature_requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰이 새 기능 연결표에 모두 있고, 준비 전 저장 상태로 되돌려 확인할 수 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.low"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "fanSpeed.high"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.device"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.on"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+            "target": "local.power.off"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "이력준비",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "DEV",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "PRECONDITION",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.device.check:3"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "OPERATION",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.power"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "1",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.day"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "PRECONDITION",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+            "target": "clock.set"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.offline"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "target": "gateway.online"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "device.select:2"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "target": "fault.ch05"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_OPTION",
+            "value": "",
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "target": "history.device"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "통신",
+            "source_text": "이력 창의 종류에서 '통신'을 고른다.",
+            "target": "history.filter"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-012",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "통신",
+            "expected_fields": [],
+            "after_action_id": "ACT-028",
+            "target": "history.list.types"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HIGH",
+            "observation_target": "device.fanSpeed:1"
+          },
+          {
+            "source_text": "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "gateway.online"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "ERROR",
+            "observation_target": "device.status:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "CH05",
+            "observation_target": "device.errorCode:2"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-00"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "history.contains:알람 IDU-01"
+          },
+          {
+            "source_text": "이력 창의 종류와 장비를 모두 '전체'로 두고, 거르지 않은 목록에 알람·예약·제어·통신·현장 다섯 종류가 모두 있는지 확인합니다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": "알람,예약,제어,통신,현장",
+            "observation_target": "history.list.types"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-008",
+      "title": "종류를 '접속'으로 거르면 접속 이력만 보인다",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "NORMAL",
+      "requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "source_condition_ids": [
+        "COND-003",
+        "COND-006"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끄고 1번 장비(IDU-00)를 골라 풍량을 약풍으로 적용한 뒤 다시 강풍으로 적용해 '제어' 이력을 만들고, 1번 장비의 풍량이 강풍인지 확인합니다.",
+        "현장 조작 대상을 1번 장비(IDU-00)로 두고 현장 리모컨으로 켠 뒤 꺼서 '현장' 이력을 만듭니다.",
+        "예약 창에서 월요일 09:00에 3번 장비(IDU-02)를 켜는 예약 '이력준비'를 추가하고, 시험 시계를 월요일 09:00으로 맞춰 실행해 '예약' 이력을 만듭니다.",
+        "시험 도구로 게이트웨이 통신을 끊었다가 다시 이어 '통신' 이력을 만들고, 통신이 이어져 있는지 확인합니다.",
+        "1번 장비(IDU-00)와 2번 장비(IDU-01)를 차례로 골라 CH05 오류를 하나씩 넣고, 두 장비가 모두 CH05 오류 상태이며 장비마다 '알람' 이력이 저장되었는지 확인합니다.",
+        "사람이 사용 권한(관리자·보기 전용)을 바꾸어 '접속' 이력을 한 건 만들고, 거르지 않은 이력 목록에 '접속'과 다른 다섯 종류가 모두 있는지 확인합니다."
+      ],
+      "steps": [
+        "이력 창의 종류에서 '접속'을 고른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-013",
+          "statement": "이력 창에 보이는 이력의 종류는 '접속' 하나뿐이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003",
+            "COND-006"
+          ],
+          "verify_after_step": "이력 창의 종류에서 '접속'을 고른다.",
+          "observation_target": "이력 창에 보이는 모든 줄의 종류"
+        }
+      ],
+      "common_qa_criteria": [
+        "NORMAL_FLOW"
+      ],
+      "domain_qa_criteria": [],
+      "feature_requirement_ids": [
+        "REQ-HIST-003",
+        "REQ-HIST-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 이력을 이 TC 안에서 모두 만들고 확인하며, 끝나면 준비 전 저장 상태로 되돌립니다.",
+      "double_assert_policy": "UI_ONLY",
+      "double_assert_reason": "거르기는 화면에 보일 줄만 고르는 기능이고 저장된 이력은 바꾸지 않아, 판정할 대상이 이력 창 화면뿐입니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-013"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-013",
+                "source_excerpt": "복원 후 이력 창에 보이는 모든 줄의 종류의 관찰값을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": false,
+      "automation_reason": "권한을 바꿔 '접속' 이력을 남기는 조작이 연결표에 없습니다. 연결표의 권한 설정은 준비 전용이며 이력이 남는지 시험할 수 없어, 사람이 준비하고 확인해야 합니다."
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "새 후보 8건으로 이력 거르기를 확인합니다. 알람 거르기, 장비 거르기, 종류와 장비를 함께 고른 거르기, 그리고 제어·예약·현장·통신 종류의 거르기는 자동화 후보이고, 접속 종류의 거르기는 사람이 확인할 후보입니다. 자동화 후보마다 다섯 종류의 이력과 오류를 낸 장비 두 대를 함께 준비해 고르지 않은 이력이 섞이지 않는지 봅니다.",
+  "coverage_notes": [
+    "자동화 후보의 준비에는 '접속' 종류가 없습니다. 권한을 바꿔 접속 이력을 남기는 조작이 연결표에 없기 때문이며, 다른 종류로 거를 때 접속 이력이 섞이는지는 자동으로 확인하지 못합니다.",
+    "종류 목록은 이력 요구사항에서 가져왔습니다. 여기서는 종류별로 거른 결과만 판정하고, 모든 일이 빠짐없이 이력에 남는지는 시험하지 않습니다.",
+    "이력의 내용 문구는 원문에 정해져 있지 않아 종류와 장비만 확인합니다.",
+    "장비 거르기는 IDU-00을 대표로 확인하며, 나머지 장비를 하나씩 고르는 시험은 하지 않습니다.",
+    "기존 TC에는 이력 창에서 종류나 장비로 거르는 시험이 없어 재사용한 것이 없습니다."
+  ],
+  "제외_범위": [
+    "서버 모드"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "'접속' 종류로 거른 결과(TC-CAND-008)는 사람이 권한 변경 이력을 준비해 직접 확인해야 합니다."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": []
+}
