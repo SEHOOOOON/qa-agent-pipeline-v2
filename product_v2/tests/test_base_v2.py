@@ -19,7 +19,7 @@ def test_overview_001_counts(screen):
     assert overview(screen) == {"run": 2, "stop": 13, "error": 1, "off": 0}
 
 
-@pytest.mark.parametrize("ids", [(4,), (2, 5, 9)], ids=["single", "multi"])
+@pytest.mark.parametrize("ids", [(7,), (2, 5, 9)], ids=["single", "multi"])
 def test_persist_001_selection(screen, ids):
     """[TC-PERSIST-001-A] 새로고침 뒤에도 고른 장비와 복수 선택 상태가 같다"""
     screen.select(*ids)
@@ -35,6 +35,7 @@ def test_persist_001_gateway(screen):
     screen.gateway(False)
     screen.reload()
     assert screen.page.evaluate("() => window.__vccs.isGatewayOnline") is False
+    assert overview(screen)["off"] == 16
     for i in range(1, 17):
         screen.expect_device(i, status="OFFLINE")
 
@@ -62,6 +63,18 @@ def test_temp_001_panel_edges(screen, edge, step):
     screen.apply()
     screen.settle()
     screen.expect_device(1, setTemp=edge)
+
+
+@pytest.mark.parametrize("edge_f, edge_c, step", [(61, 16, -1), (86, 30, 1)], ids=["low", "high"])
+def test_temp_001_panel_edges_in_fahrenheit(screen, edge_f, edge_c, step):
+    """[TC-TEMP-001-B] °F 화면에서 계속 눌러도 61°F와 86°F에서 멈추고 내부는 16°C·30°C다"""
+    screen.select(1)
+    screen.page.click("#unit-f-btn")
+    screen.edit(temp_by=20 * step)
+    assert screen.panel()["temp"].replace(" ", "") == f"{edge_f}°F"
+    screen.apply()
+    screen.settle()
+    assert screen.device(1)["setTemp"] == edge_c
 
 
 def test_temp_002_panel_and_card_in_fahrenheit(screen):
