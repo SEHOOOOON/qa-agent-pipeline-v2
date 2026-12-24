@@ -516,7 +516,7 @@ def _act(page, kind, selector, value=None, window=None, method=None, button=None
     if not wait:
         # Hold the page's own timers until the next operation, so that a slow computer
         # cannot let the short state (0.3 s or more) end between the two operations.
-        page.clock.pause_at(page.evaluate('() => Date.now()') + 1000)
+        page.clock.pause_at(page.evaluate('() => Date.now()') / 1000 + 1)  # seconds, not milliseconds
     if during:
         _watch_state(page, during)
     if timed:

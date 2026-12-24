@@ -261,6 +261,17 @@ def test_operation_during_reboot(tmp_path, old, new, expected):
     assert outcome == expected, output[-3000:]
 
 
+def test_second_press_within_three_seconds_still_counts_during_reboot(tmp_path):
+    """시계를 멈춰도 화면의 시각이 건너뛰지 않아, 3초 안에 두 번 누르는 '전체 끄기'가 실행된다"""
+    case = tc([("SELECT_OPTION", "local.device", "1"), ("CLICK", "bulk.on:ALL", None)],
+              [("INTERNAL_VALUE", "device.status:2", "OPERATION")],
+              [("CLICK", "bulk.off:ALL", None), ("CLICK", "device.reboot.no_wait", None), ("CLICK", "bulk.off:ALL", None)],
+              [(3, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:2", "STOP"),
+               (3, "UI", "UI_VALUE_EQUALS", "card.status:2", "STOP")])
+    outcome, output = run(broken(tmp_path, None, ""), tmp_path, case)
+    assert outcome == TrialOutcome.PASS, output[-3000:]
+
+
 def test_no_wait_needs_a_following_test_operation_and_no_check():
     from qa_pipeline_feature_map import product_spec_errors
     assert not product_spec_errors(busy_case())
