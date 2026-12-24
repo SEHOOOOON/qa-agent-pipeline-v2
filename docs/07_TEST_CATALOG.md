@@ -198,3 +198,5 @@ TC 문장 언어 검사(2026-10-23): `tests/test_agent2.py`의 `test_tc_text_mus
 자동 시험(2026-12-23): `.github/workflows/tests.yml`은 main과 `claude/` 가지에 올리거나 PR을 만들 때 전체 시험을 여섯 묶음으로 나눠 돌립니다. 2026-12-24부터 일곱 번째 묶음 '공식 TC'가 등록한 회귀 TC 35개를 새 화면에서 다시 돌립니다. OpenAI·Slack·Notion 연결 정보를 쓰지 않으므로 실제 AI 판단이나 실제 전송을 확인하지는 않습니다.
 
 연결표를 주는 기준(2026-12-24): `tests/test_feature_map.py`의 `test_central_change_gets_the_map_when_it_reaches_a_function_only_the_map_can_operate`는 온도처럼 제어 패널의 요구사항을 바꾸는 요청이라도, Agent 1이 예약·API가 영향받는다고 하면 새 기능 연결표를 주고 영향이 없으면 주지 않는지 확인합니다. `tests/test_agent2.py`의 `test_person_run_boundary_tc_needs_no_structured_test_data`는 사람이 시험할 TC에 자동 시험용 온도 칸을 요구하지 않는지 확인합니다.
+
+화면 시계 멈춤(2026-12-24): `tests/test_feature_map.py`의 `test_second_press_within_three_seconds_still_counts_during_reboot`은 재부팅 중에 다음 조작을 하려고 시계를 멈춰도 화면의 시각이 건너뛰지 않아, 3초 안에 두 번 누르는 전체 끄기가 실행되는지 확인합니다.

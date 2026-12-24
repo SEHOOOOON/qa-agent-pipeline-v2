@@ -1,0 +1,306 @@
+{
+  "request_id": "V2-S9-ALLOFF-REBOOT",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-GRP-006",
+  "change_summary": "건물 전체 끄기가 재부팅 중인 장비도 끄도록 정책을 추가합니다. 재부팅 전에 운전이던 장비도 재부팅이 끝나면 정지 상태여야 하며, 화면의 단추와 API의 emergency 요청에 똑같이 적용합니다.",
+  "before_condition": "건물 전체 끄기는 잠긴 장비와 처리 중인 장비도 끕니다. 재부팅 중인 장비를 어떻게 하는지는 적혀 있지 않습니다.",
+  "after_condition": "건물 전체 끄기를 실행할 때 재부팅 중인 장비도 끕니다. 재부팅 전에 운전이었더라도 재부팅이 끝나면 정지 상태입니다. 화면의 단추와 API의 emergency 요청에 모두 적용합니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "재부팅 전에 운전이던 장비가 재부팅하는 동안 화면의 단추로 건물 전체 끄기를 실행하면, 그 장비도 꺼져서 재부팅이 끝난 뒤 정지 상태입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "건물 전체 끄기를 실행할 때 재부팅 중인 장비도 끕니다. 재부팅 전에 운전이었더라도 재부팅이 끝나면 정지 상태입니다. 화면의 단추와 API의 emergency 요청에 모두 적용합니다. | 운전 중이던 장비가 재부팅하는 동안 건물 전체 끄기를 실행하면, 재부팅이 끝난 뒤 그 장비도 꺼져 있는지 확인합니다.",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "재부팅 전에 운전이던 장비가 재부팅하는 동안 API의 emergency 요청으로 건물 전체 끄기를 실행해도, 그 장비가 꺼져서 재부팅이 끝난 뒤 정지 상태입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "건물 전체 끄기를 실행할 때 재부팅 중인 장비도 끕니다. 재부팅 전에 운전이었더라도 재부팅이 끝나면 정지 상태입니다. 화면의 단추와 API의 emergency 요청에 모두 적용합니다. | 운전 중이던 장비가 재부팅하는 동안 건물 전체 끄기를 실행하면, 재부팅이 끝난 뒤 그 장비도 꺼져 있는지 확인합니다.",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004",
+        "REQ-API-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "건물 전체 끄기를 실행하면 재부팅하지 않는 다른 운전 장비도 지금처럼 꺼집니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "재부팅하지 않는 다른 운전 장비도 지금처럼 꺼집니다.",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "재부팅 중에 건물 전체 끄기를 받은 장비의 모드, 설정 온도, 풍량, 잠금은 재부팅이 끝난 뒤에도 그대로입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "재부팅한 장비의 모드, 설정 온도, 풍량, 잠금은 그대로입니다.",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "건물 전체 끄기를 실행하지 않았으면, 재부팅이 끝난 장비는 지금처럼 재부팅 전 운전 상태로 돌아옵니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "건물 전체 끄기를 실행하지 않았으면 재부팅이 끝난 장비는 지금처럼 재부팅 전 운전 상태로 돌아옵니다.",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "건물 전체 끄기 단추를 첫 번째로 누르면 한 번 더 누르라는 안내만 하고 실행하지 않으므로 장비가 꺼지지 않습니다. 안내의 글자는 판정하지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "첫 번째: '한 번 더' 안내만",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "건물 전체 끄기 단추를 3초 안에 두 번 누르면 두 번째에 실행됩니다.",
+      "source_type": "SRS",
+      "source_text": "건물 전체 끄기는 3초 안에 두 번 눌러야 실행되고 | 두 번째: 실행",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "두 번 누르더라도 두 번째가 첫 번째부터 3초 안이 아니면 건물 전체 끄기가 실행되지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "건물 전체 끄기는 3초 안에 두 번 눌러야 실행되고",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-009",
+      "statement": "건물 전체 끄기는 잠긴 장비도 끄고, 그 장비의 잠금은 유지합니다.",
+      "source_type": "SRS",
+      "source_text": "비상용이라 잠김·처리 중을 무시하고 모두 꺼야 합니다. | 잠긴 장비도 꺼짐(잠금은 유지)",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-010",
+      "statement": "건물 전체 끄기를 실행하면 처리 중이던 장비는 앞서 보낸 명령이 취소되어 그 명령의 값이 반영되지 않고 꺼집니다.",
+      "source_type": "SRS",
+      "source_text": "비상용이라 잠김·처리 중을 무시하고 모두 꺼야 합니다. | 처리 중이던 장비는 앞서 보낸 명령이 취소되고 꺼짐",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-011",
+      "statement": "건물 전체 끄기를 실행해도 고장 장비는 고장 상태 그대로입니다.",
+      "source_type": "SRS",
+      "source_text": "고장 장비는 고장 그대로",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-012",
+      "statement": "통신이 끊긴 동안은 건물 전체 끄기를 보낼 수 없습니다.",
+      "source_type": "SRS",
+      "source_text": "통신이 끊긴 동안은 보낼 수 없음",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-013",
+      "statement": "건물 전체 끄기를 실행해도 응답 없는 장비는 꺼지지 않고, 이를 안내합니다. 안내의 글자는 판정하지 않습니다.",
+      "source_type": "SRS",
+      "source_text": "응답 없는 장비는 꺼지지 않고 안내",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-014",
+      "statement": "보기 전용 권한에서는 화면의 건물 전체 끄기를 막습니다.",
+      "source_type": "SRS",
+      "source_text": "보기 전용은 막음",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-015",
+      "statement": "보기 전용 권한으로 보낸 API 건물 전체 끄기는 403 FORBIDDEN으로 막습니다.",
+      "source_type": "SRS",
+      "source_text": "보기 전용은 막음(API 403 FORBIDDEN)",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-016",
+      "statement": "API로는 `POST /api/commands`에 `emergency: true`를 넣고 대상 ALL·동작 끄기로 보내 건물 전체 끄기를 실행합니다.",
+      "source_type": "SRS",
+      "source_text": "API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-017",
+      "statement": "`emergency: true` 요청의 대상이 ALL이 아니면 400 BAD_REQUEST로 거부합니다.",
+      "source_type": "SRS",
+      "source_text": "API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-018",
+      "statement": "`emergency: true` 요청의 동작이 끄기가 아니면 400 BAD_REQUEST로 거부합니다.",
+      "source_type": "SRS",
+      "source_text": "API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-019",
+      "statement": "건물 전체 끄기의 반영은 다른 명령처럼 0.3~1.5초 처리 중을 거치며 1.7초 안에 끝납니다.",
+      "source_type": "SRS",
+      "source_text": "반영은 다른 명령처럼 0.3~1.5초 처리 중을 거침(1.7초 안).",
+      "requirement_ids": [
+        "REQ-GRP-006"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-020",
+      "statement": "재부팅은 2.0~2.2초 안에 끝나고 재부팅 중에는 카드에 '재부팅 중'이 보입니다. 재부팅 중에 끄기를 실행했는지와 재부팅이 끝났는지를 가리는 데 참고하는 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "2.0~2.2초 안에 끝남. | 카드에 '재부팅 중'",
+      "requirement_ids": [
+        "REQ-LOCAL-004"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-GRP-006",
+      "relation": "MODIFIED",
+      "reason": "현재 기준은 잠김·처리 중 장비만 적고 재부팅 중인 장비는 정하지 않았습니다. 요청이 재부팅 중인 장비도 끄고 재부팅이 끝나면 정지 상태라는 정책을 새로 더하므로 기준 문장을 고쳐야 합니다. 이미 적힌 다른 규칙은 유지 조건으로 함께 확인합니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-001",
+          "COND-002",
+          "COND-003",
+          "COND-004",
+          "COND-005"
+        ],
+        "srs_source_text": "비상용이라 잠김·처리 중을 무시하고 모두 꺼야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-LOCAL-004",
+      "relation": "UPDATE_REQUIRED",
+      "reason": "현재 기준은 재부팅 중 명령을 거부하고, 운전이던 장비는 재부팅이 끝나면 운전으로 돌아온다고 적습니다. 요청은 재부팅 중에 건물 전체 끄기를 실행한 경우 정지 상태가 되게 하므로 두 문장에 예외가 필요합니다. 건물 전체 끄기를 실행하지 않은 재부팅의 복귀와 모드·설정 온도·풍량·잠금 유지는 그대로입니다. 재부팅이 끝나기 전 표시되는 운전 상태는 요청이 따로 정하지 않았으므로 끄기 결과는 재부팅이 끝난 뒤의 상태로 판단합니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-001",
+          "COND-002",
+          "COND-004",
+          "COND-005"
+        ],
+        "srs_source_text": "재부팅 중 명령 거부(API 409 BUSY). | 끝나면 운전이던 장비는 운전, 정지이던 장비는 정지"
+      }
+    },
+    {
+      "requirement_id": "REQ-API-002",
+      "relation": "VERIFY",
+      "reason": "요청이 새 정책을 화면의 단추와 API의 emergency 요청에 모두 적용한다고 적었으므로, API로 실행해도 재부팅 중 장비가 화면과 같은 결과가 되는지 확인합니다. 이 부분만 연결하며 다른 오류 이름표 전체로 넓히지 않습니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-002"
+        ],
+        "srs_source_text": "API는 화면과 같은 규칙을 따라야 하고"
+      }
+    },
+    {
+      "requirement_id": "REQ-AUTH-001",
+      "relation": "NO_IMPACT",
+      "reason": "권한 차단 규칙 자체는 바뀌지 않습니다. 보기 전용의 건물 전체 끄기 차단은 대상 REQ-GRP-006에 적힌 규칙으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-BATCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "복수 선택한 장비에 공통값을 적용하는 기능은 이번 변경이 닿지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-001",
+      "relation": "NO_IMPACT",
+      "reason": "일반 명령의 처리 시간 규칙은 바뀌지 않습니다. 건물 전체 끄기의 처리 시간은 대상 REQ-GRP-006에 적힌 규칙으로 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-CMD-002",
+      "relation": "NO_IMPACT",
+      "reason": "재부팅 중인 장비를 일반 적용에서 빼는 규칙은 그대로입니다. 이번 변경은 비상용인 건물 전체 끄기에만 적용됩니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-001",
+      "relation": "NO_IMPACT",
+      "reason": "예약 만들기와 실행 항목은 이번 변경과 관계없습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SELECT-001",
+      "relation": "NO_IMPACT",
+      "reason": "건물 전체 끄기는 장비 선택과 관계없이 전체를 대상으로 하며, 선택 기능은 바뀌지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "안내와 이력의 문구",
+    "재부팅 중에 통신이 끊기거나 고장 난 장비",
+    "SRS 기준 제외: 이력 '건물 전체 끄기로 취소됨' | 안내와 이력의 문구"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

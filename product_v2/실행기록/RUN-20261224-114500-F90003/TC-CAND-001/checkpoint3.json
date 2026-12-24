@@ -1,0 +1,52 @@
+{
+  "checkpoint": "CP3",
+  "status": "PASS",
+  "candidate_status": "PRODUCT_MISMATCH_DETECTED",
+  "checks": [
+    {
+      "rule_id": "CP3-001",
+      "status": "PASS",
+      "message": "승인된 TC ID를 유지합니다."
+    },
+    {
+      "rule_id": "CP3-002",
+      "status": "PASS",
+      "message": "모든 조작·관찰 이름이 기능 연결표와 실제 화면에 있습니다."
+    },
+    {
+      "rule_id": "CP3-003",
+      "status": "PASS",
+      "message": "기대결과마다 확인이 하나씩 있습니다."
+    },
+    {
+      "rule_id": "CP3-006A",
+      "status": "PASS",
+      "message": "준비·시험·복원 조작이 승인된 순서대로 있습니다."
+    },
+    {
+      "rule_id": "CP3-006C",
+      "status": "PASS",
+      "message": "준비 전 저장 상태로 되돌리고 전체 상태를 비교하는 계획입니다."
+    },
+    {
+      "rule_id": "AGENT3-GROUNDING",
+      "status": "PASS",
+      "message": "전체 항목의 모델 근거 검토·인용 존재·연결 검사를 통과했습니다. 의미 정확성의 보장은 아닙니다."
+    },
+    {
+      "rule_id": "CP3-007",
+      "status": "PASS",
+      "message": "Python syntax and the test function are valid."
+    },
+    {
+      "rule_id": "CP3-008",
+      "status": "PASS",
+      "message": "No shell, file mutation, external call, or assertion bypass was found."
+    },
+    {
+      "rule_id": "CP3-009",
+      "status": "PASS",
+      "message": "Every Expected Result is traceable to a code assertion."
+    }
+  ]
+}

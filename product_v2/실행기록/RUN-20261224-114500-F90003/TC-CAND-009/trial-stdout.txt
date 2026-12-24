@@ -1,0 +1,28 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_009 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 'OPERATION'
+PRECONDITION_OBSERVED: 3 'OPERATION'
+PRECONDITION_OBSERVED: 4 'COOL'
+PRECONDITION_OBSERVED: 5 'COOL'
+PRECONDITION_OBSERVED: 6 24
+PRECONDITION_OBSERVED: 7 24
+PRECONDITION_OBSERVED: 8 False
+PRECONDITION_OBSERVED: 9 False
+PRECONDITION_OBSERVED: 10 'NONE'
+PRECONDITION_OBSERVED: 11 'HEAT'
+PRECONDITION_OBSERVED: 12 26
+PRECONDITIONS_VERIFIED: 12
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-060", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-011"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-061", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-011"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-062", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.status", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-011"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-063", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.mode:1", "expected_number": null, "expected_text": null, "expected_value": "COOL", "expected_fields": [], "after_action_id": "ACT-011"}, "actual": "COOL", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-064", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.mode:1", "expected_number": null, "expected_text": null, "expected_value": "COOL", "expected_fields": [], "after_action_id": "ACT-011"}, "actual": "COOL", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-065", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 24, "expected_fields": [], "after_action_id": "ACT-011"}, "actual": 24, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009", "target_device_id": 1, "assertion": {"result_id": "ER-066", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 24, "expected_fields": [], "after_action_id": "ACT-011"}, "actual": 24, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-009"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-060,ER-061,ER-062,ER-063,ER-064,ER-065,ER-066
+1 passed in 11.72s

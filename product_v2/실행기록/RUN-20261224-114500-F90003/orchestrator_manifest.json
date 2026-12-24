@@ -1,0 +1,69 @@
+{
+  "contract_version": "1.0",
+  "run_id": "RUN-20261224-114500-F90003",
+  "stage": "ORCHESTRATOR_AGENT_1_TO_3",
+  "status": "PARTIAL",
+  "selected_tc_id": "TC-CAND-001",
+  "target_file": "virtual-controller.html",
+  "stage_exit_codes": {
+    "agent1": 0,
+    "agent2": 0,
+    "agent3": 0
+  },
+  "completed_stages": [
+    "agent1",
+    "agent2",
+    "agent3"
+  ],
+  "stopped_at": null,
+  "created_at": "2026-12-24T03:18:53.787592+00:00",
+  "agent1_manifest_sha256": "6d3826380d6f59de922db2f5a3253351440caf5d7d50225a70715bb02c7426d2",
+  "agent2_manifest_sha256": "8bde07dda4275af0748fdce1bfbae52ea02510f11eae98fbb95c62e9fcd9626a",
+  "agent3_manifest_sha256": null,
+  "agent3_selection_sha256": "2a79340ecfc034fd9e746f95c6dfd7a565c35534beda3e3d668eb17ba465b5b4",
+  "selected_tc_ids": [
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-003",
+    "TC-CAND-005",
+    "TC-CAND-012",
+    "TC-CAND-004",
+    "TC-CAND-006",
+    "TC-CAND-008",
+    "TC-CAND-009",
+    "TC-CAND-010",
+    "TC-CAND-011",
+    "TC-CAND-013",
+    "TC-CAND-014",
+    "TC-CAND-015",
+    "TC-CAND-016",
+    "TC-CAND-017"
+  ],
+  "agent3_run_summary_sha256": "abc4f793308efb1134ddb7c7943452069cbb8d84c0180855af3223fb6e688d10",
+  "executed_tc_ids": [
+    "TC-CAND-001",
+    "TC-CAND-002",
+    "TC-CAND-003",
+    "TC-CAND-005",
+    "TC-CAND-012",
+    "TC-CAND-004",
+    "TC-CAND-006",
+    "TC-CAND-008",
+    "TC-CAND-009",
+    "TC-CAND-010",
+    "TC-CAND-011",
+    "TC-CAND-013",
+    "TC-CAND-014",
+    "TC-CAND-015",
+    "TC-CAND-016",
+    "TC-CAND-017"
+  ],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-007",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "두 누름 사이에 3초 넘게 기다리는 조작이 새 기능 연결표에 없어 사람이 시험한다.",
+      "artifact_dir": null
+    }
+  ]
+}

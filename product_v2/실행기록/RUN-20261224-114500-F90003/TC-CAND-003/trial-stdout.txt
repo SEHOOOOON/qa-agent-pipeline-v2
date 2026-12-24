@@ -1,0 +1,81 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_003 _______________________________
+
+    def test_tc_cand_003():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches, restore_problems = [], []
+        original, completed, captured = None, False, False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            try:
+                page.clock.install()
+                page.goto(TARGET_URL, wait_until='load')
+                _ready(page)
+                original = _baseline(page, RESTORABLE)
+                _watch_notifications(page)
+                _watch_commands(page)
+                # ACT-001 PRECONDITION selection.single: 복수 선택을 끄고 1번 장비(IDU-00) 카드를 눌러 1번만 고른다.
+                _act(page, 'UNCHECK', '#chk-multi-select', method='toggle_button', button='#btn-multi-select-trigger')
+                # ACT-002 PRECONDITION device.select:1: 복수 선택을 끄고 1번 장비(IDU-00) 카드를 눌러 1번만 고른다.
+                _act(page, 'SELECT_DEVICE', '#device-card-1 .card-body-split')
+                # ACT-003 PRECONDITION status.operation: 제어 패널에서 1번 장비(IDU-00)에 운전을 누르고 적용한다.
+                _act(page, 'CLICK', '#det-power-on-btn')
+                # ACT-004 PRECONDITION command.apply: 제어 패널에서 1번 장비(IDU-00)에 운전을 누르고 적용한다.
+                _act(page, 'APPLY_COMMANDS', '.btn-apply-cmd')
+                # ACT-005 PRECONDITION locked.on: 1번 장비에 제어 패널에서 잠금을 누르고 적용한다.
+                _act(page, 'CLICK', '#det-lock-on-btn')
+                # ACT-006 PRECONDITION command.apply: 1번 장비에 제어 패널에서 잠금을 누르고 적용한다.
+                _act(page, 'APPLY_COMMANDS', '.btn-apply-cmd')
+                # ACT-007 PRECONDITION local.device: 시험 도구의 대상 장비를 1번으로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-local-dev', value='1', window='testtools')
+                # PRECONDITION: 시험 시작 때 1번 장비만 골라져 있다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전이고, 잠겨 있으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전이고, 잠겨 있으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전이고, 잠겨 있으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전이고, 잠겨 있으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전이고, 잠겨 있으며 오류가 없다.
+                _verify_preconditions(page, [{'reader': {'kind': 'READ', 'js': 'window.__vccs.selectedUnitIds.includes(Number(param))', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': 'card(param).status', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'card(param).locked', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).locked : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': "dev(param) ? (dev(param).errorCode || 'NONE') : null", 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'NONE'}], original['reference'])
+                reference = _read(page, REFERENCE)
+                # ACT-008 TEST bulk.off:ALL: 운전 현황 표의 '전체' 칸에서 '끔'을 첫 번째로 누른다.
+                _act(page, 'CLICK', "[data-quick='ALL:off']", window='status')
+                # ACT-009 TEST device.reboot.no_wait: 시험 도구에서 1번 장비를 재부팅한다.
+                _act(page, 'CLICK', '#qa-drawer-panel button[onclick="v2Reboot()"]', window='testtools', wait=False)
+                # ACT-010 TEST bulk.off:ALL: 첫 번째로 누른 때부터 3초 안에 운전 현황 표의 '전체' 칸에서 '끔'을 두 번째로 누른다. 1번 장비가 재부팅 중일 때 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', "[data-quick='ALL:off']", window='status', timed=True, during='window.__v2.rebooting.size > 0')
+                # EXPECTED_RESULT: ER-028
+                # EXPECTED_RESULT: ER-029
+                # EXPECTED_RESULT: ER-030
+                # EXPECTED_RESULT: ER-031
+                # EXPECTED_RESULT: ER-032
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-028', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.status:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'card(param).status', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-029', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.status:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-030', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:panel.status', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'panel().status', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-031', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.locked:1', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'card(param).locked', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'assertion': {'result_id': 'ER-032', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.locked:1', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).locked : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}], reference, since, hold=True)
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                captured = True
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-028 expected='STOP' actual='OPERATION' | ER-029 expected='STOP' actual='OPERATION' | ER-030 expected='STOP' actual='OPERATION'
+E               assert not ["ER-028 expected='STOP' actual='OPERATION'", "ER-029 expected='STOP' actual='OPERATION'", "ER-030 expected='STOP' actual='OPERATION'"]
+
+test_tc_cand_003.py:375: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 'OPERATION'
+PRECONDITION_OBSERVED: 3 'OPERATION'
+PRECONDITION_OBSERVED: 4 True
+PRECONDITION_OBSERVED: 5 True
+PRECONDITION_OBSERVED: 6 'NONE'
+PRECONDITIONS_VERIFIED: 6
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-028", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-010"}, "actual": "OPERATION", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-029", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-010"}, "actual": "OPERATION", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-030", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.status", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-010"}, "actual": "OPERATION", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-031", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.locked:1", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-010"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-032", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.locked:1", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-010"}, "actual": true, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-003"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-028,ER-029,ER-030,ER-031,ER-032
+1 failed in 13.71s

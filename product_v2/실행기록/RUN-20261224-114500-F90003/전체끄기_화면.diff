@@ -1,0 +1,49 @@
+--- 지금_화면
++++ 전체끄기_사본
+@@ -5129,7 +5129,7 @@
+     const V2 = { day: 1, clock: 8 * 60, failIds: new Set(), processing: new Set(), rebooting: new Set(), noResp: new Set(),
+                  groups: [], schedules: [], history: [], seq: 0, nextSch: 1 };
+     V2.gen = {};   // 장비마다 명령 세대: 건물 전체 끄기가 올리면 그 전에 보낸 명령은 취소
+-    V2.afterReboot = {};   // 3차 답 3: 재부팅 중에 온 예약 → 끝난 뒤 실행 {장비: [{no, set}]}
++    V2.offAfterReboot = new Set(); V2.afterReboot = {};   // 3차 답 3: 재부팅 중에 온 예약 → 끝난 뒤 실행 {장비: [{no, set}]}
+     V2.rebootLog = [];   
+     V2.gwLog = [];   
+     V2.renderMax = 0;   
+@@ -5245,7 +5245,10 @@
+             return;
+           }
+           // 명령이 도착했을 때 장비가 오류 상태면 받지 않음(처리 중에 오류가 나면 명령이 오류를 덮어쓰던 것, 무작위 시험이 찾음)
+-          if (!d || V2.failIds.has(j.id) || V2.rebooting.has(j.id) || !isGatewayOnline || d.errorCode || d.status === 'ERROR') {
++          if (j.emergency && d && V2.rebooting.has(j.id) && !V2.failIds.has(j.id) && isGatewayOnline && !d.errorCode && d.status !== 'ERROR') {   // 재부팅이 끝나면 끔
++            V2.offAfterReboot.add(j.id); delete V2.afterReboot[j.id]; j.result = 'DONE';
++            log('제어', j.id, `${source}재부팅이 끝나면 정지`);
++          } else if (!d || V2.failIds.has(j.id) || V2.rebooting.has(j.id) || !isGatewayOnline || d.errorCode || d.status === 'ERROR') {
+             failed.push(j.id); j.result = 'FAILED';
+             // 실패 이유를 나눠 둠: 안내가 모두 '응답하지 않아'라고 하고 고장·통신 끊김·재부팅 중에도 '응답 없음' 표시를 붙였음
+             
+@@ -5590,7 +5593,7 @@
+       if (!isGatewayOnline) return showToast('통신이 끊겨 건물 전체 끄기를 보낼 수 없습니다.', true);
+       const targets = devices.filter(d => !d.errorCode && d.status !== 'ERROR' && d.status !== 'OFFLINE');
+       if (!targets.length) return showToast('끌 장비가 없습니다.', true);
+-      const jobs = targets.map(d => { const after = {}; CONTROL.forEach(k => { after[k] = d[k]; }); after.status = 'STOP'; return { id: d.id, after }; });
++      const jobs = targets.map(d => { const after = {}; CONTROL.forEach(k => { after[k] = d[k]; }); after.status = 'STOP'; return { id: d.id, after, emergency: true }; });
+       jobs.forEach(j => { V2.gen[j.id] = (V2.gen[j.id] || 0) + 1; });   // 먼저 보낸 명령은 취소
+       log('제어', null, `건물 전체 끄기(잠김·처리 중 무시): ${jobs.length}대`);
+       dispatchJobs(jobs, '건물 전체 끄기 · ', (failed, _j, cancelled) => {
+@@ -5867,6 +5870,7 @@
+         // 재부팅 끝: 정지로 돌아오되 오류는 그대로(오류 상태를 지우지 않음), 통신이 끊겨 있으면 '통신 불가' 그대로(무작위 시험이 찾음)
+         const was = ctrlOf(d), ed = editingNow();
+         d.status = !isGatewayOnline ? 'OFFLINE' : (d.errorCode ? 'ERROR' : (['OPERATION', 'STOP'].includes(prev) ? prev : 'STOP'));
++        if (V2.offAfterReboot.delete(id) && d.status === 'OPERATION') d.status = 'STOP';   // 재부팅 중에 건물 전체 끄기를 받음
+         V2.rebooting.delete(id); V2.noResp.delete(id);
+         (V2.afterReboot[id] || []).forEach(q => {   // 재부팅 중에 온 예약 실행(잠김·고장·통신 끊김이면 건너뜀)
+           if (!isGatewayOnline || d.errorCode || (d.locked && q.set.locked !== false)) return log('예약', id, `예약 ${q.no}번 재부팅 뒤 건너뜀`);
+@@ -6172,7 +6176,7 @@
+         // 건물 전체 끄기(답 13): emergency=true는 전체(ALL)·끄기(status STOP)만 — 잠김·처리 중을 무시, 고장 장비는 그대로
+         if (body.emergency === true) {
+           if (body.target !== 'ALL' || JSON.stringify(body.set) !== '{"status":"STOP"}') return err(400, 'BAD_REQUEST', 'emergency는 target ALL · set {status: STOP}만 됩니다');
+-          const ej = devices.filter(d => !d.errorCode && d.status !== 'ERROR' && d.status !== 'OFFLINE').map(d => { const after = {}; I().CONTROL.forEach(k => { after[k] = d[k]; }); after.status = 'STOP'; return { id: d.id, after }; });
++          const ej = devices.filter(d => !d.errorCode && d.status !== 'ERROR' && d.status !== 'OFFLINE').map(d => { const after = {}; I().CONTROL.forEach(k => { after[k] = d[k]; }); after.status = 'STOP'; return { id: d.id, after, emergency: true }; });
+           if (!ej.length) return err(409, 'NOTHING_ACCEPTED', '끌 장비가 없습니다', { rejected: [] });
+           ej.forEach(j => { S().gen[j.id] = (S().gen[j.id] || 0) + 1; });   // 먼저 보낸 명령은 취소
+           I().log('제어', null, `(API) 건물 전체 끄기(잠김·처리 중 무시): ${ej.length}대`);

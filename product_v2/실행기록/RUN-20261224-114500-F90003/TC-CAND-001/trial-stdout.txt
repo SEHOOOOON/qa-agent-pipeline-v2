@@ -1,0 +1,145 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_001 _______________________________
+
+    def test_tc_cand_001():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches, restore_problems = [], []
+        original, completed, captured = None, False, False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            try:
+                page.clock.install()
+                page.goto(TARGET_URL, wait_until='load')
+                _ready(page)
+                original = _baseline(page, RESTORABLE)
+                _watch_notifications(page)
+                _watch_commands(page)
+                # ACT-001 PRECONDITION selection.single: 복수 선택을 끄고 1번 장비(IDU-00) 카드를 눌러 1번만 고른다. 이어서 복수 선택을 켜고 2번 장비(IDU-01)도 고른다.
+                _act(page, 'UNCHECK', '#chk-multi-select', method='toggle_button', button='#btn-multi-select-trigger')
+                # ACT-002 PRECONDITION device.select:1: 복수 선택을 끄고 1번 장비(IDU-00) 카드를 눌러 1번만 고른다. 이어서 복수 선택을 켜고 2번 장비(IDU-01)도 고른다.
+                _act(page, 'SELECT_DEVICE', '#device-card-1 .card-body-split')
+                # ACT-003 PRECONDITION selection.multiple: 복수 선택을 끄고 1번 장비(IDU-00) 카드를 눌러 1번만 고른다. 이어서 복수 선택을 켜고 2번 장비(IDU-01)도 고른다.
+                _act(page, 'CHECK', '#chk-multi-select', method='toggle_button', button='#btn-multi-select-trigger')
+                # ACT-004 PRECONDITION selection.include:2: 복수 선택을 끄고 1번 장비(IDU-00) 카드를 눌러 1번만 고른다. 이어서 복수 선택을 켜고 2번 장비(IDU-01)도 고른다.
+                _act(page, 'CHECK', '#device-card-2 .card-body-split', method='toggle_state', state='window.__vccs.selectedUnitIds.includes(2)')
+                # ACT-005 PRECONDITION status.operation: 제어 패널에서 1번 장비(IDU-00)와 2번 장비(IDU-01)에 운전, 난방, 26°C, 강풍을 누르고 적용한다.
+                _act(page, 'CLICK', '#det-power-on-btn')
+                # ACT-006 PRECONDITION mode.heat: 제어 패널에서 1번 장비(IDU-00)와 2번 장비(IDU-01)에 운전, 난방, 26°C, 강풍을 누르고 적용한다.
+                _act(page, 'SET_MODE', '#det-mode-heat', value='HEAT')
+                # ACT-007 PRECONDITION temperature.set: 제어 패널에서 1번 장비(IDU-00)와 2번 장비(IDU-01)에 운전, 난방, 26°C, 강풍을 누르고 적용한다.
+                _act(page, 'SET_TEMPERATURE', '#det-temp-display', value=26, strict=True)
+                # ACT-008 PRECONDITION fanSpeed.high: 제어 패널에서 1번 장비(IDU-00)와 2번 장비(IDU-01)에 운전, 난방, 26°C, 강풍을 누르고 적용한다.
+                _act(page, 'CLICK', '#det-fan-high')
+                # ACT-009 PRECONDITION command.apply: 제어 패널에서 1번 장비(IDU-00)와 2번 장비(IDU-01)에 운전, 난방, 26°C, 강풍을 누르고 적용한다.
+                _act(page, 'APPLY_COMMANDS', '.btn-apply-cmd')
+                # ACT-010 PRECONDITION selection.single: 복수 선택을 끄고 1번 장비 카드를 눌러 1번만 고른다.
+                _act(page, 'UNCHECK', '#chk-multi-select', method='toggle_button', button='#btn-multi-select-trigger')
+                # ACT-011 PRECONDITION device.select:1: 복수 선택을 끄고 1번 장비 카드를 눌러 1번만 고른다.
+                _act(page, 'SELECT_DEVICE', '#device-card-1 .card-body-split')
+                # ACT-012 PRECONDITION local.device: 시험 도구의 대상 장비를 1번으로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-local-dev', value='1', window='testtools')
+                # PRECONDITION: 시험 시작 때 1번 장비만 골라져 있다(2번 장비는 골라져 있지 않다).
+                # PRECONDITION: 시험 시작 때 1번 장비만 골라져 있다(2번 장비는 골라져 있지 않다).
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 1번 장비(IDU-00)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                # PRECONDITION: 시험 시작 때 2번 장비(IDU-01)의 카드와 내부값은 운전, 난방, 26°C, 강풍이고, 잠기지 않았으며 오류가 없다.
+                _verify_preconditions(page, [{'reader': {'kind': 'READ', 'js': 'window.__vccs.selectedUnitIds.includes(Number(param))', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': 'window.__vccs.selectedUnitIds.includes(Number(param))', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'reader': {'kind': 'READ', 'js': 'card(param).status', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'card(param).mode', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HEAT'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).mode : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HEAT'}, {'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 26}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 26}, {'reader': {'kind': 'READ', 'js': 'card(param).fanSpeed', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HIGH'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).fanSpeed : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HIGH'}, {'reader': {'kind': 'READ', 'js': 'card(param).locked', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).locked : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'reader': {'kind': 'READ', 'js': "dev(param) ? (dev(param).errorCode || 'NONE') : null", 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'NONE'}, {'reader': {'kind': 'READ', 'js': 'card(param).status', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'OPERATION'}, {'reader': {'kind': 'READ', 'js': 'card(param).mode', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HEAT'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).mode : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HEAT'}, {'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 26}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 26}, {'reader': {'kind': 'READ', 'js': 'card(param).fanSpeed', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HIGH'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).fanSpeed : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HIGH'}, {'reader': {'kind': 'READ', 'js': 'card(param).locked', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).locked : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'reader': {'kind': 'READ', 'js': "dev(param) ? (dev(param).errorCode || 'NONE') : null", 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'NONE'}], original['reference'])
+                reference = _read(page, REFERENCE)
+                # ACT-013 TEST bulk.off:ALL: 운전 현황 표의 '전체' 칸에서 '끔'을 첫 번째로 누른다.
+                _act(page, 'CLICK', "[data-quick='ALL:off']", window='status')
+                # ACT-014 TEST device.reboot.no_wait: 시험 도구에서 1번 장비를 재부팅한다.
+                _act(page, 'CLICK', '#qa-drawer-panel button[onclick="v2Reboot()"]', window='testtools', wait=False)
+                # ACT-015 TEST bulk.off:ALL: 첫 번째로 누른 때부터 3초 안에 운전 현황 표의 '전체' 칸에서 '끔'을 두 번째로 누른다. 1번 장비가 재부팅 중일 때 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', "[data-quick='ALL:off']", window='status', timed=True, during='window.__v2.rebooting.size > 0')
+                # EXPECTED_RESULT: ER-001
+                # EXPECTED_RESULT: ER-002
+                # EXPECTED_RESULT: ER-003
+                # EXPECTED_RESULT: ER-004
+                # EXPECTED_RESULT: ER-005
+                # EXPECTED_RESULT: ER-006
+                # EXPECTED_RESULT: ER-007
+                # EXPECTED_RESULT: ER-008
+                # EXPECTED_RESULT: ER-009
+                # EXPECTED_RESULT: ER-010
+                # EXPECTED_RESULT: ER-011
+                # EXPECTED_RESULT: ER-012
+                # EXPECTED_RESULT: ER-013
+                # EXPECTED_RESULT: ER-014
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-001', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.status:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).status', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-002', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.status:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-003', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:panel.status', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'panel().status', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-004', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.mode:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'HEAT', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).mode', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HEAT'}, {'assertion': {'result_id': 'ER-005', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.mode:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'HEAT', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).mode : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HEAT'}, {'assertion': {'result_id': 'ER-006', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 26, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 26}, {'assertion': {'result_id': 'ER-007', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 26, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 26}, {'assertion': {'result_id': 'ER-008', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.fanSpeed:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'HIGH', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).fanSpeed', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HIGH'}, {'assertion': {'result_id': 'ER-009', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.fanSpeed:1', 'expected_number': None, 'expected_text': None, 'expected_value': 'HIGH', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).fanSpeed : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'HIGH'}, {'assertion': {'result_id': 'ER-010', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.locked:1', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).locked', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-011', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.locked:1', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).locked : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-012', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.status:2', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).status', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-013', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.status:2', 'expected_number': None, 'expected_text': None, 'expected_value': 'STOP', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).status : null', 'param': '2', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'STOP'}, {'assertion': {'result_id': 'ER-014', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:status.count.run:ALL', 'expected_number': None, 'expected_text': None, 'expected_value': 0, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'number(document.querySelector(`[data-cell="${param}:run"]`))', 'param': 'ALL', 'window': 'status', 'compare': 'EQUALS', 'only_class': None}, 'expected': 0}], reference, since, hold=True)
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                captured = True
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-001 expected='STOP' actual='OPERATION' | ER-002 expected='STOP' actual='OPERATION' | ER-003 expected='STOP' actual='OPERATION' | ER-014 expected=0 actual=1
+E               assert not ["ER-001 expected='STOP' actual='OPERATION'", "ER-002 expected='STOP' actual='OPERATION'", "ER-003 expected='STOP' actual='OPERATION'", 'ER-014 expected=0 actual=1']
+
+test_tc_cand_001.py:412: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 False
+PRECONDITION_OBSERVED: 3 'OPERATION'
+PRECONDITION_OBSERVED: 4 'OPERATION'
+PRECONDITION_OBSERVED: 5 'HEAT'
+PRECONDITION_OBSERVED: 6 'HEAT'
+PRECONDITION_OBSERVED: 7 26
+PRECONDITION_OBSERVED: 8 26
+PRECONDITION_OBSERVED: 9 'HIGH'
+PRECONDITION_OBSERVED: 10 'HIGH'
+PRECONDITION_OBSERVED: 11 False
+PRECONDITION_OBSERVED: 12 False
+PRECONDITION_OBSERVED: 13 'NONE'
+PRECONDITION_OBSERVED: 14 'OPERATION'
+PRECONDITION_OBSERVED: 15 'OPERATION'
+PRECONDITION_OBSERVED: 16 'HEAT'
+PRECONDITION_OBSERVED: 17 'HEAT'
+PRECONDITION_OBSERVED: 18 26
+PRECONDITION_OBSERVED: 19 26
+PRECONDITION_OBSERVED: 20 'HIGH'
+PRECONDITION_OBSERVED: 21 'HIGH'
+PRECONDITION_OBSERVED: 22 False
+PRECONDITION_OBSERVED: 23 False
+PRECONDITION_OBSERVED: 24 'NONE'
+PRECONDITIONS_VERIFIED: 24
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-001", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "OPERATION", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-002", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:1", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "OPERATION", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-003", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.status", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "OPERATION", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-004", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.mode:1", "expected_number": null, "expected_text": null, "expected_value": "HEAT", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "HEAT", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-005", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.mode:1", "expected_number": null, "expected_text": null, "expected_value": "HEAT", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "HEAT", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-006", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 26, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 26, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-007", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 26, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 26, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-008", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.fanSpeed:1", "expected_number": null, "expected_text": null, "expected_value": "HIGH", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "HIGH", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-009", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.fanSpeed:1", "expected_number": null, "expected_text": null, "expected_value": "HIGH", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "HIGH", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-010", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.locked:1", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-011", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.locked:1", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-012", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:2", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-013", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:2", "expected_number": null, "expected_text": null, "expected_value": "STOP", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "STOP", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-014", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:status.count.run:ALL", "expected_number": null, "expected_text": null, "expected_value": 0, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 1, "matched": false}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-001"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-001,ER-002,ER-003,ER-004,ER-005,ER-006,ER-007,ER-008,ER-009,ER-010,ER-011,ER-012,ER-013,ER-014
+1 failed in 21.65s

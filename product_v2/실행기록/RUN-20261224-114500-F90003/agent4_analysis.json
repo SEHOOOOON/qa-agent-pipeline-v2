@@ -1,0 +1,121 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-114500-F90003",
+  "stage": "AGENT_4_ANALYSIS",
+  "validation_execution_sha256": "84fe7e2a8f9bf6155a4427bbae97788f2d769b98e02f827d71450aaf3f1311c5",
+  "total_results": 17,
+  "status_counts": {
+    "PASSED": 14,
+    "ASSERTION_FAILED": 3,
+    "EXECUTION_ERROR": 0,
+    "TIMEOUT": 0,
+    "SKIPPED": 0
+  },
+  "product_result_count": 16,
+  "environment_result_count": 1,
+  "pipeline_fixture_result_count": 0,
+  "검토_항목": [
+    {
+      "finding_id": "FIND-001",
+      "category": "PRODUCT_MISMATCH_CANDIDATE",
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004"
+      ],
+      "status": "ASSERTION_FAILED",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "rationale": "기대 결과와 관찰 결과가 달라 제품 불일치 후보로 분류합니다. 제품 결함 확정은 아닙니다."
+    },
+    {
+      "finding_id": "FIND-002",
+      "category": "PRODUCT_MISMATCH_CANDIDATE",
+      "test_id": "TC-CAND-002",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004",
+        "REQ-API-002"
+      ],
+      "status": "ASSERTION_FAILED",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip"
+      ],
+      "rationale": "기대 결과와 관찰 결과가 달라 제품 불일치 후보로 분류합니다. 제품 결함 확정은 아닙니다."
+    },
+    {
+      "finding_id": "FIND-003",
+      "category": "PRODUCT_MISMATCH_CANDIDATE",
+      "test_id": "TC-CAND-003",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-GRP-006",
+        "REQ-LOCAL-004"
+      ],
+      "status": "ASSERTION_FAILED",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-final.png",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-trace.zip"
+      ],
+      "rationale": "기대 결과와 관찰 결과가 달라 제품 불일치 후보로 분류합니다. 제품 결함 확정은 아닙니다."
+    }
+  ],
+  "제외_범위": [
+    "안내와 이력의 문구",
+    "재부팅 중에 통신이 끊기거나 고장 난 장비",
+    "SRS 기준 제외: 이력 '건물 전체 끄기로 취소됨' | 안내와 이력의 문구"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP1: 변경 전 값이 대상 SRS 행에서 직접 확인되지 않습니다.",
+    "CP2: 재부팅이 끝나기 전 카드와 현황판에 보이는 운전 상태를 언제 정지로 바꿀지는 요청에 없다. SRS 개정안은 재부팅 중 표시 기준을 그대로 두었고, 시험은 재부팅이 끝난 뒤의 상태만 판정한다.",
+    "CP2: 3초가 지난 뒤 다시 누르는 TC-CAND-007은 기다리는 조작이 없어 사람이 직접 시험해야 한다."
+  ],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-GRP-006",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-004"
+      ],
+      "current_acceptance_criteria": "첫 번째: '한 번 더' 안내만, 두 번째: 실행. 잠긴 장비도 꺼짐(잠금은 유지), 처리 중이던 장비는 앞서 보낸 명령이 취소되고 꺼짐(이력 '건물 전체 끄기로 취소됨'). 고장 장비는 고장 그대로, 통신이 끊긴 동안은 보낼 수 없음, 응답 없는 장비는 꺼지지 않고 안내. 보기 전용은 막음(API 403 FORBIDDEN). API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST. **(답 13·2차 답 4)** 반영은 다른 명령처럼 0.3~1.5초 처리 중을 거침(1.7초 안). **(3차 답 1)**",
+      "proposed_acceptance_criteria": "첫 번째: '한 번 더' 안내만, 두 번째: 실행. 잠긴 장비도 꺼짐(잠금은 유지), 처리 중이던 장비는 앞서 보낸 명령이 취소되고 꺼짐(이력 '건물 전체 끄기로 취소됨'). 재부팅 중인 장비도 꺼짐: 재부팅 전에 운전이었더라도 재부팅이 끝나면 정지 상태이고 모드·설정 온도·풍량·잠금은 그대로임. 화면의 단추와 API의 emergency 요청에 모두 적용함. 고장 장비는 고장 그대로, 통신이 끊긴 동안은 보낼 수 없음, 응답 없는 장비는 꺼지지 않고 안내. 보기 전용은 막음(API 403 FORBIDDEN). API는 `POST /api/commands` + `emergency: true`이고 대상이 ALL·동작이 끄기가 아니면 400 BAD_REQUEST. **(답 13·2차 답 4)** 반영은 다른 명령처럼 0.3~1.5초 처리 중을 거침(1.7초 안). **(3차 답 1)**",
+      "reason": "재부팅 중인 장비도 끄고 재부팅이 끝나면 정지 상태라는 요청 내용을 더했다. 기존 기준은 모두 그대로 두었다."
+    },
+    {
+      "proposal_id": "SRS-REV-002",
+      "requirement_id": "REQ-LOCAL-004",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-005"
+      ],
+      "current_acceptance_criteria": "2.0~2.2초 안에 끝남. 재부팅 중에는 운전 상태가 재부팅 전 그대로(현황판도 그대로 셈)이고 카드에 '재부팅 중'. 재부팅 중 명령 거부(API 409 BUSY). 끝나면 운전이던 장비는 운전, 정지이던 장비는 정지, 고장은 고장, 통신이 끊겼으면 통신 불가. 설정 온도·모드 유지. **(답 11·2차 답 8)** 풍량·잠금도 그대로(바뀌면 결함). **(3차 답 10)** 재부팅 중 장비를 적용에서 뺄 때는 '재부팅 중'으로 부름(REQ-CMD-002). **(2026-12-05 사용자 결정)**",
+      "proposed_acceptance_criteria": "2.0~2.2초 안에 끝남. 재부팅 중에는 운전 상태가 재부팅 전 그대로(현황판도 그대로 셈)이고 카드에 '재부팅 중'. 재부팅 중 명령 거부(API 409 BUSY). 단, 건물 전체 끄기(REQ-GRP-006, 화면의 단추와 API의 emergency 요청)는 재부팅 중인 장비에도 적용함. 끝나면 운전이던 장비는 운전(재부팅 중에 건물 전체 끄기를 실행했으면 정지), 정지이던 장비는 정지, 고장은 고장, 통신이 끊겼으면 통신 불가. 설정 온도·모드 유지. **(답 11·2차 답 8)** 풍량·잠금도 그대로(바뀌면 결함). **(3차 답 10)** 재부팅 중 장비를 적용에서 뺄 때는 '재부팅 중'으로 부름(REQ-CMD-002). **(2026-12-05 사용자 결정)**",
+      "reason": "재부팅 중 명령 거부와 운전 상태 복귀에 건물 전체 끄기의 예외를 더했다. 끄기를 실행하지 않은 재부팅의 기준은 그대로 두었다."
+    }
+  ],
+  "자동화_제외_TC": [
+    {
+      "tc_id": "TC-CAND-007",
+      "candidate_status": "NOT_AUTOMATABLE",
+      "reason": "두 누름 사이에 3초 넘게 기다리는 조작이 새 기능 연결표에 없어 사람이 시험한다.",
+      "artifact_dir": null
+    }
+  ],
+  "recommendation": "HUMAN_REVIEW",
+  "created_at": "2026-12-24T03:19:03.231675+00:00"
+}

@@ -1,0 +1,15 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+_______________________________ test_tc_cand_011 _______________________________
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 False
+PRECONDITION_OBSERVED: 2 'OFFLINE'
+PRECONDITION_OBSERVED: 3 'OFFLINE'
+PRECONDITIONS_VERIFIED: 3
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-011", "target_device_id": 1, "assertion": {"result_id": "ER-073", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.status:1", "expected_number": null, "expected_text": null, "expected_value": "OFFLINE", "expected_fields": [], "after_action_id": "ACT-007"}, "actual": "OFFLINE", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-011", "target_device_id": 1, "assertion": {"result_id": "ER-074", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.status:1", "expected_number": null, "expected_text": null, "expected_value": "OFFLINE", "expected_fields": [], "after_action_id": "ACT-007"}, "actual": "OFFLINE", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-011", "target_device_id": 1, "assertion": {"result_id": "ER-075", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.processing_shown:1", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-007"}, "actual": false, "matched": true}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-114500-F90003", "tc_id": "TC-CAND-011"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-073,ER-074,ER-075
+1 passed in 9.42s
