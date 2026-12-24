@@ -1,0 +1,265 @@
+{
+  "request_id": "V2-S8-COOL-MIN",
+  "change_type": "MODIFIED",
+  "target_requirement_id": "REQ-TEMP-001",
+  "change_summary": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 16~30°C에서 20~30°C로 바꾸고 제어 패널·냉방 예약·냉방 장비 API 요청에 모두 적용합니다. 난방(HEAT)의 16~30°C 범위와 범위 밖 요청을 막는 방식은 그대로입니다.",
+  "before_condition": "섭씨 설정 범위는 모드와 관계없이 16~30°C입니다. 예약의 설정 온도와 API 요청도 같은 범위입니다.",
+  "after_condition": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다.",
+  "confirmed_conditions": [
+    {
+      "condition_id": "COND-001",
+      "statement": "제어 패널에서 냉방(COOL) 장비의 설정 온도는 20~30°C(20°C와 30°C 포함) 안에서 반영됩니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. | 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-002",
+      "statement": "제어 패널에서 냉방(COOL) 장비에 20~30°C 범위 밖의 설정 온도를 요청하면 막히고 설정 온도는 기존 값 그대로입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. | 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. | 범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-003",
+      "statement": "모드를 냉방으로 고른 예약은 설정 온도가 20~30°C(20°C와 30°C 포함) 안이면 만들어집니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. | 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-004",
+      "statement": "모드를 냉방으로 고른 예약의 설정 온도가 20~30°C 범위 밖이면 예약은 만들어지지 않습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. | 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. | 범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-005",
+      "statement": "냉방 장비의 설정 온도를 바꾸는 API 요청은 20~30°C(20°C와 30°C 포함) 안이면 반영됩니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. | 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-006",
+      "statement": "냉방 장비의 설정 온도를 20~30°C 범위 밖으로 바꾸는 API 요청은 400 BAD_REQUEST로 막히고 설정 온도는 기존 값 그대로입니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. | 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. | 범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "change_role": "변경"
+    },
+    {
+      "condition_id": "COND-007",
+      "statement": "난방(HEAT)의 범위는 지금처럼 16~30°C이며, 제어 패널에서 난방 장비의 설정 온도를 하한 16°C로 바꾸면 반영됩니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "난방(HEAT)의 범위는 지금처럼 16~30°C입니다. | 냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. | 난방 확인은 바뀌지 않은 하한 16°C로 합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-008",
+      "statement": "난방(HEAT)의 범위는 지금처럼 16~30°C이며, 모드를 난방으로 고른 예약은 설정 온도가 하한 16°C여도 만들어집니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "난방(HEAT)의 범위는 지금처럼 16~30°C입니다. | 냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. | 난방 확인은 바뀌지 않은 하한 16°C로 합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-009",
+      "statement": "난방(HEAT)의 범위는 지금처럼 16~30°C이며, 난방 장비의 설정 온도를 하한 16°C로 바꾸는 API 요청은 반영됩니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "난방(HEAT)의 범위는 지금처럼 16~30°C입니다. | 냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. | 난방 확인은 바뀌지 않은 하한 16°C로 합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-010",
+      "statement": "API 설정 온도는 정수만 받으며, 정수가 아닌 24.5는 400으로 막습니다.",
+      "source_type": "SRS",
+      "source_text": "API 설정 온도도 정수만(24.5는 400).",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "유지"
+    },
+    {
+      "condition_id": "COND-011",
+      "statement": "범위 안 요청은 반영되고, 범위 밖 요청은 차단되어 화면과 내부 설정 온도가 모두 기존 값을 유지합니다. 위 냉방·난방 조건을 판정할 때 쓰는 공통 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-012",
+      "statement": "변경 전 기준은 섭씨 설정 범위 16~30°C이고 예약의 설정 온도와 API 요청도 같은 범위입니다. 이번 변경 뒤에도 난방에는 그대로 맞는 기준입니다.",
+      "source_type": "SRS",
+      "source_text": "섭씨 설정 범위는 16~30°C여야 합니다. | 예약의 설정 온도와 API 요청도 같은 범위입니다(v2).",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-013",
+      "statement": "기존 예약 기준은 설정 온도가 16~30 정수 밖이면 거부하고 예약 목록을 그대로 두는 것입니다. 막는 방식(목록 그대로)은 냉방 예약에도 같습니다.",
+      "source_type": "SRS",
+      "source_text": "설정 온도 16~30 정수 밖 | 거부 안내, 목록 그대로.",
+      "requirement_ids": [
+        "REQ-SCH-002"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-014",
+      "statement": "API는 화면과 같은 규칙을 따릅니다.",
+      "source_type": "SRS",
+      "source_text": "API는 화면과 같은 규칙을 따라야 하고",
+      "requirement_ids": [
+        "REQ-API-002"
+      ],
+      "change_role": "보조_근거"
+    },
+    {
+      "condition_id": "COND-015",
+      "statement": "안내 문구는 새로 정하지 않으므로 특정 문구와의 일치를 새 기대결과로 두지 않습니다.",
+      "source_type": "CHANGE_REQUEST",
+      "source_text": "안내 문구는 새로 정하지 않습니다.",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "change_role": "보조_근거"
+    }
+  ],
+  "requirement_effects": [
+    {
+      "requirement_id": "REQ-TEMP-001",
+      "relation": "MODIFIED",
+      "reason": "모드와 관계없이 16~30°C이던 설정 범위 가운데 냉방의 하한을 20°C로 올리는 정책 변경입니다. 난방 범위, 범위 밖 요청의 차단 방식, API의 정수 규칙은 그대로이므로 함께 확인합니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-002",
+      "relation": "UPDATE_REQUIRED",
+      "reason": "기존 인수 기준은 모드 구분 없이 16~30 정수 밖만 거부합니다. 모드를 냉방으로 고른 예약은 20~30°C 밖을 거부해야 하므로 문장 수정이 필요합니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-003",
+          "COND-004",
+          "COND-008"
+        ],
+        "srs_source_text": "설정 온도 16~30 정수 밖 | 거부 안내, 목록 그대로."
+      }
+    },
+    {
+      "requirement_id": "REQ-SCH-001",
+      "relation": "UPDATE_REQUIRED",
+      "reason": "°F 화면의 예약 입력 범위 61~86은 기존 16~30°C에 맞춘 값이라 모드를 냉방으로 고른 예약의 새 하한과 맞지 않습니다. 기준 문장 정리가 필요하다는 뜻이며, 요청에 없는 °F 화면 시험을 새로 요구하지는 않습니다.",
+      "scope_evidence": {
+        "basis": "CHANGE_DEPENDENCY",
+        "request_condition_ids": [
+          "COND-003",
+          "COND-004"
+        ],
+        "srs_source_text": "예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장)."
+      }
+    },
+    {
+      "requirement_id": "REQ-API-002",
+      "relation": "VERIFY",
+      "reason": "API는 화면과 같은 규칙을 따라야 하므로 냉방의 새 범위가 API 요청에도 적용되고 범위 밖 요청을 400 BAD_REQUEST로 막는지 확인합니다. 다른 거부 사유와 여러 대 명령 규칙은 요청이 닿지 않습니다.",
+      "scope_evidence": {
+        "basis": "DIRECT_REQUEST",
+        "request_condition_ids": [
+          "COND-005",
+          "COND-006",
+          "COND-009"
+        ],
+        "srs_source_text": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다."
+      }
+    },
+    {
+      "requirement_id": "REQ-TEMP-002",
+      "relation": "NO_IMPACT",
+      "reason": "표시 단위 전환과 내부 섭씨 저장 방식은 바뀌지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-MODE-001",
+      "relation": "NO_IMPACT",
+      "reason": "모드 선택 기능은 바뀌지 않습니다. 이미 20°C보다 낮은 장비를 냉방으로 바꿀 때의 처리는 요청이 제외했습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-MODE-002",
+      "relation": "NO_IMPACT",
+      "reason": "송풍·제습의 온도 입력 비활성은 바뀌지 않으며, 송풍·제습·자동 모드의 범위는 요청이 제외했습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-SCH-007",
+      "relation": "NO_IMPACT",
+      "reason": "송풍·제습이 되는 예약에 관한 규칙이라 냉방 범위 변경이 닿지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-LOCAL-001",
+      "relation": "NO_IMPACT",
+      "reason": "요청이 새 범위를 적용한다고 적은 곳은 제어 패널·예약·API 세 곳이며 현장 리모컨은 들어 있지 않습니다.",
+      "scope_evidence": null
+    },
+    {
+      "requirement_id": "REQ-GRP-005",
+      "relation": "NO_IMPACT",
+      "reason": "그룹 일괄 켜기·끄기는 전원만 보내고 설정 온도를 보내지 않습니다.",
+      "scope_evidence": null
+    }
+  ],
+  "excluded_scope": [
+    "이미 20°C보다 낮게 설정된 장비를 냉방으로 바꿀 때의 처리",
+    "모드를 고르지 않고 설정 온도만 고른 예약",
+    "송풍·제습·자동 모드의 범위",
+    "SRS 기준 제외: 섭씨 설정 범위는 16~30°C여야 합니다. | 송풍·제습·자동 모드의 범위",
+    "SRS 기준 제외: 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). | 모드를 고르지 않고 설정 온도만 고른 예약"
+  ],
+  "information_gaps": [],
+  "excluded_information_gaps": [],
+  "user_questions": [],
+  "procedure_notes": [],
+  "decision": "PROCEED"
+}

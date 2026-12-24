@@ -339,7 +339,8 @@ class OpenAIAgent2:
             "\n[대상 선택·원래값 기록 순서]\n"
             f"{QA_CONTROLLER_BASELINE_GUIDANCE}\n"
         )
-        offers_product_map = product_map_applies(request.target_requirement_id, requirements)
+        offers_product_map = product_map_applies(
+            request.target_requirement_id, requirements, affected_requirement_ids(analysis))
         if offers_product_map:
             user_input += (
                 "\n[새 기능 연결표]\n"
@@ -836,7 +837,8 @@ def evaluate_checkpoint2(
     add("CP2-007", CheckStatus.PASS, "알림 필요 여부와 누락은 필수 조건 의미 검토에서 확인합니다.")
 
     path_errors: list[str] = []
-    product_map_allowed = product_map_applies(request.target_requirement_id, requirements)
+    product_map_allowed = product_map_applies(
+        request.target_requirement_id, requirements, affected_requirement_ids(analysis))
     for tc in design.test_cases:
         if uses_product_map(tc):
             # New product functions are not all on the central panel; the map declares them.
@@ -950,6 +952,8 @@ def evaluate_checkpoint2(
         tc.tc_id
         for tc in design.test_cases
         if tc.test_type == TcType.BOUNDARY
+        # A person reads the values in the steps; only an automated TC needs them as data.
+        and tc.automation_candidate
         and not (tc.execution_spec is not None
                  and not tc_execution_spec_errors(tc)
                  and any(op.phase.value == "TEST" and op.action_type.value != "SELECT_DEVICE"

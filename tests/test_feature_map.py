@@ -6,6 +6,8 @@ import pytest
 
 from pipeline_test_support import *
 from qa_pipeline_agent3 import ControllerMapAgent3, compile_automation_candidate, evaluate_agent3_eligibility
+from types import SimpleNamespace
+
 from qa_pipeline_feature_map import *
 
 V1 = REPO_ROOT / "product_baseline/virtual-controller.html"
@@ -446,6 +448,18 @@ def test_unit_and_no_response_marks_are_readable(tmp_path):
 @pytest.mark.parametrize("target, offered", [("REQ-CMD-002", True), ("REQ-PERSIST-001", True), ("REQ-TEMP-002", True), ("REQ-TEMP-001", False), ("REQ-POWER-001", False)])
 def test_new_command_rules_may_use_the_map_and_central_controls_keep_their_path(target, offered):
     assert product_map_applies(target, pipeline.load_srs_requirements(REPO_ROOT / "product_v2/SRS_v2.md")) is offered
+
+
+@pytest.mark.parametrize("relation, affected, offered", [
+    ("UPDATE_REQUIRED", "REQ-SCH-002", True), ("VERIFY", "REQ-API-002", True),
+    ("NO_IMPACT", "REQ-SCH-002", False), ("VERIFY", "REQ-CONTROL-001", False)])
+def test_central_change_gets_the_map_when_it_reaches_a_function_only_the_map_can_operate(relation, affected, offered):
+    new = pipeline.load_srs_requirements(REPO_ROOT / "product_v2/SRS_v2.md")
+    old = pipeline.load_srs_requirements(REPO_ROOT / "docs/01_PRODUCT_SRS.md")
+    analysis = SimpleNamespace(requirement_effects=[SimpleNamespace(requirement_id=affected, relation=SimpleNamespace(value=relation))])
+    reached = affected_requirement_ids(analysis)
+    assert product_map_applies("REQ-TEMP-001", new, reached) is offered
+    assert not product_map_applies("REQ-TEMP-001", old, reached)
 
 
 def test_review_facts_explain_each_name_once_and_lose_nothing():

@@ -1,0 +1,3748 @@
+{
+  "request_id": "V2-S8-COOL-MIN",
+  "test_cases": [
+    {
+      "tc_id": "TC-CAND-001",
+      "title": "제어 패널에서 냉방 장비의 설정 온도 20~30°C 경계 적용과 범위 밖 차단",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "BOUNDARY",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-011",
+        "COND-015"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [
+          30.0,
+          20.0
+        ],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SEQUENTIAL_TRANSITION",
+      "grouping_reason": "냉방 한 모드의 상한·하한 적용과 바로 바깥 값 차단은 같은 범위 규칙의 경계이므로 한 TC에서 차례로 확인하고, 구간마다 조작 직후에 따로 판정합니다.",
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+        "제어 패널에서 모드를 냉방(COOL)으로 고른다.",
+        "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+        "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.",
+        "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다."
+      ],
+      "steps": [
+        "상한 적용 구간: 제어 패널에서 설정 온도를 30°C로 맞춘다.",
+        "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다.",
+        "상한 밖 차단 구간: 제어 패널의 온도 증가 버튼을 한 번 눌러 31°C를 시도한다.",
+        "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+        "하한 적용 구간: 제어 패널에서 설정 온도를 20°C로 맞춘다.",
+        "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다.",
+        "하한 밖 차단 구간: 제어 패널의 온도 감소 버튼을 한 번 눌러 19°C를 시도한다.",
+        "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-001",
+          "statement": "30°C를 적용한 뒤 제어 패널의 설정 온도 표시는 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-002",
+          "statement": "30°C를 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-003",
+          "statement": "30°C를 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 30이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-004",
+          "statement": "31°C를 시도한 직후 제어 패널의 설정 온도 표시는 그대로 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 밖 차단 구간: 제어 패널의 온도 증가 버튼을 한 번 눌러 31°C를 시도한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-005",
+          "statement": "31°C를 시도하고 적용한 뒤 제어 패널의 설정 온도 표시는 그대로 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-006",
+          "statement": "31°C를 시도하고 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-007",
+          "statement": "31°C를 시도하고 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 그대로 30이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-008",
+          "statement": "20°C를 적용한 뒤 제어 패널의 설정 온도 표시는 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-009",
+          "statement": "20°C를 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-010",
+          "statement": "20°C를 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 20이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-001",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-011",
+          "statement": "19°C를 시도한 직후 제어 패널의 설정 온도 표시는 그대로 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 밖 차단 구간: 제어 패널의 온도 감소 버튼을 한 번 눌러 19°C를 시도한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-012",
+          "statement": "19°C를 시도하고 적용한 뒤 제어 패널의 설정 온도 표시는 그대로 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-013",
+          "statement": "19°C를 시도하고 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-014",
+          "statement": "19°C를 시도하고 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 그대로 20이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-002",
+            "COND-011"
+          ],
+          "verify_after_step": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        }
+      ],
+      "common_qa_criteria": [
+        "BOUNDARY_VALUE",
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+        "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 mode' 항목을 준비 전 기록값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-001",
+              "ER-004",
+              "ER-005",
+              "ER-008",
+              "ER-011",
+              "ER-012"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-001",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-004",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-005",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-008",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-011",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-012",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-002",
+              "ER-006",
+              "ER-009",
+              "ER-013"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-002",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-006",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-009",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-013",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-003",
+              "ER-007",
+              "ER-010",
+              "ER-014"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-003",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-007",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-010",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-014",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 mode' 항목을 준비 전 기록값과 비교한다.",
+            "result_ids": [],
+            "comparisons": [],
+            "precondition_indexes": [
+              0
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 모드를 냉방(COOL)으로 고른다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SET_TEMPERATURE",
+            "value": 30,
+            "source_text": "상한 적용 구간: 제어 패널에서 설정 온도를 30°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "상한 밖 차단 구간: 제어 패널의 온도 증가 버튼을 한 번 눌러 31°C를 시도한다.",
+            "target": "temperature.increase"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "SET_TEMPERATURE",
+            "value": 20,
+            "source_text": "하한 적용 구간: 제어 패널에서 설정 온도를 20°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "하한 밖 차단 구간: 제어 패널의 온도 감소 버튼을 한 번 눌러 19°C를 시도한다.",
+            "target": "temperature.decrease"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-001",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-002",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-003",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "internal.setTemp"
+          },
+          {
+            "result_id": "ER-004",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-007",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-005",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-008",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-006",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-008",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-007",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 30
+              }
+            ],
+            "after_action_id": "ACT-008",
+            "target": "internal.setTemp"
+          },
+          {
+            "result_id": "ER-008",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-010",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-009",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-010",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-010",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-010",
+            "target": "internal.setTemp"
+          },
+          {
+            "result_id": "ER-011",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-011",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-012",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-012",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-013",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-012",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-014",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 20
+              }
+            ],
+            "after_action_id": "ACT-012",
+            "target": "internal.setTemp"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "internal.mode"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "internal.setTemp"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-002",
+      "title": "제어 패널에서 난방 장비의 설정 온도 하한 16°C 적용",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "BOUNDARY",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "source_condition_ids": [
+        "COND-007",
+        "COND-011",
+        "COND-012"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "HEAT",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": 16.0,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+        "제어 패널에서 모드를 난방(HEAT)으로 고른다.",
+        "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+        "1번 장비(IDU-00)의 내부 mode가 HEAT인지 확인한다.",
+        "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다."
+      ],
+      "steps": [
+        "제어 패널에서 설정 온도를 16°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 16°C를 1번 장비(IDU-00)에 적용한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-015",
+          "statement": "16°C를 적용한 뒤 제어 패널의 설정 온도 표시는 16°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-007",
+            "COND-011"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 16°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-016",
+          "statement": "16°C를 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 16°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-007",
+            "COND-011"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 16°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-017",
+          "statement": "16°C를 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 16이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-007",
+            "COND-011"
+          ],
+          "verify_after_step": "제어 패널의 적용 버튼을 눌러 16°C를 1번 장비(IDU-00)에 적용한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        }
+      ],
+      "common_qa_criteria": [
+        "BOUNDARY_VALUE"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+        "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 mode' 항목을 준비 전 기록값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-015"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-015",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-016"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-016",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-017"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-017",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 mode' 항목을 준비 전 기록값과 비교한다.",
+            "result_ids": [],
+            "comparisons": [],
+            "precondition_indexes": [
+              0
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+            "target": "device.select"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "HEAT",
+            "source_text": "제어 패널에서 모드를 난방(HEAT)으로 고른다.",
+            "target": "mode.heat"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SET_TEMPERATURE",
+            "value": 16,
+            "source_text": "제어 패널에서 설정 온도를 16°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 16°C를 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_OBSERVED_CONTROLLER",
+            "value": null,
+            "source_text": "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다.",
+            "target": "controller.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-015",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 16
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-016",
+            "observation_layer": "UI",
+            "strategy": "CONTROLLER_UI_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 16
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "card.setTemp"
+          },
+          {
+            "result_id": "ER-017",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": null,
+            "expected_fields": [
+              {
+                "field_name": "setTemp",
+                "expected_value": 16
+              }
+            ],
+            "after_action_id": "ACT-006",
+            "target": "internal.setTemp"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 mode가 HEAT인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HEAT",
+            "observation_target": "internal.mode"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "internal.setTemp"
+          }
+        ],
+        "binding_contract": "controller-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-003",
+      "title": "모드를 냉방으로 고른 예약의 설정 온도 20~30°C 경계 허용과 범위 밖 거부",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "BOUNDARY",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "source_condition_ids": [
+        "COND-003",
+        "COND-004",
+        "COND-013",
+        "COND-015"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": "COOL",
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [
+          20.0,
+          30.0,
+          31.0,
+          19.0
+        ],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SEQUENTIAL_TRANSITION",
+      "grouping_reason": "냉방 한 모드의 상한·하한 적용과 바로 바깥 값 차단은 같은 범위 규칙의 경계이므로 한 TC에서 차례로 확인하고, 구간마다 조작 직후에 따로 판정합니다.",
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "화면의 온도 단위를 °C로 둔다.",
+        "화면의 온도 단위가 °C인지 확인한다.",
+        "내부에 저장된 예약 수가 0인지 확인한다.",
+        "예약 창의 예약 목록이 0줄인지 확인한다."
+      ],
+      "steps": [
+        "'냉방20' 예약: 예약 창의 이름 칸에 '냉방20'이라고 적는다.",
+        "'냉방20' 예약: 요일 '월'을 체크한다.",
+        "'냉방20' 예약: 시각 칸에 '09:00'을 적는다.",
+        "'냉방20' 예약: 대상에서 '전체'를 고른다.",
+        "'냉방20' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+        "'냉방20' 예약: 동작 중 설정 온도 칸에 '20'을 친다.",
+        "'냉방20' 예약: 예약 추가 버튼을 누른다.",
+        "'냉방30' 예약: 예약 창의 이름 칸에 '냉방30'이라고 적는다.",
+        "'냉방30' 예약: 요일 '월'을 체크한다.",
+        "'냉방30' 예약: 시각 칸에 '09:00'을 적는다.",
+        "'냉방30' 예약: 대상에서 '전체'를 고른다.",
+        "'냉방30' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+        "'냉방30' 예약: 동작 중 설정 온도 칸에 '30'을 친다.",
+        "'냉방30' 예약: 예약 추가 버튼을 누른다.",
+        "'냉방31' 예약: 예약 창의 이름 칸에 '냉방31'이라고 적는다.",
+        "'냉방31' 예약: 요일 '월'을 체크한다.",
+        "'냉방31' 예약: 시각 칸에 '09:00'을 적는다.",
+        "'냉방31' 예약: 대상에서 '전체'를 고른다.",
+        "'냉방31' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+        "'냉방31' 예약: 동작 중 설정 온도 칸에 '31'을 친다.",
+        "'냉방31' 예약: 예약 추가 버튼을 누른다.",
+        "'냉방19' 예약: 예약 창의 이름 칸에 '냉방19'이라고 적는다.",
+        "'냉방19' 예약: 요일 '월'을 체크한다.",
+        "'냉방19' 예약: 시각 칸에 '09:00'을 적는다.",
+        "'냉방19' 예약: 대상에서 '전체'를 고른다.",
+        "'냉방19' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+        "'냉방19' 예약: 동작 중 설정 온도 칸에 '19'을 친다.",
+        "'냉방19' 예약: 예약 추가 버튼을 누른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-018",
+          "statement": "예약 창의 예약 목록에 '냉방20' 예약이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방20' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록의 '냉방20' 예약 표시"
+        },
+        {
+          "result_id": "ER-019",
+          "statement": "'냉방20' 예약이 내부에 저장되어 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방20' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 '냉방20' 예약의 존재"
+        },
+        {
+          "result_id": "ER-020",
+          "statement": "'냉방20' 예약에 저장된 모드는 COOL이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방20' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "'냉방20' 예약에 저장된 모드"
+        },
+        {
+          "result_id": "ER-021",
+          "statement": "'냉방20' 예약에 저장된 설정 온도는 20°C이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방20' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "'냉방20' 예약에 저장된 설정 온도"
+        },
+        {
+          "result_id": "ER-022",
+          "statement": "예약 창의 예약 목록에 '냉방30' 예약이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방30' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록의 '냉방30' 예약 표시"
+        },
+        {
+          "result_id": "ER-023",
+          "statement": "'냉방30' 예약이 내부에 저장되어 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방30' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 '냉방30' 예약의 존재"
+        },
+        {
+          "result_id": "ER-024",
+          "statement": "'냉방30' 예약에 저장된 모드는 COOL이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방30' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "'냉방30' 예약에 저장된 모드"
+        },
+        {
+          "result_id": "ER-025",
+          "statement": "'냉방30' 예약에 저장된 설정 온도는 30°C이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-003"
+          ],
+          "verify_after_step": "'냉방30' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "'냉방30' 예약에 저장된 설정 온도"
+        },
+        {
+          "result_id": "ER-026",
+          "statement": "예약 창의 예약 목록에 '냉방31' 예약이 보이지 않는다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방31' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록의 '냉방31' 예약 표시"
+        },
+        {
+          "result_id": "ER-027",
+          "statement": "'냉방31' 예약은 내부에 저장되어 있지 않다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방31' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 '냉방31' 예약의 존재"
+        },
+        {
+          "result_id": "ER-028",
+          "statement": "'냉방31' 예약 추가를 시도한 뒤에도 예약 창의 예약 목록은 그대로 2줄이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방31' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록에 보이는 예약 줄 수"
+        },
+        {
+          "result_id": "ER-029",
+          "statement": "'냉방31' 예약 추가를 시도한 뒤에도 내부에 저장된 예약 수는 그대로 2이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방31' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 예약 수"
+        },
+        {
+          "result_id": "ER-030",
+          "statement": "예약 창의 예약 목록에 '냉방19' 예약이 보이지 않는다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방19' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록의 '냉방19' 예약 표시"
+        },
+        {
+          "result_id": "ER-031",
+          "statement": "'냉방19' 예약은 내부에 저장되어 있지 않다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방19' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 '냉방19' 예약의 존재"
+        },
+        {
+          "result_id": "ER-032",
+          "statement": "'냉방19' 예약 추가를 시도한 뒤에도 예약 창의 예약 목록은 그대로 2줄이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방19' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록에 보이는 예약 줄 수"
+        },
+        {
+          "result_id": "ER-033",
+          "statement": "'냉방19' 예약 추가를 시도한 뒤에도 내부에 저장된 예약 수는 그대로 2이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-004",
+            "COND-013"
+          ],
+          "verify_after_step": "'냉방19' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 예약 수"
+        }
+      ],
+      "common_qa_criteria": [
+        "BOUNDARY_VALUE",
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 '예약 창 목록의 '냉방20' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '내부에 저장된 '냉방20' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 ''냉방20' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 ''냉방20' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '예약 창 목록의 '냉방30' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '내부에 저장된 '냉방30' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 ''냉방30' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 ''냉방30' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '예약 창 목록의 '냉방31' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '내부에 저장된 '냉방31' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '예약 창 목록의 '냉방19' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '내부에 저장된 '냉방19' 예약의 존재' 항목을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 '예약 창 목록의 '냉방20' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-018"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-018",
+                "source_excerpt": "복원 후 '예약 창 목록의 '냉방20' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '내부에 저장된 '냉방20' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-019"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-019",
+                "source_excerpt": "복원 후 '내부에 저장된 '냉방20' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 ''냉방20' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-020"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-020",
+                "source_excerpt": "복원 후 ''냉방20' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 ''냉방20' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-021"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-021",
+                "source_excerpt": "복원 후 ''냉방20' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '예약 창 목록의 '냉방30' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-022"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-022",
+                "source_excerpt": "복원 후 '예약 창 목록의 '냉방30' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '내부에 저장된 '냉방30' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-023"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-023",
+                "source_excerpt": "복원 후 '내부에 저장된 '냉방30' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 ''냉방30' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-024"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-024",
+                "source_excerpt": "복원 후 ''냉방30' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 ''냉방30' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-025"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-025",
+                "source_excerpt": "복원 후 ''냉방30' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '예약 창 목록의 '냉방31' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-026"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-026",
+                "source_excerpt": "복원 후 '예약 창 목록의 '냉방31' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '내부에 저장된 '냉방31' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-027"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-027",
+                "source_excerpt": "복원 후 '내부에 저장된 '냉방31' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-028",
+              "ER-032"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-028",
+                "source_excerpt": "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-032",
+                "source_excerpt": "복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-029",
+              "ER-033"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-029",
+                "source_excerpt": "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-033",
+                "source_excerpt": "복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '예약 창 목록의 '냉방19' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-030"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-030",
+                "source_excerpt": "복원 후 '예약 창 목록의 '냉방19' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '내부에 저장된 '냉방19' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-031"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-031",
+                "source_excerpt": "복원 후 '내부에 저장된 '냉방19' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "화면의 온도 단위를 °C로 둔다.",
+            "target": "unit.celsius"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "냉방20",
+            "source_text": "'냉방20' 예약: 예약 창의 이름 칸에 '냉방20'이라고 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "'냉방20' 예약: 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "'냉방20' 예약: 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "'냉방20' 예약: 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "COOL",
+            "source_text": "'냉방20' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+            "target": "schedule.mode"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "20",
+            "source_text": "'냉방20' 예약: 동작 중 설정 온도 칸에 '20'을 친다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "'냉방20' 예약: 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "냉방30",
+            "source_text": "'냉방30' 예약: 예약 창의 이름 칸에 '냉방30'이라고 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "'냉방30' 예약: 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "'냉방30' 예약: 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "'냉방30' 예약: 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "COOL",
+            "source_text": "'냉방30' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+            "target": "schedule.mode"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "30",
+            "source_text": "'냉방30' 예약: 동작 중 설정 온도 칸에 '30'을 친다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "'냉방30' 예약: 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "냉방31",
+            "source_text": "'냉방31' 예약: 예약 창의 이름 칸에 '냉방31'이라고 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "'냉방31' 예약: 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "'냉방31' 예약: 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "'냉방31' 예약: 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "COOL",
+            "source_text": "'냉방31' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+            "target": "schedule.mode"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "31",
+            "source_text": "'냉방31' 예약: 동작 중 설정 온도 칸에 '31'을 친다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "'냉방31' 예약: 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "냉방19",
+            "source_text": "'냉방19' 예약: 예약 창의 이름 칸에 '냉방19'이라고 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "'냉방19' 예약: 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "'냉방19' 예약: 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "'냉방19' 예약: 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-027",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "COOL",
+            "source_text": "'냉방19' 예약: 동작 중 모드에서 '냉방'을 고른다.",
+            "target": "schedule.mode"
+          },
+          {
+            "action_id": "ACT-028",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "19",
+            "source_text": "'냉방19' 예약: 동작 중 설정 온도 칸에 '19'을 친다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-029",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "'냉방19' 예약: 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-030",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-018",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.listed:냉방20"
+          },
+          {
+            "result_id": "ER-019",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.exists:냉방20"
+          },
+          {
+            "result_id": "ER-020",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "COOL",
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.set.mode:냉방20"
+          },
+          {
+            "result_id": "ER-021",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.set.setTemp:냉방20"
+          },
+          {
+            "result_id": "ER-022",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "schedule.listed:냉방30"
+          },
+          {
+            "result_id": "ER-023",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "schedule.exists:냉방30"
+          },
+          {
+            "result_id": "ER-024",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "COOL",
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "schedule.set.mode:냉방30"
+          },
+          {
+            "result_id": "ER-025",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "schedule.set.setTemp:냉방30"
+          },
+          {
+            "result_id": "ER-026",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-022",
+            "target": "schedule.listed:냉방31"
+          },
+          {
+            "result_id": "ER-027",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-022",
+            "target": "schedule.exists:냉방31"
+          },
+          {
+            "result_id": "ER-028",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 2,
+            "expected_fields": [],
+            "after_action_id": "ACT-022",
+            "target": "schedule.rows"
+          },
+          {
+            "result_id": "ER-029",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 2,
+            "expected_fields": [],
+            "after_action_id": "ACT-022",
+            "target": "schedule.count"
+          },
+          {
+            "result_id": "ER-030",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-029",
+            "target": "schedule.listed:냉방19"
+          },
+          {
+            "result_id": "ER-031",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": false,
+            "expected_fields": [],
+            "after_action_id": "ACT-029",
+            "target": "schedule.exists:냉방19"
+          },
+          {
+            "result_id": "ER-032",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 2,
+            "expected_fields": [],
+            "after_action_id": "ACT-029",
+            "target": "schedule.rows"
+          },
+          {
+            "result_id": "ER-033",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 2,
+            "expected_fields": [],
+            "after_action_id": "ACT-029",
+            "target": "schedule.count"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "화면의 온도 단위가 °C인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "C",
+            "observation_target": "session.temperature_unit"
+          },
+          {
+            "source_text": "내부에 저장된 예약 수가 0인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.count"
+          },
+          {
+            "source_text": "예약 창의 예약 목록이 0줄인지 확인한다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.rows"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-004",
+      "title": "모드를 난방으로 고른 예약의 설정 온도 하한 16°C 허용",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "BOUNDARY",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-002"
+      ],
+      "source_condition_ids": [
+        "COND-008",
+        "COND-012"
+      ],
+      "control_path": "CENTRAL",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": null,
+        "requested_mode": "HEAT",
+        "requested_modes": [],
+        "initial_temperature_c": null,
+        "requested_temperature_c": 16.0,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "화면의 온도 단위를 °C로 둔다.",
+        "화면의 온도 단위가 °C인지 확인한다.",
+        "내부에 저장된 예약 수가 0인지 확인한다.",
+        "예약 창의 예약 목록이 0줄인지 확인한다."
+      ],
+      "steps": [
+        "'난방16' 예약: 예약 창의 이름 칸에 '난방16'이라고 적는다.",
+        "'난방16' 예약: 요일 '월'을 체크한다.",
+        "'난방16' 예약: 시각 칸에 '09:00'을 적는다.",
+        "'난방16' 예약: 대상에서 '전체'를 고른다.",
+        "'난방16' 예약: 동작 중 모드에서 '난방'을 고른다.",
+        "'난방16' 예약: 동작 중 설정 온도 칸에 '16'을 친다.",
+        "'난방16' 예약: 예약 추가 버튼을 누른다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-034",
+          "statement": "예약 창의 예약 목록에 '난방16' 예약이 보인다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-008"
+          ],
+          "verify_after_step": "'난방16' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "예약 창 목록의 '난방16' 예약 표시"
+        },
+        {
+          "result_id": "ER-035",
+          "statement": "'난방16' 예약이 내부에 저장되어 있다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-008"
+          ],
+          "verify_after_step": "'난방16' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "내부에 저장된 '난방16' 예약의 존재"
+        },
+        {
+          "result_id": "ER-036",
+          "statement": "'난방16' 예약에 저장된 모드는 HEAT이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-008"
+          ],
+          "verify_after_step": "'난방16' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "'난방16' 예약에 저장된 모드"
+        },
+        {
+          "result_id": "ER-037",
+          "statement": "'난방16' 예약에 저장된 설정 온도는 16°C이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-008"
+          ],
+          "verify_after_step": "'난방16' 예약: 예약 추가 버튼을 누른다.",
+          "observation_target": "'난방16' 예약에 저장된 설정 온도"
+        }
+      ],
+      "common_qa_criteria": [
+        "BOUNDARY_VALUE"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 '예약 창 목록의 '난방16' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '내부에 저장된 '난방16' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 ''난방16' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 ''난방16' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 '예약 창 목록의 '난방16' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-034"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-034",
+                "source_excerpt": "복원 후 '예약 창 목록의 '난방16' 예약 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '내부에 저장된 '난방16' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-035"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-035",
+                "source_excerpt": "복원 후 '내부에 저장된 '난방16' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 ''난방16' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-036"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-036",
+                "source_excerpt": "복원 후 ''난방16' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 ''난방16' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-037"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-037",
+                "source_excerpt": "복원 후 ''난방16' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "화면의 온도 단위를 °C로 둔다.",
+            "target": "unit.celsius"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "난방16",
+            "source_text": "'난방16' 예약: 예약 창의 이름 칸에 '난방16'이라고 적는다.",
+            "target": "schedule.name"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "TEST",
+            "action_type": "CHECK",
+            "value": null,
+            "source_text": "'난방16' 예약: 요일 '월'을 체크한다.",
+            "target": "schedule.day.check:1"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "09:00",
+            "source_text": "'난방16' 예약: 시각 칸에 '09:00'을 적는다.",
+            "target": "schedule.time"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ALL",
+            "source_text": "'난방16' 예약: 대상에서 '전체'를 고른다.",
+            "target": "schedule.target"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "HEAT",
+            "source_text": "'난방16' 예약: 동작 중 모드에서 '난방'을 고른다.",
+            "target": "schedule.mode"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "16",
+            "source_text": "'난방16' 예약: 동작 중 설정 온도 칸에 '16'을 친다.",
+            "target": "schedule.temperature"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "'난방16' 예약: 예약 추가 버튼을 누른다.",
+            "target": "schedule.add"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-034",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.listed:난방16"
+          },
+          {
+            "result_id": "ER-035",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": true,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.exists:난방16"
+          },
+          {
+            "result_id": "ER-036",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "HEAT",
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.set.mode:난방16"
+          },
+          {
+            "result_id": "ER-037",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 16,
+            "expected_fields": [],
+            "after_action_id": "ACT-008",
+            "target": "schedule.set.setTemp:난방16"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "화면의 온도 단위가 °C인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "C",
+            "observation_target": "session.temperature_unit"
+          },
+          {
+            "source_text": "내부에 저장된 예약 수가 0인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.count"
+          },
+          {
+            "source_text": "예약 창의 예약 목록이 0줄인지 확인한다.",
+            "read_kind": "UI_VALUE",
+            "expected_value": 0,
+            "observation_target": "schedule.rows"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-005",
+      "title": "냉방 장비의 설정 온도를 바꾸는 API 요청의 20~30°C 경계 반영과 범위 밖 거부",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "BOUNDARY",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "source_condition_ids": [
+        "COND-005",
+        "COND-006",
+        "COND-011",
+        "COND-014"
+      ],
+      "control_path": "NOT_APPLICABLE",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": null,
+        "requested_temperatures_c": [
+          30.0,
+          31.0,
+          20.0,
+          19.0
+        ],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SEQUENTIAL_TRANSITION",
+      "grouping_reason": "냉방 한 모드의 상한·하한 적용과 바로 바깥 값 차단은 같은 범위 규칙의 경계이므로 한 TC에서 차례로 확인하고, 구간마다 조작 직후에 따로 판정합니다.",
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끈다.",
+        "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+        "제어 패널에서 모드를 냉방(COOL)으로 고른다.",
+        "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+        "1번 장비(IDU-00)가 골라져 있는지 확인한다.",
+        "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.",
+        "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다."
+      ],
+      "steps": [
+        "30°C 요청: API 창에서 방법을 PATCH로 고른다.",
+        "30°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+        "30°C 요청: 권한을 ADMIN으로 고른다.",
+        "30°C 요청: 본문 칸에 {\"setTemp\":30}를 적는다.",
+        "30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+        "31°C 요청: API 창에서 방법을 PATCH로 고른다.",
+        "31°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+        "31°C 요청: 권한을 ADMIN으로 고른다.",
+        "31°C 요청: 본문 칸에 {\"setTemp\":31}를 적는다.",
+        "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+        "20°C 요청: API 창에서 방법을 PATCH로 고른다.",
+        "20°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+        "20°C 요청: 권한을 ADMIN으로 고른다.",
+        "20°C 요청: 본문 칸에 {\"setTemp\":20}를 적는다.",
+        "20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+        "19°C 요청: API 창에서 방법을 PATCH로 고른다.",
+        "19°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+        "19°C 요청: 권한을 ADMIN으로 고른다.",
+        "19°C 요청: 본문 칸에 {\"setTemp\":19}를 적는다.",
+        "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-038",
+          "statement": "API로 30°C를 요청한 뒤 제어 패널의 설정 온도 표시는 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-039",
+          "statement": "API로 30°C를 요청한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-040",
+          "statement": "API로 30°C를 요청한 뒤 1번 장비(IDU-00)의 내부 setTemp는 30이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-041",
+          "statement": "설정 온도 31°C 요청에 대한 답의 상태 번호는 400이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "API 창에 보이는 마지막 답의 상태 번호"
+        },
+        {
+          "result_id": "ER-042",
+          "statement": "설정 온도 31°C 요청에 대한 답의 오류 코드는 BAD_REQUEST이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "API 창에 보이는 마지막 답의 오류 코드"
+        },
+        {
+          "result_id": "ER-043",
+          "statement": "API로 31°C를 요청한 뒤에도 제어 패널의 설정 온도 표시는 그대로 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006",
+            "COND-011"
+          ],
+          "verify_after_step": "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-044",
+          "statement": "API로 31°C를 요청한 뒤에도 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 30°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006",
+            "COND-011"
+          ],
+          "verify_after_step": "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-045",
+          "statement": "API로 31°C를 요청한 뒤에도 1번 장비(IDU-00)의 내부 setTemp는 그대로 30이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-006",
+            "COND-011"
+          ],
+          "verify_after_step": "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-046",
+          "statement": "API로 20°C를 요청한 뒤 제어 패널의 설정 온도 표시는 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-047",
+          "statement": "API로 20°C를 요청한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-048",
+          "statement": "API로 20°C를 요청한 뒤 1번 장비(IDU-00)의 내부 setTemp는 20이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-005",
+            "COND-011"
+          ],
+          "verify_after_step": "20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        },
+        {
+          "result_id": "ER-049",
+          "statement": "설정 온도 19°C 요청에 대한 답의 상태 번호는 400이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "API 창에 보이는 마지막 답의 상태 번호"
+        },
+        {
+          "result_id": "ER-050",
+          "statement": "설정 온도 19°C 요청에 대한 답의 오류 코드는 BAD_REQUEST이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006"
+          ],
+          "verify_after_step": "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "API 창에 보이는 마지막 답의 오류 코드"
+        },
+        {
+          "result_id": "ER-051",
+          "statement": "API로 19°C를 요청한 뒤에도 제어 패널의 설정 온도 표시는 그대로 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006",
+            "COND-011"
+          ],
+          "verify_after_step": "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-052",
+          "statement": "API로 19°C를 요청한 뒤에도 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 20°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-006",
+            "COND-011"
+          ],
+          "verify_after_step": "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-053",
+          "statement": "API로 19°C를 요청한 뒤에도 1번 장비(IDU-00)의 내부 setTemp는 그대로 20이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-006",
+            "COND-011"
+          ],
+          "verify_after_step": "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        }
+      ],
+      "common_qa_criteria": [
+        "BOUNDARY_VALUE",
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-038",
+              "ER-043",
+              "ER-046",
+              "ER-051"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-038",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-043",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-046",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-051",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-039",
+              "ER-044",
+              "ER-047",
+              "ER-052"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-039",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-044",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-047",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-052",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-040",
+              "ER-045",
+              "ER-048",
+              "ER-053"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-040",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-045",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-048",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-053",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-041",
+              "ER-049"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-041",
+                "source_excerpt": "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-049",
+                "source_excerpt": "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-042",
+              "ER-050"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-042",
+                "source_excerpt": "복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              },
+              {
+                "result_id": "ER-050",
+                "source_excerpt": "복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 모드를 냉방(COOL)으로 고른다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "30°C 요청: API 창에서 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "30°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ADMIN",
+            "source_text": "30°C 요청: 권한을 ADMIN으로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\":30}",
+            "source_text": "30°C 요청: 본문 칸에 {\"setTemp\":30}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "31°C 요청: API 창에서 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-012",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "31°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-013",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ADMIN",
+            "source_text": "31°C 요청: 권한을 ADMIN으로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-014",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\":31}",
+            "source_text": "31°C 요청: 본문 칸에 {\"setTemp\":31}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-015",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-016",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "20°C 요청: API 창에서 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-017",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "20°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-018",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ADMIN",
+            "source_text": "20°C 요청: 권한을 ADMIN으로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-019",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\":20}",
+            "source_text": "20°C 요청: 본문 칸에 {\"setTemp\":20}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-020",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-021",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "19°C 요청: API 창에서 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-022",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "19°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-023",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ADMIN",
+            "source_text": "19°C 요청: 권한을 ADMIN으로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-024",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\":19}",
+            "source_text": "19°C 요청: 본문 칸에 {\"setTemp\":19}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-025",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-026",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-038",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-039",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-040",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-041",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 400,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "api.status"
+          },
+          {
+            "result_id": "ER-042",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "BAD_REQUEST",
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "api.error_code"
+          },
+          {
+            "result_id": "ER-043",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-044",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-045",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 30,
+            "expected_fields": [],
+            "after_action_id": "ACT-015",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-046",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-020",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-047",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-020",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-048",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-020",
+            "target": "device.setTemp:1"
+          },
+          {
+            "result_id": "ER-049",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 400,
+            "expected_fields": [],
+            "after_action_id": "ACT-025",
+            "target": "api.status"
+          },
+          {
+            "result_id": "ER-050",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": "BAD_REQUEST",
+            "expected_fields": [],
+            "after_action_id": "ACT-025",
+            "target": "api.error_code"
+          },
+          {
+            "result_id": "ER-051",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-025",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-052",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-025",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-053",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 20,
+            "expected_fields": [],
+            "after_action_id": "ACT-025",
+            "target": "device.setTemp:1"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "1번 장비(IDU-00)가 골라져 있는지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-006",
+      "title": "난방 장비의 설정 온도를 하한 16°C로 바꾸는 API 요청 반영",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "BOUNDARY",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "source_condition_ids": [
+        "COND-009",
+        "COND-011",
+        "COND-012",
+        "COND-014"
+      ],
+      "control_path": "NOT_APPLICABLE",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "HEAT",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 24.0,
+        "requested_temperature_c": 16.0,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끈다.",
+        "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+        "제어 패널에서 모드를 난방(HEAT)으로 고른다.",
+        "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+        "1번 장비(IDU-00)가 골라져 있는지 확인한다.",
+        "1번 장비(IDU-00)의 내부 mode가 HEAT인지 확인한다.",
+        "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다."
+      ],
+      "steps": [
+        "16°C 요청: API 창에서 방법을 PATCH로 고른다.",
+        "16°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+        "16°C 요청: 권한을 ADMIN으로 고른다.",
+        "16°C 요청: 본문 칸에 {\"setTemp\":16}를 적는다.",
+        "16°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-054",
+          "statement": "API로 16°C를 요청한 뒤 제어 패널의 설정 온도 표시는 16°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-009",
+            "COND-011"
+          ],
+          "verify_after_step": "16°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-055",
+          "statement": "API로 16°C를 요청한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 16°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-009",
+            "COND-011"
+          ],
+          "verify_after_step": "16°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-056",
+          "statement": "API로 16°C를 요청한 뒤 1번 장비(IDU-00)의 내부 setTemp는 16이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-009",
+            "COND-011"
+          ],
+          "verify_after_step": "16°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        }
+      ],
+      "common_qa_criteria": [
+        "BOUNDARY_VALUE"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "STATE_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-054"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-054",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-055"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-055",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-056"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-056",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "HEAT",
+            "source_text": "제어 패널에서 모드를 난방(HEAT)으로 고른다.",
+            "target": "mode.heat"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 24,
+            "source_text": "제어 패널에서 설정 온도를 24°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "16°C 요청: API 창에서 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "16°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ADMIN",
+            "source_text": "16°C 요청: 권한을 ADMIN으로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\":16}",
+            "source_text": "16°C 요청: 본문 칸에 {\"setTemp\":16}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "16°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-054",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 16,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-055",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 16,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-056",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 16,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "device.setTemp:1"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "1번 장비(IDU-00)가 골라져 있는지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 mode가 HEAT인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "HEAT",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 24,
+            "observation_target": "device.setTemp:1"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    },
+    {
+      "tc_id": "TC-CAND-007",
+      "title": "정수가 아닌 설정 온도 24.5를 보낸 API 요청 거부",
+      "purpose": "CHANGE_VALIDATION",
+      "test_type": "EXCEPTION",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "source_condition_ids": [
+        "COND-010",
+        "COND-011"
+      ],
+      "control_path": "NOT_APPLICABLE",
+      "target_role": "PRIMARY_TEST_DEVICE",
+      "test_data": {
+        "initial_mode": "COOL",
+        "requested_mode": null,
+        "requested_modes": [],
+        "initial_temperature_c": 22.0,
+        "requested_temperature_c": 24.5,
+        "requested_temperatures_c": [],
+        "restore_observed_hvac_state": false
+      },
+      "condition_execution": "SINGLE_FLOW",
+      "grouping_reason": null,
+      "intermediate_reset_steps": [],
+      "preconditions": [
+        "복수 선택을 끈다.",
+        "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+        "제어 패널에서 모드를 냉방(COOL)으로 고른다.",
+        "제어 패널에서 설정 온도를 22°C로 맞춘다.",
+        "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+        "1번 장비(IDU-00)가 골라져 있는지 확인한다.",
+        "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.",
+        "1번 장비(IDU-00)의 내부 setTemp가 22인지 확인한다."
+      ],
+      "steps": [
+        "24.5°C 요청: API 창에서 방법을 PATCH로 고른다.",
+        "24.5°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+        "24.5°C 요청: 권한을 ADMIN으로 고른다.",
+        "24.5°C 요청: 본문 칸에 {\"setTemp\":24.5}를 적는다.",
+        "24.5°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다."
+      ],
+      "expected_results": [
+        {
+          "result_id": "ER-057",
+          "statement": "설정 온도 24.5°C 요청에 대한 답의 상태 번호는 400이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-010"
+          ],
+          "verify_after_step": "24.5°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "API 창에 보이는 마지막 답의 상태 번호"
+        },
+        {
+          "result_id": "ER-058",
+          "statement": "API로 24.5°C를 요청한 뒤에도 제어 패널의 설정 온도 표시는 그대로 22°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-010",
+            "COND-011"
+          ],
+          "verify_after_step": "24.5°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+        },
+        {
+          "result_id": "ER-059",
+          "statement": "API로 24.5°C를 요청한 뒤에도 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 22°C이다.",
+          "observation_layer": "UI",
+          "source_condition_ids": [
+            "COND-010",
+            "COND-011"
+          ],
+          "verify_after_step": "24.5°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+        },
+        {
+          "result_id": "ER-060",
+          "statement": "API로 24.5°C를 요청한 뒤에도 1번 장비(IDU-00)의 내부 setTemp는 그대로 22이다.",
+          "observation_layer": "INTERNAL_STATE",
+          "source_condition_ids": [
+            "COND-010",
+            "COND-011"
+          ],
+          "verify_after_step": "24.5°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+          "observation_target": "1번 장비(IDU-00)의 내부 setTemp"
+        }
+      ],
+      "common_qa_criteria": [
+        "EXCEPTION_HANDLING"
+      ],
+      "domain_qa_criteria": [
+        "UI_INTERNAL_STATE_CONSISTENCY"
+      ],
+      "feature_requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "independent_execution": true,
+      "independence_reason": "필요한 시작 상태를 이 TC 안에서 만들고 확인하며, 끝나면 준비 전 상태로 되돌립니다.",
+      "double_assert_policy": "REQUIRED",
+      "double_assert_reason": "같은 조작 직후에 화면 표시와 내부 저장값을 함께 확인합니다.",
+      "restore_required": true,
+      "state_effect": "BLOCKED_CHANGE",
+      "restore_steps": [
+        "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+        "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+        "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다."
+      ],
+      "restoration": {
+        "operation_steps": [
+          "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다."
+        ],
+        "confirmations": [
+          {
+            "source_text": "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-057"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-057",
+                "source_excerpt": "복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-058"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-058",
+                "source_excerpt": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-059"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-059",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          },
+          {
+            "source_text": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+            "result_ids": [
+              "ER-060"
+            ],
+            "comparisons": [
+              {
+                "result_id": "ER-060",
+                "source_excerpt": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.",
+                "basis": "OBSERVED_BASELINE"
+              }
+            ]
+          }
+        ],
+        "verify_when": "AFTER_RESTORE"
+      },
+      "automation_candidate": true,
+      "automation_reason": "필요한 조작과 관찰, 복원이 모두 실행 연결표에 있습니다.",
+      "execution_spec": {
+        "operations": [
+          {
+            "action_id": "ACT-001",
+            "phase": "PRECONDITION",
+            "action_type": "UNCHECK",
+            "value": null,
+            "source_text": "복수 선택을 끈다.",
+            "target": "selection.single"
+          },
+          {
+            "action_id": "ACT-002",
+            "phase": "PRECONDITION",
+            "action_type": "SELECT_DEVICE",
+            "value": null,
+            "source_text": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.",
+            "target": "device.select:1"
+          },
+          {
+            "action_id": "ACT-003",
+            "phase": "PRECONDITION",
+            "action_type": "SET_MODE",
+            "value": "COOL",
+            "source_text": "제어 패널에서 모드를 냉방(COOL)으로 고른다.",
+            "target": "mode.cool"
+          },
+          {
+            "action_id": "ACT-004",
+            "phase": "PRECONDITION",
+            "action_type": "SET_TEMPERATURE",
+            "value": 22,
+            "source_text": "제어 패널에서 설정 온도를 22°C로 맞춘다.",
+            "target": "temperature.set"
+          },
+          {
+            "action_id": "ACT-005",
+            "phase": "PRECONDITION",
+            "action_type": "APPLY_COMMANDS",
+            "value": null,
+            "source_text": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.",
+            "target": "command.apply"
+          },
+          {
+            "action_id": "ACT-006",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "PATCH",
+            "source_text": "24.5°C 요청: API 창에서 방법을 PATCH로 고른다.",
+            "target": "api.method"
+          },
+          {
+            "action_id": "ACT-007",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "/api/devices/1",
+            "source_text": "24.5°C 요청: 경로 칸에 /api/devices/1을 적는다.",
+            "target": "api.path"
+          },
+          {
+            "action_id": "ACT-008",
+            "phase": "TEST",
+            "action_type": "SELECT_OPTION",
+            "value": "ADMIN",
+            "source_text": "24.5°C 요청: 권한을 ADMIN으로 고른다.",
+            "target": "api.role"
+          },
+          {
+            "action_id": "ACT-009",
+            "phase": "TEST",
+            "action_type": "FILL",
+            "value": "{\"setTemp\":24.5}",
+            "source_text": "24.5°C 요청: 본문 칸에 {\"setTemp\":24.5}를 적는다.",
+            "target": "api.body"
+          },
+          {
+            "action_id": "ACT-010",
+            "phase": "TEST",
+            "action_type": "CLICK",
+            "value": null,
+            "source_text": "24.5°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.",
+            "target": "api.send"
+          },
+          {
+            "action_id": "ACT-011",
+            "phase": "RESTORE",
+            "action_type": "RESTORE_SAVED_STATE",
+            "value": null,
+            "source_text": "준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.",
+            "target": "page.restore"
+          }
+        ],
+        "verifications": [
+          {
+            "result_id": "ER-057",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 400,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "api.status"
+          },
+          {
+            "result_id": "ER-058",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 22,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "panel.setTemp"
+          },
+          {
+            "result_id": "ER-059",
+            "observation_layer": "UI",
+            "strategy": "UI_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 22,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "card.setTemp:1"
+          },
+          {
+            "result_id": "ER-060",
+            "observation_layer": "INTERNAL_STATE",
+            "strategy": "INTERNAL_VALUE_EQUALS",
+            "expected_number": null,
+            "expected_text": null,
+            "expected_value": 22,
+            "expected_fields": [],
+            "after_action_id": "ACT-010",
+            "target": "device.setTemp:1"
+          }
+        ],
+        "precondition_verifications": [
+          {
+            "source_text": "1번 장비(IDU-00)가 골라져 있는지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": true,
+            "observation_target": "device.selected:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": "COOL",
+            "observation_target": "device.mode:1"
+          },
+          {
+            "source_text": "1번 장비(IDU-00)의 내부 setTemp가 22인지 확인한다.",
+            "read_kind": "INTERNAL_VALUE",
+            "expected_value": 22,
+            "observation_target": "device.setTemp:1"
+          }
+        ],
+        "binding_contract": "product-map-1.0"
+      }
+    }
+  ],
+  "existing_tc_comparison_completed": true,
+  "관련_기존_TC": [],
+  "coverage_summary": "냉방의 새 범위 20~30°C를 제어 패널·냉방 예약·냉방 장비 API 요청에서 각각 20·30°C 허용과 19·31°C 차단으로 확인하고, 난방은 같은 세 경로에서 하한 16°C 허용을 확인합니다. API 설정 온도의 정수 규칙은 24.5 거부로 따로 확인합니다.",
+  "coverage_notes": [
+    "난방은 요청이 정한 대로 하한 16°C만 확인하며, 난방의 상한과 범위 밖 차단은 확인하지 않습니다.",
+    "차단은 값이 그대로인지, 예약이 만들어지지 않았는지, API 답이 정해진 번호와 이름표인지로 판정합니다. 안내 문구는 요청이 새로 정하지 않아 기대결과로 두지 않았습니다.",
+    "예약 창 시험은 °C 화면에서 하며 °F 화면의 예약 입력 범위는 시험하지 않습니다.",
+    "24.5 요청은 SRS가 상태 번호 400만 적었으므로 오류 이름표는 판정하지 않습니다. 잘못 반영되면 값이 달라지도록 22°C에서 시작합니다.",
+    "TC-V2-003은 보기 전용 권한 거부를 확인하는 시험이라 냉방 범위 확인에 고르지 않았습니다.",
+    "TC-V2-024는 화면 예약의 소수 온도 거부를 확인하는 시험이라 API의 24.5 거부를 대신하지 않습니다.",
+    "TC-V2-006, TC-V2-007과 TC-V2-018~031의 예약 입력 시험은 냉방·난방을 고른 예약의 온도 경계를 확인하지 않아 고르지 않았습니다."
+  ],
+  "제외_범위": [
+    "이미 20°C보다 낮게 설정된 장비를 냉방으로 바꿀 때의 처리",
+    "모드를 고르지 않고 설정 온도만 고른 예약",
+    "송풍·제습·자동 모드의 범위",
+    "SRS 기준 제외: 섭씨 설정 범위는 16~30°C여야 합니다. | 송풍·제습·자동 모드의 범위",
+    "SRS 기준 제외: 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). | 모드를 고르지 않고 설정 온도만 고른 예약"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "°F 화면에서 모드를 냉방으로 고른 예약의 입력 범위는 요청에 °F 숫자로 적혀 있지 않습니다. REQ-SCH-001 개정안에는 저장되는 설정 온도가 20~30°C 안이어야 한다고만 적었으니, °F 숫자를 따로 적을지 확인해 주세요.",
+    "REQ-TEMP-001의 요구사항 문장 '섭씨 설정 범위는 16~30°C여야 합니다.'는 개정안 범위(인수 기준) 밖이라 그대로입니다. 냉방의 새 범위와 함께 읽을 때 어긋나 보이지 않게 고칠지 확인해 주세요."
+  ],
+  "중단_확인_사항": [],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-TEMP-001",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007",
+        "COND-008",
+        "COND-009"
+      ],
+      "current_acceptance_criteria": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**",
+      "proposed_acceptance_criteria": "냉방(COOL)의 설정 온도 범위는 20~30°C이고, 난방(HEAT)을 비롯해 이번에 바뀌지 않은 대상의 범위는 기존과 같은 16~30°C입니다. 범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). 모드를 냉방으로 고른 예약과 냉방 장비의 설정 온도를 바꾸는 API 요청은 20~30°C입니다. API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**",
+      "reason": "냉방의 설정 온도 범위가 20~30°C로 바뀌어 제어 패널·냉방 예약·냉방 장비 API 요청에 적용됩니다. 난방 범위와 차단 방식, API 정수 규칙은 그대로 둡니다."
+    },
+    {
+      "proposal_id": "SRS-REV-002",
+      "requirement_id": "REQ-SCH-002",
+      "source_condition_ids": [
+        "COND-003",
+        "COND-004",
+        "COND-008"
+      ],
+      "current_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "proposed_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖(모드를 냉방으로 고른 예약은 20~30 정수 밖), 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "reason": "모드를 냉방으로 고른 예약은 20~30°C 밖이면 만들어지지 않아야 하므로 온도 거부 기준에 냉방의 경우를 더합니다."
+    },
+    {
+      "proposal_id": "SRS-REV-003",
+      "requirement_id": "REQ-SCH-001",
+      "source_condition_ids": [
+        "COND-003",
+        "COND-004"
+      ],
+      "current_acceptance_criteria": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). **(3차 답 8)**",
+      "proposed_acceptance_criteria": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). 모드를 냉방으로 고른 예약은 저장되는 설정 온도가 20~30°C 안이어야 합니다. **(3차 답 8)**",
+      "reason": "예약 입력 기준이 모드 구분 없이 적혀 있어, 모드를 냉방으로 고른 예약에는 20~30°C만 허용한다는 기준을 더합니다. 화면 단위 입력과 정수 °C 저장 방식은 그대로 둡니다."
+    }
+  ],
+  "기존_TC_수정": [
+    {
+      "tc_id": "TC-TEMP-001",
+      "revised_by": "TC-CAND-001",
+      "reason": "같은 1번 장비의 제어 패널에서 상한 30°C 도달과 초과 증가 차단을 확인하는 점이 같습니다. 기존 TC에는 적용 버튼과 카드·내부값 확인이 없어 더했고, 냉방의 새 하한 20°C 적용과 19°C 차단을 넣었습니다. 기존 안내의 16.0°C ~ 30.0°C 범위 글은 냉방의 새 범위와 맞지 않고 새 문구가 정해지지 않아 판정에서 뺐습니다."
+    }
+  ]
+}

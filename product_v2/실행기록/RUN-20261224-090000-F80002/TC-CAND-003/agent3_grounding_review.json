@@ -1,0 +1,2151 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "916fc1351ea5ce7d4893d96f123bed45d4ecd498aa728d45f8b85eaecda1e0a2",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_008",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/actions/unit.celsius"
+        ],
+        "reason": "준비 조작 문장이며 ACT-001(unit.celsius)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/precondition_verifications/0",
+          "PRODUCT_INTERFACE/readers/session.temperature_unit"
+        ],
+        "reason": "준비 뒤 session.temperature_unit을(를) 읽어 C인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/precondition_verifications/1",
+          "PRODUCT_INTERFACE/readers/schedule.count"
+        ],
+        "reason": "준비 뒤 schedule.count을(를) 읽어 0인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/precondition_verifications/2",
+          "PRODUCT_INTERFACE/readers/schedule.rows"
+        ],
+        "reason": "준비 뒤 schedule.rows을(를) 읽어 0인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "APPROVED_TC/execution_spec/verifications/0",
+          "PRODUCT_INTERFACE/readers/schedule.listed:냉방20"
+        ],
+        "reason": "ACT-008 직후 '예약 창 목록의 '냉방20' 예약 표시'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1",
+          "APPROVED_TC/execution_spec/verifications/1",
+          "PRODUCT_INTERFACE/readers/schedule.exists:냉방20"
+        ],
+        "reason": "ACT-008 직후 '내부에 저장된 '냉방20' 예약의 존재'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2",
+          "APPROVED_TC/execution_spec/verifications/2",
+          "PRODUCT_INTERFACE/readers/schedule.set.mode:냉방20"
+        ],
+        "reason": "ACT-008 직후 ''냉방20' 예약에 저장된 모드'을(를) 읽어 COOL인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3",
+          "APPROVED_TC/execution_spec/verifications/3",
+          "PRODUCT_INTERFACE/readers/schedule.set.setTemp:냉방20"
+        ],
+        "reason": "ACT-008 직후 ''냉방20' 예약에 저장된 설정 온도'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4",
+          "APPROVED_TC/execution_spec/verifications/4",
+          "PRODUCT_INTERFACE/readers/schedule.listed:냉방30"
+        ],
+        "reason": "ACT-015 직후 '예약 창 목록의 '냉방30' 예약 표시'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5",
+          "APPROVED_TC/execution_spec/verifications/5",
+          "PRODUCT_INTERFACE/readers/schedule.exists:냉방30"
+        ],
+        "reason": "ACT-015 직후 '내부에 저장된 '냉방30' 예약의 존재'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6",
+          "APPROVED_TC/execution_spec/verifications/6",
+          "PRODUCT_INTERFACE/readers/schedule.set.mode:냉방30"
+        ],
+        "reason": "ACT-015 직후 ''냉방30' 예약에 저장된 모드'을(를) 읽어 COOL인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7",
+          "APPROVED_TC/execution_spec/verifications/7",
+          "PRODUCT_INTERFACE/readers/schedule.set.setTemp:냉방30"
+        ],
+        "reason": "ACT-015 직후 ''냉방30' 예약에 저장된 설정 온도'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8",
+          "APPROVED_TC/execution_spec/verifications/8",
+          "PRODUCT_INTERFACE/readers/schedule.listed:냉방31"
+        ],
+        "reason": "ACT-022 직후 '예약 창 목록의 '냉방31' 예약 표시'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9",
+          "APPROVED_TC/execution_spec/verifications/9",
+          "PRODUCT_INTERFACE/readers/schedule.exists:냉방31"
+        ],
+        "reason": "ACT-022 직후 '내부에 저장된 '냉방31' 예약의 존재'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10",
+          "APPROVED_TC/execution_spec/verifications/10",
+          "PRODUCT_INTERFACE/readers/schedule.rows"
+        ],
+        "reason": "ACT-022 직후 '예약 창 목록에 보이는 예약 줄 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11",
+          "APPROVED_TC/execution_spec/verifications/11",
+          "PRODUCT_INTERFACE/readers/schedule.count"
+        ],
+        "reason": "ACT-022 직후 '내부에 저장된 예약 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12",
+          "APPROVED_TC/execution_spec/verifications/12",
+          "PRODUCT_INTERFACE/readers/schedule.listed:냉방19"
+        ],
+        "reason": "ACT-029 직후 '예약 창 목록의 '냉방19' 예약 표시'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13",
+          "APPROVED_TC/execution_spec/verifications/13",
+          "PRODUCT_INTERFACE/readers/schedule.exists:냉방19"
+        ],
+        "reason": "ACT-029 직후 '내부에 저장된 '냉방19' 예약의 존재'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/14",
+          "APPROVED_TC/execution_spec/verifications/14",
+          "PRODUCT_INTERFACE/readers/schedule.rows"
+        ],
+        "reason": "ACT-029 직후 '예약 창 목록에 보이는 예약 줄 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/15",
+          "APPROVED_TC/execution_spec/verifications/15",
+          "PRODUCT_INTERFACE/readers/schedule.count"
+        ],
+        "reason": "ACT-029 직후 '내부에 저장된 예약 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/actions/unit.celsius",
+          "UI_INVENTORY/elements/0"
+        ],
+        "reason": "TC의 ACT-001 조작(unit.celsius)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #unit-c-btn에 연결했습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1",
+          "PRODUCT_INTERFACE/actions/schedule.name",
+          "UI_INVENTORY/elements/2"
+        ],
+        "reason": "TC의 ACT-002 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+          "UI_INVENTORY/elements/3"
+        ],
+        "reason": "TC의 ACT-003 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3",
+          "PRODUCT_INTERFACE/actions/schedule.time",
+          "UI_INVENTORY/elements/4"
+        ],
+        "reason": "TC의 ACT-004 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4",
+          "PRODUCT_INTERFACE/actions/schedule.target",
+          "UI_INVENTORY/elements/5"
+        ],
+        "reason": "TC의 ACT-005 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5",
+          "PRODUCT_INTERFACE/actions/schedule.mode",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-006 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6",
+          "PRODUCT_INTERFACE/actions/schedule.temperature",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-007 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7",
+          "PRODUCT_INTERFACE/actions/schedule.add",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-008 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8",
+          "PRODUCT_INTERFACE/actions/schedule.name",
+          "UI_INVENTORY/elements/2"
+        ],
+        "reason": "TC의 ACT-009 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+          "UI_INVENTORY/elements/3"
+        ],
+        "reason": "TC의 ACT-010 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10",
+          "PRODUCT_INTERFACE/actions/schedule.time",
+          "UI_INVENTORY/elements/4"
+        ],
+        "reason": "TC의 ACT-011 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/11",
+          "PRODUCT_INTERFACE/actions/schedule.target",
+          "UI_INVENTORY/elements/5"
+        ],
+        "reason": "TC의 ACT-012 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/12",
+          "PRODUCT_INTERFACE/actions/schedule.mode",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-013 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/13",
+          "PRODUCT_INTERFACE/actions/schedule.temperature",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-014 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/14",
+          "PRODUCT_INTERFACE/actions/schedule.add",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-015 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/15",
+          "PRODUCT_INTERFACE/actions/schedule.name",
+          "UI_INVENTORY/elements/2"
+        ],
+        "reason": "TC의 ACT-016 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/16",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+          "UI_INVENTORY/elements/3"
+        ],
+        "reason": "TC의 ACT-017 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/17",
+          "PRODUCT_INTERFACE/actions/schedule.time",
+          "UI_INVENTORY/elements/4"
+        ],
+        "reason": "TC의 ACT-018 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/18",
+          "PRODUCT_INTERFACE/actions/schedule.target",
+          "UI_INVENTORY/elements/5"
+        ],
+        "reason": "TC의 ACT-019 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/19",
+          "PRODUCT_INTERFACE/actions/schedule.mode",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-020 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/20",
+          "PRODUCT_INTERFACE/actions/schedule.temperature",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-021 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/21",
+          "PRODUCT_INTERFACE/actions/schedule.add",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-022 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/22",
+          "PRODUCT_INTERFACE/actions/schedule.name",
+          "UI_INVENTORY/elements/2"
+        ],
+        "reason": "TC의 ACT-023 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/23",
+          "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+          "UI_INVENTORY/elements/3"
+        ],
+        "reason": "TC의 ACT-024 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/24",
+          "PRODUCT_INTERFACE/actions/schedule.time",
+          "UI_INVENTORY/elements/4"
+        ],
+        "reason": "TC의 ACT-025 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/25",
+          "PRODUCT_INTERFACE/actions/schedule.target",
+          "UI_INVENTORY/elements/5"
+        ],
+        "reason": "TC의 ACT-026 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/26",
+          "PRODUCT_INTERFACE/actions/schedule.mode",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-027 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/27",
+          "PRODUCT_INTERFACE/actions/schedule.temperature",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-028 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/28",
+          "PRODUCT_INTERFACE/actions/schedule.add",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-029 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/29",
+          "APPROVED_TC/restore_steps/0",
+          "PRODUCT_INTERFACE/actions/page.restore",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "복원 단계에서 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 조작이며 TC의 복원 문장과 같습니다. 전체 상태 비교는 프로그램이 맡고, 실제 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0",
+          "APPROVED_TC/restore_steps/1",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-018가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1",
+          "APPROVED_TC/restore_steps/2",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-019가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2",
+          "APPROVED_TC/restore_steps/3",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-020가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3",
+          "APPROVED_TC/restore_steps/4",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-021가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4",
+          "APPROVED_TC/restore_steps/5",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-022가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/5",
+          "APPROVED_TC/restore_steps/6",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-023가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/6",
+          "APPROVED_TC/restore_steps/7",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-024가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/7",
+          "APPROVED_TC/restore_steps/8",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-025가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/8",
+          "APPROVED_TC/restore_steps/9",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-026가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/9",
+          "APPROVED_TC/restore_steps/10",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-027가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/10",
+          "APPROVED_TC/restore_steps/11",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-028, ER-032가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/11",
+          "APPROVED_TC/restore_steps/12",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-029, ER-033가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/12",
+          "APPROVED_TC/restore_steps/13",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-030가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/13",
+          "APPROVED_TC/restore_steps/14",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-031가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"화면의 온도 단위를 °C로 둔다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"화면의 온도 단위를 °C로 둔다.\", \"target\": \"unit.celsius\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/unit.celsius",
+            "quote": "{\"meaning\": \"화면의 온도 단위를 °C로 바꿉니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-001(unit.celsius)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"화면의 온도 단위가 °C인지 확인한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0",
+            "quote": "{\"source_text\": \"화면의 온도 단위가 °C인지 확인한다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"C\", \"observation_target\": \"session.temperature_unit\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/session.temperature_unit",
+            "quote": "{\"meaning\": \"화면의 온도 단위. C 또는 F\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 뒤 session.temperature_unit을(를) 읽어 C인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"내부에 저장된 예약 수가 0인지 확인한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1",
+            "quote": "{\"source_text\": \"내부에 저장된 예약 수가 0인지 확인한다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": 0, \"observation_target\": \"schedule.count\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.count",
+            "quote": "{\"meaning\": \"저장된 예약 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 뒤 schedule.count을(를) 읽어 0인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"예약 창의 예약 목록이 0줄인지 확인한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2",
+            "quote": "{\"source_text\": \"예약 창의 예약 목록이 0줄인지 확인한다.\", \"read_kind\": \"UI_VALUE\", \"expected_value\": 0, \"observation_target\": \"schedule.rows\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.rows",
+            "quote": "{\"meaning\": \"예약 창 목록에 보이는 예약 줄 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 뒤 schedule.rows을(를) 읽어 0인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-018\", \"statement\": \"예약 창의 예약 목록에 '냉방20' 예약이 보인다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방20' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '냉방20' 예약 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0",
+            "quote": "{\"result_id\": \"ER-018\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": true, \"expected_fields\": [], \"after_action_id\": \"ACT-008\", \"target\": \"schedule.listed:냉방20\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.listed:냉방20",
+            "quote": "{\"meaning\": \"예약 창 목록에 그 이름이 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-008 직후 '예약 창 목록의 '냉방20' 예약 표시'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1",
+            "quote": "{\"result_id\": \"ER-019\", \"statement\": \"'냉방20' 예약이 내부에 저장되어 있다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방20' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '냉방20' 예약의 존재\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1",
+            "quote": "{\"result_id\": \"ER-019\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": true, \"expected_fields\": [], \"after_action_id\": \"ACT-008\", \"target\": \"schedule.exists:냉방20\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.exists:냉방20",
+            "quote": "{\"meaning\": \"그 이름의 예약이 저장되어 있는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-008 직후 '내부에 저장된 '냉방20' 예약의 존재'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2",
+            "quote": "{\"result_id\": \"ER-020\", \"statement\": \"'냉방20' 예약에 저장된 모드는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방20' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"'냉방20' 예약에 저장된 모드\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2",
+            "quote": "{\"result_id\": \"ER-020\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": \"COOL\", \"expected_fields\": [], \"after_action_id\": \"ACT-008\", \"target\": \"schedule.set.mode:냉방20\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.set.mode:냉방20",
+            "quote": "{\"meaning\": \"그 예약에 저장된 모드. 정하지 않았으면 NONE.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-008 직후 ''냉방20' 예약에 저장된 모드'을(를) 읽어 COOL인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3",
+            "quote": "{\"result_id\": \"ER-021\", \"statement\": \"'냉방20' 예약에 저장된 설정 온도는 20°C이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방20' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"'냉방20' 예약에 저장된 설정 온도\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3",
+            "quote": "{\"result_id\": \"ER-021\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-008\", \"target\": \"schedule.set.setTemp:냉방20\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.set.setTemp:냉방20",
+            "quote": "{\"meaning\": \"그 예약에 저장된 설정 온도(숫자, °C). 정하지 않았으면 NONE.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-008 직후 ''냉방20' 예약에 저장된 설정 온도'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4",
+            "quote": "{\"result_id\": \"ER-022\", \"statement\": \"예약 창의 예약 목록에 '냉방30' 예약이 보인다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방30' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '냉방30' 예약 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4",
+            "quote": "{\"result_id\": \"ER-022\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": true, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"schedule.listed:냉방30\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.listed:냉방30",
+            "quote": "{\"meaning\": \"예약 창 목록에 그 이름이 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 '예약 창 목록의 '냉방30' 예약 표시'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5",
+            "quote": "{\"result_id\": \"ER-023\", \"statement\": \"'냉방30' 예약이 내부에 저장되어 있다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방30' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '냉방30' 예약의 존재\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5",
+            "quote": "{\"result_id\": \"ER-023\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": true, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"schedule.exists:냉방30\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.exists:냉방30",
+            "quote": "{\"meaning\": \"그 이름의 예약이 저장되어 있는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 '내부에 저장된 '냉방30' 예약의 존재'을(를) 읽어 참(있음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6",
+            "quote": "{\"result_id\": \"ER-024\", \"statement\": \"'냉방30' 예약에 저장된 모드는 COOL이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방30' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"'냉방30' 예약에 저장된 모드\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6",
+            "quote": "{\"result_id\": \"ER-024\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": \"COOL\", \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"schedule.set.mode:냉방30\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.set.mode:냉방30",
+            "quote": "{\"meaning\": \"그 예약에 저장된 모드. 정하지 않았으면 NONE.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 ''냉방30' 예약에 저장된 모드'을(를) 읽어 COOL인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7",
+            "quote": "{\"result_id\": \"ER-025\", \"statement\": \"'냉방30' 예약에 저장된 설정 온도는 30°C이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-003\"], \"verify_after_step\": \"'냉방30' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"'냉방30' 예약에 저장된 설정 온도\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7",
+            "quote": "{\"result_id\": \"ER-025\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"schedule.set.setTemp:냉방30\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.set.setTemp:냉방30",
+            "quote": "{\"meaning\": \"그 예약에 저장된 설정 온도(숫자, °C). 정하지 않았으면 NONE.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 ''냉방30' 예약에 저장된 설정 온도'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8",
+            "quote": "{\"result_id\": \"ER-026\", \"statement\": \"예약 창의 예약 목록에 '냉방31' 예약이 보이지 않는다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방31' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '냉방31' 예약 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8",
+            "quote": "{\"result_id\": \"ER-026\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-022\", \"target\": \"schedule.listed:냉방31\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.listed:냉방31",
+            "quote": "{\"meaning\": \"예약 창 목록에 그 이름이 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-022 직후 '예약 창 목록의 '냉방31' 예약 표시'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9",
+            "quote": "{\"result_id\": \"ER-027\", \"statement\": \"'냉방31' 예약은 내부에 저장되어 있지 않다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방31' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '냉방31' 예약의 존재\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9",
+            "quote": "{\"result_id\": \"ER-027\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-022\", \"target\": \"schedule.exists:냉방31\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.exists:냉방31",
+            "quote": "{\"meaning\": \"그 이름의 예약이 저장되어 있는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-022 직후 '내부에 저장된 '냉방31' 예약의 존재'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10",
+            "quote": "{\"result_id\": \"ER-028\", \"statement\": \"'냉방31' 예약 추가를 시도한 뒤에도 예약 창의 예약 목록은 그대로 2줄이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방31' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10",
+            "quote": "{\"result_id\": \"ER-028\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 2, \"expected_fields\": [], \"after_action_id\": \"ACT-022\", \"target\": \"schedule.rows\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.rows",
+            "quote": "{\"meaning\": \"예약 창 목록에 보이는 예약 줄 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-022 직후 '예약 창 목록에 보이는 예약 줄 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11",
+            "quote": "{\"result_id\": \"ER-029\", \"statement\": \"'냉방31' 예약 추가를 시도한 뒤에도 내부에 저장된 예약 수는 그대로 2이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방31' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11",
+            "quote": "{\"result_id\": \"ER-029\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 2, \"expected_fields\": [], \"after_action_id\": \"ACT-022\", \"target\": \"schedule.count\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.count",
+            "quote": "{\"meaning\": \"저장된 예약 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-022 직후 '내부에 저장된 예약 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12",
+            "quote": "{\"result_id\": \"ER-030\", \"statement\": \"예약 창의 예약 목록에 '냉방19' 예약이 보이지 않는다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방19' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록의 '냉방19' 예약 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/12",
+            "quote": "{\"result_id\": \"ER-030\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-029\", \"target\": \"schedule.listed:냉방19\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.listed:냉방19",
+            "quote": "{\"meaning\": \"예약 창 목록에 그 이름이 보이는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-029 직후 '예약 창 목록의 '냉방19' 예약 표시'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13",
+            "quote": "{\"result_id\": \"ER-031\", \"statement\": \"'냉방19' 예약은 내부에 저장되어 있지 않다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방19' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 '냉방19' 예약의 존재\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/13",
+            "quote": "{\"result_id\": \"ER-031\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": false, \"expected_fields\": [], \"after_action_id\": \"ACT-029\", \"target\": \"schedule.exists:냉방19\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.exists:냉방19",
+            "quote": "{\"meaning\": \"그 이름의 예약이 저장되어 있는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-029 직후 '내부에 저장된 '냉방19' 예약의 존재'을(를) 읽어 거짓(없음)인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/14",
+            "quote": "{\"result_id\": \"ER-032\", \"statement\": \"'냉방19' 예약 추가를 시도한 뒤에도 예약 창의 예약 목록은 그대로 2줄이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방19' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"예약 창 목록에 보이는 예약 줄 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/14",
+            "quote": "{\"result_id\": \"ER-032\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 2, \"expected_fields\": [], \"after_action_id\": \"ACT-029\", \"target\": \"schedule.rows\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.rows",
+            "quote": "{\"meaning\": \"예약 창 목록에 보이는 예약 줄 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-029 직후 '예약 창 목록에 보이는 예약 줄 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/15",
+            "quote": "{\"result_id\": \"ER-033\", \"statement\": \"'냉방19' 예약 추가를 시도한 뒤에도 내부에 저장된 예약 수는 그대로 2이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-004\", \"COND-013\"], \"verify_after_step\": \"'냉방19' 예약: 예약 추가 버튼을 누른다.\", \"observation_target\": \"내부에 저장된 예약 수\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/15",
+            "quote": "{\"result_id\": \"ER-033\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 2, \"expected_fields\": [], \"after_action_id\": \"ACT-029\", \"target\": \"schedule.count\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/schedule.count",
+            "quote": "{\"meaning\": \"저장된 예약 수\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-029 직후 '내부에 저장된 예약 수'을(를) 읽어 2인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"화면의 온도 단위를 °C로 둔다.\", \"target\": \"unit.celsius\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/unit.celsius",
+            "quote": "{\"meaning\": \"화면의 온도 단위를 °C로 바꿉니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0",
+            "quote": "{\"selector\": \"#unit-c-btn\", \"tag\": \"button\", \"text\": \"°C\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-001 조작(unit.celsius)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #unit-c-btn에 연결했습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"냉방20\", \"source_text\": \"'냉방20' 예약: 예약 창의 이름 칸에 '냉방20'이라고 적는다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#v2-sch-name\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-002 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"TEST\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"'냉방20' 예약: 요일 '월'을 체크한다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#v2-sch-days input[value='1']\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-003 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"09:00\", \"source_text\": \"'냉방20' 예약: 시각 칸에 '09:00'을 적는다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#v2-sch-time\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"time\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-004 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ALL\", \"source_text\": \"'냉방20' 예약: 대상에서 '전체'를 고른다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#v2-sch-target\", \"tag\": \"select\", \"text\": \"전체\\n장비 고르기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-005 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"COOL\", \"source_text\": \"'냉방20' 예약: 동작 중 모드에서 '냉방'을 고른다.\", \"target\": \"schedule.mode\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.mode",
+            "quote": "{\"meaning\": \"예약 동작의 모드. 빈 값=그대로.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-sch-mode\", \"tag\": \"select\", \"text\": \"그대로\\n냉방\\n난방\\n송풍\\n제습\\n자동\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-006 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"20\", \"source_text\": \"'냉방20' 예약: 동작 중 설정 온도 칸에 '20'을 친다.\", \"target\": \"schedule.temperature\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.temperature",
+            "quote": "{\"meaning\": \"예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-sch-temp\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"number\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-007 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"'냉방20' 예약: 예약 추가 버튼을 누른다.\", \"target\": \"schedule.add\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-sch-add\", \"tag\": \"button\", \"text\": \"예약 추가\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-008 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"냉방30\", \"source_text\": \"'냉방30' 예약: 예약 창의 이름 칸에 '냉방30'이라고 적는다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#v2-sch-name\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-009 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"TEST\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"'냉방30' 예약: 요일 '월'을 체크한다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#v2-sch-days input[value='1']\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-010 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"09:00\", \"source_text\": \"'냉방30' 예약: 시각 칸에 '09:00'을 적는다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#v2-sch-time\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"time\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-011 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11",
+            "quote": "{\"action_id\": \"ACT-012\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ALL\", \"source_text\": \"'냉방30' 예약: 대상에서 '전체'를 고른다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#v2-sch-target\", \"tag\": \"select\", \"text\": \"전체\\n장비 고르기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-012 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12",
+            "quote": "{\"action_id\": \"ACT-013\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"COOL\", \"source_text\": \"'냉방30' 예약: 동작 중 모드에서 '냉방'을 고른다.\", \"target\": \"schedule.mode\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.mode",
+            "quote": "{\"meaning\": \"예약 동작의 모드. 빈 값=그대로.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-sch-mode\", \"tag\": \"select\", \"text\": \"그대로\\n냉방\\n난방\\n송풍\\n제습\\n자동\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-013 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13",
+            "quote": "{\"action_id\": \"ACT-014\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"30\", \"source_text\": \"'냉방30' 예약: 동작 중 설정 온도 칸에 '30'을 친다.\", \"target\": \"schedule.temperature\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.temperature",
+            "quote": "{\"meaning\": \"예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-sch-temp\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"number\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-014 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14",
+            "quote": "{\"action_id\": \"ACT-015\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"'냉방30' 예약: 예약 추가 버튼을 누른다.\", \"target\": \"schedule.add\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-sch-add\", \"tag\": \"button\", \"text\": \"예약 추가\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-015 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15",
+            "quote": "{\"action_id\": \"ACT-016\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"냉방31\", \"source_text\": \"'냉방31' 예약: 예약 창의 이름 칸에 '냉방31'이라고 적는다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#v2-sch-name\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-016 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16",
+            "quote": "{\"action_id\": \"ACT-017\", \"phase\": \"TEST\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"'냉방31' 예약: 요일 '월'을 체크한다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#v2-sch-days input[value='1']\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-017 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17",
+            "quote": "{\"action_id\": \"ACT-018\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"09:00\", \"source_text\": \"'냉방31' 예약: 시각 칸에 '09:00'을 적는다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#v2-sch-time\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"time\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-018 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18",
+            "quote": "{\"action_id\": \"ACT-019\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ALL\", \"source_text\": \"'냉방31' 예약: 대상에서 '전체'를 고른다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#v2-sch-target\", \"tag\": \"select\", \"text\": \"전체\\n장비 고르기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-019 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19",
+            "quote": "{\"action_id\": \"ACT-020\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"COOL\", \"source_text\": \"'냉방31' 예약: 동작 중 모드에서 '냉방'을 고른다.\", \"target\": \"schedule.mode\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.mode",
+            "quote": "{\"meaning\": \"예약 동작의 모드. 빈 값=그대로.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-sch-mode\", \"tag\": \"select\", \"text\": \"그대로\\n냉방\\n난방\\n송풍\\n제습\\n자동\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-020 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"31\", \"source_text\": \"'냉방31' 예약: 동작 중 설정 온도 칸에 '31'을 친다.\", \"target\": \"schedule.temperature\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.temperature",
+            "quote": "{\"meaning\": \"예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-sch-temp\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"number\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-021 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"'냉방31' 예약: 예약 추가 버튼을 누른다.\", \"target\": \"schedule.add\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-sch-add\", \"tag\": \"button\", \"text\": \"예약 추가\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-022 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22",
+            "quote": "{\"action_id\": \"ACT-023\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"냉방19\", \"source_text\": \"'냉방19' 예약: 예약 창의 이름 칸에 '냉방19'이라고 적는다.\", \"target\": \"schedule.name\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.name",
+            "quote": "{\"meaning\": \"예약 이름을 적습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#v2-sch-name\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-023 조작(schedule.name)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-name에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23",
+            "quote": "{\"action_id\": \"ACT-024\", \"phase\": \"TEST\", \"action_type\": \"CHECK\", \"value\": null, \"source_text\": \"'냉방19' 예약: 요일 '월'을 체크한다.\", \"target\": \"schedule.day.check:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.day.check:1",
+            "quote": "{\"meaning\": \"요일을 체크합니다(0=일 … 6=토).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#v2-sch-days input[value='1']\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-024 조작(schedule.day.check:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-days input[value='1']에 연결했습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/24",
+            "quote": "{\"action_id\": \"ACT-025\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"09:00\", \"source_text\": \"'냉방19' 예약: 시각 칸에 '09:00'을 적는다.\", \"target\": \"schedule.time\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.time",
+            "quote": "{\"meaning\": \"예약 시각을 적습니다(HH:MM). 브라우저의 시각 칸이라 '9시'나 25:00 같은 글은 들어가지 않습니다. 화면에서 시각 형식이 틀린 경우는 칸을 비운 상태(value에 빈 글 \\\"\\\")로만 만들 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \"#v2-sch-time\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"time\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-025 조작(schedule.time)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-time에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/25",
+            "quote": "{\"action_id\": \"ACT-026\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ALL\", \"source_text\": \"'냉방19' 예약: 대상에서 '전체'를 고른다.\", \"target\": \"schedule.target\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.target",
+            "quote": "{\"meaning\": \"예약 대상을 고릅니다. ALL=전체, DEV=장비 고르기, G:그룹이름=그룹.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/5",
+            "quote": "{\"selector\": \"#v2-sch-target\", \"tag\": \"select\", \"text\": \"전체\\n장비 고르기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-026 조작(schedule.target)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-target에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/26",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/26",
+            "quote": "{\"action_id\": \"ACT-027\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"COOL\", \"source_text\": \"'냉방19' 예약: 동작 중 모드에서 '냉방'을 고른다.\", \"target\": \"schedule.mode\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.mode",
+            "quote": "{\"meaning\": \"예약 동작의 모드. 빈 값=그대로.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-sch-mode\", \"tag\": \"select\", \"text\": \"그대로\\n냉방\\n난방\\n송풍\\n제습\\n자동\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-027 조작(schedule.mode)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-mode에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/27",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/27",
+            "quote": "{\"action_id\": \"ACT-028\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"19\", \"source_text\": \"'냉방19' 예약: 동작 중 설정 온도 칸에 '19'을 친다.\", \"target\": \"schedule.temperature\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.temperature",
+            "quote": "{\"meaning\": \"예약 동작의 설정 온도 칸에 글자를 하나씩 칩니다. 숫자가 아닌 글도 사람이 친 것처럼 들어갑니다. 빈 글은 칸을 비웁니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-sch-temp\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"number\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-028 조작(schedule.temperature)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-temp에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/28",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/28",
+            "quote": "{\"action_id\": \"ACT-029\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"'냉방19' 예약: 예약 추가 버튼을 누른다.\", \"target\": \"schedule.add\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/schedule.add",
+            "quote": "{\"meaning\": \"예약 추가를 누릅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-sch-add\", \"tag\": \"button\", \"text\": \"예약 추가\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-029 조작(schedule.add)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-sch-add에 연결했습니다."
+      },
+      {
+        "item_id": "actions/29",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/29",
+            "quote": "{\"action_id\": \"ACT-030\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택·사용 권한·온도 단위가 기록과 같은지 비교합니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 단계에서 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 조작이며 TC의 복원 문장과 같습니다. 전체 상태 비교는 프로그램이 맡고, 실제 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0",
+            "quote": "{\"source_text\": \"복원 후 '예약 창 목록의 '냉방20' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-018\"], \"comparisons\": [{\"result_id\": \"ER-018\", \"source_excerpt\": \"복원 후 '예약 창 목록의 '냉방20' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "\"복원 후 '예약 창 목록의 '냉방20' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-018가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1",
+            "quote": "{\"source_text\": \"복원 후 '내부에 저장된 '냉방20' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-019\"], \"comparisons\": [{\"result_id\": \"ER-019\", \"source_excerpt\": \"복원 후 '내부에 저장된 '냉방20' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "\"복원 후 '내부에 저장된 '냉방20' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-019가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2",
+            "quote": "{\"source_text\": \"복원 후 ''냉방20' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-020\"], \"comparisons\": [{\"result_id\": \"ER-020\", \"source_excerpt\": \"복원 후 ''냉방20' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "\"복원 후 ''냉방20' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-020가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3",
+            "quote": "{\"source_text\": \"복원 후 ''냉방20' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-021\"], \"comparisons\": [{\"result_id\": \"ER-021\", \"source_excerpt\": \"복원 후 ''냉방20' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "\"복원 후 ''냉방20' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-021가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4",
+            "quote": "{\"source_text\": \"복원 후 '예약 창 목록의 '냉방30' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-022\"], \"comparisons\": [{\"result_id\": \"ER-022\", \"source_excerpt\": \"복원 후 '예약 창 목록의 '냉방30' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/5",
+            "quote": "\"복원 후 '예약 창 목록의 '냉방30' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-022가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/5",
+            "quote": "{\"source_text\": \"복원 후 '내부에 저장된 '냉방30' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-023\"], \"comparisons\": [{\"result_id\": \"ER-023\", \"source_excerpt\": \"복원 후 '내부에 저장된 '냉방30' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/6",
+            "quote": "\"복원 후 '내부에 저장된 '냉방30' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-023가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/6",
+            "quote": "{\"source_text\": \"복원 후 ''냉방30' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-024\"], \"comparisons\": [{\"result_id\": \"ER-024\", \"source_excerpt\": \"복원 후 ''냉방30' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/7",
+            "quote": "\"복원 후 ''냉방30' 예약에 저장된 모드' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-024가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/7",
+            "quote": "{\"source_text\": \"복원 후 ''냉방30' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-025\"], \"comparisons\": [{\"result_id\": \"ER-025\", \"source_excerpt\": \"복원 후 ''냉방30' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/8",
+            "quote": "\"복원 후 ''냉방30' 예약에 저장된 설정 온도' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-025가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/8",
+            "quote": "{\"source_text\": \"복원 후 '예약 창 목록의 '냉방31' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-026\"], \"comparisons\": [{\"result_id\": \"ER-026\", \"source_excerpt\": \"복원 후 '예약 창 목록의 '냉방31' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/9",
+            "quote": "\"복원 후 '예약 창 목록의 '냉방31' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-026가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/9",
+            "quote": "{\"source_text\": \"복원 후 '내부에 저장된 '냉방31' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-027\"], \"comparisons\": [{\"result_id\": \"ER-027\", \"source_excerpt\": \"복원 후 '내부에 저장된 '냉방31' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/10",
+            "quote": "\"복원 후 '내부에 저장된 '냉방31' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-027가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/10",
+            "quote": "{\"source_text\": \"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-028\", \"ER-032\"], \"comparisons\": [{\"result_id\": \"ER-028\", \"source_excerpt\": \"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-032\", \"source_excerpt\": \"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/11",
+            "quote": "\"복원 후 '예약 창 목록에 보이는 예약 줄 수' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-028, ER-032가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/11",
+            "quote": "{\"source_text\": \"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-029\", \"ER-033\"], \"comparisons\": [{\"result_id\": \"ER-029\", \"source_excerpt\": \"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-033\", \"source_excerpt\": \"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/12",
+            "quote": "\"복원 후 '내부에 저장된 예약 수' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-029, ER-033가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/12",
+            "quote": "{\"source_text\": \"복원 후 '예약 창 목록의 '냉방19' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-030\"], \"comparisons\": [{\"result_id\": \"ER-030\", \"source_excerpt\": \"복원 후 '예약 창 목록의 '냉방19' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/13",
+            "quote": "\"복원 후 '예약 창 목록의 '냉방19' 예약 표시' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-030가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/13",
+            "quote": "{\"source_text\": \"복원 후 '내부에 저장된 '냉방19' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-031\"], \"comparisons\": [{\"result_id\": \"ER-031\", \"source_excerpt\": \"복원 후 '내부에 저장된 '냉방19' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/14",
+            "quote": "\"복원 후 '내부에 저장된 '냉방19' 예약의 존재' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-031가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      }
+    ]
+  }
+}

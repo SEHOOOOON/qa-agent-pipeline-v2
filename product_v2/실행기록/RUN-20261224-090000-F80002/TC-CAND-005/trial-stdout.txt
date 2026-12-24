@@ -1,0 +1,132 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_005 _______________________________
+
+    def test_tc_cand_005():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches, restore_problems = [], []
+        original, completed, captured = None, False, False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            try:
+                page.goto(TARGET_URL, wait_until='load')
+                _ready(page)
+                original = _baseline(page, RESTORABLE)
+                _watch_notifications(page)
+                _watch_commands(page)
+                # ACT-001 PRECONDITION selection.single: 복수 선택을 끈다.
+                _act(page, 'UNCHECK', '#chk-multi-select', method='toggle_button', button='#btn-multi-select-trigger')
+                # ACT-002 PRECONDITION device.select:1: 중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.
+                _act(page, 'SELECT_DEVICE', '#device-card-1 .card-body-split')
+                # ACT-003 PRECONDITION mode.cool: 제어 패널에서 모드를 냉방(COOL)으로 고른다.
+                _act(page, 'SET_MODE', '#det-mode-cool', value='COOL')
+                # ACT-004 PRECONDITION temperature.set: 제어 패널에서 설정 온도를 24°C로 맞춘다.
+                _act(page, 'SET_TEMPERATURE', '#det-temp-display', value=24, strict=True)
+                # ACT-005 PRECONDITION command.apply: 제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.
+                _act(page, 'APPLY_COMMANDS', '.btn-apply-cmd')
+                # PRECONDITION: 1번 장비(IDU-00)가 골라져 있는지 확인한다.
+                # PRECONDITION: 1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.
+                # PRECONDITION: 1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.
+                _verify_preconditions(page, [{'reader': {'kind': 'READ', 'js': 'window.__vccs.selectedUnitIds.includes(Number(param))', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).mode : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'COOL'}, {'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 24}], original['reference'])
+                reference = _read(page, REFERENCE)
+                # ACT-006 TEST api.method: 30°C 요청: API 창에서 방법을 PATCH로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-method', value='PATCH', window='api')
+                # ACT-007 TEST api.path: 30°C 요청: 경로 칸에 /api/devices/1을 적는다.
+                _act(page, 'FILL', '#v2-api-path', value='/api/devices/1', window='api')
+                # ACT-008 TEST api.role: 30°C 요청: 권한을 ADMIN으로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-role', value='ADMIN', window='api')
+                # ACT-009 TEST api.body: 30°C 요청: 본문 칸에 {"setTemp":30}를 적는다.
+                _act(page, 'FILL', '#v2-api-body', value='{"setTemp":30}', window='api')
+                # ACT-010 TEST api.send: 30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-api-send', window='api', timed=True)
+                # EXPECTED_RESULT: ER-038
+                # EXPECTED_RESULT: ER-039
+                # EXPECTED_RESULT: ER-040
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-038', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:panel.setTemp', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'panel().setTemp', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}, {'assertion': {'result_id': 'ER-039', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}, {'assertion': {'result_id': 'ER-040', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-010'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}], reference, since, hold=True)
+                # ACT-011 TEST api.method: 31°C 요청: API 창에서 방법을 PATCH로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-method', value='PATCH', window='api')
+                # ACT-012 TEST api.path: 31°C 요청: 경로 칸에 /api/devices/1을 적는다.
+                _act(page, 'FILL', '#v2-api-path', value='/api/devices/1', window='api')
+                # ACT-013 TEST api.role: 31°C 요청: 권한을 ADMIN으로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-role', value='ADMIN', window='api')
+                # ACT-014 TEST api.body: 31°C 요청: 본문 칸에 {"setTemp":31}를 적는다.
+                _act(page, 'FILL', '#v2-api-body', value='{"setTemp":31}', window='api')
+                # ACT-015 TEST api.send: 31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-api-send', window='api', timed=True)
+                # EXPECTED_RESULT: ER-041
+                # EXPECTED_RESULT: ER-042
+                # EXPECTED_RESULT: ER-043
+                # EXPECTED_RESULT: ER-044
+                # EXPECTED_RESULT: ER-045
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-041', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:api.status', 'expected_number': None, 'expected_text': None, 'expected_value': 400, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': "number(document.querySelector('#v2-api-out'))", 'param': None, 'window': 'api', 'compare': 'EQUALS', 'only_class': None}, 'expected': 400}, {'assertion': {'result_id': 'ER-042', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:api.error_code', 'expected_number': None, 'expected_text': None, 'expected_value': 'BAD_REQUEST', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': '(m => m ? m[1] : \'NONE\')(text(\'#v2-api-out\').match(/"code"\\s*:\\s*"([^"]*)"/))', 'param': None, 'window': 'api', 'compare': 'EQUALS', 'only_class': None}, 'expected': 'BAD_REQUEST'}, {'assertion': {'result_id': 'ER-043', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:panel.setTemp', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'panel().setTemp', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}, {'assertion': {'result_id': 'ER-044', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}, {'assertion': {'result_id': 'ER-045', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}], reference, since, hold=True)
+                # ACT-016 TEST api.method: 20°C 요청: API 창에서 방법을 PATCH로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-method', value='PATCH', window='api')
+                # ACT-017 TEST api.path: 20°C 요청: 경로 칸에 /api/devices/1을 적는다.
+                _act(page, 'FILL', '#v2-api-path', value='/api/devices/1', window='api')
+                # ACT-018 TEST api.role: 20°C 요청: 권한을 ADMIN으로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-role', value='ADMIN', window='api')
+                # ACT-019 TEST api.body: 20°C 요청: 본문 칸에 {"setTemp":20}를 적는다.
+                _act(page, 'FILL', '#v2-api-body', value='{"setTemp":20}', window='api')
+                # ACT-020 TEST api.send: 20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-api-send', window='api', timed=True)
+                # EXPECTED_RESULT: ER-046
+                # EXPECTED_RESULT: ER-047
+                # EXPECTED_RESULT: ER-048
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-046', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:panel.setTemp', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-020'}, 'reader': {'kind': 'READ', 'js': 'panel().setTemp', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}, {'assertion': {'result_id': 'ER-047', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-020'}, 'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}, {'assertion': {'result_id': 'ER-048', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-020'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}], reference, since, hold=True)
+                # ACT-021 TEST api.method: 19°C 요청: API 창에서 방법을 PATCH로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-method', value='PATCH', window='api')
+                # ACT-022 TEST api.path: 19°C 요청: 경로 칸에 /api/devices/1을 적는다.
+                _act(page, 'FILL', '#v2-api-path', value='/api/devices/1', window='api')
+                # ACT-023 TEST api.role: 19°C 요청: 권한을 ADMIN으로 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-api-role', value='ADMIN', window='api')
+                # ACT-024 TEST api.body: 19°C 요청: 본문 칸에 {"setTemp":19}를 적는다.
+                _act(page, 'FILL', '#v2-api-body', value='{"setTemp":19}', window='api')
+                # ACT-025 TEST api.send: 19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-api-send', window='api', timed=True)
+                # EXPECTED_RESULT: ER-049
+                # EXPECTED_RESULT: ER-050
+                # EXPECTED_RESULT: ER-051
+                # EXPECTED_RESULT: ER-052
+                # EXPECTED_RESULT: ER-053
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-049', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:api.status', 'expected_number': None, 'expected_text': None, 'expected_value': 400, 'expected_fields': [], 'after_action_id': 'ACT-025'}, 'reader': {'kind': 'READ', 'js': "number(document.querySelector('#v2-api-out'))", 'param': None, 'window': 'api', 'compare': 'EQUALS', 'only_class': None}, 'expected': 400}, {'assertion': {'result_id': 'ER-050', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:api.error_code', 'expected_number': None, 'expected_text': None, 'expected_value': 'BAD_REQUEST', 'expected_fields': [], 'after_action_id': 'ACT-025'}, 'reader': {'kind': 'READ', 'js': '(m => m ? m[1] : \'NONE\')(text(\'#v2-api-out\').match(/"code"\\s*:\\s*"([^"]*)"/))', 'param': None, 'window': 'api', 'compare': 'EQUALS', 'only_class': None}, 'expected': 'BAD_REQUEST'}, {'assertion': {'result_id': 'ER-051', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:panel.setTemp', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-025'}, 'reader': {'kind': 'READ', 'js': 'panel().setTemp', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}, {'assertion': {'result_id': 'ER-052', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:card.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-025'}, 'reader': {'kind': 'READ', 'js': 'card(param).setTemp', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}, {'assertion': {'result_id': 'ER-053', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:device.setTemp:1', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-025'}, 'reader': {'kind': 'READ', 'js': 'dev(param) ? dev(param).setTemp : null', 'param': '1', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}], reference, since, hold=True)
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                captured = True
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-049 expected=400 actual=202 | ER-050 expected='BAD_REQUEST' actual='NONE' | ER-051 expected=20 actual=19 | ER-052 expected=20 actual=19 | ER-053 expected=20 actual=19
+E               assert not ['ER-049 expected=400 actual=202', "ER-050 expected='BAD_REQUEST' actual='NONE'", 'ER-051 expected=20 actual=19', 'ER-052 expected=20 actual=19', 'ER-053 expected=20 actual=19']
+
+test_tc_cand_005.py:418: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 True
+PRECONDITION_OBSERVED: 2 'COOL'
+PRECONDITION_OBSERVED: 3 24
+PRECONDITIONS_VERIFIED: 3
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-038", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.setTemp", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-010"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-039", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-010"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-040", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-010"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-041", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:api.status", "expected_number": null, "expected_text": null, "expected_value": 400, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 400, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-042", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:api.error_code", "expected_number": null, "expected_text": null, "expected_value": "BAD_REQUEST", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "BAD_REQUEST", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-043", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.setTemp", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-044", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-045", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-046", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.setTemp", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-020"}, "actual": 20, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-047", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-020"}, "actual": 20, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-048", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-020"}, "actual": 20, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-049", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:api.status", "expected_number": null, "expected_text": null, "expected_value": 400, "expected_fields": [], "after_action_id": "ACT-025"}, "actual": 202, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-050", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:api.error_code", "expected_number": null, "expected_text": null, "expected_value": "BAD_REQUEST", "expected_fields": [], "after_action_id": "ACT-025"}, "actual": "NONE", "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-051", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:panel.setTemp", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-025"}, "actual": 19, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-052", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:card.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-025"}, "actual": 19, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005", "target_device_id": 1, "assertion": {"result_id": "ER-053", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:device.setTemp:1", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-025"}, "actual": 19, "matched": false}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-005"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-038,ER-039,ER-040,ER-041,ER-042,ER-043,ER-044,ER-045,ER-046,ER-047,ER-048,ER-049,ER-050,ER-051,ER-052,ER-053
+1 failed in 25.14s

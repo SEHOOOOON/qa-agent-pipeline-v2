@@ -1,0 +1,2054 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "ffa350cf372cb28e92c03cfca2cb843c356b06450c93014f9fa9748ede00eb0e",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_006",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-index-1.0",
+  "index_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          21,
+          215
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-001(SELECT_DEVICE)로 준비 단계에 연결됩니다. 선택 뒤 선택된 장비 번호가 1인지 기다립니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          22,
+          220
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-002(SET_MODE)로 준비 단계에 연결됩니다. 결과 상태는 적용 뒤 내부값 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          23,
+          226
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-003(SET_TEMPERATURE)로 준비 단계에 연결됩니다. 결과 상태는 적용 뒤 내부값 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          1,
+          24,
+          232
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-004(APPLY_COMMANDS)로 준비 단계에 연결됩니다. 적용 결과는 이어지는 내부 mode와 setTemp 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          25,
+          960,
+          961,
+          962,
+          963
+        ],
+        "reason": "준비가 끝난 뒤 1번 장비의 내부 mode가 COOL인지 실행 중에 읽어 확인하고, 읽기 전에 장비 번호 1을 대조합니다. 사전조건의 대상·항목·값과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          26,
+          964,
+          965,
+          966,
+          967
+        ],
+        "reason": "준비가 끝난 뒤 1번 장비의 내부 setTemp가 24인지 실행 중에 읽어 확인하고, 읽기 전에 장비 번호 1을 대조합니다. 사전조건의 대상·항목·값과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          36,
+          40,
+          41,
+          664,
+          666,
+          669
+        ],
+        "reason": "ACT-006 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          43,
+          47,
+          48,
+          676,
+          678,
+          681
+        ],
+        "reason": "ACT-006 직후 1번 장비 카드의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          50,
+          54,
+          55,
+          688,
+          690,
+          693
+        ],
+        "reason": "ACT-006 직후 1번 장비 내부값의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          57,
+          61,
+          62,
+          699,
+          701,
+          704
+        ],
+        "reason": "ACT-007 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          64,
+          68,
+          69,
+          711,
+          713,
+          716
+        ],
+        "reason": "ACT-008 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          71,
+          75,
+          76,
+          723,
+          725,
+          728
+        ],
+        "reason": "ACT-008 직후 1번 장비 카드의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          78,
+          82,
+          83,
+          735,
+          737,
+          740
+        ],
+        "reason": "ACT-008 직후 1번 장비 내부값의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          85,
+          89,
+          90,
+          746,
+          748,
+          751
+        ],
+        "reason": "ACT-010 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          92,
+          96,
+          97,
+          758,
+          760,
+          763
+        ],
+        "reason": "ACT-010 직후 1번 장비 카드의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          99,
+          103,
+          104,
+          770,
+          772,
+          775
+        ],
+        "reason": "ACT-010 직후 1번 장비 내부값의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          106,
+          110,
+          111,
+          781,
+          783,
+          786
+        ],
+        "reason": "ACT-011 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          113,
+          117,
+          118,
+          793,
+          795,
+          798
+        ],
+        "reason": "ACT-012 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          120,
+          124,
+          125,
+          805,
+          807,
+          810
+        ],
+        "reason": "ACT-012 직후 1번 장비 카드의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          127,
+          131,
+          132,
+          817,
+          819,
+          822
+        ],
+        "reason": "ACT-012 직후 1번 장비 내부값의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          215,
+          216,
+          510
+        ],
+        "reason": "TC의 ACT-001 문장을 같은 순서와 단계로 옮겼고, 위치는 1번 장비 카드입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          220,
+          222,
+          517
+        ],
+        "reason": "TC의 ACT-002 문장을 같은 순서와 단계로 옮겼고, 위치는 모드 냉방 버튼입니다. 값 COOL도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          226,
+          228,
+          552
+        ],
+        "reason": "TC의 ACT-003 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 24도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          232,
+          233,
+          573
+        ],
+        "reason": "TC의 ACT-004 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          237,
+          239,
+          552
+        ],
+        "reason": "TC의 ACT-005 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 30도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          243,
+          244,
+          573
+        ],
+        "reason": "TC의 ACT-006 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          248,
+          249,
+          566
+        ],
+        "reason": "TC의 ACT-007 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 증가 버튼입니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          253,
+          254,
+          573
+        ],
+        "reason": "TC의 ACT-008 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          258,
+          260,
+          552
+        ],
+        "reason": "TC의 ACT-009 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 20도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          264,
+          265,
+          573
+        ],
+        "reason": "TC의 ACT-010 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          269,
+          270,
+          559
+        ],
+        "reason": "TC의 ACT-011 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 감소 버튼입니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          274,
+          275,
+          573
+        ],
+        "reason": "TC의 ACT-012 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          279,
+          280,
+          573,
+          969,
+          970,
+          971,
+          972,
+          973,
+          984
+        ],
+        "reason": "복원 단계에서 1번 장비의 준비 전 기록으로 모드와 설정 온도를 되돌리고 적용한 뒤 전체 제어값을 비교합니다. TC의 복원 조작과 같습니다. 복원 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          144,
+          149,
+          877,
+          878,
+          895,
+          896,
+          901,
+          902,
+          919,
+          920,
+          937,
+          938,
+          943,
+          944
+        ],
+        "reason": "ER-001, ER-004, ER-005, ER-008, ER-011, ER-012가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          145,
+          174,
+          883,
+          884,
+          907,
+          908,
+          925,
+          926,
+          949,
+          950
+        ],
+        "reason": "ER-002, ER-006, ER-009, ER-013가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          146,
+          191,
+          889,
+          890,
+          913,
+          914,
+          931,
+          932,
+          955,
+          956
+        ],
+        "reason": "ER-003, ER-007, ER-010, ER-014가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_indices": [
+          147,
+          208,
+          971,
+          973,
+          976
+        ],
+        "reason": "준비 확인 0번이 읽는 1번 장비의 내부 mode를 준비 전 기록과 비교하도록 연결돼 있고, 전체 제어값 비교에도 mode가 들어 있습니다."
+      }
+    ]
+  },
+  "wire_input_sha256": "000da7390c0851fe88092754dd5f1c3ee1ac6e5b35f2b96c82243d5021d20772",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "EXECUTION_CONTRACT",
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/operations/0/action_type"
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-001(SELECT_DEVICE)로 준비 단계에 연결됩니다. 선택 뒤 선택된 장비 번호가 1인지 기다립니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "EXECUTION_CONTRACT",
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/1/action_type"
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-002(SET_MODE)로 준비 단계에 연결됩니다. 결과 상태는 적용 뒤 내부값 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "EXECUTION_CONTRACT",
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/2/action_type"
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-003(SET_TEMPERATURE)로 준비 단계에 연결됩니다. 결과 상태는 적용 뒤 내부값 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "EXECUTION_CONTRACT",
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/3/action_type"
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-004(APPLY_COMMANDS)로 준비 단계에 연결됩니다. 적용 결과는 이어지는 내부 mode와 setTemp 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/selector",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/observed_device_id",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/required_device_id",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/0/runtime_id_guard"
+        ],
+        "reason": "준비가 끝난 뒤 1번 장비의 내부 mode가 COOL인지 실행 중에 읽어 확인하고, 읽기 전에 장비 번호 1을 대조합니다. 사전조건의 대상·항목·값과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/1/selector",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/1/observed_device_id",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/1/required_device_id",
+          "COMPILER_PLAN_FACTS/indexed_internal_readers/1/runtime_id_guard"
+        ],
+        "reason": "준비가 끝난 뒤 1번 장비의 내부 setTemp가 24인지 실행 중에 읽어 확인하고, 읽기 전에 장비 번호 1을 대조합니다. 사전조건의 대상·항목·값과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0/statement",
+          "APPROVED_TC/expected_results/0/verify_after_step",
+          "APPROVED_TC/expected_results/0/observation_target",
+          "EXECUTION_INTERFACE/readers/0/target_device_id",
+          "EXECUTION_INTERFACE/readers/0/after_action_id",
+          "EXECUTION_INTERFACE/readers/0/effective_expected/setTemp"
+        ],
+        "reason": "ACT-006 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1/statement",
+          "APPROVED_TC/expected_results/1/verify_after_step",
+          "APPROVED_TC/expected_results/1/observation_target",
+          "EXECUTION_INTERFACE/readers/1/target_device_id",
+          "EXECUTION_INTERFACE/readers/1/after_action_id",
+          "EXECUTION_INTERFACE/readers/1/effective_expected/setTemp"
+        ],
+        "reason": "ACT-006 직후 1번 장비 카드의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2/statement",
+          "APPROVED_TC/expected_results/2/verify_after_step",
+          "APPROVED_TC/expected_results/2/observation_target",
+          "EXECUTION_INTERFACE/readers/2/target_device_id",
+          "EXECUTION_INTERFACE/readers/2/after_action_id",
+          "EXECUTION_INTERFACE/readers/2/effective_expected/setTemp"
+        ],
+        "reason": "ACT-006 직후 1번 장비 내부값의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3/statement",
+          "APPROVED_TC/expected_results/3/verify_after_step",
+          "APPROVED_TC/expected_results/3/observation_target",
+          "EXECUTION_INTERFACE/readers/3/target_device_id",
+          "EXECUTION_INTERFACE/readers/3/after_action_id",
+          "EXECUTION_INTERFACE/readers/3/effective_expected/setTemp"
+        ],
+        "reason": "ACT-007 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4/statement",
+          "APPROVED_TC/expected_results/4/verify_after_step",
+          "APPROVED_TC/expected_results/4/observation_target",
+          "EXECUTION_INTERFACE/readers/4/target_device_id",
+          "EXECUTION_INTERFACE/readers/4/after_action_id",
+          "EXECUTION_INTERFACE/readers/4/effective_expected/setTemp"
+        ],
+        "reason": "ACT-008 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5/statement",
+          "APPROVED_TC/expected_results/5/verify_after_step",
+          "APPROVED_TC/expected_results/5/observation_target",
+          "EXECUTION_INTERFACE/readers/5/target_device_id",
+          "EXECUTION_INTERFACE/readers/5/after_action_id",
+          "EXECUTION_INTERFACE/readers/5/effective_expected/setTemp"
+        ],
+        "reason": "ACT-008 직후 1번 장비 카드의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6/statement",
+          "APPROVED_TC/expected_results/6/verify_after_step",
+          "APPROVED_TC/expected_results/6/observation_target",
+          "EXECUTION_INTERFACE/readers/6/target_device_id",
+          "EXECUTION_INTERFACE/readers/6/after_action_id",
+          "EXECUTION_INTERFACE/readers/6/effective_expected/setTemp"
+        ],
+        "reason": "ACT-008 직후 1번 장비 내부값의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7/statement",
+          "APPROVED_TC/expected_results/7/verify_after_step",
+          "APPROVED_TC/expected_results/7/observation_target",
+          "EXECUTION_INTERFACE/readers/7/target_device_id",
+          "EXECUTION_INTERFACE/readers/7/after_action_id",
+          "EXECUTION_INTERFACE/readers/7/effective_expected/setTemp"
+        ],
+        "reason": "ACT-010 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8/statement",
+          "APPROVED_TC/expected_results/8/verify_after_step",
+          "APPROVED_TC/expected_results/8/observation_target",
+          "EXECUTION_INTERFACE/readers/8/target_device_id",
+          "EXECUTION_INTERFACE/readers/8/after_action_id",
+          "EXECUTION_INTERFACE/readers/8/effective_expected/setTemp"
+        ],
+        "reason": "ACT-010 직후 1번 장비 카드의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9/statement",
+          "APPROVED_TC/expected_results/9/verify_after_step",
+          "APPROVED_TC/expected_results/9/observation_target",
+          "EXECUTION_INTERFACE/readers/9/target_device_id",
+          "EXECUTION_INTERFACE/readers/9/after_action_id",
+          "EXECUTION_INTERFACE/readers/9/effective_expected/setTemp"
+        ],
+        "reason": "ACT-010 직후 1번 장비 내부값의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10/statement",
+          "APPROVED_TC/expected_results/10/verify_after_step",
+          "APPROVED_TC/expected_results/10/observation_target",
+          "EXECUTION_INTERFACE/readers/10/target_device_id",
+          "EXECUTION_INTERFACE/readers/10/after_action_id",
+          "EXECUTION_INTERFACE/readers/10/effective_expected/setTemp"
+        ],
+        "reason": "ACT-011 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11/statement",
+          "APPROVED_TC/expected_results/11/verify_after_step",
+          "APPROVED_TC/expected_results/11/observation_target",
+          "EXECUTION_INTERFACE/readers/11/target_device_id",
+          "EXECUTION_INTERFACE/readers/11/after_action_id",
+          "EXECUTION_INTERFACE/readers/11/effective_expected/setTemp"
+        ],
+        "reason": "ACT-012 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12/statement",
+          "APPROVED_TC/expected_results/12/verify_after_step",
+          "APPROVED_TC/expected_results/12/observation_target",
+          "EXECUTION_INTERFACE/readers/12/target_device_id",
+          "EXECUTION_INTERFACE/readers/12/after_action_id",
+          "EXECUTION_INTERFACE/readers/12/effective_expected/setTemp"
+        ],
+        "reason": "ACT-012 직후 1번 장비 카드의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13/statement",
+          "APPROVED_TC/expected_results/13/verify_after_step",
+          "APPROVED_TC/expected_results/13/observation_target",
+          "EXECUTION_INTERFACE/readers/13/target_device_id",
+          "EXECUTION_INTERFACE/readers/13/after_action_id",
+          "EXECUTION_INTERFACE/readers/13/effective_expected/setTemp"
+        ],
+        "reason": "ACT-012 직후 1번 장비 내부값의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0/action_type",
+          "APPROVED_TC/execution_spec/operations/0/source_text",
+          "UI_INVENTORY/elements/11/selector"
+        ],
+        "reason": "TC의 ACT-001 문장을 같은 순서와 단계로 옮겼고, 위치는 1번 장비 카드입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1/action_type",
+          "APPROVED_TC/execution_spec/operations/1/source_text",
+          "UI_INVENTORY/elements/12/selector"
+        ],
+        "reason": "TC의 ACT-002 문장을 같은 순서와 단계로 옮겼고, 위치는 모드 냉방 버튼입니다. 값 COOL도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2/action_type",
+          "APPROVED_TC/execution_spec/operations/2/source_text",
+          "UI_INVENTORY/elements/17/selector"
+        ],
+        "reason": "TC의 ACT-003 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 24도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3/action_type",
+          "APPROVED_TC/execution_spec/operations/3/source_text",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "TC의 ACT-004 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4/action_type",
+          "APPROVED_TC/execution_spec/operations/4/source_text",
+          "UI_INVENTORY/elements/17/selector"
+        ],
+        "reason": "TC의 ACT-005 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 30도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5/action_type",
+          "APPROVED_TC/execution_spec/operations/5/source_text",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "TC의 ACT-006 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6/action_type",
+          "APPROVED_TC/execution_spec/operations/6/source_text",
+          "UI_INVENTORY/elements/19/selector"
+        ],
+        "reason": "TC의 ACT-007 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 증가 버튼입니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7/action_type",
+          "APPROVED_TC/execution_spec/operations/7/source_text",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "TC의 ACT-008 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8/action_type",
+          "APPROVED_TC/execution_spec/operations/8/source_text",
+          "UI_INVENTORY/elements/17/selector"
+        ],
+        "reason": "TC의 ACT-009 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 20도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9/action_type",
+          "APPROVED_TC/execution_spec/operations/9/source_text",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "TC의 ACT-010 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10/action_type",
+          "APPROVED_TC/execution_spec/operations/10/source_text",
+          "UI_INVENTORY/elements/18/selector"
+        ],
+        "reason": "TC의 ACT-011 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 감소 버튼입니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/11/action_type",
+          "APPROVED_TC/execution_spec/operations/11/source_text",
+          "UI_INVENTORY/elements/20/selector"
+        ],
+        "reason": "TC의 ACT-012 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/12/action_type",
+          "APPROVED_TC/execution_spec/operations/12/source_text",
+          "UI_INVENTORY/elements/20/selector",
+          "COMPILER_PLAN_FACTS/controller_recovery/action_id",
+          "COMPILER_PLAN_FACTS/controller_recovery/target_device_id",
+          "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+          "COMPILER_PLAN_FACTS/controller_recovery/includes_preparation_changes"
+        ],
+        "reason": "복원 단계에서 1번 장비의 준비 전 기록으로 모드와 설정 온도를 되돌리고 적용한 뒤 전체 제어값을 비교합니다. TC의 복원 조작과 같습니다. 복원 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/1",
+          "APPROVED_TC/restoration/confirmations/0/source_text",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/3/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/3/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/4/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/4/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/7/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/7/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/10/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/10/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/11/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/11/capture_timing"
+        ],
+        "reason": "ER-001, ER-004, ER-005, ER-008, ER-011, ER-012가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/2",
+          "APPROVED_TC/restoration/confirmations/1/source_text",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/5/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/5/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/8/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/8/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/12/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/12/capture_timing"
+        ],
+        "reason": "ER-002, ER-006, ER-009, ER-013가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/3",
+          "APPROVED_TC/restoration/confirmations/2/source_text",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/6/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/6/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/9/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/9/capture_timing",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/13/observation_target",
+          "COMPILER_PLAN_FACTS/automatic_baseline_captures/13/capture_timing"
+        ],
+        "reason": "ER-003, ER-007, ER-010, ER-014가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restore_steps/4",
+          "APPROVED_TC/restoration/confirmations/3/source_text",
+          "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+          "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+          "COMPILER_PLAN_FACTS/controller_recovery/internal_fields/2"
+        ],
+        "reason": "준비 확인 0번이 읽는 1번 장비의 내부 mode를 준비 전 기록과 비교하도록 연결돼 있고, 전체 제어값 비교에도 mode가 들어 있습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "SELECT_DEVICE"
+          }
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-001(SELECT_DEVICE)로 준비 단계에 연결됩니다. 선택 뒤 선택된 장비 번호가 1인지 기다립니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "제어 패널에서 모드를 냉방(COOL)으로 고른다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/action_type",
+            "quote": "SET_MODE"
+          }
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-002(SET_MODE)로 준비 단계에 연결됩니다. 결과 상태는 적용 뒤 내부값 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "제어 패널에서 설정 온도를 24°C로 맞춘다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "SET_TEMPERATURE"
+          }
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-003(SET_TEMPERATURE)로 준비 단계에 연결됩니다. 결과 상태는 적용 뒤 내부값 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "EXECUTION_CONTRACT",
+            "quote": "Host execution contract (not a new product requirement):\nrestore_required and structured restoration define ordinary restoration. restore_observed_hvac_state is only the legacy mode/temperature compatibility option, NOT a master restoration switch. False is correct for fan/power/lock-only tests with valid restoration.\nFor state_effect TCs, the compiler saves original observations BEFORE setup, checks preconditions AFTER setup, then runs TEST. RESTORE_OBSERVED_CONTROLLER restores all changed controller fields through the UI. restore_confirmations link ER readers to their saved original values; selectors/reader implementations need not be repeated in each confirmation. Actual success still requires runtime evidence.\nSELECT_DEVICE clicks the target card and waits for window.__vccs.selectedUnitId == plan.target_device_id. INTERNAL_DEVICE_FIELDS_EQUALS resolves devices by that same id, not by an unspecified array index.\nCONTROLLER_UI_FIELDS_EQUALS reads the card DOM at #device-card-1, or panel DOM at .detail-panel. These are different locations and must match the TC observation target; neither substitutes for the other or for internal state. Values are decoded as status OPERATION/STOP, mode COOL/HEAT/FAN/DRY/AUTO, fanSpeed LOW/MED/HIGH/AUTO, locked boolean, setTemp number (unavailable display gives null). Use codes, not translated labels, for these decoded field readers.\nPrecondition CONTROLLER_UI_FIELD uses a virtual reader selector card.status/card.mode/card.fanSpeed/card.setTemp/card.locked or panel.status/panel.mode/panel.fanSpeed/panel.setTemp/panel.locked. It reads one of the same DOM fields. card.selected reads the target card's selected class (boolean), not internal state. These selectors are reader names, not arbitrary CSS or executable code; the corresponding #device-card-1 or .detail-panel must be observed uniquely. Read original capture instructions with the compiler's automatic pre-setup snapshot, not an invented fixed initial value. Every explicit prepared value still requires its own runtime check.\nSRS changes and official TC registration require separate human approval. Checkpoint passage permits the next automatic stage only. Pipeline approval notes are workflow facts, not new product features, and do not mean approval has already occurred.\n"
+          },
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "APPLY_COMMANDS"
+          }
+        ],
+        "reason": "조작을 지시하는 준비 문장이며 ACT-004(APPLY_COMMANDS)로 준비 단계에 연결됩니다. 적용 결과는 이어지는 내부 mode와 setTemp 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/selector",
+            "quote": "window.__vccs.devices[0].mode"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/observed_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/required_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/0/runtime_id_guard",
+            "quote": "true"
+          }
+        ],
+        "reason": "준비가 끝난 뒤 1번 장비의 내부 mode가 COOL인지 실행 중에 읽어 확인하고, 읽기 전에 장비 번호 1을 대조합니다. 사전조건의 대상·항목·값과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/1/selector",
+            "quote": "window.__vccs.devices[0].setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/1/observed_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/1/required_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/indexed_internal_readers/1/runtime_id_guard",
+            "quote": "true"
+          }
+        ],
+        "reason": "준비가 끝난 뒤 1번 장비의 내부 setTemp가 24인지 실행 중에 읽어 확인하고, 읽기 전에 장비 번호 1을 대조합니다. 사전조건의 대상·항목·값과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0/statement",
+            "quote": "30°C를 적용한 뒤 제어 패널의 설정 온도 표시는 30°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/verify_after_step",
+            "quote": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/0/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/after_action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/0/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-006 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1/statement",
+            "quote": "30°C를 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 30°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/verify_after_step",
+            "quote": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/1/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/after_action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/1/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-006 직후 1번 장비 카드의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2/statement",
+            "quote": "30°C를 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 30이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/verify_after_step",
+            "quote": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/2/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/after_action_id",
+            "quote": "ACT-006"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/2/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-006 직후 1번 장비 내부값의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3/statement",
+            "quote": "31°C를 시도한 직후 제어 패널의 설정 온도 표시는 그대로 30°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/verify_after_step",
+            "quote": "상한 밖 차단 구간: 제어 패널의 온도 증가 버튼을 한 번 눌러 31°C를 시도한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/3/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/3/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/3/after_action_id",
+            "quote": "ACT-007"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/3/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-007 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4/statement",
+            "quote": "31°C를 시도하고 적용한 뒤 제어 패널의 설정 온도 표시는 그대로 30°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/verify_after_step",
+            "quote": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/4/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/4/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/4/after_action_id",
+            "quote": "ACT-008"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/4/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-008 직후 제어 패널의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5/statement",
+            "quote": "31°C를 시도하고 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 30°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/verify_after_step",
+            "quote": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/5/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/5/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/5/after_action_id",
+            "quote": "ACT-008"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/5/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-008 직후 1번 장비 카드의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6/statement",
+            "quote": "31°C를 시도하고 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 그대로 30이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/verify_after_step",
+            "quote": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/6/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/6/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/6/after_action_id",
+            "quote": "ACT-008"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/6/effective_expected/setTemp",
+            "quote": "30"
+          }
+        ],
+        "reason": "ACT-008 직후 1번 장비 내부값의 설정 온도가 30인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7/statement",
+            "quote": "20°C를 적용한 뒤 제어 패널의 설정 온도 표시는 20°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/7/verify_after_step",
+            "quote": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/7/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/7/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/7/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/7/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-010 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8/statement",
+            "quote": "20°C를 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 20°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/8/verify_after_step",
+            "quote": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/8/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/8/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/8/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/8/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-010 직후 1번 장비 카드의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9/statement",
+            "quote": "20°C를 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 20이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/9/verify_after_step",
+            "quote": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/9/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/9/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/9/after_action_id",
+            "quote": "ACT-010"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/9/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-010 직후 1번 장비 내부값의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10/statement",
+            "quote": "19°C를 시도한 직후 제어 패널의 설정 온도 표시는 그대로 20°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/10/verify_after_step",
+            "quote": "하한 밖 차단 구간: 제어 패널의 온도 감소 버튼을 한 번 눌러 19°C를 시도한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/10/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/10/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/10/after_action_id",
+            "quote": "ACT-011"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/10/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-011 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11/statement",
+            "quote": "19°C를 시도하고 적용한 뒤 제어 패널의 설정 온도 표시는 그대로 20°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/11/verify_after_step",
+            "quote": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/11/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/11/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/11/after_action_id",
+            "quote": "ACT-012"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/11/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-012 직후 제어 패널의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12/statement",
+            "quote": "19°C를 시도하고 적용한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 20°C이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/12/verify_after_step",
+            "quote": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/12/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/12/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/12/after_action_id",
+            "quote": "ACT-012"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/12/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-012 직후 1번 장비 카드의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13/statement",
+            "quote": "19°C를 시도하고 적용한 뒤 1번 장비(IDU-00)의 내부 setTemp는 그대로 20이다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/13/verify_after_step",
+            "quote": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "APPROVED_TC/expected_results/13/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/13/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/13/after_action_id",
+            "quote": "ACT-012"
+          },
+          {
+            "source_id": "EXECUTION_INTERFACE/readers/13/effective_expected/setTemp",
+            "quote": "20"
+          }
+        ],
+        "reason": "ACT-012 직후 1번 장비 내부값의 설정 온도가 20인지 비교합니다. TC가 적은 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/action_type",
+            "quote": "SELECT_DEVICE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0/source_text",
+            "quote": "중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/11/selector",
+            "quote": "#device-card-1 .card-body-split"
+          }
+        ],
+        "reason": "TC의 ACT-001 문장을 같은 순서와 단계로 옮겼고, 위치는 1번 장비 카드입니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/action_type",
+            "quote": "SET_MODE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1/source_text",
+            "quote": "제어 패널에서 모드를 냉방(COOL)으로 고른다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/12/selector",
+            "quote": "#det-mode-cool"
+          }
+        ],
+        "reason": "TC의 ACT-002 문장을 같은 순서와 단계로 옮겼고, 위치는 모드 냉방 버튼입니다. 값 COOL도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/action_type",
+            "quote": "SET_TEMPERATURE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2/source_text",
+            "quote": "제어 패널에서 설정 온도를 24°C로 맞춘다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/17/selector",
+            "quote": "#det-temp-display"
+          }
+        ],
+        "reason": "TC의 ACT-003 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 24도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3/source_text",
+            "quote": "제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "TC의 ACT-004 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/action_type",
+            "quote": "SET_TEMPERATURE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4/source_text",
+            "quote": "상한 적용 구간: 제어 패널에서 설정 온도를 30°C로 맞춘다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/17/selector",
+            "quote": "#det-temp-display"
+          }
+        ],
+        "reason": "TC의 ACT-005 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 30도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5/source_text",
+            "quote": "상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "TC의 ACT-006 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6/source_text",
+            "quote": "상한 밖 차단 구간: 제어 패널의 온도 증가 버튼을 한 번 눌러 31°C를 시도한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/19/selector",
+            "quote": "#det-temp-up-btn"
+          }
+        ],
+        "reason": "TC의 ACT-007 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 증가 버튼입니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7/source_text",
+            "quote": "상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "TC의 ACT-008 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/action_type",
+            "quote": "SET_TEMPERATURE"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8/source_text",
+            "quote": "하한 적용 구간: 제어 패널에서 설정 온도를 20°C로 맞춘다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/17/selector",
+            "quote": "#det-temp-display"
+          }
+        ],
+        "reason": "TC의 ACT-009 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 표시를 읽고 증가·감소 버튼으로 맞추는 동작입니다. 값 20도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9/source_text",
+            "quote": "하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "TC의 ACT-010 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/action_type",
+            "quote": "CLICK"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10/source_text",
+            "quote": "하한 밖 차단 구간: 제어 패널의 온도 감소 버튼을 한 번 눌러 19°C를 시도한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/18/selector",
+            "quote": "#det-temp-down-btn"
+          }
+        ],
+        "reason": "TC의 ACT-011 문장을 같은 순서와 단계로 옮겼고, 위치는 온도 감소 버튼입니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11/action_type",
+            "quote": "APPLY_COMMANDS"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11/source_text",
+            "quote": "하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          }
+        ],
+        "reason": "TC의 ACT-012 문장을 같은 순서와 단계로 옮겼고, 위치는 적용 버튼입니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12/action_type",
+            "quote": "RESTORE_OBSERVED_CONTROLLER"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12/source_text",
+            "quote": "준비와 시험으로 바뀐 1번 장비(IDU-00)의 모드와 설정 온도를 준비 전에 기록한 원래 상태로 복원하고 적용한다."
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/20/selector",
+            "quote": ".btn-apply-cmd"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/action_id",
+            "quote": "ACT-013"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/target_device_id",
+            "quote": "1"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/includes_preparation_changes",
+            "quote": "true"
+          }
+        ],
+        "reason": "복원 단계에서 1번 장비의 준비 전 기록으로 모드와 설정 온도를 되돌리고 적용한 뒤 전체 제어값을 비교합니다. TC의 복원 조작과 같습니다. 복원 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0/source_text",
+            "quote": "복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/0/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/3/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/3/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/4/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/4/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/7/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/7/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/10/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/10/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/11/observation_target",
+            "quote": "제어 패널의 설정 온도 표시(1번 장비 IDU-00)"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/11/capture_timing",
+            "quote": "BEFORE_SETUP"
+          }
+        ],
+        "reason": "ER-001, ER-004, ER-005, ER-008, ER-011, ER-012가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1/source_text",
+            "quote": "복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/1/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/5/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/5/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/8/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/8/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/12/observation_target",
+            "quote": "1번 장비(IDU-00) 카드의 설정 온도 표시"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/12/capture_timing",
+            "quote": "BEFORE_SETUP"
+          }
+        ],
+        "reason": "ER-002, ER-006, ER-009, ER-013가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2/source_text",
+            "quote": "복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/2/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/6/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/6/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/9/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/9/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/13/observation_target",
+            "quote": "1번 장비(IDU-00)의 내부 setTemp"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/automatic_baseline_captures/13/capture_timing",
+            "quote": "BEFORE_SETUP"
+          }
+        ],
+        "reason": "ER-003, ER-007, ER-010, ER-014가 읽는 같은 관찰 위치의 준비 전 기록값과 복원 후 값을 비교하도록 연결돼 있습니다. 고정된 기본값과 비교하지 않습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "복원 후 '1번 장비(IDU-00)의 내부 mode' 항목을 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3/source_text",
+            "quote": "복원 후 '1번 장비(IDU-00)의 내부 mode' 항목을 준비 전 기록값과 비교한다."
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/comparison",
+            "quote": "FULL_CONTROLLER_SNAPSHOT_EQUALS_ORIGINAL"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/controller_recovery/internal_fields/2",
+            "quote": "mode"
+          }
+        ],
+        "reason": "준비 확인 0번이 읽는 1번 장비의 내부 mode를 준비 전 기록과 비교하도록 연결돼 있고, 전체 제어값 비교에도 mode가 들어 있습니다."
+      }
+    ]
+  }
+}

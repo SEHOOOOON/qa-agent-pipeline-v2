@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0",
+  "run_id": "RUN-20261224-090000-F80001",
+  "stage": "ORCHESTRATOR_AGENT_1_TO_3",
+  "status": "STOPPED",
+  "selected_tc_id": null,
+  "target_file": "virtual-controller.html",
+  "stage_exit_codes": {
+    "agent1": 0,
+    "agent2": 2
+  },
+  "completed_stages": [
+    "agent1"
+  ],
+  "stopped_at": "agent2",
+  "created_at": "2026-12-23T23:54:24.808637+00:00",
+  "agent1_manifest_sha256": "ce2c684b9882f1d03226e635dc171786d1adfe65195bcf145babdf992e0f4cdf",
+  "agent2_manifest_sha256": "c9927b3ff4ed8ce0639d5085118ec2fac355c72aa16cc7f77a0ff6f0b1584447",
+  "agent3_manifest_sha256": null
+}

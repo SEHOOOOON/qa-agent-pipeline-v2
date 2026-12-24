@@ -1,0 +1,409 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_001 _______________________________
+
+    def test_tc_cand_001():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches = []
+        test_completed = False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            state_change_started = False
+            preparation_started = False
+            test_state_started = False
+            try:
+                page.goto(TARGET_URL, wait_until='domcontentloaded')
+                page.evaluate('() => localStorage.clear()')
+                page.reload(wait_until='domcontentloaded')
+                page.wait_for_selector('body', timeout=5000)
+                def observe_restoration():
+                    changes = []
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_0):
+                        changes.append('ER-001' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_1):
+                        changes.append('ER-002' + ' state differs from pre-test observation')
+                    actual = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, prepared_restore_baseline_2):
+                        changes.append('ER-003' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_3):
+                        changes.append('ER-004' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_4):
+                        changes.append('ER-005' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_5):
+                        changes.append('ER-006' + ' state differs from pre-test observation')
+                    actual = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, prepared_restore_baseline_6):
+                        changes.append('ER-007' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_7):
+                        changes.append('ER-008' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_8):
+                        changes.append('ER-009' + ' state differs from pre-test observation')
+                    actual = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, prepared_restore_baseline_9):
+                        changes.append('ER-010' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_10):
+                        changes.append('ER-011' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_11):
+                        changes.append('ER-012' + ' state differs from pre-test observation')
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, prepared_restore_baseline_12):
+                        changes.append('ER-013' + ' state differs from pre-test observation')
+                    actual = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, prepared_restore_baseline_13):
+                        changes.append('ER-014' + ' state differs from pre-test observation')
+                    actual_controller = _controller_snapshot(page, 1)
+                    if not _qa_values_equal(actual_controller['state'], controller_prepared['state']) or any(not _qa_values_equal(actual_controller['ui'][k], controller_prepared['ui'][k]) for k in ('card_classes', 'card_values', 'card_locked')):
+                        changes.append('controller applied state differs from prepared observation')
+                    return changes
+                # ACT-001 PRECONDITION: 중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.
+                page.locator('#device-card-1 .card-body-split').click()
+                page.wait_for_function("() => window.__vccs.selectedUnitId === 1")
+                controller_original = _controller_baseline(page, 1)
+                restore_baseline_0 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                restore_baseline_1 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                restore_baseline_2 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                restore_baseline_3 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                restore_baseline_4 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                restore_baseline_5 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                restore_baseline_6 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                restore_baseline_7 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                restore_baseline_8 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                restore_baseline_9 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                restore_baseline_10 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                restore_baseline_11 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                restore_baseline_12 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                restore_baseline_13 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                prepared_restore_baseline_0 = restore_baseline_0
+                prepared_restore_baseline_1 = restore_baseline_1
+                prepared_restore_baseline_2 = restore_baseline_2
+                prepared_restore_baseline_3 = restore_baseline_3
+                prepared_restore_baseline_4 = restore_baseline_4
+                prepared_restore_baseline_5 = restore_baseline_5
+                prepared_restore_baseline_6 = restore_baseline_6
+                prepared_restore_baseline_7 = restore_baseline_7
+                prepared_restore_baseline_8 = restore_baseline_8
+                prepared_restore_baseline_9 = restore_baseline_9
+                prepared_restore_baseline_10 = restore_baseline_10
+                prepared_restore_baseline_11 = restore_baseline_11
+                prepared_restore_baseline_12 = restore_baseline_12
+                prepared_restore_baseline_13 = restore_baseline_13
+                controller_prepared = controller_original
+                state_change_started = True
+                preparation_started = True
+                # ACT-002 PRECONDITION: 제어 패널에서 모드를 냉방(COOL)으로 고른다.
+                page.locator('#det-mode-cool').click()
+                state_change_started = True
+                preparation_started = True
+                # ACT-003 PRECONDITION: 제어 패널에서 설정 온도를 24°C로 맞춘다.
+                _set_temperature(page, 24.0)
+                state_change_started = True
+                preparation_started = True
+                # ACT-004 PRECONDITION: 제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.
+                page.locator('.btn-apply-cmd').click()
+                _settle_commands(page)
+                prepared_restore_baseline_0 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                prepared_restore_baseline_1 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                prepared_restore_baseline_2 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                prepared_restore_baseline_3 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                prepared_restore_baseline_4 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                prepared_restore_baseline_5 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                prepared_restore_baseline_6 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                prepared_restore_baseline_7 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                prepared_restore_baseline_8 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                prepared_restore_baseline_9 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                prepared_restore_baseline_10 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                prepared_restore_baseline_11 = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                prepared_restore_baseline_12 = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                prepared_restore_baseline_13 = page.evaluate('({id, fields}) => { const d = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(f => [f, d ? d[f] : null])); }', {'id': 1, 'fields': ['setTemp']})
+                controller_prepared = _controller_snapshot(page, 1)
+                print('CONTROLLER_PREPARED: ' + repr(controller_prepared))
+                precondition_values = {}
+                def observe_preconditions():
+                    precondition_errors = []
+                    # PRECONDITION: 1 1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.
+                    precondition_actual = page.evaluate('() => window.__vccs.devices[0]?.id === 1 ? window.__vccs.devices[0].mode : null')
+                    precondition_values[1] = precondition_actual
+                    if not (type(precondition_actual) is type('COOL') and precondition_actual == 'COOL'):
+                        precondition_errors.append('check 1 expected=' + repr('COOL') + ' actual=' + repr(precondition_actual))
+                    # PRECONDITION: 2 1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.
+                    precondition_actual = page.evaluate('() => window.__vccs.devices[0]?.id === 1 ? window.__vccs.devices[0].setTemp : null')
+                    precondition_values[2] = precondition_actual
+                    if not (type(precondition_actual) in (int, float) and precondition_actual == 24):
+                        precondition_errors.append('check 2 expected=' + repr(24) + ' actual=' + repr(precondition_actual))
+                    return precondition_errors
+                precondition_errors = _wait_for_observations(page, observe_preconditions)
+                for check_index, observed_value in precondition_values.items():
+                    print('PRECONDITION_OBSERVED: ' + str(check_index) + ' ' + repr(observed_value))
+                if precondition_errors:
+                    page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                    raise AssertionError('PRECONDITION_NOT_MET: ' + ' | '.join(precondition_errors))
+                print('PRECONDITIONS_VERIFIED: 2')
+                state_change_started = True
+                test_state_started = True
+                # ACT-005 TEST: 상한 적용 구간: 제어 패널에서 설정 온도를 30°C로 맞춘다.
+                _request_temperature(page, 30.0)
+                state_change_started = True
+                test_state_started = True
+                # ACT-006 TEST: 상한 적용 구간: 제어 패널의 적용 버튼을 눌러 30°C를 1번 장비(IDU-00)에 적용한다.
+                page.locator('.btn-apply-cmd').click()
+                _settle_commands(page)
+                observations = {}
+                def observe():
+                    observations.clear()
+                    mismatches = []
+                    # EXPECTED_RESULT: ER-001
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-001' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-001', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '.detail-panel', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-006'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-001'] = observation
+                    # EXPECTED_RESULT: ER-002
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-002' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-002', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '#device-card-1', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-006'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-002'] = observation
+                    # EXPECTED_RESULT: ER-003
+                    mismatch_count_before = len(mismatches)
+                    actual = page.evaluate("({id, fields}) => { const device = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(field => [field, device ? device[field] : null])); }", {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-003' + f': internal device fields={actual}')
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-003', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_DEVICE_FIELDS_EQUALS', 'selector': 'window.__vccs.devices', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-006'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-003'] = observation
+                    return mismatches
+                try:
+                    group_errors = _wait_for_observations(page, observe)
+                    if not group_errors:
+                        group_errors = _hold_observations(page, observe)
+                    mismatches.extend(group_errors)
+                finally:
+                    for observation in observations.values():
+                        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))
+                state_change_started = True
+                test_state_started = True
+                # ACT-007 TEST: 상한 밖 차단 구간: 제어 패널의 온도 증가 버튼을 한 번 눌러 31°C를 시도한다.
+                page.locator('#det-temp-up-btn').click()
+                observations = {}
+                def observe():
+                    observations.clear()
+                    mismatches = []
+                    # EXPECTED_RESULT: ER-004
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-004' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-004', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '.detail-panel', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-007'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-004'] = observation
+                    return mismatches
+                try:
+                    group_errors = _wait_for_observations(page, observe)
+                    if not group_errors:
+                        group_errors = _hold_observations(page, observe)
+                    mismatches.extend(group_errors)
+                finally:
+                    for observation in observations.values():
+                        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))
+                state_change_started = True
+                test_state_started = True
+                # ACT-008 TEST: 상한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 31°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.
+                page.locator('.btn-apply-cmd').click()
+                _settle_commands(page)
+                observations = {}
+                def observe():
+                    observations.clear()
+                    mismatches = []
+                    # EXPECTED_RESULT: ER-005
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-005' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-005', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '.detail-panel', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-008'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-005'] = observation
+                    # EXPECTED_RESULT: ER-006
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-006' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-006', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '#device-card-1', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-008'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-006'] = observation
+                    # EXPECTED_RESULT: ER-007
+                    mismatch_count_before = len(mismatches)
+                    actual = page.evaluate("({id, fields}) => { const device = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(field => [field, device ? device[field] : null])); }", {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, {'setTemp': 30}):
+                        mismatches.append('ER-007' + f': internal device fields={actual}')
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-007', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_DEVICE_FIELDS_EQUALS', 'selector': 'window.__vccs.devices', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 30}], 'after_action_id': 'ACT-008'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-007'] = observation
+                    return mismatches
+                try:
+                    group_errors = _wait_for_observations(page, observe)
+                    if not group_errors:
+                        group_errors = _hold_observations(page, observe)
+                    mismatches.extend(group_errors)
+                finally:
+                    for observation in observations.values():
+                        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))
+                state_change_started = True
+                test_state_started = True
+                # ACT-009 TEST: 하한 적용 구간: 제어 패널에서 설정 온도를 20°C로 맞춘다.
+                _request_temperature(page, 20.0)
+                state_change_started = True
+                test_state_started = True
+                # ACT-010 TEST: 하한 적용 구간: 제어 패널의 적용 버튼을 눌러 20°C를 1번 장비(IDU-00)에 적용한다.
+                page.locator('.btn-apply-cmd').click()
+                _settle_commands(page)
+                observations = {}
+                def observe():
+                    observations.clear()
+                    mismatches = []
+                    # EXPECTED_RESULT: ER-008
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-008' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-008', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '.detail-panel', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-010'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-008'] = observation
+                    # EXPECTED_RESULT: ER-009
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-009' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-009', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '#device-card-1', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-010'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-009'] = observation
+                    # EXPECTED_RESULT: ER-010
+                    mismatch_count_before = len(mismatches)
+                    actual = page.evaluate("({id, fields}) => { const device = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(field => [field, device ? device[field] : null])); }", {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-010' + f': internal device fields={actual}')
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-010', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_DEVICE_FIELDS_EQUALS', 'selector': 'window.__vccs.devices', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-010'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-010'] = observation
+                    return mismatches
+                try:
+                    group_errors = _wait_for_observations(page, observe)
+                    if not group_errors:
+                        group_errors = _hold_observations(page, observe)
+                    mismatches.extend(group_errors)
+                finally:
+                    for observation in observations.values():
+                        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))
+                state_change_started = True
+                test_state_started = True
+                # ACT-011 TEST: 하한 밖 차단 구간: 제어 패널의 온도 감소 버튼을 한 번 눌러 19°C를 시도한다.
+                page.locator('#det-temp-down-btn').click()
+                observations = {}
+                def observe():
+                    observations.clear()
+                    mismatches = []
+                    # EXPECTED_RESULT: ER-011
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-011' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-011', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '.detail-panel', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-011'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-011'] = observation
+                    return mismatches
+                try:
+                    group_errors = _wait_for_observations(page, observe)
+                    if not group_errors:
+                        group_errors = _hold_observations(page, observe)
+                    mismatches.extend(group_errors)
+                finally:
+                    for observation in observations.values():
+                        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))
+                state_change_started = True
+                test_state_started = True
+                # ACT-012 TEST: 하한 밖 차단 구간: 제어 패널의 적용 버튼을 눌러 19°C 시도 뒤의 값을 1번 장비(IDU-00)에 적용한다.
+                page.locator('.btn-apply-cmd').click()
+                _settle_commands(page)
+                observations = {}
+                def observe():
+                    observations.clear()
+                    mismatches = []
+                    # EXPECTED_RESULT: ER-012
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'panel').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-012' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-012', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '.detail-panel', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-012'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-012'] = observation
+                    # EXPECTED_RESULT: ER-013
+                    mismatch_count_before = len(mismatches)
+                    actual = {k: v for k, v in _controller_ui_fields(page, 1, 'card').items() if k in ['setTemp']}
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-013' + ': controller UI=' + repr(actual))
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-013', 'observation_layer': 'UI', 'strategy': 'CONTROLLER_UI_FIELDS_EQUALS', 'selector': '#device-card-1', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-012'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-013'] = observation
+                    # EXPECTED_RESULT: ER-014
+                    mismatch_count_before = len(mismatches)
+                    actual = page.evaluate("({id, fields}) => { const device = window.__vccs.devices.find(d => d.id === id); return Object.fromEntries(fields.map(field => [field, device ? device[field] : null])); }", {'id': 1, 'fields': ['setTemp']})
+                    if not _qa_values_equal(actual, {'setTemp': 20}):
+                        mismatches.append('ER-014' + f': internal device fields={actual}')
+                    observation = {'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001', 'target_device_id': 1, 'assertion': {'result_id': 'ER-014', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_DEVICE_FIELDS_EQUALS', 'selector': 'window.__vccs.devices', 'expected_number': None, 'expected_text': None, 'expected_value': None, 'expected_fields': [{'field_name': 'setTemp', 'expected_value': 20}], 'after_action_id': 'ACT-012'}}
+                    observation.update(actual=actual, matched=len(mismatches) == mismatch_count_before)
+                    observations['ER-014'] = observation
+                    return mismatches
+                try:
+                    group_errors = _wait_for_observations(page, observe)
+                    if not group_errors:
+                        group_errors = _hold_observations(page, observe)
+                    mismatches.extend(group_errors)
+                finally:
+                    for observation in observations.values():
+                        print('QA_ASSERTION_OBSERVED: ' + json.dumps(observation, ensure_ascii=True, allow_nan=False))
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': 'RUN-20261224-090000-F80002', 'tc_id': 'TC-CAND-001'}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-011: controller UI={'setTemp': 19.0} | ER-012: controller UI={'setTemp': 19.0} | ER-013: controller UI={'setTemp': 19.0} | ER-014: internal device fields={'setTemp': 19}
+E               assert not ["ER-011: controller UI={'setTemp': 19.0}", "ER-012: controller UI={'setTemp': 19.0}", "ER-013: controller UI={'setTemp': 19.0}", "ER-014: internal device fields={'setTemp': 19}"]
+
+test_tc_cand_001.py:555: AssertionError
+----------------------------- Captured stdout call -----------------------------
+CONTROLLER_ORIGINAL: {'state': {'status': 'STOP', 'mode': 'COOL', 'fanSpeed': 'LOW', 'setTemp': 24, 'locked': False}, 'ui': {'status': {'#det-power-on-btn': False, '#det-power-off-btn': True}, 'mode': {'#det-mode-auto': False, '#det-mode-cool': True, '#det-mode-heat': False, '#det-mode-fan': False, '#det-mode-dry': False}, 'fanSpeed': {'#det-fan-low': True, '#det-fan-med': False, '#det-fan-high': False, '#det-fan-auto': False}, 'locked': {'#det-lock-on-btn': False, '#det-lock-off-btn': True}, 'temperature': '24.0°C', 'temperature_enabled': [True, True], 'card_classes': ['ac-device-card', 'mode-cool', 'state-stop'], 'card_values': ['❄️ 냉방', '약풍', '24.0°C'], 'card_locked': False}}
+CONTROLLER_PREPARED: {'state': {'status': 'STOP', 'mode': 'COOL', 'fanSpeed': 'LOW', 'setTemp': 24, 'locked': False}, 'ui': {'status': {'#det-power-on-btn': False, '#det-power-off-btn': True}, 'mode': {'#det-mode-auto': False, '#det-mode-cool': True, '#det-mode-heat': False, '#det-mode-fan': False, '#det-mode-dry': False}, 'fanSpeed': {'#det-fan-low': True, '#det-fan-med': False, '#det-fan-high': False, '#det-fan-auto': False}, 'locked': {'#det-lock-on-btn': False, '#det-lock-off-btn': True}, 'temperature': '24.0°C', 'temperature_enabled': [True, True], 'card_classes': ['ac-device-card', 'mode-cool', 'state-stop'], 'card_values': ['❄️ 냉방', '약풍', '24.0°C'], 'card_locked': False}}
+PRECONDITION_OBSERVED: 1 'COOL'
+PRECONDITION_OBSERVED: 2 24
+PRECONDITIONS_VERIFIED: 2
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-001", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": ".detail-panel", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-006"}, "actual": {"setTemp": 30.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-002", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": "#device-card-1", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-006"}, "actual": {"setTemp": 30.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-003", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS", "selector": "window.__vccs.devices", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-006"}, "actual": {"setTemp": 30}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-004", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": ".detail-panel", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-007"}, "actual": {"setTemp": 30.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-005", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": ".detail-panel", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-008"}, "actual": {"setTemp": 30.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-006", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": "#device-card-1", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-008"}, "actual": {"setTemp": 30.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-007", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS", "selector": "window.__vccs.devices", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 30}], "after_action_id": "ACT-008"}, "actual": {"setTemp": 30}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-008", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": ".detail-panel", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-010"}, "actual": {"setTemp": 20.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-009", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": "#device-card-1", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-010"}, "actual": {"setTemp": 20.0}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-010", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS", "selector": "window.__vccs.devices", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-010"}, "actual": {"setTemp": 20}, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-011", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": ".detail-panel", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-011"}, "actual": {"setTemp": 19.0}, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-012", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": ".detail-panel", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-012"}, "actual": {"setTemp": 19.0}, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-013", "observation_layer": "UI", "strategy": "CONTROLLER_UI_FIELDS_EQUALS", "selector": "#device-card-1", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-012"}, "actual": {"setTemp": 19.0}, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001", "target_device_id": 1, "assertion": {"result_id": "ER-014", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_DEVICE_FIELDS_EQUALS", "selector": "window.__vccs.devices", "expected_number": null, "expected_text": null, "expected_value": null, "expected_fields": [{"field_name": "setTemp", "expected_value": 20}], "after_action_id": "ACT-012"}, "actual": {"setTemp": 19}, "matched": false}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-001"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-001,ER-002,ER-003,ER-004,ER-005,ER-006,ER-007,ER-008,ER-009,ER-010,ER-011,ER-012,ER-013,ER-014
+1 failed in 26.69s

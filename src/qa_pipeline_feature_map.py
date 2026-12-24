@@ -66,12 +66,22 @@ def uses_product_map(test_case) -> bool:
     return spec is not None and spec.binding_contract == PRODUCT_MAP_CONTRACT
 
 
-def product_map_applies(target_requirement_id: str, requirements) -> bool:
-    """Offer the map only when the frozen SRS defines these functions and the change targets one."""
+def affected_requirement_ids(analysis) -> list[str]:
+    """Requirements Agent 1 says this change reaches."""
+    return [item.requirement_id for item in analysis.requirement_effects if item.relation.value != "NO_IMPACT"]
+
+
+def product_map_applies(target_requirement_id: str, requirements, affected=()) -> bool:
+    """Offer the map only when the frozen SRS defines these functions and the change targets or reaches one.
+
+    A change to a central control (e.g. the temperature range) can also reach schedules or the API,
+    which only this map can operate.
+    """
     rule = product_map()["applies_when"]
     ids = [str(key) for key in requirements]
     return (all(any(key.startswith(prefix) for key in ids) for prefix in rule["srs_has_all"])
-            and any(target_requirement_id.startswith(prefix) for prefix in rule["target"]))
+            and (any(target_requirement_id.startswith(prefix) for prefix in rule["target"])
+                 or any(str(key).startswith(prefix) for key in affected for prefix in rule["affected"])))
 
 
 def product_map_options() -> dict[str, Any]:

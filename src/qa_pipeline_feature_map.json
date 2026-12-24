@@ -26,6 +26,13 @@
    "REQ-ENV-",
    "REQ-CONTROL-",
    "REQ-TEMP-002"
+  ],
+  "affected": [
+   "REQ-GRP-",
+   "REQ-SCH-",
+   "REQ-API-",
+   "REQ-LOCAL-",
+   "REQ-HIST-"
   ]
  },
  "parameters": {

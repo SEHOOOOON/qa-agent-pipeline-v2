@@ -29,6 +29,7 @@ jobs:
           - { name: 새 화면 연결표, paths: tests/test_feature_map.py }
           - { name: 나머지, paths: tests --ignore=tests/test_agent3.py --ignore=tests/test_feature_map.py }
           - { name: 새 화면, folder: product_v2, paths: tests }
+          - { name: 공식 TC, official: true }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +48,12 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
           TEST_PATHS: ${{ matrix.paths }}
+          OFFICIAL: ${{ matrix.official }}
         run: |
+          if [ -n "$OFFICIAL" ]; then
+            python product_v2/tools/official_regression.py
+            exit
+          fi
           if [ -n "$SHARD" ]; then
             TEST_PATHS=$(grep -oE '^def test_[A-Za-z0-9_]+' tests/test_agent3.py | sed 's/^def //' \
               | awk -v s="$SHARD" 'NR % 3 == s {print "tests/test_agent3.py::" $0}')

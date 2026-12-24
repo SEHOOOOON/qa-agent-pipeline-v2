@@ -1,0 +1,358 @@
+{
+  "contract_version": "1.3",
+  "run_id": "RUN-20261224-090000-F80002",
+  "stage": "VALIDATION_EXECUTION",
+  "status": "COMPLETED",
+  "candidate_result": {
+    "test_id": "TC-CAND-001",
+    "source": "NEW_AUTOMATION_CANDIDATE",
+    "requirement_ids": [
+      "REQ-TEMP-001"
+    ],
+    "status": "ASSERTION_FAILED",
+    "source_outcome": "PRODUCT_MISMATCH_CANDIDATE",
+    "exit_code": 1,
+    "duration_ms": 28976,
+    "test_file": "agent3_candidates/TC-CAND-001/candidates/test_tc_cand_001.py",
+    "test_sha256": "df91356c4165f5891818e0258abe4ff8e5aa448c062607d253694408dc930eb1",
+    "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+    "reused": true,
+    "stdout_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+    "stderr_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+    "evidence_files": [
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+    ],
+    "evidence_sha256": {
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt": "7a9590724a49dc11dadc4e8205be86093ee586a5dae22b99327b9c8438ccb038",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png": "e5c0127e71eb4e50b2d4b8535fa8714374f3da175bc8a00c9bc498397377bc7a",
+      "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip": "4175357ae337095ef5b33fd59509db450a84a60566a4e56671a198ac43448e82"
+    },
+    "evidence_complete": true,
+    "exception_type": "AssertionError",
+    "raw_message": "1 failed in 26.69s"
+  },
+  "candidate_results": [
+    {
+      "test_id": "TC-CAND-001",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "status": "ASSERTION_FAILED",
+      "source_outcome": "PRODUCT_MISMATCH_CANDIDATE",
+      "exit_code": 1,
+      "duration_ms": 28976,
+      "test_file": "agent3_candidates/TC-CAND-001/candidates/test_tc_cand_001.py",
+      "test_sha256": "df91356c4165f5891818e0258abe4ff8e5aa448c062607d253694408dc930eb1",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stdout.txt": "7a9590724a49dc11dadc4e8205be86093ee586a5dae22b99327b9c8438ccb038",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-final.png": "e5c0127e71eb4e50b2d4b8535fa8714374f3da175bc8a00c9bc498397377bc7a",
+        "agent3_candidates/TC-CAND-001/evidence/TC-CAND-001/trial-trace.zip": "4175357ae337095ef5b33fd59509db450a84a60566a4e56671a198ac43448e82"
+      },
+      "evidence_complete": true,
+      "exception_type": "AssertionError",
+      "raw_message": "1 failed in 26.69s"
+    },
+    {
+      "test_id": "TC-CAND-002",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 15300,
+      "test_file": "agent3_candidates/TC-CAND-002/candidates/test_tc_cand_002.py",
+      "test_sha256": "817f9c590889f673a113257ebcc091dfcb7ae027db820463786d7d23880ee6bd",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stdout.txt": "432961f4a894755c405a78d788522d56fd06b85c774236ce24c85c68e80fb065",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-final.png": "96068ab5b68103d0bc80f995bce2dcd5c110321e9af8eacd09b0f16a5b70be6e",
+        "agent3_candidates/TC-CAND-002/evidence/TC-CAND-002/trial-trace.zip": "3c20287cf85440bcbcb783808e5651342bf2476fb8cbee4ae5e8c66f0dac15ce"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 13.71s"
+    },
+    {
+      "test_id": "TC-CAND-003",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-001",
+        "REQ-SCH-002"
+      ],
+      "status": "ASSERTION_FAILED",
+      "source_outcome": "PRODUCT_MISMATCH_CANDIDATE",
+      "exit_code": 1,
+      "duration_ms": 26744,
+      "test_file": "agent3_candidates/TC-CAND-003/candidates/test_tc_cand_003.py",
+      "test_sha256": "dbe6e6451b0ba719b7532276638eff7b7df53d2399a92971c79dfd3970da0d14",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-final.png",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stdout.txt": "361ffe0229dfbd0770c18b96454b4c85274e9e7c954b72d08d98d1c7fc784c6a",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-final.png": "2e524289b755c5daf350acacb200e93e31b838ca6e6ca5219dcb5fe14d4697b9",
+        "agent3_candidates/TC-CAND-003/evidence/TC-CAND-003/trial-trace.zip": "6d64c7653333054484de03e91e56e133b61ad23cba7ee3eb35e1a865a0c55457"
+      },
+      "evidence_complete": true,
+      "exception_type": "AssertionError",
+      "raw_message": "1 failed in 24.67s"
+    },
+    {
+      "test_id": "TC-CAND-004",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-SCH-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 7838,
+      "test_file": "agent3_candidates/TC-CAND-004/candidates/test_tc_cand_004.py",
+      "test_sha256": "cf74625454ac10eeb6a2d659f0a40b16e151d9b1d5861d258b763414f3413b6c",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-final.png",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stdout.txt": "38b1b1fdcfe7fed453967235794a75f0cec2b45daf8262a53892315715aa9da7",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-final.png": "20e7ce38b70109df0bd0b3ac8830f68545653efc4ffbdbc8f9a719640835ce9b",
+        "agent3_candidates/TC-CAND-004/evidence/TC-CAND-004/trial-trace.zip": "a4b4d589c638f1b5e3f23b357b615e4f8b15a527813962d44ec10cc6965d06e2"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 6.87s"
+    },
+    {
+      "test_id": "TC-CAND-005",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "status": "ASSERTION_FAILED",
+      "source_outcome": "PRODUCT_MISMATCH_CANDIDATE",
+      "exit_code": 1,
+      "duration_ms": 27142,
+      "test_file": "agent3_candidates/TC-CAND-005/candidates/test_tc_cand_005.py",
+      "test_sha256": "a2b51fec06d744684a9ab73f26eb6ba1a6ccf3feb8a30545e90253cc65f4d053",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-final.png",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stdout.txt": "9b5cf36e3860a806d29fc41fc08ef8351e3b6f6c1c84c51b42128645d4ab1aec",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-final.png": "b565fccb9c910b41c4136969455486189cc5a2cac1a3d67ecd9892bc34fc619a",
+        "agent3_candidates/TC-CAND-005/evidence/TC-CAND-005/trial-trace.zip": "69738a6b59440b6f9490ff4f5b7028b7df9e0c6c7825c4c10db3686b81a7dd0b"
+      },
+      "evidence_complete": true,
+      "exception_type": "AssertionError",
+      "raw_message": "1 failed in 25.14s"
+    },
+    {
+      "test_id": "TC-CAND-006",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001",
+        "REQ-API-002"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 10521,
+      "test_file": "agent3_candidates/TC-CAND-006/candidates/test_tc_cand_006.py",
+      "test_sha256": "e8b1a04310d2d2f2048318ccfaf955745a9e0a0494066fe2e4e2257ba7317080",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-final.png",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stdout.txt": "fddb6e7ed82f9aabfadb26784e0dbeafad655e71bf53fb9f59a389b788a095a9",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-final.png": "9d4b80d287f7f373b231d2694c1f8032e316a2cb5824f4f5203e635eddec1730",
+        "agent3_candidates/TC-CAND-006/evidence/TC-CAND-006/trial-trace.zip": "0fb1a967366d77a75d57b333c1ebc9065d033e7d1e977e0886179ac0792f1eb5"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 9.35s"
+    },
+    {
+      "test_id": "TC-CAND-007",
+      "source": "NEW_AUTOMATION_CANDIDATE",
+      "requirement_ids": [
+        "REQ-TEMP-001"
+      ],
+      "status": "PASSED",
+      "source_outcome": "PASS",
+      "exit_code": 0,
+      "duration_ms": 10655,
+      "test_file": "agent3_candidates/TC-CAND-007/candidates/test_tc_cand_007.py",
+      "test_sha256": "9f263400ed2007e825e0d76e5b5a430221c7fd3ea9a59ac32642dc9316be03df",
+      "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+      "reused": true,
+      "stdout_file": "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stdout.txt",
+      "stderr_file": "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stderr.txt",
+      "evidence_files": [
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stdout.txt",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stderr.txt",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-final.png",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-trace.zip"
+      ],
+      "evidence_sha256": {
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stdout.txt": "081ffdc5c396b7944b01a11b213a35a48eea47b6850056ce58299e67a074d187",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-final.png": "6abd8d230e71f28ebe146af768bdef18b5664f0ed171c14cce6a2bc1a8ef5d27",
+        "agent3_candidates/TC-CAND-007/evidence/TC-CAND-007/trial-trace.zip": "d8961dc92b660fd1e1b0d579c1f78bd618e609063043d00bd4b9b67bc90dbf78"
+      },
+      "evidence_complete": true,
+      "exception_type": null,
+      "raw_message": "1 passed in 9.62s"
+    }
+  ],
+  "environment_precheck": {
+    "test_id": "TC-ENV-000",
+    "source": "ENVIRONMENT_PRECHECK",
+    "requirement_ids": [
+      "REQ-ENV-001"
+    ],
+    "status": "PASSED",
+    "source_outcome": "PYTEST_PASSED",
+    "exit_code": 0,
+    "duration_ms": 1361,
+    "test_file": "test_controller.py",
+    "test_sha256": "c41ecc54bca9241a3b6c95611ae8de8b34af0a3968ef1dfbe683c080ee686ece",
+    "target_sha256": "07cd41f475dca8581e1e30c456cbfbadbf828eeef4e9ce249e555151624a200b",
+    "reused": false,
+    "stdout_file": "validation_evidence/TC-ENV-000/stdout.txt",
+    "stderr_file": "validation_evidence/TC-ENV-000/stderr.txt",
+    "evidence_files": [
+      "validation_evidence/TC-ENV-000/stdout.txt",
+      "validation_evidence/TC-ENV-000/stderr.txt"
+    ],
+    "evidence_sha256": {
+      "validation_evidence/TC-ENV-000/stdout.txt": "97cc604b278848ce863a0253666589cc3ac937fa0216e56935aae6a394c22f16",
+      "validation_evidence/TC-ENV-000/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence_complete": true,
+    "exception_type": null,
+    "raw_message": "1 passed in 0.85s"
+  },
+  "selected_regression_ids": [],
+  "regression_results": [],
+  "blocked_reason": null,
+  "제외_범위": [
+    "이미 20°C보다 낮게 설정된 장비를 냉방으로 바꿀 때의 처리",
+    "모드를 고르지 않고 설정 온도만 고른 예약",
+    "송풍·제습·자동 모드의 범위",
+    "SRS 기준 제외: 섭씨 설정 범위는 16~30°C여야 합니다. | 송풍·제습·자동 모드의 범위",
+    "SRS 기준 제외: 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). | 모드를 고르지 않고 설정 온도만 고른 예약"
+  ],
+  "제외된_정보_부족": [],
+  "최종_확인_사항": [
+    "CP1: 변경 전 값이 대상 SRS 행에서 직접 확인되지 않습니다.",
+    "CP2: °F 화면에서 모드를 냉방으로 고른 예약의 입력 범위는 요청에 °F 숫자로 적혀 있지 않습니다. REQ-SCH-001 개정안에는 저장되는 설정 온도가 20~30°C 안이어야 한다고만 적었으니, °F 숫자를 따로 적을지 확인해 주세요.",
+    "CP2: REQ-TEMP-001의 요구사항 문장 '섭씨 설정 범위는 16~30°C여야 합니다.'는 개정안 범위(인수 기준) 밖이라 그대로입니다. 냉방의 새 범위와 함께 읽을 때 어긋나 보이지 않게 고칠지 확인해 주세요."
+  ],
+  "SRS_개정_제안": [
+    {
+      "proposal_id": "SRS-REV-001",
+      "requirement_id": "REQ-TEMP-001",
+      "source_condition_ids": [
+        "COND-001",
+        "COND-002",
+        "COND-003",
+        "COND-004",
+        "COND-005",
+        "COND-006",
+        "COND-007",
+        "COND-008",
+        "COND-009"
+      ],
+      "current_acceptance_criteria": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**",
+      "proposed_acceptance_criteria": "냉방(COOL)의 설정 온도 범위는 20~30°C이고, 난방(HEAT)을 비롯해 이번에 바뀌지 않은 대상의 범위는 기존과 같은 16~30°C입니다. 범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). 모드를 냉방으로 고른 예약과 냉방 장비의 설정 온도를 바꾸는 API 요청은 20~30°C입니다. API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**",
+      "reason": "냉방의 설정 온도 범위가 20~30°C로 바뀌어 제어 패널·냉방 예약·냉방 장비 API 요청에 적용됩니다. 난방 범위와 차단 방식, API 정수 규칙은 그대로 둡니다."
+    },
+    {
+      "proposal_id": "SRS-REV-002",
+      "requirement_id": "REQ-SCH-002",
+      "source_condition_ids": [
+        "COND-003",
+        "COND-004",
+        "COND-008"
+      ],
+      "current_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "proposed_acceptance_criteria": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖(모드를 냉방으로 고른 예약은 20~30 정수 밖), 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**",
+      "reason": "모드를 냉방으로 고른 예약은 20~30°C 밖이면 만들어지지 않아야 하므로 온도 거부 기준에 냉방의 경우를 더합니다."
+    },
+    {
+      "proposal_id": "SRS-REV-003",
+      "requirement_id": "REQ-SCH-001",
+      "source_condition_ids": [
+        "COND-003",
+        "COND-004"
+      ],
+      "current_acceptance_criteria": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). **(3차 답 8)**",
+      "proposed_acceptance_criteria": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). 모드를 냉방으로 고른 예약은 저장되는 설정 온도가 20~30°C 안이어야 합니다. **(3차 답 8)**",
+      "reason": "예약 입력 기준이 모드 구분 없이 적혀 있어, 모드를 냉방으로 고른 예약에는 20~30°C만 허용한다는 기준을 더합니다. 화면 단위 입력과 정수 °C 저장 방식은 그대로 둡니다."
+    }
+  ],
+  "자동화_제외_TC": [],
+  "created_at": "2026-12-24T00:07:38.386932+00:00"
+}

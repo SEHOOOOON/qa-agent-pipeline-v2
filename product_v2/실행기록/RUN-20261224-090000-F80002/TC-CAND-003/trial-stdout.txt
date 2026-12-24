@@ -1,0 +1,140 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_tc_cand_003 _______________________________
+
+    def test_tc_cand_003():
+        EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+        mismatches, restore_problems = [], []
+        original, completed, captured = None, False, False
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            context = browser.new_context()
+            context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            try:
+                page.goto(TARGET_URL, wait_until='load')
+                _ready(page)
+                original = _baseline(page, RESTORABLE)
+                _watch_notifications(page)
+                _watch_commands(page)
+                # ACT-001 PRECONDITION unit.celsius: 화면의 온도 단위를 °C로 둔다.
+                _act(page, 'CLICK', '#unit-c-btn')
+                # PRECONDITION: 화면의 온도 단위가 °C인지 확인한다.
+                # PRECONDITION: 내부에 저장된 예약 수가 0인지 확인한다.
+                # PRECONDITION: 예약 창의 예약 목록이 0줄인지 확인한다.
+                _verify_preconditions(page, [{'reader': {'kind': 'READ', 'js': 'currentTempUnit', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'C'}, {'reader': {'kind': 'READ', 'js': 'V.schedules.length', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 0}, {'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].filter(r => seen(r) && r.cells.length > 1).length", 'param': None, 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': 0}], original['reference'])
+                reference = _read(page, REFERENCE)
+                # ACT-002 TEST schedule.name: '냉방20' 예약: 예약 창의 이름 칸에 '냉방20'이라고 적는다.
+                _act(page, 'FILL', '#v2-sch-name', value='냉방20', window='schedule')
+                # ACT-003 TEST schedule.day.check:1: '냉방20' 예약: 요일 '월'을 체크한다.
+                _act(page, 'CHECK', "#v2-sch-days input[value='1']", window='schedule')
+                # ACT-004 TEST schedule.time: '냉방20' 예약: 시각 칸에 '09:00'을 적는다.
+                _act(page, 'FILL', '#v2-sch-time', value='09:00', window='schedule')
+                # ACT-005 TEST schedule.target: '냉방20' 예약: 대상에서 '전체'를 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-target', value='ALL', window='schedule')
+                # ACT-006 TEST schedule.mode: '냉방20' 예약: 동작 중 모드에서 '냉방'을 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-mode', value='COOL', window='schedule')
+                # ACT-007 TEST schedule.temperature: '냉방20' 예약: 동작 중 설정 온도 칸에 '20'을 친다.
+                _act(page, 'FILL', '#v2-sch-temp', value='20', window='schedule', method='keys')
+                # ACT-008 TEST schedule.add: '냉방20' 예약: 예약 추가 버튼을 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-sch-add', window='schedule', timed=True)
+                # EXPECTED_RESULT: ER-018
+                # EXPECTED_RESULT: ER-019
+                # EXPECTED_RESULT: ER-020
+                # EXPECTED_RESULT: ER-021
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-018', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.listed:냉방20', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].some(r => seen(r) && cell(r, 1) === param)", 'param': '냉방20', 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'assertion': {'result_id': 'ER-019', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.exists:냉방20', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.some(s => s.name === param)', 'param': '냉방20', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'assertion': {'result_id': 'ER-020', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.set.mode:냉방20', 'expected_number': None, 'expected_text': None, 'expected_value': 'COOL', 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "(s => s ? (s.set.mode === undefined ? 'NONE' : s.set.mode) : null)(V.schedules.find(s => s.name === param))", 'param': '냉방20', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'COOL'}, {'assertion': {'result_id': 'ER-021', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.set.setTemp:냉방20', 'expected_number': None, 'expected_text': None, 'expected_value': 20, 'expected_fields': [], 'after_action_id': 'ACT-008'}, 'reader': {'kind': 'READ', 'js': "(s => s ? (s.set.setTemp === undefined ? 'NONE' : s.set.setTemp) : null)(V.schedules.find(s => s.name === param))", 'param': '냉방20', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 20}], reference, since, hold=True)
+                # ACT-009 TEST schedule.name: '냉방30' 예약: 예약 창의 이름 칸에 '냉방30'이라고 적는다.
+                _act(page, 'FILL', '#v2-sch-name', value='냉방30', window='schedule')
+                # ACT-010 TEST schedule.day.check:1: '냉방30' 예약: 요일 '월'을 체크한다.
+                _act(page, 'CHECK', "#v2-sch-days input[value='1']", window='schedule')
+                # ACT-011 TEST schedule.time: '냉방30' 예약: 시각 칸에 '09:00'을 적는다.
+                _act(page, 'FILL', '#v2-sch-time', value='09:00', window='schedule')
+                # ACT-012 TEST schedule.target: '냉방30' 예약: 대상에서 '전체'를 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-target', value='ALL', window='schedule')
+                # ACT-013 TEST schedule.mode: '냉방30' 예약: 동작 중 모드에서 '냉방'을 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-mode', value='COOL', window='schedule')
+                # ACT-014 TEST schedule.temperature: '냉방30' 예약: 동작 중 설정 온도 칸에 '30'을 친다.
+                _act(page, 'FILL', '#v2-sch-temp', value='30', window='schedule', method='keys')
+                # ACT-015 TEST schedule.add: '냉방30' 예약: 예약 추가 버튼을 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-sch-add', window='schedule', timed=True)
+                # EXPECTED_RESULT: ER-022
+                # EXPECTED_RESULT: ER-023
+                # EXPECTED_RESULT: ER-024
+                # EXPECTED_RESULT: ER-025
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-022', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.listed:냉방30', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].some(r => seen(r) && cell(r, 1) === param)", 'param': '냉방30', 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'assertion': {'result_id': 'ER-023', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.exists:냉방30', 'expected_number': None, 'expected_text': None, 'expected_value': True, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.some(s => s.name === param)', 'param': '냉방30', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': True}, {'assertion': {'result_id': 'ER-024', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.set.mode:냉방30', 'expected_number': None, 'expected_text': None, 'expected_value': 'COOL', 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': "(s => s ? (s.set.mode === undefined ? 'NONE' : s.set.mode) : null)(V.schedules.find(s => s.name === param))", 'param': '냉방30', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 'COOL'}, {'assertion': {'result_id': 'ER-025', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.set.setTemp:냉방30', 'expected_number': None, 'expected_text': None, 'expected_value': 30, 'expected_fields': [], 'after_action_id': 'ACT-015'}, 'reader': {'kind': 'READ', 'js': "(s => s ? (s.set.setTemp === undefined ? 'NONE' : s.set.setTemp) : null)(V.schedules.find(s => s.name === param))", 'param': '냉방30', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 30}], reference, since, hold=True)
+                # ACT-016 TEST schedule.name: '냉방31' 예약: 예약 창의 이름 칸에 '냉방31'이라고 적는다.
+                _act(page, 'FILL', '#v2-sch-name', value='냉방31', window='schedule')
+                # ACT-017 TEST schedule.day.check:1: '냉방31' 예약: 요일 '월'을 체크한다.
+                _act(page, 'CHECK', "#v2-sch-days input[value='1']", window='schedule')
+                # ACT-018 TEST schedule.time: '냉방31' 예약: 시각 칸에 '09:00'을 적는다.
+                _act(page, 'FILL', '#v2-sch-time', value='09:00', window='schedule')
+                # ACT-019 TEST schedule.target: '냉방31' 예약: 대상에서 '전체'를 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-target', value='ALL', window='schedule')
+                # ACT-020 TEST schedule.mode: '냉방31' 예약: 동작 중 모드에서 '냉방'을 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-mode', value='COOL', window='schedule')
+                # ACT-021 TEST schedule.temperature: '냉방31' 예약: 동작 중 설정 온도 칸에 '31'을 친다.
+                _act(page, 'FILL', '#v2-sch-temp', value='31', window='schedule', method='keys')
+                # ACT-022 TEST schedule.add: '냉방31' 예약: 예약 추가 버튼을 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-sch-add', window='schedule', timed=True)
+                # EXPECTED_RESULT: ER-026
+                # EXPECTED_RESULT: ER-027
+                # EXPECTED_RESULT: ER-028
+                # EXPECTED_RESULT: ER-029
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-026', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.listed:냉방31', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-022'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].some(r => seen(r) && cell(r, 1) === param)", 'param': '냉방31', 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-027', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.exists:냉방31', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-022'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.some(s => s.name === param)', 'param': '냉방31', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-028', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.rows', 'expected_number': None, 'expected_text': None, 'expected_value': 2, 'expected_fields': [], 'after_action_id': 'ACT-022'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].filter(r => seen(r) && r.cells.length > 1).length", 'param': None, 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': 2}, {'assertion': {'result_id': 'ER-029', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.count', 'expected_number': None, 'expected_text': None, 'expected_value': 2, 'expected_fields': [], 'after_action_id': 'ACT-022'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.length', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 2}], reference, since, hold=True)
+                # ACT-023 TEST schedule.name: '냉방19' 예약: 예약 창의 이름 칸에 '냉방19'이라고 적는다.
+                _act(page, 'FILL', '#v2-sch-name', value='냉방19', window='schedule')
+                # ACT-024 TEST schedule.day.check:1: '냉방19' 예약: 요일 '월'을 체크한다.
+                _act(page, 'CHECK', "#v2-sch-days input[value='1']", window='schedule')
+                # ACT-025 TEST schedule.time: '냉방19' 예약: 시각 칸에 '09:00'을 적는다.
+                _act(page, 'FILL', '#v2-sch-time', value='09:00', window='schedule')
+                # ACT-026 TEST schedule.target: '냉방19' 예약: 대상에서 '전체'를 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-target', value='ALL', window='schedule')
+                # ACT-027 TEST schedule.mode: '냉방19' 예약: 동작 중 모드에서 '냉방'을 고른다.
+                _act(page, 'SELECT_OPTION', '#v2-sch-mode', value='COOL', window='schedule')
+                # ACT-028 TEST schedule.temperature: '냉방19' 예약: 동작 중 설정 온도 칸에 '19'을 친다.
+                _act(page, 'FILL', '#v2-sch-temp', value='19', window='schedule', method='keys')
+                # ACT-029 TEST schedule.add: '냉방19' 예약: 예약 추가 버튼을 누른다.
+                since = len(_notifications(page))
+                _act(page, 'CLICK', '#v2-sch-add', window='schedule', timed=True)
+                # EXPECTED_RESULT: ER-030
+                # EXPECTED_RESULT: ER-031
+                # EXPECTED_RESULT: ER-032
+                # EXPECTED_RESULT: ER-033
+                mismatches += _check(page, [{'assertion': {'result_id': 'ER-030', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.listed:냉방19', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-029'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].some(r => seen(r) && cell(r, 1) === param)", 'param': '냉방19', 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-031', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.exists:냉방19', 'expected_number': None, 'expected_text': None, 'expected_value': False, 'expected_fields': [], 'after_action_id': 'ACT-029'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.some(s => s.name === param)', 'param': '냉방19', 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': False}, {'assertion': {'result_id': 'ER-032', 'observation_layer': 'UI', 'strategy': 'UI_VALUE_EQUALS', 'selector': 'map:schedule.rows', 'expected_number': None, 'expected_text': None, 'expected_value': 2, 'expected_fields': [], 'after_action_id': 'ACT-029'}, 'reader': {'kind': 'READ', 'js': "[...document.querySelectorAll('#v2-sch-list tr')].filter(r => seen(r) && r.cells.length > 1).length", 'param': None, 'window': 'schedule', 'compare': 'EQUALS', 'only_class': None}, 'expected': 2}, {'assertion': {'result_id': 'ER-033', 'observation_layer': 'INTERNAL_STATE', 'strategy': 'INTERNAL_VALUE_EQUALS', 'selector': 'map:schedule.count', 'expected_number': None, 'expected_text': None, 'expected_value': 2, 'expected_fields': [], 'after_action_id': 'ACT-029'}, 'reader': {'kind': 'READ', 'js': 'V.schedules.length', 'param': None, 'window': None, 'compare': 'EQUALS', 'only_class': None}, 'expected': 2}], reference, since, hold=True)
+                page.screenshot(path=str(EVIDENCE_DIR / 'trial-final.png'), full_page=True)
+                captured = True
+                print('QA_ASSERTIONS_COMPLETE: ' + json.dumps({'version': 'assertion-observations-1.0', 'run_id': RUN_ID, 'tc_id': TC_ID}))
+>               assert not mismatches, 'PRODUCT_MISMATCH: ' + ' | '.join(mismatches)
+E               AssertionError: PRODUCT_MISMATCH: ER-030 expected=False actual=True | ER-032 expected=2 actual=3 | ER-031 expected=False actual=True | ER-033 expected=2 actual=3
+E               assert not ['ER-030 expected=False actual=True', 'ER-032 expected=2 actual=3', 'ER-031 expected=False actual=True', 'ER-033 expected=2 actual=3']
+
+test_tc_cand_003.py:426: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PRECONDITION_OBSERVED: 1 'C'
+PRECONDITION_OBSERVED: 2 0
+PRECONDITION_OBSERVED: 3 0
+PRECONDITIONS_VERIFIED: 3
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-018", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.listed:\ub0c9\ubc2920", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-019", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.exists:\ub0c9\ubc2920", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-020", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.set.mode:\ub0c9\ubc2920", "expected_number": null, "expected_text": null, "expected_value": "COOL", "expected_fields": [], "after_action_id": "ACT-008"}, "actual": "COOL", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-021", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.set.setTemp:\ub0c9\ubc2920", "expected_number": null, "expected_text": null, "expected_value": 20, "expected_fields": [], "after_action_id": "ACT-008"}, "actual": 20, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-022", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.listed:\ub0c9\ubc2930", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-023", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.exists:\ub0c9\ubc2930", "expected_number": null, "expected_text": null, "expected_value": true, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": true, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-024", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.set.mode:\ub0c9\ubc2930", "expected_number": null, "expected_text": null, "expected_value": "COOL", "expected_fields": [], "after_action_id": "ACT-015"}, "actual": "COOL", "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-025", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.set.setTemp:\ub0c9\ubc2930", "expected_number": null, "expected_text": null, "expected_value": 30, "expected_fields": [], "after_action_id": "ACT-015"}, "actual": 30, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-026", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.listed:\ub0c9\ubc2931", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-022"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-028", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.rows", "expected_number": null, "expected_text": null, "expected_value": 2, "expected_fields": [], "after_action_id": "ACT-022"}, "actual": 2, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-027", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.exists:\ub0c9\ubc2931", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-022"}, "actual": false, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-029", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.count", "expected_number": null, "expected_text": null, "expected_value": 2, "expected_fields": [], "after_action_id": "ACT-022"}, "actual": 2, "matched": true}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-030", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.listed:\ub0c9\ubc2919", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-029"}, "actual": true, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-032", "observation_layer": "UI", "strategy": "UI_VALUE_EQUALS", "selector": "map:schedule.rows", "expected_number": null, "expected_text": null, "expected_value": 2, "expected_fields": [], "after_action_id": "ACT-029"}, "actual": 3, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-031", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.exists:\ub0c9\ubc2919", "expected_number": null, "expected_text": null, "expected_value": false, "expected_fields": [], "after_action_id": "ACT-029"}, "actual": true, "matched": false}
+QA_ASSERTION_OBSERVED: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003", "target_device_id": 1, "assertion": {"result_id": "ER-033", "observation_layer": "INTERNAL_STATE", "strategy": "INTERNAL_VALUE_EQUALS", "selector": "map:schedule.count", "expected_number": null, "expected_text": null, "expected_value": 2, "expected_fields": [], "after_action_id": "ACT-029"}, "actual": 3, "matched": false}
+QA_ASSERTIONS_COMPLETE: {"version": "assertion-observations-1.0", "run_id": "RUN-20261224-090000-F80002", "tc_id": "TC-CAND-003"}
+RESTORE_STATUS: RESTORED
+RESTORE_CONFIRMATIONS_VERIFIED: ER-018,ER-019,ER-020,ER-021,ER-022,ER-023,ER-024,ER-025,ER-026,ER-027,ER-028,ER-029,ER-030,ER-031,ER-032,ER-033
+1 failed in 24.67s

@@ -1,0 +1,1027 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT2",
+  "input_sha256": "09279bc6be10da41e5163f0c8e081cf591178fcdedff41e06940b9c83fb5f300",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_005",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance",
+          "RANGE_CHANGE_RULES"
+        ],
+        "reason": "준비로 냉방·24°C를 만들고 확인한 뒤 30 적용(ACT-006)·31 시도(ACT-007/008)·20 적용(ACT-010)·19 시도(ACT-011/012)를 각 조작 직후 같은 장비의 패널·카드·내부값으로 판정합니다(ER-001~014). 기대값과 시점이 요청과 맞고 안내 문구를 추가하지 않았습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "난방·24°C를 준비·확인한 뒤 16°C를 적용하고(ACT-006) 같은 장비의 패널·카드·내부값 16을 확인합니다(ER-015~017). 난방 확인을 하한 16°C로 한다는 요청과 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "모드를 냉방으로 고른 예약을 20·30으로 만들어 목록·저장·모드·온도를 확인하고(ER-018~025), 31·19는 다른 입력이 같은 상태에서 추가 직후 목록과 저장에 없고 수가 2 그대로인지 확인합니다(ER-026~033). 예약이 만들어지지 않는다는 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "°C 화면에서 모드 난방·16°C 예약을 추가하고 직후에 목록 표시, 내부 저장, 모드 HEAT, 온도 16을 확인합니다(ER-034~037). 바뀌지 않은 난방 하한 확인과 맞습니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance",
+          "SRS/REQ-API-002/acceptance"
+        ],
+        "reason": "냉방 24°C 장비에 PATCH로 30·31·20·19를 차례로 보내고 보낼 때마다 판정합니다. 30·20은 패널·카드·내부값 반영(ER-038~040, 046~048), 31·19는 400 BAD_REQUEST와 값 유지(ER-041~045, 049~053)로 요청과 같습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "난방 24°C 장비를 준비·확인하고 PATCH로 16을 보낸 직후 같은 장비의 패널·카드·내부값 16을 확인합니다(ER-054~056). 난방 하한 유지 확인과 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "대상 SRS의 'API 설정 온도도 정수만(24.5는 400)'을 냉방 22°C 장비에 24.5를 보내 확인합니다. 상태 번호 400과 패널·카드·내부값 22 유지(ER-057~060)를 보며, 24.5는 범위 안이라 정수 규칙만 따로 판정됩니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "TC-CAND-001·003·005가 냉방의 20·30 허용과 19·31 차단을 세 경로에서, TC-CAND-002·004·006이 난방 16 허용을, TC-CAND-007이 24.5 거부를 확인하므로 요약이 실제 설계 범위와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/0"
+        ],
+        "reason": "요청의 제외 항목과 같은 내용이며 이를 시험하는 TC도 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1"
+        ],
+        "reason": "요청의 제외 항목과 같습니다. 예약 TC는 모두 모드를 냉방이나 난방으로 고릅니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2"
+        ],
+        "reason": "요청의 제외 항목과 같으며 냉방·난방 시험은 빠지지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/2",
+          "SRS/REQ-TEMP-001/statement",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "대상 SRS 범위 문장 가운데 요청이 뺀 송풍·제습·자동 모드 부분만 제외합니다. 냉방·난방 범위는 TC-CAND-001·002 등에서 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/out_of_scope/1",
+          "SRS/REQ-TEMP-001/acceptance",
+          "SRS_SCOPE_RULES"
+        ],
+        "reason": "예약 온도 규칙 가운데 요청이 뺀 '모드를 고르지 않은 예약'만 제외하며, 모드를 고른 예약과 API는 TC-CAND-003~006에서 확인합니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-SCH-001/acceptance"
+        ],
+        "reason": "SRS는 °F 입력을 61~86으로만 적었고 요청에는 냉방 예약의 °F 숫자가 없습니다. 값을 만들지 않고 사람 확인 사항으로 남긴 것이 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-TEMP-001/statement"
+        ],
+        "reason": "요구사항 문장은 16~30°C로만 적혀 있어 냉방 20~30°C와 함께 읽으면 어긋나 보일 수 있습니다. 개정안이 인수 기준만 바꾸므로 확인 사항으로 남긴 내용이 사실과 맞습니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "냉방 20~30°C와 냉방 예약·API 적용을 더하고, 난방 등 나머지 16~30°C, 범위 안 반영·범위 밖 차단·값 유지, 24.5는 400을 모두 완성 문장으로 보존했습니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "온도 거부 기준에 '모드를 냉방으로 고른 예약은 20~30 정수 밖'만 더했고, 나머지 거부 사유와 빈칸·이름 기준은 원문 그대로 남아 있습니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-SCH-001/acceptance"
+        ],
+        "reason": "기존 표시·실행·°F 입력·저장 기준을 그대로 두고 냉방 예약의 저장 온도가 20~30°C 안이어야 한다는 기준만 더했습니다. 요청에 없는 °F 숫자는 만들지 않았습니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "CATALOG/TC-TEMP-001",
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "REQUEST/acceptance_notes/1"
+        ],
+        "reason": "기존 TC는 30°C 도달과 초과 증가 차단만 보고 적용 버튼은 누르지 않습니다. TC-CAND-001이 이를 포함하면서 적용 뒤 카드·내부값과 새 하한 20·19 차단을 더하므로 고쳐 쓰는 이유가 맞습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+          "COMPILER_RECOVERY/1/controller_recovery/capture_timing",
+          "PRODUCT_INTERFACE/common",
+          "PRODUCT_INTERFACE/actions/page.restore"
+        ],
+        "reason": "요청에 따로 정한 절차는 없습니다. 모든 TC가 준비 → 시험 → 복원 순서이고, TC-CAND-001·002는 제어값 복원, 003~007은 준비 전 저장 상태 복원 뒤 비교로 연결됩니다. 준비로 바꾼 모드도 비교에 들어갑니다. 실제 복원 성공은 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-TEMP-001/acceptance",
+          "RANGE_CHANGE_RULES"
+        ],
+        "reason": "TC-CAND-001이 냉방에서 30 적용(ACT-006, ER-001~003)과 20 적용(ACT-010, ER-008~010)을 각각 직후에 패널·카드·내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "TC-CAND-001이 30에서 증가 뒤 적용(ACT-007/008, ER-004~007), 20에서 감소 뒤 적용(ACT-011/012, ER-011~014)을 하고 값이 그대로인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-003이 냉방 20(ACT-008, ER-018~021)과 30(ACT-015, ER-022~025) 예약이 만들어지고 고른 모드·온도로 저장되는지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-SCH-002/acceptance"
+        ],
+        "reason": "TC-CAND-003이 냉방 31(ACT-022, ER-026~029)과 19(ACT-029, ER-030~033) 예약이 목록과 내부에 생기지 않고 예약 수가 그대로인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "TC-CAND-005가 냉방 장비에 30(ACT-010, ER-038~040)과 20(ACT-020, ER-046~048)을 보낸 직후 세 곳의 반영을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/acceptance_notes/0",
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "TC-CAND-005가 31(ACT-015, ER-041~045)과 19(ACT-025, ER-049~053) 요청의 400 BAD_REQUEST와 패널·카드·내부값 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "TC-CAND-002가 난방 장비에 16°C를 적용한 직후(ACT-006) 패널·카드·내부값을 확인합니다(ER-015~017). 요청이 난방 확인을 하한 16°C로 정했습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "TC-CAND-004가 모드 난방·16°C 예약이 목록과 내부에 생기고 HEAT·16으로 저장되는지 확인합니다(ACT-008, ER-034~037)."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "TC-CAND-006이 난방 장비에 16을 PATCH로 보낸 직후 패널·카드·내부값 16을 확인합니다(ACT-010, ER-054~056)."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "TC-CAND-007이 24.5 요청의 상태 번호 400(ER-057)과 값 22 유지(ER-058~060)를 요청 직후 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/acceptance"
+        ],
+        "reason": "범위 안 반영은 TC-CAND-001·002·005·006, 차단 뒤 화면·내부값 유지는 TC-CAND-001·005·007이 같은 장비로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-TEMP-001/statement",
+          "SRS/REQ-TEMP-001/acceptance",
+          "REQUEST/after_value",
+          "REQUEST/description"
+        ],
+        "reason": "기존 16~30 기준이 남는 난방을 요청이 정한 하한 16°C로 패널(TC-CAND-002)·예약(TC-CAND-004)·API(TC-CAND-006)에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-SCH-002/acceptance",
+          "REQUEST/acceptance_notes/0"
+        ],
+        "reason": "TC-CAND-003이 범위 밖 냉방 예약 뒤 목록 2줄과 저장 수 2가 그대로인지 확인합니다(ER-028·029·032·033). 보조 근거로 알맞게 연결됐습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-014",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "SRS/REQ-API-002/statement",
+          "REQUEST/after_value"
+        ],
+        "reason": "TC-CAND-005·006이 화면과 같은 냉방 20~30, 난방 하한 16 기준을 API 요청에 적용해 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-015",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "REQUEST/acceptance_notes/1",
+          "RANGE_CHANGE_RULES"
+        ],
+        "reason": "TC-CAND-001·003의 기대결과에 안내 문구 확인이 없고 값 유지와 예약 미생성으로만 판정합니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "TC/0/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "RANGE_CHANGE_RULES",
+            "quote": "사람 판단 확정 규칙 v1 (2026-10-15, 허용 범위 변경 요청의 설계·검토 공통 기준):\n아래 L·U는 현재 요청/SRS가 정한 바뀐 모드의 새 하한·상한을 뜻하는 표기입니다. 값을 이 문서에서 가져오지 말고 현재 요청/SRS에서 확인하세요. 요청이 시험 범위를 명시적으로 한정했다면 그 한정을 우선합니다.\nT-1 범위가 바뀐 각 모드에서 새 하한 L 적용과 새 상한 U 적용을 각각 별도 ExpectedResult로 확인합니다. 한쪽 끝만 확인하거나 두 적용을 한 결과로 합치면 누락입니다.\nT-2 범위가 바뀐 각 모드에서 L-1과 U+1이 적용되지 않는 차단 시험이 모두 필요합니다. 한쪽 차단만 있으면 누락입니다. 범위가 바뀌지 않은 모드의 경계 차단은 권장일 뿐 필수로 확대하지 않습니다.\nT-5 모드 전환 시 기존 설정 온도가 새 모드의 범위 밖일 때의 동작(자동 조정·유지·차단 등)을 요청/SRS가 정하지 않았다면 기대값을 만들지 말고 확인 사항(질문)으로 남깁니다. 제품 관찰값을 정답으로 쓰지 않습니다.\nT-7 한 모드의 경계 시험(L 적용·U 적용·L-1 차단·U+1 차단)은 한 TC에 모읍니다. 여러 모드를 한 TC에 섞지 않습니다.\nT-8 차단 판정은 조작 뒤 값이 그대로인지(패널·카드·내부값)만으로 합니다. 요청에 없는 안내 문구·알림·색상·비활성화를 기대결과로 추가하지 않습니다.\nC-3 적용 결과는 같은 조작 시점의 패널·카드·내부값 세 곳을 TC 기대결과에 직접 적습니다. 내부값 확인이 빠지면 누락입니다.\nC-9 화면값과 내부값은 같은 대상 장비끼리 대조합니다. 다른 장비의 값으로 확인하면 수정 대상입니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "준비로 냉방·24°C를 만들고 확인한 뒤 30 적용(ACT-006)·31 시도(ACT-007/008)·20 적용(ACT-010)·19 시도(ACT-011/012)를 각 조작 직후 같은 장비의 패널·카드·내부값으로 판정합니다(ER-001~014). 기대값과 시점이 요청과 맞고 안내 문구를 추가하지 않았습니다."
+      },
+      {
+        "item_id": "TC/1/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "난방·24°C를 준비·확인한 뒤 16°C를 적용하고(ACT-006) 같은 장비의 패널·카드·내부값 16을 확인합니다(ER-015~017). 난방 확인을 하한 16°C로 한다는 요청과 맞습니다."
+      },
+      {
+        "item_id": "TC/2/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "모드를 냉방으로 고른 예약을 20·30으로 만들어 목록·저장·모드·온도를 확인하고(ER-018~025), 31·19는 다른 입력이 같은 상태에서 추가 직후 목록과 저장에 없고 수가 2 그대로인지 확인합니다(ER-026~033). 예약이 만들어지지 않는다는 기준과 맞습니다."
+      },
+      {
+        "item_id": "TC/3/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "°C 화면에서 모드 난방·16°C 예약을 추가하고 직후에 목록 표시, 내부 저장, 모드 HEAT, 온도 16을 확인합니다(ER-034~037). 바뀌지 않은 난방 하한 확인과 맞습니다."
+      },
+      {
+        "item_id": "TC/4/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "SRS/REQ-API-002/acceptance",
+            "quote": "오류 형식 `{error:{code,message}}`. 상태 번호·이름표는 13절 '오류 이름표' 표와 글자까지 같음. 보기 전용 권한으로 운전 상태를 바꾸는 요청은 403 FORBIDDEN으로 답하고 장비 값을 바꾸지 않음. 장비 하나에 여러 거부 사유가 겹치면 권한 → 통신 끊김 → 처리 중 → 고장 → 잠김 순서(고장이 잠김보다 먼저, 409 DEVICE_ERROR). 여러 대 명령은 202로 받고 막힌 장비는 응답의 거부 목록(rejected)에, 받은 장비가 없으면 409 NOTHING_ACCEPTED. **(답 9·10)**"
+          }
+        ],
+        "reason": "냉방 24°C 장비에 PATCH로 30·31·20·19를 차례로 보내고 보낼 때마다 판정합니다. 30·20은 패널·카드·내부값 반영(ER-038~040, 046~048), 31·19는 400 BAD_REQUEST와 값 유지(ER-041~045, 049~053)로 요청과 같습니다."
+      },
+      {
+        "item_id": "TC/5/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "난방 24°C 장비를 준비·확인하고 PATCH로 16을 보낸 직후 같은 장비의 패널·카드·내부값 16을 확인합니다(ER-054~056). 난방 하한 유지 확인과 맞습니다."
+      },
+      {
+        "item_id": "TC/6/design",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "대상 SRS의 'API 설정 온도도 정수만(24.5는 400)'을 냉방 22°C 장비에 24.5를 보내 확인합니다. 상태 번호 400과 패널·카드·내부값 22 유지(ER-057~060)를 보며, 24.5는 범위 안이라 정수 규칙만 따로 판정됩니다."
+      },
+      {
+        "item_id": "coverage_summary",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "TC-CAND-001·003·005가 냉방의 20·30 허용과 19·31 차단을 세 경로에서, TC-CAND-002·004·006이 난방 16 허용을, TC-CAND-007이 24.5 거부를 확인하므로 요약이 실제 설계 범위와 같습니다."
+      },
+      {
+        "item_id": "excluded_scope/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/0",
+            "quote": "이미 20°C보다 낮게 설정된 장비를 냉방으로 바꿀 때의 처리"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같은 내용이며 이를 시험하는 TC도 없습니다."
+      },
+      {
+        "item_id": "excluded_scope/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "모드를 고르지 않고 설정 온도만 고른 예약"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같습니다. 예약 TC는 모두 모드를 냉방이나 난방으로 고릅니다."
+      },
+      {
+        "item_id": "excluded_scope/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "송풍·제습·자동 모드의 범위"
+          }
+        ],
+        "reason": "요청의 제외 항목과 같으며 냉방·난방 시험은 빠지지 않았습니다."
+      },
+      {
+        "item_id": "excluded_scope/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/2",
+            "quote": "송풍·제습·자동 모드의 범위"
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "대상 SRS 범위 문장 가운데 요청이 뺀 송풍·제습·자동 모드 부분만 제외합니다. 냉방·난방 범위는 TC-CAND-001·002 등에서 확인합니다."
+      },
+      {
+        "item_id": "excluded_scope/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/out_of_scope/1",
+            "quote": "모드를 고르지 않고 설정 온도만 고른 예약"
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "SRS_SCOPE_RULES",
+            "quote": "SRS 기준 시험 범위 규칙 v1 (2026-12-23 사용자 요청. 분석·설계·검토가 같은 글을 씁니다):\nS-1 시험 범위는 두 부분입니다. ① 요청이 말한 변경·확인, ② 대상 Requirement(target_requirement_id)의 요구사항·인수 기준에 적힌 규칙. ②는 요청이 따로 말하지 않아도 이번 범위 안입니다. 기능을 바꾸거나 다시 확인할 때 그 기능의 다른 규칙이 깨질 수 있기 때문입니다.\nS-2 ②에서 뺄 수 있는 것은 요청의 out_of_scope가 뺀 규칙, 이번 변경으로 더는 맞지 않는 옛 기준, 시험할 동작이 아닌 설명(날짜·답 번호·측정 기록)뿐입니다. '요청에 적혀 있지 않다'는 빼는 이유가 아닙니다.\nS-3 한 문장에 규칙이 여러 개면 하나씩 나눕니다. 막는 사유가 나열됐으면 사유마다, 고를 수 있는 값이나 동작이 나열됐으면 값·동작마다입니다.\nS-4 규칙 하나를 TC 하나로 확인합니다. 하나가 실패해도 나머지 결과를 볼 수 있어야 하기 때문입니다. 같은 조작 한 번으로 함께 판정되는 규칙(예: 그 조작으로 바뀌어야 할 값과 그대로여야 할 값)은 한 TC에 둡니다. 순서 자체가 요구인 규칙과 T-7(한 모드의 온도 경계는 한 TC)은 그 규칙을 따릅니다.\nS-5 막는 규칙은 막히는 조건을 준비해 막히는지 확인하고, 허용 규칙은 실제로 되는지 확인합니다. 기대값은 요청과 SRS 글에서만 정하며, 글에 없는 값·문구를 만들지 않습니다. 준비·입력에 쓰는 값은 규칙을 만족하는 값으로 정해 준비 문장에 적습니다.\nS-6 등록된 기존 TC가 그 규칙을 이미 그대로 확인하면 새로 만들지 않고 관련_기존_TC로 고릅니다.\nS-7 대상이 아닌 Requirement(연관·보조 근거)는 요청이 실제로 닿는 부분만 확인합니다. SRS 전체 회귀로 넓히지 않습니다.\nS-8 연결표에 조작이나 관찰이 없어 자동으로 시험할 수 없는 규칙도 버리지 않습니다. TC를 쓰고 automation_candidate=false와 이유를 적어 사람 시험으로 남깁니다.\nS-9 여럿 중에서 골라내거나 나누는 규칙(조건에 맞는 것만 보임, 종류마다 셈)은 맞는 것과 맞지 않는 것을 함께 준비합니다. 맞지 않는 것은 SRS가 나열한 다른 종류마다 하나 이상 두고, 골라낸 결과에 없는지 확인합니다. 준비에 없는 종류는 잘못 섞여 나와도 알 수 없기 때문입니다. 함께 만들 수 없는 종류는 빼고 이유를 coverage_notes에 적습니다.\n"
+          }
+        ],
+        "reason": "예약 온도 규칙 가운데 요청이 뺀 '모드를 고르지 않은 예약'만 제외하며, 모드를 고른 예약과 API는 TC-CAND-003~006에서 확인합니다."
+      },
+      {
+        "item_id": "final_review_notes/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-001/acceptance",
+            "quote": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). **(3차 답 8)**"
+          }
+        ],
+        "reason": "SRS는 °F 입력을 61~86으로만 적었고 요청에는 냉방 예약의 °F 숫자가 없습니다. 값을 만들지 않고 사람 확인 사항으로 남긴 것이 맞습니다."
+      },
+      {
+        "item_id": "final_review_notes/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          }
+        ],
+        "reason": "요구사항 문장은 16~30°C로만 적혀 있어 냉방 20~30°C와 함께 읽으면 어긋나 보일 수 있습니다. 개정안이 인수 기준만 바꾸므로 확인 사항으로 남긴 내용이 사실과 맞습니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "냉방 20~30°C와 냉방 예약·API 적용을 더하고, 난방 등 나머지 16~30°C, 범위 안 반영·범위 밖 차단·값 유지, 24.5는 400을 모두 완성 문장으로 보존했습니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "온도 거부 기준에 '모드를 냉방으로 고른 예약은 20~30 정수 밖'만 더했고, 나머지 거부 사유와 빈칸·이름 기준은 원문 그대로 남아 있습니다."
+      },
+      {
+        "item_id": "srs_revision_proposals/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-001/acceptance",
+            "quote": "예약 목록·오늘의 예약에 동작('켜기 · 모드 난방 · 설정 27°C · 풍량 강풍 · 잠금')과 대상(고른 장비 이름)이 보이고 새로고침 뒤에도 남습니다. 풍량은 한글(약풍·중풍·강풍·자동), 설정 온도는 화면 단위를 따름(°F 화면이면 '설정 81°F', 저장·이력은 °C). 오늘의 예약은 시험 시계 요일 기준이며 꺼 둔 예약도 '(꺼 둠)'과 함께 보입니다. 실행하면 고른 항목만 바뀝니다. **(D-92·답 6·7)** 예약 설정 온도는 화면 단위로 입력(°F 화면이면 61~86 정수, 가장 가까운 정수 °C로 저장). **(3차 답 8)**"
+          }
+        ],
+        "reason": "기존 표시·실행·°F 입력·저장 기준을 그대로 두고 냉방 예약의 저장 온도가 20~30°C 안이어야 한다는 기준만 더했습니다. 요청에 없는 °F 숫자는 만들지 않았습니다."
+      },
+      {
+        "item_id": "existing_tc_revisions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "CATALOG/TC-TEMP-001",
+            "quote": "{\"tc_id\": \"TC-TEMP-001\", \"requirement_ids\": [\"REQ-TEMP-001\"], \"covered_behaviors\": [\"설정 온도 30°C 상한 도달 허용\", \"30°C 초과 요청 차단과 범위 안내 Toast·화면 값 유지\"], \"approved_spec\": {\"tc_id\": \"TC-TEMP-001\", \"title\": \"온도 입력 30°C 상한과 초과 증가 차단\", \"test_type\": \"BOUNDARY\", \"preconditions\": [\"초기화된 시스템의 1번 장비. 온도 올림으로 표시값 29°C를 준비한다.\"], \"steps\": [\"온도 올림을 반복해 29.0 표시를 확인한다.\", \"한 번 올리고 30.0 표시를 확인한다.\", \"다시 올림을 시도해 범위 안내와 30.0 유지를 확인한다. 적용 버튼은 누르지 않는다.\"], \"requirement_ids\": [\"REQ-TEMP-001\"], \"execution_backend\": \"EXISTING_PYTHON_TEST\", \"test_function\": \"test_tc_temp_001_upper_limit_boundary\", \"restore_steps\": [\"공통 실행부가 기존 함수 호출 전 전체 장비 내부 상태·선택·제어패널·카드를 기록한다. 본시험 통과/실패와 별개로 변경된 상태를 가상 시스템 저장 상태 복구 후 다시 읽어 비교한다. 변경이 없으면 복원 조작 없이 동일함을 확인한다. 복원 실패는 실행 오류로 기록하고 해당 컨텍스트를 폐기한다. 실제 결과는 native-restoration.json에서 확인한다.\"], \"restoration_note\": \"공통 실행부가 기존 함수 호출 전 전체 장비 내부 상태·선택·제어패널·카드를 기록한다. 본시험 통과/실패와 별개로 변경된 상태를 가상 시스템 저장 상태 복구 후 다시 읽어 비교한다. 변경이 없으면 복원 조작 없이 동일함을 확인한다. 복원 실패는 실행 오류로 기록하고 해당 컨텍스트를 폐기한다. 실제 결과는 native-restoration.json에서 확인한다.\", \"restoration_status\": \"RUNTIME_VERIFICATION_REQUIRED\", \"restoration_contract\": \"native-recovery-1.0\", \"expected_results\": [{\"result_id\": \"ER-001\", \"statement\": \"준비 후 온도 표시값은 29.0이다.\"}, {\"result_id\": \"ER-002\", \"statement\": \"첫 증가 후 표시값은 30.0이다.\"}, {\"result_id\": \"ER-003\", \"statement\": \"추가 증가 후 Toast가 보이고 16.0°C ~ 30.0°C 안내가 포함된다.\"}, {\"result_id\": \"ER-004\", \"statement\": \"추가 증가 후에도 입력 표시값은 30.0이다. 장비 내부 온도에 30°C를 적용하는 시험은 아니다.\"}]}}"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "안내 문구는 새로 정하지 않습니다."
+          }
+        ],
+        "reason": "기존 TC는 30°C 도달과 초과 증가 차단만 보고 적용 버튼은 누르지 않습니다. TC-CAND-001이 이를 포함하면서 적용 뒤 카드·내부값과 새 하한 20·19 차단을 더하므로 고쳐 쓰는 이유가 맞습니다."
+      },
+      {
+        "item_id": "PROCEDURE/ALL",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "COMPILER_RECOVERY/0/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_RECOVERY/1/controller_recovery/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/common",
+            "quote": "{\"contract\": \"product-map-1.0\", \"trial_success_proved\": false, \"applies_instead_of\": \"이 TC에는 단일 장비·다섯 관제점용 실행 설명 대신 아래 설명이 적용됩니다. control_path는 실제 조작 경로(중앙/현장/API=NOT_APPLICABLE)입니다.\", \"no_wait\": \".no_wait 조작 뒤에는 기다리지 않고 다음 조작을 누릅니다. 두 조작 사이에는 화면의 시계(타이머)를 멈춰 컴퓨터가 느려도 그 상태가 먼저 끝나지 않게 하고, 두 번째 조작 직후 다시 흐르게 합니다. 화면이 두 번째 조작을 받는 순간에 처리 중·재부팅 중이었는지 기록하며, 아니었으면 제품 판정 없이 실행 오류로 멈춥니다.\", \"windows\": \"필요한 창은 프로그램이 조작·관찰 직전에 열고, 다른 창은 닫습니다. TC에 창 조작이 없어도 빠진 것이 아닙니다.\", \"timing\": \"조작마다(no_wait 제외) 명령 처리가 끝나기를 기다립니다. 확인은 최대 3.0초까지 기대값과 맞기를 기다린 뒤, 상태를 바꾸는 TC는 1.7초 동안 값이 유지되는지 더 봅니다. 늦게 바뀌는 값(0.3~1.5초)도 이 안에서 잡습니다. 값 확인만으로는 기한을 판정하지 않습니다. 기한은 command.finished_within 확인이 화면 안에서 누른 순간부터 잰 시간으로 판정합니다.\", \"notification\": \"연결한 조작 뒤에 뜬 안내를 모두 모아 봅니다. 3초 뒤 사라지거나 다음 안내가 덮어도 놓치지 않습니다. notification.toast.warning은 경고 모양으로 뜬 안내만 세므로 성공 안내로는 통과하지 않습니다.\", \"unchanged_reference\": \"'나머지 장비는 그대로'의 기준은 준비를 마치고 첫 시험 조작을 하기 직전의 값입니다.\", \"restoration\": {\"capture_timing\": \"BEFORE_SETUP\", \"comparison_timing\": \"AFTER_RESTORE\", \"behavior\": \"준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다.\"}, \"how_to_read\": \"TC의 execution_spec에 적힌 target·observation_target의 뜻은 PRODUCT_INTERFACE/actions(조작)와 PRODUCT_INTERFACE/readers(확인)에 이름별로 한 번씩 있습니다. supported가 false면 연결표에 없는 이름입니다. 복원 여부는 TC의 restore_required를 봅니다.\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택·사용 권한·온도 단위가 기록과 같은지 비교합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "요청에 따로 정한 절차는 없습니다. 모든 TC가 준비 → 시험 → 복원 순서이고, TC-CAND-001·002는 제어값 복원, 003~007은 준비 전 저장 상태 복원 뒤 비교로 연결됩니다. 준비로 바꾼 모드도 비교에 들어갑니다. 실제 복원 성공은 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-001",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "RANGE_CHANGE_RULES",
+            "quote": "사람 판단 확정 규칙 v1 (2026-10-15, 허용 범위 변경 요청의 설계·검토 공통 기준):\n아래 L·U는 현재 요청/SRS가 정한 바뀐 모드의 새 하한·상한을 뜻하는 표기입니다. 값을 이 문서에서 가져오지 말고 현재 요청/SRS에서 확인하세요. 요청이 시험 범위를 명시적으로 한정했다면 그 한정을 우선합니다.\nT-1 범위가 바뀐 각 모드에서 새 하한 L 적용과 새 상한 U 적용을 각각 별도 ExpectedResult로 확인합니다. 한쪽 끝만 확인하거나 두 적용을 한 결과로 합치면 누락입니다.\nT-2 범위가 바뀐 각 모드에서 L-1과 U+1이 적용되지 않는 차단 시험이 모두 필요합니다. 한쪽 차단만 있으면 누락입니다. 범위가 바뀌지 않은 모드의 경계 차단은 권장일 뿐 필수로 확대하지 않습니다.\nT-5 모드 전환 시 기존 설정 온도가 새 모드의 범위 밖일 때의 동작(자동 조정·유지·차단 등)을 요청/SRS가 정하지 않았다면 기대값을 만들지 말고 확인 사항(질문)으로 남깁니다. 제품 관찰값을 정답으로 쓰지 않습니다.\nT-7 한 모드의 경계 시험(L 적용·U 적용·L-1 차단·U+1 차단)은 한 TC에 모읍니다. 여러 모드를 한 TC에 섞지 않습니다.\nT-8 차단 판정은 조작 뒤 값이 그대로인지(패널·카드·내부값)만으로 합니다. 요청에 없는 안내 문구·알림·색상·비활성화를 기대결과로 추가하지 않습니다.\nC-3 적용 결과는 같은 조작 시점의 패널·카드·내부값 세 곳을 TC 기대결과에 직접 적습니다. 내부값 확인이 빠지면 누락입니다.\nC-9 화면값과 내부값은 같은 대상 장비끼리 대조합니다. 다른 장비의 값으로 확인하면 수정 대상입니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-001이 냉방에서 30 적용(ACT-006, ER-001~003)과 20 적용(ACT-010, ER-008~010)을 각각 직후에 패널·카드·내부값으로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-002",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "TC-CAND-001이 30에서 증가 뒤 적용(ACT-007/008, ER-004~007), 20에서 감소 뒤 적용(ACT-011/012, ER-011~014)을 하고 값이 그대로인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-003",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-003이 냉방 20(ACT-008, ER-018~021)과 30(ACT-015, ER-022~025) 예약이 만들어지고 고른 모드·온도로 저장되는지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-004",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          }
+        ],
+        "reason": "TC-CAND-003이 냉방 31(ACT-022, ER-026~029)과 19(ACT-029, ER-030~033) 예약이 목록과 내부에 생기지 않고 예약 수가 그대로인지 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-005",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "TC-CAND-005가 냉방 장비에 30(ACT-010, ER-038~040)과 20(ACT-020, ER-046~048)을 보낸 직후 세 곳의 반영을 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-006",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "TC-CAND-005가 31(ACT-015, ER-041~045)과 19(ACT-025, ER-049~053) 요청의 400 BAD_REQUEST와 패널·카드·내부값 유지를 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-007",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          }
+        ],
+        "reason": "TC-CAND-002가 난방 장비에 16°C를 적용한 직후(ACT-006) 패널·카드·내부값을 확인합니다(ER-015~017). 요청이 난방 확인을 하한 16°C로 정했습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-008",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          }
+        ],
+        "reason": "TC-CAND-004가 모드 난방·16°C 예약이 목록과 내부에 생기고 HEAT·16으로 저장되는지 확인합니다(ACT-008, ER-034~037)."
+      },
+      {
+        "item_id": "CONDITION/COND-009",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          }
+        ],
+        "reason": "TC-CAND-006이 난방 장비에 16을 PATCH로 보낸 직후 패널·카드·내부값 16을 확인합니다(ACT-010, ER-054~056)."
+      },
+      {
+        "item_id": "CONDITION/COND-010",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "TC-CAND-007이 24.5 요청의 상태 번호 400(ER-057)과 값 22 유지(ER-058~060)를 요청 직후 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-011",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          }
+        ],
+        "reason": "범위 안 반영은 TC-CAND-001·002·005·006, 차단 뒤 화면·내부값 유지는 TC-CAND-001·005·007이 같은 장비로 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-012",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-TEMP-001/statement",
+            "quote": "섭씨 설정 범위는 16~30°C여야 합니다."
+          },
+          {
+            "source_id": "SRS/REQ-TEMP-001/acceptance",
+            "quote": "범위 안 요청은 반영되고 범위 밖 요청은 차단되며 화면·내부 설정 온도가 기존 값을 유지합니다. 예약의 설정 온도와 API 요청도 같은 범위입니다(v2). API 설정 온도도 정수만(24.5는 400). **(3차 답 11)**"
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          },
+          {
+            "source_id": "REQUEST/description",
+            "quote": "냉방의 새 하한이 제어 패널·예약·API에 모두 적용되고, 난방은 바뀌지 않았는지 확인합니다. 난방 확인은 바뀌지 않은 하한 16°C로 합니다."
+          }
+        ],
+        "reason": "기존 16~30 기준이 남는 난방을 요청이 정한 하한 16°C로 패널(TC-CAND-002)·예약(TC-CAND-004)·API(TC-CAND-006)에서 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-013",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-SCH-002/acceptance",
+            "quote": "요일 없음, 시각 형식 틀림, 동작 없음, 고른 장비 없음, 설정 온도 16~30 정수 밖, 예약 창의 설정 온도 칸에 숫자가 아닌 글(예: '2-')이 있음, 이름 12자 초과, 21번째 예약 → 거부 안내, 목록 그대로. 설정 온도 칸에 숫자가 아닌 글이 있을 때의 안내는 설정 온도 범위 안내. 설정 온도 칸을 비운 것은 '그대로'라는 뜻이므로 틀린 입력으로 보지 않고, 다른 입력이 맞으면 예약을 만듦. 이름이 비었거나 빈칸뿐이면 거부(API 400), 앞뒤 빈칸은 지우고 12자. **(3차 답 9)**"
+          },
+          {
+            "source_id": "REQUEST/acceptance_notes/0",
+            "quote": "범위 밖 요청은 지금과 같은 방식으로 막습니다. 제어 패널은 값이 그대로이고, 예약은 만들어지지 않으며, API는 400 BAD_REQUEST입니다."
+          }
+        ],
+        "reason": "TC-CAND-003이 범위 밖 냉방 예약 뒤 목록 2줄과 저장 수 2가 그대로인지 확인합니다(ER-028·029·032·033). 보조 근거로 알맞게 연결됐습니다."
+      },
+      {
+        "item_id": "CONDITION/COND-014",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "SRS/REQ-API-002/statement",
+            "quote": "API는 화면과 같은 규칙을 따라야 하고, 거부할 때 상태 번호와 오류 이름표가 아래 표와 같아야 합니다."
+          },
+          {
+            "source_id": "REQUEST/after_value",
+            "quote": "에너지 절약 정책으로 냉방(COOL)의 설정 온도 범위를 20~30°C로 바꿉니다. 제어 패널, 모드를 냉방으로 고른 예약, 냉방 장비의 설정 온도를 바꾸는 API 요청에 모두 적용합니다. 난방(HEAT)의 범위는 지금처럼 16~30°C입니다."
+          }
+        ],
+        "reason": "TC-CAND-005·006이 화면과 같은 냉방 20~30, 난방 하한 16 기준을 API 요청에 적용해 확인합니다."
+      },
+      {
+        "item_id": "CONDITION/COND-015",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "REQUEST/acceptance_notes/1",
+            "quote": "안내 문구는 새로 정하지 않습니다."
+          },
+          {
+            "source_id": "RANGE_CHANGE_RULES",
+            "quote": "사람 판단 확정 규칙 v1 (2026-10-15, 허용 범위 변경 요청의 설계·검토 공통 기준):\n아래 L·U는 현재 요청/SRS가 정한 바뀐 모드의 새 하한·상한을 뜻하는 표기입니다. 값을 이 문서에서 가져오지 말고 현재 요청/SRS에서 확인하세요. 요청이 시험 범위를 명시적으로 한정했다면 그 한정을 우선합니다.\nT-1 범위가 바뀐 각 모드에서 새 하한 L 적용과 새 상한 U 적용을 각각 별도 ExpectedResult로 확인합니다. 한쪽 끝만 확인하거나 두 적용을 한 결과로 합치면 누락입니다.\nT-2 범위가 바뀐 각 모드에서 L-1과 U+1이 적용되지 않는 차단 시험이 모두 필요합니다. 한쪽 차단만 있으면 누락입니다. 범위가 바뀌지 않은 모드의 경계 차단은 권장일 뿐 필수로 확대하지 않습니다.\nT-5 모드 전환 시 기존 설정 온도가 새 모드의 범위 밖일 때의 동작(자동 조정·유지·차단 등)을 요청/SRS가 정하지 않았다면 기대값을 만들지 말고 확인 사항(질문)으로 남깁니다. 제품 관찰값을 정답으로 쓰지 않습니다.\nT-7 한 모드의 경계 시험(L 적용·U 적용·L-1 차단·U+1 차단)은 한 TC에 모읍니다. 여러 모드를 한 TC에 섞지 않습니다.\nT-8 차단 판정은 조작 뒤 값이 그대로인지(패널·카드·내부값)만으로 합니다. 요청에 없는 안내 문구·알림·색상·비활성화를 기대결과로 추가하지 않습니다.\nC-3 적용 결과는 같은 조작 시점의 패널·카드·내부값 세 곳을 TC 기대결과에 직접 적습니다. 내부값 확인이 빠지면 누락입니다.\nC-9 화면값과 내부값은 같은 대상 장비끼리 대조합니다. 다른 장비의 값으로 확인하면 수정 대상입니다.\n이 규칙은 누락·추가를 판단하는 기준이며 제품 동작이나 실행 성공의 근거가 아닙니다.\n"
+          }
+        ],
+        "reason": "TC-CAND-001·003의 기대결과에 안내 문구 확인이 없고 값 유지와 예약 미생성으로만 판정합니다."
+      }
+    ]
+  }
+}

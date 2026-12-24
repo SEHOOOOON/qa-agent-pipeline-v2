@@ -57,6 +57,9 @@ python -m playwright install chromium
 # 저장된 실행 기록 조회 (API 호출 없음)
 python src/qa_pipeline_ui.py
 
+# 새 화면(product_v2)의 저장된 실행 기록 조회
+python src/qa_pipeline_ui.py --runs-root "product_v2/실행기록"
+
 # 새 실행과 사람 승인 기능까지 사용
 python src/qa_pipeline_ui.py --allow-live-run --allow-asset-approval
 ```

@@ -1,0 +1,1782 @@
+{
+  "contract": "grounding-1.0",
+  "stage": "AGENT3",
+  "input_sha256": "92c9359223845ff100a0ce4fc56a5d536d67eeb0a536dabd48b49f0ba4f85fc8",
+  "model": "claude-code-bridge",
+  "response_id": "bridge_010",
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "citation_binding_contract": "source-id-1.0",
+  "wire_layout": "static-first-1.0",
+  "source_selection": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/0",
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/actions/selection.single"
+        ],
+        "reason": "준비 조작 문장이며 ACT-001(selection.single)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/1",
+          "APPROVED_TC/execution_spec/operations/1",
+          "PRODUCT_INTERFACE/actions/device.select:1"
+        ],
+        "reason": "준비 조작 문장이며 ACT-002(device.select:1)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/2",
+          "APPROVED_TC/execution_spec/operations/2",
+          "PRODUCT_INTERFACE/actions/mode.cool"
+        ],
+        "reason": "준비 조작 문장이며 ACT-003(mode.cool)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/3",
+          "APPROVED_TC/execution_spec/operations/3",
+          "PRODUCT_INTERFACE/actions/temperature.set"
+        ],
+        "reason": "준비 조작 문장이며 ACT-004(temperature.set)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/4",
+          "APPROVED_TC/execution_spec/operations/4",
+          "PRODUCT_INTERFACE/actions/command.apply"
+        ],
+        "reason": "준비 조작 문장이며 ACT-005(command.apply)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/5",
+          "APPROVED_TC/execution_spec/precondition_verifications/0",
+          "PRODUCT_INTERFACE/readers/device.selected:1"
+        ],
+        "reason": "준비 뒤 device.selected:1을(를) 읽어 True인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/6",
+          "APPROVED_TC/execution_spec/precondition_verifications/1",
+          "PRODUCT_INTERFACE/readers/device.mode:1"
+        ],
+        "reason": "준비 뒤 device.mode:1을(를) 읽어 COOL인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/preconditions/7",
+          "APPROVED_TC/execution_spec/precondition_verifications/2",
+          "PRODUCT_INTERFACE/readers/device.setTemp:1"
+        ],
+        "reason": "준비 뒤 device.setTemp:1을(를) 읽어 24인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/0",
+          "APPROVED_TC/execution_spec/verifications/0",
+          "PRODUCT_INTERFACE/readers/panel.setTemp"
+        ],
+        "reason": "ACT-010 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/1",
+          "APPROVED_TC/execution_spec/verifications/1",
+          "PRODUCT_INTERFACE/readers/card.setTemp:1"
+        ],
+        "reason": "ACT-010 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/2",
+          "APPROVED_TC/execution_spec/verifications/2",
+          "PRODUCT_INTERFACE/readers/device.setTemp:1"
+        ],
+        "reason": "ACT-010 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/3",
+          "APPROVED_TC/execution_spec/verifications/3",
+          "PRODUCT_INTERFACE/readers/api.status"
+        ],
+        "reason": "ACT-015 직후 'API 창에 보이는 마지막 답의 상태 번호'을(를) 읽어 400인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/4",
+          "APPROVED_TC/execution_spec/verifications/4",
+          "PRODUCT_INTERFACE/readers/api.error_code"
+        ],
+        "reason": "ACT-015 직후 'API 창에 보이는 마지막 답의 오류 코드'을(를) 읽어 BAD_REQUEST인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/5",
+          "APPROVED_TC/execution_spec/verifications/5",
+          "PRODUCT_INTERFACE/readers/panel.setTemp"
+        ],
+        "reason": "ACT-015 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/6",
+          "APPROVED_TC/execution_spec/verifications/6",
+          "PRODUCT_INTERFACE/readers/card.setTemp:1"
+        ],
+        "reason": "ACT-015 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/7",
+          "APPROVED_TC/execution_spec/verifications/7",
+          "PRODUCT_INTERFACE/readers/device.setTemp:1"
+        ],
+        "reason": "ACT-015 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/8",
+          "APPROVED_TC/execution_spec/verifications/8",
+          "PRODUCT_INTERFACE/readers/panel.setTemp"
+        ],
+        "reason": "ACT-020 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/9",
+          "APPROVED_TC/execution_spec/verifications/9",
+          "PRODUCT_INTERFACE/readers/card.setTemp:1"
+        ],
+        "reason": "ACT-020 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/10",
+          "APPROVED_TC/execution_spec/verifications/10",
+          "PRODUCT_INTERFACE/readers/device.setTemp:1"
+        ],
+        "reason": "ACT-020 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/11",
+          "APPROVED_TC/execution_spec/verifications/11",
+          "PRODUCT_INTERFACE/readers/api.status"
+        ],
+        "reason": "ACT-025 직후 'API 창에 보이는 마지막 답의 상태 번호'을(를) 읽어 400인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/12",
+          "APPROVED_TC/execution_spec/verifications/12",
+          "PRODUCT_INTERFACE/readers/api.error_code"
+        ],
+        "reason": "ACT-025 직후 'API 창에 보이는 마지막 답의 오류 코드'을(를) 읽어 BAD_REQUEST인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/13",
+          "APPROVED_TC/execution_spec/verifications/13",
+          "PRODUCT_INTERFACE/readers/panel.setTemp"
+        ],
+        "reason": "ACT-025 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/14",
+          "APPROVED_TC/execution_spec/verifications/14",
+          "PRODUCT_INTERFACE/readers/card.setTemp:1"
+        ],
+        "reason": "ACT-025 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/expected_results/15",
+          "APPROVED_TC/execution_spec/verifications/15",
+          "PRODUCT_INTERFACE/readers/device.setTemp:1"
+        ],
+        "reason": "ACT-025 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/0",
+          "PRODUCT_INTERFACE/actions/selection.single",
+          "UI_INVENTORY/elements/0"
+        ],
+        "reason": "TC의 ACT-001 조작(selection.single)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #chk-multi-select에 연결했습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/1",
+          "PRODUCT_INTERFACE/actions/device.select:1",
+          "UI_INVENTORY/elements/1"
+        ],
+        "reason": "TC의 ACT-002 조작(device.select:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #device-card-1 .card-body-split에 연결했습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/2",
+          "PRODUCT_INTERFACE/actions/mode.cool",
+          "UI_INVENTORY/elements/2"
+        ],
+        "reason": "TC의 ACT-003 조작(mode.cool)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #det-mode-cool에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/3",
+          "PRODUCT_INTERFACE/actions/temperature.set",
+          "UI_INVENTORY/elements/3"
+        ],
+        "reason": "TC의 ACT-004 조작(temperature.set)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #det-temp-display에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/4",
+          "PRODUCT_INTERFACE/actions/command.apply",
+          "UI_INVENTORY/elements/4"
+        ],
+        "reason": "TC의 ACT-005 조작(command.apply)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 .btn-apply-cmd에 연결했습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/5",
+          "PRODUCT_INTERFACE/actions/api.method",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-006 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/6",
+          "PRODUCT_INTERFACE/actions/api.path",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-007 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/7",
+          "PRODUCT_INTERFACE/actions/api.role",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-008 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/8",
+          "PRODUCT_INTERFACE/actions/api.body",
+          "UI_INVENTORY/elements/9"
+        ],
+        "reason": "TC의 ACT-009 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/9",
+          "PRODUCT_INTERFACE/actions/api.send",
+          "UI_INVENTORY/elements/10"
+        ],
+        "reason": "TC의 ACT-010 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/10",
+          "PRODUCT_INTERFACE/actions/api.method",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-011 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/11",
+          "PRODUCT_INTERFACE/actions/api.path",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-012 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/12",
+          "PRODUCT_INTERFACE/actions/api.role",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-013 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/13",
+          "PRODUCT_INTERFACE/actions/api.body",
+          "UI_INVENTORY/elements/9"
+        ],
+        "reason": "TC의 ACT-014 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/14",
+          "PRODUCT_INTERFACE/actions/api.send",
+          "UI_INVENTORY/elements/10"
+        ],
+        "reason": "TC의 ACT-015 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/15",
+          "PRODUCT_INTERFACE/actions/api.method",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-016 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/16",
+          "PRODUCT_INTERFACE/actions/api.path",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-017 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/17",
+          "PRODUCT_INTERFACE/actions/api.role",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-018 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/18",
+          "PRODUCT_INTERFACE/actions/api.body",
+          "UI_INVENTORY/elements/9"
+        ],
+        "reason": "TC의 ACT-019 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/19",
+          "PRODUCT_INTERFACE/actions/api.send",
+          "UI_INVENTORY/elements/10"
+        ],
+        "reason": "TC의 ACT-020 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/20",
+          "PRODUCT_INTERFACE/actions/api.method",
+          "UI_INVENTORY/elements/6"
+        ],
+        "reason": "TC의 ACT-021 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/21",
+          "PRODUCT_INTERFACE/actions/api.path",
+          "UI_INVENTORY/elements/7"
+        ],
+        "reason": "TC의 ACT-022 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/22",
+          "PRODUCT_INTERFACE/actions/api.role",
+          "UI_INVENTORY/elements/8"
+        ],
+        "reason": "TC의 ACT-023 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/23",
+          "PRODUCT_INTERFACE/actions/api.body",
+          "UI_INVENTORY/elements/9"
+        ],
+        "reason": "TC의 ACT-024 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/24",
+          "PRODUCT_INTERFACE/actions/api.send",
+          "UI_INVENTORY/elements/10"
+        ],
+        "reason": "TC의 ACT-025 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/execution_spec/operations/25",
+          "APPROVED_TC/restore_steps/0",
+          "PRODUCT_INTERFACE/actions/page.restore",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "복원 단계에서 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 조작이며 TC의 복원 문장과 같습니다. 전체 상태 비교는 프로그램이 맡고, 실제 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/0",
+          "APPROVED_TC/restore_steps/1",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-038, ER-043, ER-046, ER-051가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/1",
+          "APPROVED_TC/restore_steps/2",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-039, ER-044, ER-047, ER-052가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/2",
+          "APPROVED_TC/restore_steps/3",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-040, ER-045, ER-048, ER-053가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/3",
+          "APPROVED_TC/restore_steps/4",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-041, ER-049가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "source_ids": [
+          "APPROVED_TC/restoration/confirmations/4",
+          "APPROVED_TC/restore_steps/5",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+          "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior"
+        ],
+        "reason": "ER-042, ER-050가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      }
+    ]
+  },
+  "review": {
+    "items": [
+      {
+        "item_id": "PRECONDITION/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/0",
+            "quote": "\"복수 선택을 끈다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끈다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.single",
+            "quote": "{\"meaning\": \"복수 선택을 끕니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-001(selection.single)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/1",
+            "quote": "\"중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-002(device.select:1)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/2",
+            "quote": "\"제어 패널에서 모드를 냉방(COOL)으로 고른다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_MODE\", \"value\": \"COOL\", \"source_text\": \"제어 패널에서 모드를 냉방(COOL)으로 고른다.\", \"target\": \"mode.cool\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/mode.cool",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-003(mode.cool)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/3",
+            "quote": "\"제어 패널에서 설정 온도를 24°C로 맞춘다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_TEMPERATURE\", \"value\": 24, \"source_text\": \"제어 패널에서 설정 온도를 24°C로 맞춘다.\", \"target\": \"temperature.set\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/temperature.set",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-004(temperature.set)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/4",
+            "quote": "\"제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 조작 문장이며 ACT-005(command.apply)로 준비 단계에 연결됩니다. 결과 상태는 이어지는 준비 확인으로 검사합니다."
+      },
+      {
+        "item_id": "PRECONDITION/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/5",
+            "quote": "\"1번 장비(IDU-00)가 골라져 있는지 확인한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/0",
+            "quote": "{\"source_text\": \"1번 장비(IDU-00)가 골라져 있는지 확인한다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": true, \"observation_target\": \"device.selected:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.selected:1",
+            "quote": "{\"meaning\": \"그 장비가 골라져 있는지(true/false)\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 뒤 device.selected:1을(를) 읽어 True인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/6",
+            "quote": "\"1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/1",
+            "quote": "{\"source_text\": \"1번 장비(IDU-00)의 내부 mode가 COOL인지 확인한다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": \"COOL\", \"observation_target\": \"device.mode:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.mode:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 모드\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 뒤 device.mode:1을(를) 읽어 COOL인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "PRECONDITION/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/preconditions/7",
+            "quote": "\"1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.\""
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/precondition_verifications/2",
+            "quote": "{\"source_text\": \"1번 장비(IDU-00)의 내부 setTemp가 24인지 확인한다.\", \"read_kind\": \"INTERNAL_VALUE\", \"expected_value\": 24, \"observation_target\": \"device.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "준비 뒤 device.setTemp:1을(를) 읽어 24인지 확인합니다. 읽는 대상과 기대값이 사전조건 문장과 같습니다."
+      },
+      {
+        "item_id": "ER/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/0",
+            "quote": "{\"result_id\": \"ER-038\", \"statement\": \"API로 30°C를 요청한 뒤 제어 패널의 설정 온도 표시는 30°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-005\", \"COND-011\"], \"verify_after_step\": \"30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"제어 패널의 설정 온도 표시(1번 장비 IDU-00)\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/0",
+            "quote": "{\"result_id\": \"ER-038\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-010\", \"target\": \"panel.setTemp\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/panel.setTemp",
+            "quote": "{\"meaning\": \"제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/1",
+            "quote": "{\"result_id\": \"ER-039\", \"statement\": \"API로 30°C를 요청한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 30°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-005\", \"COND-011\"], \"verify_after_step\": \"30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/1",
+            "quote": "{\"result_id\": \"ER-039\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-010\", \"target\": \"card.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/2",
+            "quote": "{\"result_id\": \"ER-040\", \"statement\": \"API로 30°C를 요청한 뒤 1번 장비(IDU-00)의 내부 setTemp는 30이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-005\", \"COND-011\"], \"verify_after_step\": \"30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/2",
+            "quote": "{\"result_id\": \"ER-040\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-010\", \"target\": \"device.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-010 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/3",
+            "quote": "{\"result_id\": \"ER-041\", \"statement\": \"설정 온도 31°C 요청에 대한 답의 상태 번호는 400이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\"], \"verify_after_step\": \"31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"API 창에 보이는 마지막 답의 상태 번호\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/3",
+            "quote": "{\"result_id\": \"ER-041\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 400, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"api.status\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/api.status",
+            "quote": "{\"meaning\": \"API 창에 보이는 마지막 답의 상태 번호. 예: 403\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 'API 창에 보이는 마지막 답의 상태 번호'을(를) 읽어 400인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/4",
+            "quote": "{\"result_id\": \"ER-042\", \"statement\": \"설정 온도 31°C 요청에 대한 답의 오류 코드는 BAD_REQUEST이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\"], \"verify_after_step\": \"31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"API 창에 보이는 마지막 답의 오류 코드\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/4",
+            "quote": "{\"result_id\": \"ER-042\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": \"BAD_REQUEST\", \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"api.error_code\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/api.error_code",
+            "quote": "{\"meaning\": \"API 창에 보이는 마지막 답의 오류 코드. 없으면 NONE.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 'API 창에 보이는 마지막 답의 오류 코드'을(를) 읽어 BAD_REQUEST인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/5",
+            "quote": "{\"result_id\": \"ER-043\", \"statement\": \"API로 31°C를 요청한 뒤에도 제어 패널의 설정 온도 표시는 그대로 30°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\", \"COND-011\"], \"verify_after_step\": \"31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"제어 패널의 설정 온도 표시(1번 장비 IDU-00)\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/5",
+            "quote": "{\"result_id\": \"ER-043\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"panel.setTemp\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/panel.setTemp",
+            "quote": "{\"meaning\": \"제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/6",
+            "quote": "{\"result_id\": \"ER-044\", \"statement\": \"API로 31°C를 요청한 뒤에도 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 30°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\", \"COND-011\"], \"verify_after_step\": \"31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/6",
+            "quote": "{\"result_id\": \"ER-044\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"card.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/7",
+            "quote": "{\"result_id\": \"ER-045\", \"statement\": \"API로 31°C를 요청한 뒤에도 1번 장비(IDU-00)의 내부 setTemp는 그대로 30이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-006\", \"COND-011\"], \"verify_after_step\": \"31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/7",
+            "quote": "{\"result_id\": \"ER-045\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 30, \"expected_fields\": [], \"after_action_id\": \"ACT-015\", \"target\": \"device.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-015 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 30인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/8",
+            "quote": "{\"result_id\": \"ER-046\", \"statement\": \"API로 20°C를 요청한 뒤 제어 패널의 설정 온도 표시는 20°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-005\", \"COND-011\"], \"verify_after_step\": \"20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"제어 패널의 설정 온도 표시(1번 장비 IDU-00)\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/8",
+            "quote": "{\"result_id\": \"ER-046\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-020\", \"target\": \"panel.setTemp\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/panel.setTemp",
+            "quote": "{\"meaning\": \"제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-020 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/9",
+            "quote": "{\"result_id\": \"ER-047\", \"statement\": \"API로 20°C를 요청한 뒤 1번 장비(IDU-00) 카드의 설정 온도 표시는 20°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-005\", \"COND-011\"], \"verify_after_step\": \"20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/9",
+            "quote": "{\"result_id\": \"ER-047\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-020\", \"target\": \"card.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-020 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/10",
+            "quote": "{\"result_id\": \"ER-048\", \"statement\": \"API로 20°C를 요청한 뒤 1번 장비(IDU-00)의 내부 setTemp는 20이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-005\", \"COND-011\"], \"verify_after_step\": \"20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/10",
+            "quote": "{\"result_id\": \"ER-048\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-020\", \"target\": \"device.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-020 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/11",
+            "quote": "{\"result_id\": \"ER-049\", \"statement\": \"설정 온도 19°C 요청에 대한 답의 상태 번호는 400이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\"], \"verify_after_step\": \"19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"API 창에 보이는 마지막 답의 상태 번호\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/11",
+            "quote": "{\"result_id\": \"ER-049\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 400, \"expected_fields\": [], \"after_action_id\": \"ACT-025\", \"target\": \"api.status\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/api.status",
+            "quote": "{\"meaning\": \"API 창에 보이는 마지막 답의 상태 번호. 예: 403\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-025 직후 'API 창에 보이는 마지막 답의 상태 번호'을(를) 읽어 400인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/12",
+            "quote": "{\"result_id\": \"ER-050\", \"statement\": \"설정 온도 19°C 요청에 대한 답의 오류 코드는 BAD_REQUEST이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\"], \"verify_after_step\": \"19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"API 창에 보이는 마지막 답의 오류 코드\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/12",
+            "quote": "{\"result_id\": \"ER-050\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": \"BAD_REQUEST\", \"expected_fields\": [], \"after_action_id\": \"ACT-025\", \"target\": \"api.error_code\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/api.error_code",
+            "quote": "{\"meaning\": \"API 창에 보이는 마지막 답의 오류 코드. 없으면 NONE.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-025 직후 'API 창에 보이는 마지막 답의 오류 코드'을(를) 읽어 BAD_REQUEST인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/13",
+            "quote": "{\"result_id\": \"ER-051\", \"statement\": \"API로 19°C를 요청한 뒤에도 제어 패널의 설정 온도 표시는 그대로 20°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\", \"COND-011\"], \"verify_after_step\": \"19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"제어 패널의 설정 온도 표시(1번 장비 IDU-00)\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/13",
+            "quote": "{\"result_id\": \"ER-051\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-025\", \"target\": \"panel.setTemp\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/panel.setTemp",
+            "quote": "{\"meaning\": \"제어 패널에서 고른(적용 전일 수 있는) 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-025 직후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/14",
+            "quote": "{\"result_id\": \"ER-052\", \"statement\": \"API로 19°C를 요청한 뒤에도 1번 장비(IDU-00) 카드의 설정 온도 표시는 그대로 20°C이다.\", \"observation_layer\": \"UI\", \"source_condition_ids\": [\"COND-006\", \"COND-011\"], \"verify_after_step\": \"19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00) 카드의 설정 온도 표시\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/14",
+            "quote": "{\"result_id\": \"ER-052\", \"observation_layer\": \"UI\", \"strategy\": \"UI_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-025\", \"target\": \"card.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/card.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비 카드에 보이는 설정 온도(숫자, °C). 송풍·제습에서 온도가 '---'이면 읽을 수 없습니다.\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-025 직후 '1번 장비(IDU-00) 카드의 설정 온도 표시'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "ER/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/expected_results/15",
+            "quote": "{\"result_id\": \"ER-053\", \"statement\": \"API로 19°C를 요청한 뒤에도 1번 장비(IDU-00)의 내부 setTemp는 그대로 20이다.\", \"observation_layer\": \"INTERNAL_STATE\", \"source_condition_ids\": [\"COND-006\", \"COND-011\"], \"verify_after_step\": \"19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"observation_target\": \"1번 장비(IDU-00)의 내부 setTemp\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/execution_spec/verifications/15",
+            "quote": "{\"result_id\": \"ER-053\", \"observation_layer\": \"INTERNAL_STATE\", \"strategy\": \"INTERNAL_VALUE_EQUALS\", \"expected_number\": null, \"expected_text\": null, \"expected_value\": 20, \"expected_fields\": [], \"after_action_id\": \"ACT-025\", \"target\": \"device.setTemp:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/readers/device.setTemp:1",
+            "quote": "{\"meaning\": \"그 장비의 내부 설정 온도(숫자, °C)\", \"supported\": true}"
+          }
+        ],
+        "reason": "ACT-025 직후 '1번 장비(IDU-00)의 내부 setTemp'을(를) 읽어 20인지 비교합니다. 기대결과의 대상·값·확인 시점과 같고 확인하는 사실은 하나입니다."
+      },
+      {
+        "item_id": "actions/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/0",
+            "quote": "{\"action_id\": \"ACT-001\", \"phase\": \"PRECONDITION\", \"action_type\": \"UNCHECK\", \"value\": null, \"source_text\": \"복수 선택을 끈다.\", \"target\": \"selection.single\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/selection.single",
+            "quote": "{\"meaning\": \"복수 선택을 끕니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/0",
+            "quote": "{\"selector\": \"#chk-multi-select\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CHECK_OR_UNCHECK\", \"role\": null, \"input_type\": \"checkbox\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-001 조작(selection.single)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #chk-multi-select에 연결했습니다."
+      },
+      {
+        "item_id": "actions/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/1",
+            "quote": "{\"action_id\": \"ACT-002\", \"phase\": \"PRECONDITION\", \"action_type\": \"SELECT_DEVICE\", \"value\": null, \"source_text\": \"중앙 관제 화면에서 1번 장비(IDU-00) 카드를 골라 제어 패널의 표시 기준 장비로 둔다.\", \"target\": \"device.select:1\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/device.select:1",
+            "quote": "{\"meaning\": \"장비 카드를 한 번 누릅니다. 복수 선택이 켜져 있으면 더하거나 빼고, 꺼져 있으면 그 장비만 고릅니다. 이미 고른 카드를 다시 누르면 빠질 수 있습니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/1",
+            "quote": "{\"selector\": \"#device-card-1 .card-body-split\", \"tag\": \"div\", \"text\": \"❄️ 냉방\\n약풍\\n25.0°C\\n24.0°C\\n16.0 ~ 30.0\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-002 조작(device.select:1)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #device-card-1 .card-body-split에 연결했습니다."
+      },
+      {
+        "item_id": "actions/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/2",
+            "quote": "{\"action_id\": \"ACT-003\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_MODE\", \"value\": \"COOL\", \"source_text\": \"제어 패널에서 모드를 냉방(COOL)으로 고른다.\", \"target\": \"mode.cool\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/mode.cool",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다. value에 모드 값을 씁니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/2",
+            "quote": "{\"selector\": \"#det-mode-cool\", \"tag\": \"button\", \"text\": \"냉방\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-003 조작(mode.cool)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #det-mode-cool에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/3",
+            "quote": "{\"action_id\": \"ACT-004\", \"phase\": \"PRECONDITION\", \"action_type\": \"SET_TEMPERATURE\", \"value\": 24, \"source_text\": \"제어 패널에서 설정 온도를 24°C로 맞춘다.\", \"target\": \"temperature.set\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/temperature.set",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/3",
+            "quote": "{\"selector\": \"#det-temp-display\", \"tag\": \"div\", \"text\": \"24.0°C\", \"visible\": true, \"enabled\": true, \"action_hint\": \"READ_STATE\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-004 조작(temperature.set)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #det-temp-display에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/4",
+            "quote": "{\"action_id\": \"ACT-005\", \"phase\": \"PRECONDITION\", \"action_type\": \"APPLY_COMMANDS\", \"value\": null, \"source_text\": \"제어 패널의 적용 버튼을 눌러 준비 값을 1번 장비(IDU-00)에 적용한다.\", \"target\": \"command.apply\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/command.apply",
+            "quote": "{\"meaning\": \"제어 패널 조작. 고른 장비 모두에 해당합니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/4",
+            "quote": "{\"selector\": \".btn-apply-cmd\", \"tag\": \"button\", \"text\": \"적용\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-005 조작(command.apply)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 .btn-apply-cmd에 연결했습니다."
+      },
+      {
+        "item_id": "actions/5",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/5",
+            "quote": "{\"action_id\": \"ACT-006\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"PATCH\", \"source_text\": \"30°C 요청: API 창에서 방법을 PATCH로 고른다.\", \"target\": \"api.method\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.method",
+            "quote": "{\"meaning\": \"보낼 방법.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-api-method\", \"tag\": \"select\", \"text\": \"GET\\nPATCH\\nPOST\\nDELETE\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-006 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/6",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/6",
+            "quote": "{\"action_id\": \"ACT-007\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"/api/devices/1\", \"source_text\": \"30°C 요청: 경로 칸에 /api/devices/1을 적는다.\", \"target\": \"api.path\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.path",
+            "quote": "{\"meaning\": \"보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-api-path\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-007 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/7",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/7",
+            "quote": "{\"action_id\": \"ACT-008\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ADMIN\", \"source_text\": \"30°C 요청: 권한을 ADMIN으로 고른다.\", \"target\": \"api.role\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.role",
+            "quote": "{\"meaning\": \"보낼 때 쓰는 권한(X-Role 머리글).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-api-role\", \"tag\": \"select\", \"text\": \"ADMIN\\nVIEWER\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-008 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/8",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/8",
+            "quote": "{\"action_id\": \"ACT-009\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"{\\\"setTemp\\\":30}\", \"source_text\": \"30°C 요청: 본문 칸에 {\\\"setTemp\\\":30}를 적는다.\", \"target\": \"api.body\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9",
+            "quote": "{\"selector\": \"#v2-api-body\", \"tag\": \"textarea\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-009 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/9",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/9",
+            "quote": "{\"action_id\": \"ACT-010\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"30°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"target\": \"api.send\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.send",
+            "quote": "{\"meaning\": \"요청을 보냅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10",
+            "quote": "{\"selector\": \"#v2-api-send\", \"tag\": \"button\", \"text\": \"보내기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-010 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/10",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/10",
+            "quote": "{\"action_id\": \"ACT-011\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"PATCH\", \"source_text\": \"31°C 요청: API 창에서 방법을 PATCH로 고른다.\", \"target\": \"api.method\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.method",
+            "quote": "{\"meaning\": \"보낼 방법.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-api-method\", \"tag\": \"select\", \"text\": \"GET\\nPATCH\\nPOST\\nDELETE\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-011 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/11",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/11",
+            "quote": "{\"action_id\": \"ACT-012\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"/api/devices/1\", \"source_text\": \"31°C 요청: 경로 칸에 /api/devices/1을 적는다.\", \"target\": \"api.path\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.path",
+            "quote": "{\"meaning\": \"보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-api-path\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-012 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/12",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/12",
+            "quote": "{\"action_id\": \"ACT-013\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ADMIN\", \"source_text\": \"31°C 요청: 권한을 ADMIN으로 고른다.\", \"target\": \"api.role\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.role",
+            "quote": "{\"meaning\": \"보낼 때 쓰는 권한(X-Role 머리글).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-api-role\", \"tag\": \"select\", \"text\": \"ADMIN\\nVIEWER\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-013 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/13",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/13",
+            "quote": "{\"action_id\": \"ACT-014\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"{\\\"setTemp\\\":31}\", \"source_text\": \"31°C 요청: 본문 칸에 {\\\"setTemp\\\":31}를 적는다.\", \"target\": \"api.body\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9",
+            "quote": "{\"selector\": \"#v2-api-body\", \"tag\": \"textarea\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-014 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/14",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/14",
+            "quote": "{\"action_id\": \"ACT-015\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"31°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"target\": \"api.send\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.send",
+            "quote": "{\"meaning\": \"요청을 보냅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10",
+            "quote": "{\"selector\": \"#v2-api-send\", \"tag\": \"button\", \"text\": \"보내기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-015 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/15",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/15",
+            "quote": "{\"action_id\": \"ACT-016\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"PATCH\", \"source_text\": \"20°C 요청: API 창에서 방법을 PATCH로 고른다.\", \"target\": \"api.method\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.method",
+            "quote": "{\"meaning\": \"보낼 방법.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-api-method\", \"tag\": \"select\", \"text\": \"GET\\nPATCH\\nPOST\\nDELETE\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-016 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/16",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/16",
+            "quote": "{\"action_id\": \"ACT-017\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"/api/devices/1\", \"source_text\": \"20°C 요청: 경로 칸에 /api/devices/1을 적는다.\", \"target\": \"api.path\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.path",
+            "quote": "{\"meaning\": \"보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-api-path\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-017 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/17",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/17",
+            "quote": "{\"action_id\": \"ACT-018\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ADMIN\", \"source_text\": \"20°C 요청: 권한을 ADMIN으로 고른다.\", \"target\": \"api.role\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.role",
+            "quote": "{\"meaning\": \"보낼 때 쓰는 권한(X-Role 머리글).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-api-role\", \"tag\": \"select\", \"text\": \"ADMIN\\nVIEWER\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-018 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/18",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/18",
+            "quote": "{\"action_id\": \"ACT-019\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"{\\\"setTemp\\\":20}\", \"source_text\": \"20°C 요청: 본문 칸에 {\\\"setTemp\\\":20}를 적는다.\", \"target\": \"api.body\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9",
+            "quote": "{\"selector\": \"#v2-api-body\", \"tag\": \"textarea\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-019 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/19",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/19",
+            "quote": "{\"action_id\": \"ACT-020\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"20°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"target\": \"api.send\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.send",
+            "quote": "{\"meaning\": \"요청을 보냅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10",
+            "quote": "{\"selector\": \"#v2-api-send\", \"tag\": \"button\", \"text\": \"보내기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-020 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/20",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/20",
+            "quote": "{\"action_id\": \"ACT-021\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"PATCH\", \"source_text\": \"19°C 요청: API 창에서 방법을 PATCH로 고른다.\", \"target\": \"api.method\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.method",
+            "quote": "{\"meaning\": \"보낼 방법.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/6",
+            "quote": "{\"selector\": \"#v2-api-method\", \"tag\": \"select\", \"text\": \"GET\\nPATCH\\nPOST\\nDELETE\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-021 조작(api.method)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-method에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/21",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/21",
+            "quote": "{\"action_id\": \"ACT-022\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"/api/devices/1\", \"source_text\": \"19°C 요청: 경로 칸에 /api/devices/1을 적는다.\", \"target\": \"api.path\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.path",
+            "quote": "{\"meaning\": \"보낼 경로. SRS의 API 표에 있는 경로입니다: /api/health, /api/devices, /api/devices/{번호}, /api/commands, /api/commands/{번호}, /api/status, /api/groups, /api/groups/{이름}, /api/schedules, /api/schedules/{번호}, /api/history. 예: /api/devices/1\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/7",
+            "quote": "{\"selector\": \"#v2-api-path\", \"tag\": \"input\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": \"text\", \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-022 조작(api.path)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-path에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/22",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/22",
+            "quote": "{\"action_id\": \"ACT-023\", \"phase\": \"TEST\", \"action_type\": \"SELECT_OPTION\", \"value\": \"ADMIN\", \"source_text\": \"19°C 요청: 권한을 ADMIN으로 고른다.\", \"target\": \"api.role\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.role",
+            "quote": "{\"meaning\": \"보낼 때 쓰는 권한(X-Role 머리글).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/8",
+            "quote": "{\"selector\": \"#v2-api-role\", \"tag\": \"select\", \"text\": \"ADMIN\\nVIEWER\", \"visible\": true, \"enabled\": true, \"action_hint\": \"SELECT_OPTION\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-023 조작(api.role)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-role에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/23",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/23",
+            "quote": "{\"action_id\": \"ACT-024\", \"phase\": \"TEST\", \"action_type\": \"FILL\", \"value\": \"{\\\"setTemp\\\":19}\", \"source_text\": \"19°C 요청: 본문 칸에 {\\\"setTemp\\\":19}를 적는다.\", \"target\": \"api.body\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.body",
+            "quote": "{\"meaning\": \"보낼 본문(JSON 글). 빈 글은 본문 없음. 항목 이름은 다음과 같습니다. 장비 제어(PATCH /api/devices/{번호}): {\\\"setTemp\\\":22}처럼 바꿀 항목(status, mode, setTemp, fanSpeed, locked). 여러 대 제어(POST /api/commands): deviceIds(번호 목록) 또는 target(ALL, G:그룹이름), set(바꿀 항목). 그룹 만들기(POST /api/groups): name, deviceIds. 예약 만들기(POST /api/schedules): name, days(0=일 … 6=토 숫자 목록), time(\\\"HH:MM\\\"), set(바꿀 항목), deviceIds 또는 target. 예약 켜고 끄기(PATCH /api/schedules/{번호}): enabled(true/false).\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/9",
+            "quote": "{\"selector\": \"#v2-api-body\", \"tag\": \"textarea\", \"text\": \"\", \"visible\": true, \"enabled\": true, \"action_hint\": \"FILL\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-024 조작(api.body)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-body에 연결했습니다. 입력값도 TC와 같습니다."
+      },
+      {
+        "item_id": "actions/24",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/24",
+            "quote": "{\"action_id\": \"ACT-025\", \"phase\": \"TEST\", \"action_type\": \"CLICK\", \"value\": null, \"source_text\": \"19°C 요청: 보내기 버튼을 눌러 1번 장비(IDU-00)의 설정 온도 변경을 요청한다.\", \"target\": \"api.send\"}"
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/api.send",
+            "quote": "{\"meaning\": \"요청을 보냅니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "UI_INVENTORY/elements/10",
+            "quote": "{\"selector\": \"#v2-api-send\", \"tag\": \"button\", \"text\": \"보내기\", \"visible\": true, \"enabled\": true, \"action_hint\": \"CLICK\", \"role\": null, \"input_type\": null, \"accessible_name\": null, \"value\": null, \"checked\": null, \"match_count\": 1}"
+          }
+        ],
+        "reason": "TC의 ACT-025 조작(api.send)을 같은 순서와 단계로 옮겼고, 화면에 하나뿐인 #v2-api-send에 연결했습니다."
+      },
+      {
+        "item_id": "actions/25",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/execution_spec/operations/25",
+            "quote": "{\"action_id\": \"ACT-026\", \"phase\": \"RESTORE\", \"action_type\": \"RESTORE_SAVED_STATE\", \"value\": null, \"source_text\": \"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\", \"target\": \"page.restore\"}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/0",
+            "quote": "\"준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연다.\""
+          },
+          {
+            "source_id": "PRODUCT_INTERFACE/actions/page.restore",
+            "quote": "{\"meaning\": \"프로그램이 준비 전에 기록한 화면 저장 상태로 되돌리고 화면을 새로 연 뒤, 장비·그룹·예약·이력·시계·선택·사용 권한·온도 단위가 기록과 같은지 비교합니다.\", \"supported\": true}"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "복원 단계에서 준비 전에 기록한 저장 상태로 되돌리고 화면을 새로 여는 조작이며 TC의 복원 문장과 같습니다. 전체 상태 비교는 프로그램이 맡고, 실제 성공 여부는 실행으로 확인해야 합니다."
+      },
+      {
+        "item_id": "restore_confirmations/0",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/0",
+            "quote": "{\"source_text\": \"복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-038\", \"ER-043\", \"ER-046\", \"ER-051\"], \"comparisons\": [{\"result_id\": \"ER-038\", \"source_excerpt\": \"복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-043\", \"source_excerpt\": \"복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-046\", \"source_excerpt\": \"복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-051\", \"source_excerpt\": \"복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/1",
+            "quote": "\"복원 후 '제어 패널의 설정 온도 표시(1번 장비 IDU-00)' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-038, ER-043, ER-046, ER-051가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/1",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/1",
+            "quote": "{\"source_text\": \"복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-039\", \"ER-044\", \"ER-047\", \"ER-052\"], \"comparisons\": [{\"result_id\": \"ER-039\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-044\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-047\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-052\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/2",
+            "quote": "\"복원 후 '1번 장비(IDU-00) 카드의 설정 온도 표시' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-039, ER-044, ER-047, ER-052가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/2",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/2",
+            "quote": "{\"source_text\": \"복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-040\", \"ER-045\", \"ER-048\", \"ER-053\"], \"comparisons\": [{\"result_id\": \"ER-040\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-045\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-048\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-053\", \"source_excerpt\": \"복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/3",
+            "quote": "\"복원 후 '1번 장비(IDU-00)의 내부 setTemp' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-040, ER-045, ER-048, ER-053가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/3",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/3",
+            "quote": "{\"source_text\": \"복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-041\", \"ER-049\"], \"comparisons\": [{\"result_id\": \"ER-041\", \"source_excerpt\": \"복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-049\", \"source_excerpt\": \"복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/4",
+            "quote": "\"복원 후 'API 창에 보이는 마지막 답의 상태 번호' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-041, ER-049가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      },
+      {
+        "item_id": "restore_confirmations/4",
+        "verdict": "SUPPORTED",
+        "single_fact": true,
+        "citations": [
+          {
+            "source_id": "APPROVED_TC/restoration/confirmations/4",
+            "quote": "{\"source_text\": \"복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.\", \"result_ids\": [\"ER-042\", \"ER-050\"], \"comparisons\": [{\"result_id\": \"ER-042\", \"source_excerpt\": \"복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}, {\"result_id\": \"ER-050\", \"source_excerpt\": \"복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.\", \"basis\": \"OBSERVED_BASELINE\"}]}"
+          },
+          {
+            "source_id": "APPROVED_TC/restore_steps/5",
+            "quote": "\"복원 후 'API 창에 보이는 마지막 답의 오류 코드' 항목을 준비 전 관찰값과 비교한다.\""
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/capture_timing",
+            "quote": "BEFORE_SETUP"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/comparison_timing",
+            "quote": "AFTER_RESTORE"
+          },
+          {
+            "source_id": "COMPILER_PLAN_FACTS/baseline_and_restoration/behavior",
+            "quote": "준비 전 화면 저장 상태를 기록하고, 시험 뒤(준비나 시험이 실패해도) 그 저장 상태로 되돌려 화면을 새로 엽니다. 장비 전체 값·카드 표시·그룹·예약·이력·시험 시계·선택·통신 상태·사용 권한·온도 단위를 준비 전 기록과 비교하고, 연결된 ER 관찰값도 각각 비교합니다. 준비로 만든 그룹·예약·대기값도 이 비교에 들어갑니다. 다르면 시험은 실패합니다."
+          }
+        ],
+        "reason": "ER-042, ER-050가 읽는 같은 위치의 준비 전 관찰값과 복원 후 값을 비교하도록 연결돼 있으며 TC의 복원 확인 문장과 같습니다."
+      }
+    ]
+  }
+}

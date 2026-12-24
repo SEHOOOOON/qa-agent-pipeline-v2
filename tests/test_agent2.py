@@ -1761,6 +1761,15 @@ def test_verify_central_path_can_use_existing_regression_without_new_candidate()
     assert cp2_check(result, "CP2-008").status == CheckStatus.PASS
     assert cp2_check(result, "CP2-016").status == CheckStatus.PASS
 
+def test_person_run_boundary_tc_needs_no_structured_test_data() -> None:
+    tc = cp2_valid_design().test_cases[0].model_copy(
+        update={"test_data": StructuredTestData(), "automation_candidate": False, "execution_spec": None}
+    )
+    design = cp2_valid_design().model_copy(update={"test_cases": [tc]})
+    result = evaluate_checkpoint2(cp1_request(), cp2_analysis(), design, cp2_requirements())
+    assert cp2_check(result, "CP2-010").status == CheckStatus.PASS
+
+
 def test_structured_test_data_is_required_for_boundary_tc() -> None:
     tc = cp2_valid_design().test_cases[0].model_copy(
         update={"test_data": StructuredTestData()}

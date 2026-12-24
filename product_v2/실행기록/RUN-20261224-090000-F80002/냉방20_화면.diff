@@ -1,0 +1,78 @@
+--- 지금_화면
++++ 냉방20_사본
+@@ -2663,13 +2663,18 @@
+       updatePanelUI();
+     }
+ 
++    // 냉방은 20°C부터, 나머지는 16°C부터 설정할 수 있다.
++    function minTempOf(mode) { return mode === 'COOL' ? 20 : 16; }
++
+     // Temp adjust +/- (Rule 2 & °C/°F Unit limits)
+     function adjustPanelTemp(val) {
+       if (currentTempUnit === 'C') {
+-        const target = pendingState.setTemp + val;
++        const low = minTempOf(pendingState.mode);
++        // 범위보다 낮은 값에서 올리면 하한으로 간다(난방 16°C 장비를 냉방으로 바꾼 경우).
++        const target = val > 0 ? Math.max(low, pendingState.setTemp + val) : pendingState.setTemp + val;
+         // [Bug Injected for QA Pipeline] 기획(16.0)과 다르게 15.0까지 내려가버리는 결함
+-        if (target < 16 || target > 30) {
+-          showToast('설정 가능 온도 범위는 16.0°C ~ 30.0°C입니다.', true);
++        if (target < low || target > 30) {
++          showToast(`설정 가능 온도 범위는 ${low}.0°C ~ 30.0°C입니다.`, true);
+           return;
+         }
+         pendingState.setTemp = target;
+@@ -2685,7 +2690,8 @@
+         
+         let c = (baseDev && Math.round(baseDev.setTemp * 1.8 + 32) === targetF) ? baseDev.setTemp : Math.round((targetF - 32) / 1.8);
+         if (c === Math.round(pendingState.setTemp)) c += Math.sign(val);
+-        if (c < 16 || c > 30) { showToast('설정 가능 온도 범위는 61°F ~ 86°F입니다.', true); return; }
++        if (val > 0) c = Math.max(minTempOf(pendingState.mode), c);
++        if (c < minTempOf(pendingState.mode) || c > 30) { showToast('설정 가능 온도 범위는 61°F ~ 86°F입니다.', true); return; }
+         pendingState.setTemp = c;
+         editedFields.add('setTemp');
+       }
+@@ -5633,7 +5639,7 @@
+       if (!days.length) return { error: '요일을 하나 이상 고르세요.' };
+       if (!/^\d\d:\d\d$/.test(time)) return { error: '시각을 입력하세요.' };
+       if (!Object.keys(set).length) return { error: '바꿀 동작(전원·모드·설정 온도·풍량·잠금)을 하나 이상 고르세요.' };
+-      if ('setTemp' in set && !(Number.isInteger(set.setTemp) && set.setTemp >= 16 && set.setTemp <= 30)) return { error: '설정 온도는 16~30 사이 정수(°C)입니다.' };
++      if ('setTemp' in set && !(Number.isInteger(set.setTemp) && set.setTemp >= minTempOf(set.mode) && set.setTemp <= 30)) return { error: `설정 온도는 ${minTempOf(set.mode)}~30 사이 정수(°C)입니다.` };
+       return { days, time, name: name0, set, target };
+     };
+     function clearScheduleForm() {
+@@ -6065,7 +6071,7 @@
+                currentTemp: F ? toF(d.currentTemp, true) : d.currentTemp, unit: F ? 'F' : 'C', fanSpeed: d.fanSpeed, locked: !!d.locked, errorCode: d.errorCode || null,
+                processing: S().processing.has(d.id), noResponse: S().noResp.has(d.id), rebooting: S().rebooting.has(d.id) };
+     }
+-    function checkSet(set) {
++    function checkSet(set, targets = []) {
+       if (!set || typeof set !== 'object' || Array.isArray(set)) return '본문은 {항목: 값} 객체여야 합니다';
+       const keys = Object.keys(set);
+       if (!keys.length) return '바꿀 값이 없습니다';
+@@ -6073,6 +6079,7 @@
+         if (!FIELDS.includes(k)) return `알 수 없는 항목: ${k}`;
+         if (VALID[k] && !VALID[k].includes(set[k])) return `${k} 값이 올바르지 않습니다: ${set[k]}`;
+         if (k === 'setTemp' && !(Number.isInteger(set[k]) && set[k] >= 16 && set[k] <= 30)) return '설정 온도는 16~30 사이 정수(°C)입니다';
++        if (k === 'setTemp' && set[k] < Math.max(minTempOf(set.mode), ...(set.mode ? [] : targets.map(t => minTempOf(t.mode))))) return '냉방의 설정 온도는 20~30 사이 정수(°C)입니다';
+         if (k === 'locked' && typeof set[k] !== 'boolean') return 'locked는 true 또는 false입니다';
+       }
+       return null;
+@@ -6148,7 +6155,7 @@
+         if (!/^\d+$/.test(id0) || !d) return err(404, 'NOT_FOUND', `장비 ${id0} 없음`);
+         if (method === 'GET') return res(200, view(d, unit));
+         if (method !== 'PATCH') return err(405, 'METHOD_NOT_ALLOWED', '장비는 GET·PATCH만 됩니다');
+-        const bad = checkSet(body); if (bad) return err(400, 'BAD_REQUEST', bad);
++        const bad = checkSet(body, [d]); if (bad) return err(400, 'BAD_REQUEST', bad);
+         const no = deny(d, body, role); if (no) { I().log('제어', d.id, `(API) 거부 ${no[0]} ${no[1]}`); return err(no[0], no[1], no[2]); }
+         const { job, ignored } = jobFor(d, body);
+         const c = startCommand([job], 'device');
+@@ -6166,7 +6173,7 @@
+         else if (body.target != null) { if (!validTarget(body.target)) return err(400, 'BAD_REQUEST', `대상이 올바르지 않습니다: ${body.target}`); ids = I().targetsOf(body.target); }
+         else return err(400, 'BAD_REQUEST', 'deviceIds 또는 target이 필요합니다');
+         if (!ids.length || ids.some(x => !Number.isInteger(x) || !I().dev(x))) return err(400, 'BAD_REQUEST', '없는 장비가 있거나 대상이 비었습니다');
+-        const bad = checkSet(body.set); if (bad) return err(400, 'BAD_REQUEST', bad);
++        const bad = checkSet(body.set, ids.map(x => I().dev(x))); if (bad) return err(400, 'BAD_REQUEST', bad);
+         if (role === 'VIEWER') return err(403, 'FORBIDDEN', '보기 전용 권한은 제어할 수 없습니다');
+         if (!isGatewayOnline) return err(503, 'GATEWAY_OFFLINE', '게이트웨이 통신이 끊겨 명령을 보낼 수 없습니다');
+         // 건물 전체 끄기(답 13): emergency=true는 전체(ALL)·끄기(status STOP)만 — 잠김·처리 중을 무시, 고장 장비는 그대로

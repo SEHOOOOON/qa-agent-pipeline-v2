@@ -53,3 +53,11 @@ python product_v2/tools/broken_screen_check.py --runs-root product_v2/실행기�
 ```bash
 python product_v2/tools/tc_review_sheet.py
 ```
+
+## 공식 TC를 모두 다시 돌리기
+
+등록한 회귀 TC 35개를 새 화면에서 돌립니다. GitHub에 코드를 올릴 때도 자동으로 돕니다. 하나라도 통과하지 못하면 실패로 끝납니다.
+
+```bash
+python product_v2/tools/official_regression.py
+```
