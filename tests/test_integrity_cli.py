@@ -831,7 +831,7 @@ def test_agent1_to_agent2_cli_handoff_with_frozen_inputs(
     assert not (run_dir / "agent2_in_progress.json").exists()
     detail_manifest = pipeline._read_json_payload(run_dir / "agent2_manifest.json")
     assert detail_manifest["tc_detail_contract"] == "1.2"
-    assert detail_manifest["prompt_version"] == "agent2-2.64"
+    assert detail_manifest["prompt_version"] == "agent2-2.65"
     assert detail_manifest["focused_design_review_contract"] == "1.1"
     assert all(p["focused_design_review_contract"] == "1.1"
                for p in review_inputs if p["stage"] == "AGENT2")

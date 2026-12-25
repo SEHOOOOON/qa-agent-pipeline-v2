@@ -13,6 +13,7 @@ from qa_pipeline_feature_map import *
 V1 = REPO_ROOT / "product_baseline/virtual-controller.html"
 V2 = REPO_ROOT / "product_v2/virtual-controller.html"
 RESTORE, COMPARE = "준비 전 저장 상태로 되돌린다.", "장비·그룹·예약·이력이 준비 전과 같은지 확인한다."
+COMPARE_START = "준비에서 확인한 나머지 시작 상태를 준비 전 관찰값과 비교한다."
 
 
 def tc(prepare, starts, tests, checks, *, effect="STATE_CHANGE", path="CENTRAL"):
@@ -38,12 +39,15 @@ def tc(prepare, starts, tests, checks, *, effect="STATE_CHANGE", path="CENTRAL")
     lasting = [r["result_id"] for r in results if r["observation_layer"] != "NOTIFICATION"]
     restoration = dict(operation_steps=[RESTORE] if changes else [], confirmations=[dict(source_text=COMPARE, result_ids=lasting,
         comparisons=[dict(result_id=r, source_excerpt=COMPARE, basis="OBSERVED_BASELINE") for r in lasting])] if changes else [], verify_when="AFTER_RESTORE")
+    unread = [i for i, (_, target, _) in enumerate(starts) if target not in {c[3] for c in checks}]
+    if changes and unread:
+        restoration["confirmations"].append(dict(source_text=COMPARE_START, precondition_indexes=unread))
     return pipeline.ProductTestCaseCandidate(
         tc_id="TC-CAND-001", title="새 기능 시험", purpose="CHANGE_VALIDATION", test_type="NORMAL", requirement_ids=["REQ-GRP-005"],
         source_condition_ids=["COND-001"], control_path=path, target_role="PRIMARY_TEST_DEVICE",
         test_data={}, preconditions=pre + known or ["화면이 열려 있다."],
         steps=steps, expected_results=results, restore_required=changes, state_effect=effect,
-        restore_steps=[RESTORE, COMPARE] if changes else [], restoration=restoration, automation_candidate=True,
+        restore_steps=restoration["operation_steps"] + [c["source_text"] for c in restoration["confirmations"]], restoration=restoration, automation_candidate=True,
         automation_reason="기능 연결표에 있는 조작과 관찰입니다.",
         execution_spec=dict(binding_contract="product-map-1.0", operations=operations, verifications=verifications,
             precondition_verifications=[dict(source_text=s, read_kind=k, observation_target=t, expected_value=v)
@@ -159,6 +163,38 @@ def test_state_that_does_not_come_back_fails_the_trial(tmp_path):
     outcome, output = run(broken(tmp_path, None, FORGETS), tmp_path, api_case())
     assert outcome == TrialOutcome.AUTOMATION_ERROR
     assert "RESTORE_STATUS: FAILED" in output and "devices differs" in output
+
+
+def viewer_case():
+    return tc([("SELECT_OPTION", "session.role", "VIEWER")],
+              [("INTERNAL_VALUE", "session.role", "VIEWER"), ("INTERNAL_VALUE", "device.status:1", "OPERATION")],
+              [("CLICK", "device.select:1", None)], [(1, "INTERNAL_STATE", "INTERNAL_VALUE_EQUALS", "device.status:1", "OPERATION")],
+              effect="BLOCKED_CHANGE")
+
+
+@pytest.mark.parametrize("change, message", [
+    ("missing", "(누락: session.role)"), ("twice", "정확히 한 번 연결"), ("has_er", "가리킬 수 있습니다")])
+def test_start_state_without_an_er_needs_its_own_restore_check(change, message):
+    """P2 IMP-021: 준비에서 바꾼 권한이 되돌아갔는지 TC에 적히지 않았다."""
+    case = viewer_case()
+    assert pipeline._structured_restoration_errors(case) == []
+    if change == "missing":
+        case.restoration.confirmations.pop()
+        case.restore_steps.pop()
+    else:
+        case.restoration.confirmations[1].precondition_indexes = [0, 0] if change == "twice" else [0, 1]
+    assert message in " ".join(pipeline._structured_restoration_errors(case))
+
+
+def test_linked_start_state_is_read_again_after_restoration(tmp_path):
+    outcome, output = run(V2, tmp_path, viewer_case())
+    assert outcome == TrialOutcome.PASS and "RESTORE_STATUS: RESTORED" in output, output[-3000:]
+    page = broken(tmp_path, None, """<script>window.addEventListener('load', () => {
+      const n = Number(sessionStorage.opened || 0); sessionStorage.opened = n + 1; if (n) currentUserRole = 'VIEWER'; });</script>""")
+    (tmp_path / "again").mkdir()
+    outcome, output = run(page, tmp_path / "again", viewer_case())
+    assert outcome == TrialOutcome.AUTOMATION_ERROR and "RESTORE_STATUS: FAILED" in output
+    assert "PRE-001 baseline='ADMIN', actual='VIEWER'" in output, output[-3000:]
 
 
 def test_missing_start_state_stops_before_the_test_action(tmp_path):

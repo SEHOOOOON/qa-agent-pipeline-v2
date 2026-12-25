@@ -200,3 +200,5 @@ TC 문장 언어 검사(2026-10-23): `tests/test_agent2.py`의 `test_tc_text_mus
 연결표를 주는 기준(2026-12-24): `tests/test_feature_map.py`의 `test_central_change_gets_the_map_when_it_reaches_a_function_only_the_map_can_operate`는 온도처럼 제어 패널의 요구사항을 바꾸는 요청이라도, Agent 1이 예약·API가 영향받는다고 하면 새 기능 연결표를 주고 영향이 없으면 주지 않는지 확인합니다. `tests/test_agent2.py`의 `test_person_run_boundary_tc_needs_no_structured_test_data`는 사람이 시험할 TC에 자동 시험용 온도 칸을 요구하지 않는지 확인합니다.
 
 화면 시계 멈춤(2026-12-24): `tests/test_feature_map.py`의 `test_second_press_within_three_seconds_still_counts_during_reboot`은 재부팅 중에 다음 조작을 하려고 시계를 멈춰도 화면의 시각이 건너뛰지 않아, 3초 안에 두 번 누르는 전체 끄기가 실행되는지 확인합니다.
+
+새 기능 TC의 준비 값 복원 확인(2026-12-25, P2 IMP-021): `tests/test_feature_map.py`의 `test_start_state_without_an_er_needs_its_own_restore_check`는 ER이 없는 준비 확인의 누락·중복과 ER이 있는 대상의 중복 연결을 막고, `test_linked_start_state_is_read_again_after_restoration`은 권한이 돌아오지 않는 고장 화면을 실제 실행에서 실패로 잡는지 확인한다.

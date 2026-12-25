@@ -463,7 +463,7 @@ def _current_agent2_contract() -> dict[str, str]:
         "procedure_preservation_contract": "2.0",
         "wording_policy": "STRUCTURAL_ONLY_V1",
         "input_routing_contract": "1.0",
-        "prompt_version": "agent2-2.64",
+        "prompt_version": "agent2-2.65",
         "srs_scope_contract": "1.0",
         "human_judgment_examples_contract": "1.0",
         "focused_design_review_contract": "1.1",

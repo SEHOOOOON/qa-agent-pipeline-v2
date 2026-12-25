@@ -354,7 +354,7 @@ class RestoreConfirmation(StrictModel):
     # temperature TC) has no product ER, so its restore check links the preparation check.
     precondition_indexes: list[Annotated[int, Field(ge=0)]] = Field(
         default_factory=list,
-        description="execution_spec.precondition_verifications 번호(0부터). 시험 ER이 없는 준비 관제점의 복원 확인에만 사용.")
+        description="execution_spec.precondition_verifications 번호(0부터). 시험 ER이 없는 준비 확인의 복원 확인에만 사용.")
 
     @model_serializer(mode="wrap")
     def omit_empty_precondition_indexes(self, handler):
@@ -496,6 +496,11 @@ def _preparation_restore_errors(tc: ProductTestCaseCandidate) -> list[str]:
                 if check.read_kind in (PreconditionReadKind.CONTROLLER_UI_FIELD, PreconditionReadKind.INTERNAL_VALUE)
                 and check.observation_target.rpartition(".")[2] in _RESTORABLE_CONTROLLER_FIELDS
                 and check.observation_target.rpartition(".")[2] not in er_fields}
+    if spec is not None and spec.binding_contract == "product-map-1.0":
+        # P2 IMP-021: names here carry the device or group, so the whole name decides what no ER reads.
+        er_targets = {v.target for v in spec.verifications}
+        checks = spec.precondition_verifications
+        required = {i for i, check in enumerate(checks) if check.observation_target not in er_targets}
     linked = [i for c in confirmations for i in c.precondition_indexes]
     errors = []
     if set(linked) - required:
